@@ -1,0 +1,27 @@
+\clearpage
+\sct{78\quad Positive taps for an entire bank}
+For each rate use $r_i=e^{-\lambda_i}$, $\tau_i=1/(1+r_i)$ and the normalized function $F_i$ of Section 69.
+
+\begin{theorem}[Two positive regions]\label{positive85}
+On the integer grid an arbitrary finite positive bank has a strictly positive optimal rule common to all widths, hence $R(D)=R(0)$, if either
+\[
+ (1-\min_i\tau_i)^2+(\max_i\tau_i)^2<1
+ \qquad\text{or}\qquad
+ \max_i\lambda_i\le20\log(100/87).
+\]
+\end{theorem}
+
+\head{Proof.}
+Choose $0<x_i<1$ and $C_i=F_i(x_i)/(1-x_i)$. Concavity gives
+$C_i<-F_i'(1)\le F_i'(0)$, since the right and left hat masses are ordered by decreasing density. There is a unique $0<y_i<1$ with $F_i(y_i)/y_i=r_i C_i$ by strict decrease. Minimize the integral norm on a finite record in the box
+\[
+ 0\le Q_j\le\sum_i c_i\lambda_i r_i^j C_i
+\]
+with zero exterior heights. Split each $Q_j$ proportionally among these bounds. Each component has positive taps since at an interior site its left and right hat masses dominate the neighboring heights separately, and the same one-sided inequalities hold at the ends.
+
+At the lower face the rightward kernel is negative through distance $\min y_i$ and the leftward one through $1-\max x_i$, using open intervals. At the upper face both are positive through distances $\min x_i$ and $1-\max y_i$, respectively. These componentwise tests follow by monotonicity of $F_i(t)/t$ and $F_i(t)/(1-t)$. For distances $a,b$ the hat weight exceeds half if $(1-a)^2+(1-b)^2<1$. When both tests pass, Section 70 gives interior stationarity and the same exhaustion proof. Taking $x_i=y_i=\tau_i$ proves the first assertion.
+
+For the second take $x_i=7/10$. Then $3/10\le y_i\le19/20$, giving squared sums at most $.98$ and $.9925$. Indeed
+$F_i(t)=\int_0^1(\min(t,u)-tu)e^{-\lambda_i u}\dd u$.
+Reflection gives $F_i(3/10)\ge r_iF_i(7/10)$. For $s=19/20$ the ratio $r_i F_i(7/10)/F_i(s)$ decreases with rate, since the exponential arguments use $1+u$ in the numerator and $u$ below. Thus $r_i C_i\ge F_i(s)/s$ follows by testing the largest allowed rate. With $z=87/100$ the required inequality reduces to
+$133z^{40}-190z^{34}+60z^{19}-3>0$ by direct substitution.\hfill$\square$

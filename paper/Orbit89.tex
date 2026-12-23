@@ -1,0 +1,209 @@
+\clearpage
+\sct{164\quad Parity and logarithmic corrections at criticality}
+For fixed detuning the scaled absolute deviations in Theorem~\ref{actual88} approach their limit from opposite sides on the two parities. Their average removes a term of order $N^{-1}$ in the absolute heights. We determine the next term as well.
+
+Use the notation of Sections 146--149. Set
+\[
+ \eta_N=(-1)^{N+1},\quad d=A/2,\qquad
+ f(\sigma)=\frac1{\sqrt\Gamma}
+ \left(\frac{\widehat k\sigma}{\exp(\widehat k\sigma)-1}\right)^{1/2},
+ \qquad f(0)=1/\sqrt\Gamma .
+\]
+Here $A$ is the coefficient of $y^2$ in Section 148. We define $\alpha$ below by a fifth-order calculation.
+
+\begin{theorem}[Parity correction and location of the maximum]\label{orbit89}
+For every finite $S>0$, uniformly for $|\sigma|\le S$, with $f=f(\sigma)$,
+\[
+\begin{aligned}
+ y_N(h_c-\sigma/N)
+ &=\eta_N\left(\frac{f}{\sqrt N}
+       -\frac{\alpha e^{\widehat k\sigma} f^3\log N}{2N^{3/2}}\right)
+     +\frac{d f^2}N+O_S(N^{-3/2}),\\
+ -65.898654&< A <-65.898653,\qquad
+ 927.781064<\alpha<927.781065 .
+\end{aligned}
+\]
+For all sufficiently large $N$, $|y_N(h)|$ increases strictly in $h$ on a common neighborhood of $h_c$. Hence its maximum on $[0,h_c]$ occurs uniquely at $h_c$. Any $h_N\in[0,h_c]$ within $O(N^{-3/2})$ of this maximum in value satisfies $h_c-h_N=O(N^{-2})$.
+\end{theorem}
+
+In particular, at the same half-rate $h_c-\sigma/N$ the mean of the two absolute deviations at $N$ and $N-1$ has the expansion inside parentheses with error $O_S(N^{-3/2})$. Indeed replacing $N$ by $N-1$ replaces $\sigma$ by $\sigma(N-1)/N$, changing $f$ by $O_S(N^{-1})$. At criticality the predicted difference between the even and odd scaled deviations is $-A/(\Gamma\sqrt N)$ to leading order.
+
+\head{Proof.}
+We use finite Taylor expansions of the signed-hat equations. The only orbit properties needed are the two-parity trapping, nonvanishing and backward contraction of Theorem~\ref{actual88}. In particular, no smooth extension of the optimal continuation map is assumed.
+
+\clearpage
+\sct{165\quad Lifting the implicit equation through degree five}
+Let $\Delta=h-h_c$ and $g$ be as in Section 148. Assign weights one to $y$ and two to $\Delta$. For a polynomial $P$ divisible by $y$ with leading term $-y$, form the residual
+\[
+ \mathcal R(P)=g(y,P(y),P(P(y))).
+\]
+We start with $P$ of Section 148. Its residual vanishes through weight three by substituting $P(y)$ for the central argument there. An added monomial $u\Delta^i y^j$ of weight $m=2i+j>1$, $j\ge1$, changes the part of weight $m$ in $\mathcal R$ by
+\[
+ \{b+c((-1)^j-1)\}u\Delta^i y^j.
+\]
+Indeed one occurrence inside $P(P(y))$ contributes $-1$ and the other $(-1)^j$ in these units. Here $a,b,c$ are the critical partial derivatives of Section 74. The factors are $b$ or $b-2c=a-c$, both positive. Terms independent of $y$ vanish identically. Thus unique successive choices at weights four and five give
+\[
+ \mathcal R(P)=O(\mathcal E_5(y)),\qquad
+ \mathcal E_5(y)=|y|(\Delta^2+|\Delta| y^2+|y|^5)
+\]
+by local analyticity. The displayed error is slightly relaxed in $\Delta$.
+
+\head{Control on the actual sequence.}
+Evaluate at $y=y_{j-1}$. Subtraction from the true equation gives
+\[
+ \big(\bar b_j+\bar c_j P'(\zeta_j)\big)e_j+\bar c_j e_{j+1}
+   =O(\mathcal E_5(y_{j-1})),\qquad e_j=y_j-P(y_{j-1}).
+\]
+The bars average the partial derivatives over the joining segment and $\zeta_j$ lies between the two central values. The multiplier of $e_j$ tends to $b-c=a$ as the entry radius and detuning shrink. Thus the backward ratio is uniformly less than one. The suffix bound of Section 148 gives $\mathcal E_5(y_i)\le C\mathcal E_5(y_{j-1})$ for $i\ge j-1$. Iterating to infinity with bounded defects proves $e_j=O(\mathcal E_5(y_{j-1}))$ uniformly after a fixed entry.
+
+\clearpage
+\sct{166\quad The resonant fifth-order term}
+Put $z=\phi(y)=y-dy^2$ and $z_j=\phi(y_j)$. This is an increasing change of coordinate near zero. The quadratic term of $\phi\circ P\circ\phi^{-1}$ vanishes at $\Delta=0$, and the cubic coefficient there is $D+A^2=\Gamma/2$. Write $E$ for its fifth coefficient at $\Delta=0$. For some $u,v$ the actual next coordinate is
+\[
+ -(1+\widehat k\Delta/2)z+\tfrac12\Gamma z^3
+       +u z^4+v\Delta z^2+E z^5+O(\mathcal E_5(z)).
+\]
+Composition cancels the even terms of weight four. The leading cubic contributes $3\Gamma^2z^5/4$ beyond its doubled term, while the fifth contributes $-2E z^5$. Consequently
+\[
+ z_{j+2}=z_j\{1+\widehat k\Delta-\Gamma z_j^2
+   +(3\Gamma^2/4-2E)z_j^4+O(\Delta^2+|\Delta|z_j^2+|z_j|^5)\}.
+\]
+With $Z_j=z_j^{-2}$, Taylor expansion yields
+\[
+ Z_{j+2}=(1-2\widehat k\Delta)Z_j+2\Gamma+\Lambda/Z_j
+       +O(\Delta^2 Z_j+|\Delta|+Z_j^{-3/2}),
+ \qquad \Lambda=\tfrac32\Gamma^2+4E,\quad
+ \alpha=\frac{\Lambda}{2\Gamma}.
+\]
+
+\head{Enclosing the coefficients.}
+Run \texttt{python -B -S orbitcoeff89.py}. It brackets $h_c$ between $1.9150080481545374813$ and the next multiple of $10^{-19}$ by opposite signs of $h(1+r)-2(1-r)$. It uses Section 133 arithmetic on one quarter of each exponential argument and raises the result to the fourth power. At $\Delta=0$ it solves the residual for $P$ successively through degree five. At a stationary switch $t$, the displacement $w$ for endpoint offsets $X,Y$ solves, through degree five,
+\[
+ 0=K_*'(t)w+e^{-\lambda t}\sum_{i=2}^5
+ \frac{(-\lambda)^{i-2}w^i}{i!}+(1-t-w)X+r(t+w)Y .
+\]
+Each new coefficient of $w$ divides by the tested nonzero slope. The signed hats use the primitives $t^2$ and $2t-t^2$. Conjugating the result as above gives $493.253606<\Gamma<493.253607$, $137578.508036<E<137578.508037$ and the stated bounds on $A,\alpha$ from the full intervals.
+
+\clearpage
+\sct{167\quad Summing the reciprocal corrections}
+Fix $|\sigma|\le S$ and $\Delta=-\sigma/N$. After a common entry on each parity we have $Z_j\asymp_S j$ up to $N$. Indeed the entry reciprocals are uniformly bounded above by nonvanishing and continuity. By taking the entry radius small, the recursion lies between affine recursions with multipliers $1\pm C_S/N$ and increments $\Gamma,3\Gamma$. Their powers up to $N$ remain bounded above and away from zero.
+
+Hence summing the difference from the constant increment $2\Gamma$ gives
+\[
+ Z_j=\Gamma j+O_S(j^2/N+\log(2+j)),\qquad
+ \frac1{Z_j}=\frac1{\Gamma j}
+       +O_S\left(\frac1N+\frac{\log(2+j)}{j^2}\right).
+\]
+Now iterate with the true linear multiplier $p=1+2\widehat k\sigma/N$. The accumulated remainder and the summed errors of the reciprocal substitution are bounded uniformly, since $\sum_{j\le N}j/N^2$ and $\sum_{j\ge1}j^{-3/2}$ are bounded. The $2\Gamma$ increments weighted by powers of $p$ sum to $N/f(\sigma)^2+O_S(1)$ by a Riemann sum with bounded derivative. For $j$ on the parity of $N$, the weight of $\Lambda/(\Gamma j)$ is
+\[
+ p^{(N-j-2)/2}=e^{\widehat k\sigma}+O_S((j+1)/N).
+\]
+The sum of $1/j$ on that parity from the fixed entry to $N-2$ is $\tfrac12\log N+O(1)$. This proves
+\[
+ Z_N=\frac{N}{f(\sigma)^2}
+       +\alpha e^{\widehat k\sigma}\log N+O_S(1).
+\]
+Use $z_N=\eta_N/\sqrt{Z_N}$ and $\phi^{-1}(z)=z+dz^2+O(z^3)$ to obtain the claimed expansion. The logarithmic term has a strictly negative coefficient in both absolute deviations after the parity term is separated.
+
+\head{Example at criticality.}
+At $N=65536$, the formula for the mean of the two absolute deviations, multiplied by $\sqrt N$, gives about $.0450190$ through the logarithmic term. The finite calculation in \texttt{trajectory88.log} gives $.045019399$. This numerical check illustrates the cancellation. The proof does not require the numerical trajectory.
+
+\clearpage
+\sct{168\quad Localizing a maximizing half-rate}
+Write $\delta=h_c-h\ge0$. Near the critical parameter, once the entry radius and parameter interval are sufficiently small, the reciprocal inequality gives
+\[
+ Z_{j+2}\ge H(Z_j)+\widehat k\delta Z_j,\qquad
+ H(x)=x+2\Gamma+\Lambda/x-C x^{-3/2}.
+\]
+Indeed the error $O(\delta^2 Z_j+\delta)$ is absorbed by $\widehat k\delta Z_j$. Choose a large fixed $L$ so that for $x\ge L$,
+\[
+ H(x)\ge x+\Gamma,\qquad H'(x)\ge1-|\Lambda|/x^2\ge1/2.
+\]
+Choose the common entry on each parity with $Z_j\ge L$ thereafter. Start the comparison sequence $V$ from $L$ at that entry and set $V_{j+2}=H(V_j)$. We have $Z_j\ge V_j$ by induction. First $V_j\asymp j$, then $V_j=\Gamma j+O(\log(2+j))$ by summing the increments. Inserting this into $\Lambda/V_j$ gives
+\[
+ V_N=\Gamma N+\alpha\log N+O(1).
+\]
+The difference satisfies
+\[
+ Z_{j+2}-V_{j+2}
+ \ge (1-|\Lambda|/V_j^2)(Z_j-V_j)+\widehat k\delta V_j.
+\]
+All products of these factors are bounded below by a positive constant since the losses are summable and each factor is at least $1/2$. Thus, for a constant $c_0>0$ independent of $\delta$ and all sufficiently large $N$,
+\[
+ Z_N\ge\Gamma N+\alpha\log N+c_0\delta N^2-O(1).
+\]
+
+At criticality the expansion on the preceding page attains this bound to $O(1)$. For a fixed parity the absolute height $|\phi^{-1}(\eta_N/\sqrt Z)|$ decreases in $Z$ and its derivative in modulus is comparable to $Z^{-3/2}$ at large $Z$. The remaining compact subcritical interval has geometric decay by Section 149. Thus the supremum differs from the critical value by $O(N^{-3/2})$. Any value within that order of the supremum requires $Z_N\asymp N$ and then $Z_N-Z_N|_{h=h_c}=O(1)$ by the mean value theorem. The lower bound gives $\delta=O(N^{-2})$. It remains to prove exact attainment at the endpoint.
+
+\clearpage
+\sct{169\quad A finite comparison of two nearby parameters}
+We now prove eventual strict increase. Take $h<h'$ near $h_c$ and put
+\[
+ u_j=\eta_j\frac{y_j(h')-y_j(h)}{h'-h}.
+\]
+Use the centered equation $g_h$ of Section 148 at sites $j\ge2$. At site one use $G(0,q+y_1,q+y_2)$, keeping the prescribed endpoint fixed. Let $a_j,b_j,c_j$ be its three spatial partial derivatives at $h'$ averaged along the segment from the triple at $h$ to that at $h'$ in centered coordinates, with $a_1=0$. Subtraction gives
+\[
+ -a_j u_{j-1}+b_j u_j-c_j u_{j+1}=F_j,\quad
+ F_j=-\eta_j\int_0^1 \partial_h g_{h+t(h'-h)}
+          (y_{j-1}(h),y_j(h),y_{j+1}(h))\dd t ,
+\]
+with the first-site convention. Extend the coefficients and right sides continuously to $h=h'=h_c$ at every fixed index.
+
+\head{Regularity and signs.}
+At criticality every cell has a negative interval and both endpoints positive except the fixed origin. The switches are simple by strict convexity. In the first cell the left root stays zero. Thus the indicated derivatives are continuous near any fixed finite prefix. Uniform control of the tail follows from Section 148 by entry into the analytic neighborhood. All these comparisons are valid on a common parameter interval.
+
+For all sufficiently large $j$ the right sides are strictly positive, uniformly in the sense that $F_j\ge c_*|y_j(h)|$ with a fixed $c_*>0$. Indeed the consecutive ratios tend to $-1$ in the joint limit $j\to\infty$, $h\to h_c$, by Sections 148--149 and nonvanishing. For a centered triple at $h$ the partial derivative divided by $y_j(h)$ tends, as both rates tend to criticality and $j$ tends to infinity, to
+\[
+ (b-a-c)'(h_c)=-b k/2<0.
+\]
+Here the prime differentiates the stationary partials along the centered branch. This follows by differentiating $((a+c)/b)^2$. The constant term vanishes identically since $g_h(0,0,0)=0$. On the critical diagonal in particular, $F_j\gtrsim j^{-1/2}$ by Theorem~\ref{actual88}.
+
+\clearpage
+\sct{170\quad Positive pivots and a critical comparison}
+Eliminate forward from the origin, setting $p_1=b_1$, $U_1=F_1$ and
+\[
+ p_j=b_j-a_jc_{j-1}/p_{j-1},\qquad
+ U_j=F_j+(a_j/p_{j-1})U_{j-1}\qquad(j\ge2).
+\]
+Then $p_j u_j-c_j u_{j+1}=U_j$. Write $b_j=l_j+m_j$ for the contributions of the preceding and following cell. Each averaged cell Hessian is positive semidefinite by convexity. Dividing its rows by the respective positive site weights preserves the sign of its determinant. Thus $m_{j-1}l_j\ge c_{j-1} a_j$. Since $m_j>0$ by an interior switch, induction gives $p_j\ge m_j>0$.
+
+There is $\theta<1$ such that $0<c_j/p_j\le\theta$ on a common tail. Indeed at the critical stationary triple the ratio $m_j/c_j$ tends to
+\[
+ \frac{\sum_t\omega_t(1-t)^2}{r_c\sum_t\omega_t t(1-t)}
+ \ \ge\ \frac{1-v}{r_c v}
+ =\frac1{s(2+s)}>1,\qquad s=e^{-h_c},\quad v=\frac1{2(1+s)}+\frac12 .
+\]
+Here $h_c>1$. Continuity and common entry prove the uniform claim.
+
+\head{A comparison at the critical diagonal.}
+For now take $h=h'=h_c$. In the tail set $w_j=(\phi^{-1})'(z_j)>0$ and write
+\[
+ A_j=a_jw_{j-1},\qquad B_j=b_jw_j,\qquad C_j=c_jw_{j+1}.
+\]
+We claim $B_j>A_j+C_j$ eventually. Let $Q=\phi\circ P\circ\phi^{-1}$ at $\Delta=0$ and $\widetilde g$ denote $g_{h_c}$ in the three $z$ coordinates. Then the analytic function $\widetilde g(z,Q(z),Q(Q(z)))$ vanishes through degree five. Its derivative is $O(z^5)$. At $z=z_{j-1}$ each spatial partial in this derivative differs from its actual value by $O(|z|^6)$, by the two orbit steps already proved. This differentiates only the analytic approximation.
+
+\clearpage
+\sct{171\quad From one strict comparison to all later sites}
+Using $Q'(z)=-1+3\Gamma z^2/2+O(|z|^3)$ and $(Q\circ Q)'(z)=1-3\Gamma z^2+O(|z|^3)$ gives
+\[
+ B_j-A_j-C_j=\tfrac32\Gamma(B_j-2C_j)z_{j-1}^2
+                  +O(|z_{j-1}|^3)>0
+\]
+eventually, since $B_j-2C_j\to b-2c=a-c>0$ and there is no finite contact.
+
+Set $P_j=p_j w_j$ on this tail. The pivot recurrence becomes
+$P_j=B_j-C_{j-1}A_j/P_{j-1}$. On this tail $P_j-C_j>0$ since $w_j\to1$ and $c_j/p_j\le\theta<1$. Rearranging the last comparison gives
+\[
+ P_j-C_j\ge A_j(1-C_{j-1}/P_{j-1}),\qquad
+ \frac{a_j}{p_{j-1}}=\frac{A_j}{P_{j-1}}
+        \le\frac{P_j-C_j}{P_{j-1}-C_{j-1}} .
+\]
+If $U_{j-1}\le0$, it follows that
+\[
+ \frac{U_j}{P_j-C_j}\ge
+ \frac{U_{j-1}}{P_{j-1}-C_{j-1}}+\frac{F_j}{P_j-C_j}.
+\]
+The denominators are bounded above by $B_j$, and $\sum F_j$ on the tail diverges to $+\infty$. Hence $U_J>0$ at some fixed large index $J$.
+
+\head{Return to two parameters.}
+By finite continuity $U_J>0$ persists on a smaller common parameter neighborhood. The positive $F_j$ and nonnegative elimination factors propagate strict positivity for every $j\ge J$. For each fixed $h<h'$ the $u_j$ are bounded by the box bound divided by a fixed parameter difference. Iterating $u_j=U_j/p_j+(c_j/p_j)u_{j+1}$ to infinity eliminates the terminal term by contraction, giving $u_j>0$ for every $j\ge J$. By strict alternation this is the desired increase in absolute deviations. Uniform geometric decay away from the endpoint now proves uniqueness of the maximum for large $N$.\hfill$\square$

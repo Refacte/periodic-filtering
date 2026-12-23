@@ -1,0 +1,72 @@
+
+\clearpage
+\sct{50\quad Bounding the norm on a panel}
+Here is the adaptive procedure used in the implementation. It gives a rigorous bracket at any stopping depth. On an interval $[l,r]$ of length $w$, set $B_j=\int_l^r K_j$. Choose any age signs $\sigma_j$ in runs. A lower bound on the summed norm is $\sum_j\sigma_j B_j$. Let $T_j$ be the tangent to $K_j$ at the panel midpoint. An upper bound is the same signed sum plus
+\[
+ w\sum_{\sigma_j=-1}\{K_j(l)_++K_j(r)_+\}
+ +w\sum_{\sigma_j=1}\{(-T_j(l))_++(-T_j(r))_+\}.                         \tag{15}
+\]
+Indeed $|K|=-K+2K_+=K+2(-K)_+$. For negative labels bound the positive part by its secant. For positive labels $K\ge T$ and the negative part of the affine tangent is convex. All endpoint and tangent values are again exponential sums in age. The same argument applies to an isolated cell by assigning base zero.
+
+\head{Verification procedure.}
+Use Lemma~\ref{runs} on the integral to select labels. Sum the signed integrals on those runs. Use separate positive-part sums on the restricted age intervals in (15), with fresh signs permitted in each call. Charge (13) for every coefficient or base replacement, including coalescing nearby bases. The upper and lower bounds remain valid even if the selected labels are poor. Split a spatial panel when its bracket is wide. The reported width is the sum of the final enclosures. A requested local tolerance alone is insufficient evidence of global accuracy. Equation (14) supplies a separate worst-case algorithm.
+
+\head{Replay.}
+Run \texttt{python -B -S verify84.py} in the companion folder. The six historical rules are saved as exact rational prefix and section coefficients. The program groups them by phase, checks both full affine moments, evaluates the actual kernel and tap costs, and checks the periodic witness independently. It uses no LP solver. Untrusted proposals can be regenerated with \texttt{examples84.py}. Extra tests cover repeated and zero bases, moment failures, signed taps, exact finite sums and an age transition beyond $10^{29}$.
+
+The large-age test uses $u_j=(1-x)^j-2(1-2x)^j$, $x=10^{-30}$. The total signed sum is zero. Directed powering verifies opposite signs at two consecutive integers near $(\log2)/x$, so twice the geometric tail from the positive side gives a second evaluation of the absolute sum.
+
+\clearpage
+\sct{51\quad Measured effect of assembly}
+The entries below are upper bounds on $H/R-1$, rounded upwards, for the \emph{same} rational filters within each row. The earlier calculation charged the different windows separately. The new calculation integrates their sum and tests all tap signs after assembly.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Pattern & $k$ & $J$ & Earlier & Assembled\\
+\midrule
+Integer&3&24&.199957&.01973250\\
+Integer&6&48&.056382&.00075790\\
+Integer&12&96&.015500&.000001043\\
+Integer&24&192&.004131&.000004422\\
+Split&12&32&.000636&.00025411\\
+Two poles&4&32&.116435&.00512415\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four cases use the rate $10^{-6}$ and $D=0$. The split case uses the same rate with phases $0,3/16,15/16$ and $D=1/8$. The last has phases $0,2^{-16}$, rates $10^{-6},1/256$, gains $2/3,1/3$ and $D=1$.
+
+The integer result at $k=24$ is worse than at $k=12$. In fact the new intervals for $H$ are disjoint in this direction, and $R$ is common. Increasing the taper length and the panels in this particular floating proposal procedure did not ensure monotone improvement. These four data points do not establish a power law. Section 64 gives tighter two-sided bounds.
+
+\head{A controlled test of the fourth-order prediction.}
+Let $\lambda=10^{-20}$ on the noiseless integer grid. Take approximate limiting heights $Q_i$ from the calculation of Section 45 with zero endpoints. Put $q=3/32$, extend $Q$ by zero, and use
+\[
+ z_j=q(1-\chi(j))+\sum_{i\le j-4k} Q_i,\qquad j\ge1 .
+\]
+This is the assembled height factor from taking trial prefix heights $q p_0(j)$ and local tail heights $\rho(4k+i)Q_i$ before translation. Use zero height at the origin. For $j\ge5k$ the factor is constant. The finite-rate designs here are specified by these trial values. Theorem~\ref{fold} itself concerns exact local optimizers.
+
+\clearpage
+\sct{52\quad Two-sided bounds at a positive rate}
+Set $M=5k+1$. Construct a polygon with $A_0=1/\lambda$ and rational approximations to
+\[
+ A_j=e^{-\lambda j}(1/\lambda-\lambda z_j),\qquad 1\le j\le M .
+\]
+Use $A_{M+n}=A_M\hat r^n$ with a rational approximation $0<\hat r<1$ to $e^{-\lambda}$. Use tap $1+A_1-A_0$ at the origin, and $A_{j-1}-2A_j+A_{j+1}$ at all $j\ge1$. Beyond $M$ this gives initial amplitude $A_M(1-\hat r)^2$ and multiplier $\hat r$. Telescoping gives mass one and first moment $A_0$. All finite coefficients are held exactly. Neither stationarity of the proposed heights nor a rounding error model for them is required.
+
+Compute the interval for $H$ by (15). The repeated rest profile gives a lower bound for $R$, while Section 4 and exhaustion give $R\le1/32+7\lambda/12$. Thus we can bound the actual excess on both sides. For comparison the final column gives the limiting prediction of Section 45 evaluated at the earlier numerical heights, before higher-order terms.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+ & \multicolumn{2}{c}{$k^4(H/R-1)$}& Leading Taylor\\
+$k$&Lower&Upper&expression\\
+\midrule
+8&.37248026&.37248027&.37366147\\
+16&.27162473&.27162474&.27180897\\
+32&.22309188&.22309189&.22312619\\
+64&.19869184&.19869185&.19869905\\
+128&.18630099&.18630101&.18630263\\
+256&.18001171&.18001185&.18001214\\
+512&.17682884&.17683353&.17683047\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \texttt{python -B -S lift84.py} with the saved binary proposals in hexadecimal. The program takes a 388-bit dyadic grid for the polygon and multiplier and checks the resulting rational rule at 392 working bits. At $k=512$ the unscaled relative excess is at most $2.5733\cdot10^{-12}$. The table resolves the difference between an integrated certificate and a leading-order diagnostic. The general coefficient $25/144$ is a limit in the order specified in Section 44.

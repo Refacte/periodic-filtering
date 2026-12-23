@@ -1,0 +1,119 @@
+
+\clearpage
+\sct{42\quad Second variation at the two switches}
+We compute the first surviving term of the integer-grid height error. This explains both why the quartic power is sharp for two poles and how much cancellation occurs for one slow pole. Keep $q,K_*,P_1,\mathcal H,\mathcal L$ from Sections 36--37. For $|b|\le\tau$, $\|V\|_{C^1}=O(\tau^2)$ as $\tau\to0$, one has
+\[
+ \mathcal H(K_*+b P_1+V)=-b/16+b^2/192+\mathcal L(V)+O(\tau^3).         \tag{11}
+\]
+At $r=1/4,3/4$ the simple root moves by
+\[
+ \Delta_r=-b/16-
+ \frac{b^2(1/512-P_1'(r)/16)+V(r)}{r-1/2}+O(\tau^3).
+\]
+Indeed $P_1$ has values $-1/64,1/64$ there. Substitute the first displacement into the quadratic remainder of $K_*$ and the linear remainder of $bP_1$. The error from moving the evaluation point of $V$ is $O(\tau^3)$. The integral changes by twice the difference of $(1-r)\Delta_r-\Delta_r^2/2$ at the smaller and larger roots. The squared shifts agree to second order. The $3:1$ weighted mean of $P_1'(r)$ is $1/48$, giving $8(1/512-1/(16\cdot48))=1/192$. Also
+\[
+ P_2(t)=qt/2+(t^4-t)/24,\qquad \mathcal L(P_2)=11/256.
+\]
+
+\head{Two slow poles.}
+Take $D=0$ and $p=\rho=h f(h\cdot)$ from Section 32. On any compact interval of $s=hj>0$, the exact full optimum of Section 39 satisfies $\delta_j=O(h^3)$. Apply (9) with $L_j=O(h^3)$ on a slightly larger interval. Boundary heights are bounded by interpolation and the total norm, so their effect is exponentially small. Uniformly on the original interval the two outward kernels of this optimum are
+\[
+ \frac{K_\pm^o}{p(j)}=K_*\pm\frac{p'(j)}{p(j)}P_1
+ +\frac{p''(j)}{p(j)}P_2
+ +\frac{(1-t)\delta_j+t\delta_{j\pm1}}{p(j)}+O(h^3)
+\]
+in $C^1$ by Taylor expansion with the prescribed endpoint values. Their hat sum vanishes by finite stationarity and passage to the limit, since the limiting density is strictly positive on each cell for fixed $h$. By (11),
+\[
+ 10\delta_j+3\delta_{j-1}+3\delta_{j+1}
+  +\frac{p'(j)^2}{96p(j)}+\frac{11}{128}p''(j)=O(h^4).
+\]
+
+\clearpage
+\sct{43\quad An obstruction even with free poles}
+The last equation gives
+\[
+ Q^o_j=qp(j)+h^3 g(hj)+O(h^4),\qquad
+ g=-\frac{f'^2}{1536f}-\frac{11}{2048}f'' .                              \tag{12}
+\]
+Substitute the displayed smooth particular solution and bound the remaining error by $6/10$ times its largest neighboring modulus plus $O(h^4)$. Iterate from a slightly larger compact band as in (9). All subsequent compact bands are fixed for each $d$.
+
+Put $x=e^{-s}$. Direct division yields
+\[
+ f'^2/f=x/2+3x^2+x^3/(1/2+x).
+\]
+For any rule in $\mathcal F_{B,d}$, the future-tap sum in Section 31 obeys the given recurrence at integer $j>B$ by absolute summability. The other part of its height $Q_j$ is a combination of $e^{-hj}$ and $e^{-2hj}$. Subtract $qp(j)$ and the two exponential terms of $h^3g(hj)$ from $Q_j$ and divide by $h^3$. The result is annihilated by
+$P(S_B)(S_B-e^{-1})(S_B-e^{-2})$ even for coincident roots.
+
+For each $B<j\le2B$ form the square Hankel matrix at shifts $(i+l)B$, $0\le i,l\le d+2$. It is singular by this recurrence. By (12) its optimal counterpart is within $O_d(h)$ entrywise of the matrix
+\[
+ -\frac{1}{1536}
+ \left[\frac{x^3 e^{-3(i+l)}}{1/2+x e^{-(i+l)}}\right]_{i,l=0}^{d+2},
+ \qquad x=e^{-hj}.
+\]
+This matrix is invertible. Row and column scalings give $1/(e^i/(2x)+e^{-l})$. A vanishing column combination would give a rational function with $d+3$ distinct zeros and numerator degree at most $d+2$, hence all residues zero. By compactness, in each residue some height error has magnitude at least $c_d h^3$.
+
+The cost difference equals $\int(|K|-K\operatorname{sign}K^o)$ since the integral of $(K-K^o)\operatorname{sign}K^o$ vanishes by stationarity and summability of heights. On each selected right cell let $m$ be the larger absolute endpoint error. At one of the two uniformly separated roots of $K^o$ the affine error has size at least $c m$. Its slope is at most $2m$ and the optimal slope is $O_d(h)$. On the side of opposite optimal sign, length $c_d m/(h+m)$ thus contributes at least $c'_d m^2/(h+m)\gtrsim_d h^5$. The $B$ cells are distinct. Summation and $R\le1/8$ complete Theorem~\ref{rates}.\hfill$\square$
+
+\clearpage
+\sct{44\quad The exact coefficient after assembly}
+\begin{theorem}[Slow single pole]\label{fold}
+Under the hypotheses and notation of Theorem~\ref{taper}, for any choice of exact local optimizers, put $I=\int_0^1 a'^2/a$. Then
+\[
+ \boxed{\quad\lim_{k\to\infty} k^4\limsup_{\lambda\downarrow0}(H/R-1)
+       =\lim_{k\to\infty} k^4\liminf_{\lambda\downarrow0}(H/R-1)
+       =(I/96)^2 .\quad}
+\]
+The quintic gives $25/144$. The sine-squared density minimizes this coefficient, with value $\pi^4/576$.
+\end{theorem}
+\head{Proof.}
+Use the limiting tail density $p$ of Section 27, extended by zero, and any minimizing kernel. Write $\delta_j=Q_j-qp(j)$ and extend the heights by zero. By (8) with $L=O(k^{-3})$ and $e_j=0$,
+$\max|\delta_j|=O(k^{-3})$,
+using $|p'|^2\le2p\|p''\|_\infty$ and zero boundary deviations. For the trial kernel with heights $qp(j)$ subtract the first two terms of the expansion in Section 37,
+\[
+ W_{j,\pm}(t)=K^c_{j,\pm}(t)-p(j)K_*(t)\mp p'(j)P_1(t).
+\]
+These remainders have $C^1$ norm $O(k^{-3})$ and sum to zero in $j$ for each orientation. Indeed integer translates of $p$ sum to one, and those of $p'$ sum to zero by locally finite differentiation. The summed trial kernel has curvature one and both heights $q$. No samples of a discontinuous second derivative are needed.
+
+For $\varepsilon\le j/k\le1-\varepsilon$ apply (11) with $b=\pm p'(j)/p(j)$,
+$V=(W_{j,\pm}+(1-t)\delta_j+t\delta_{j\pm1})/p(j)$ and $\tau=O_\varepsilon(k^{-1})$. Multiply the stationary sum by $p(j)$ to get
+\[
+ 10\delta_j+3\delta_{j-1}+3\delta_{j+1}
+ +\frac{p'(j)^2}{96p(j)}
+ +\mathcal L(W_{j,+}+W_{j,-})=O_\varepsilon(k^{-4}).
+\]
+Sum over this bulk. Restoring all omitted terms on the left costs $O(\varepsilon/k^2+k^{-3})$ by the uniform bounds, with $0/0=0$. The remainder sums cancel. Using the bulk Riemann limit and then $\varepsilon\downarrow0$ gives
+\[
+ k^2\sum_j\delta_j\ \longrightarrow\ -I/1536 .
+\]
+
+\clearpage
+\sct{45\quad Consequences and checks}
+By Sections 29--30 every subsequential limit at fixed $k$ is represented by a limiting optimizer with folded kernel $K_*+w$, where $w=\sum_j\delta_j$. The integral norm of this kernel has derivative $1-4\sqrt{1/16-2w}$ near zero, so its increment is $(z-1/4)^2(8z+1)/6=8w^2+O(|w|^3)$ for $z=\sqrt{1/16-2w}$. The estimate in Section 44 is uniform over all such optimizers. Division by $M=1/32$ gives $(I/96)^2$ for both limits. Section 29 supplies the two stated values and the minimizing density.\hfill$\square$
+
+\head{The same computation at different stages.}
+On this single-pole problem with quintic transition, in the indicated successive limits the separate costs have leading relative error $(5/2)k^{-2}$ while the assembled filter has $(25/144)k^{-4}$. The coefficient of the latter is for this construction. The lower bound in Section 43 concerns the worst bank with two poles.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$k$&$k^2\sum_j\delta_j$&$256(k^2\sum_j\delta_j)^2$\\
+\midrule
+64&$-.02785980$&.19869905\\
+256&$-.02651740$&.18001214\\
+1024&$-.02616257$&.17522683\\
+2048&$-.02610232$&.17442082\\
+\midrule
+Limit&$-5/192$&$25/144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The floating calculation in \texttt{fold83.py} solves the limiting stationarity equations numerically. The last column is a leading Taylor expression. It provides a diagnostic independent of the proof. Section 30's rational experiment concerns the separate costs.
+
+\head{Keeping the noise width fixed.}
+In Section 32 one may instead set $D=D_0$ and replace $t$ by $t_h=t-10d_0h$. The available slack before the velocity change becomes
+$D_0-ut_h+t_h^2/2=h d_0+50d_0^2 h^2$.
+Use $\nu_h=3(d_0+50d_0^2 h)/(t_h q)$ and
+$z=2qh(\mu-\nu_h)_+/(27t_h)$ in the same formulas, with $t_h$ throughout. The gaps and switch distances stay separated and the scaled reference taps change by $O(h)$. The same contradiction applies. Each variant permits one parameter to move with $B$.
+
+\head{Limits of verification.}
+The proofs concern steady operation with the full past. The LP complexity counts do not certify rounding of the state updates. The Lean companion checks selected algebraic and inequality steps. The uniform estimates and optimality arguments still require mathematical review.

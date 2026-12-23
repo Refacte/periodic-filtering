@@ -1,0 +1,59 @@
+
+\clearpage
+\sct{63\quad Certifying a short one-pole design}
+For the noiseless integer problem at $\lambda=10^{-6}$ take a free prefix through $B$ and a single geometric continuation. Section 58 suggests a terminal height and a stationary velocity. Solve the smooth interior hat equations numerically to propose normalized kernel heights $z_j$ with $z_0=0$ and $z_B$ near $q_\lambda$. Take candidate velocities from the negative of the rightward hat integral at each site, using $1/4-l$ at $B$. Reduce the initial speed slightly to allow for rounding. Discard all claims of stationarity at this point.
+
+\head{What is checked.}
+Read the decimal suggestions as rationals. Construct the polygon of Section 52 with $M=B$ using the proposed $z_j$, rounding the exponential factors and then the polygon values to the nearest multiple of $2^{-300}$. The future polygon continues with the rounded multiplier. Check both moments. At every knot use height zero for the lower trajectory. Repeat the last velocity at all later knots. Check its switches exactly by Section 10. Apply (15) and sum the lower reward as in Section 49. A separate check follows on the next page. The entries are rounded-up bounds for $H/R-1$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$B$ & Panel check & Switch check\\
+\midrule
+4  & $2.495\,10^{-10}$&$2.515\,10^{-10}$\\
+8  & $3.763\,10^{-14}$&$3.764\,10^{-14}$\\
+12 & $5.735\,10^{-18}$&$5.735\,10^{-18}$\\
+16 & $8.740\,10^{-22}$&$8.740\,10^{-22}$\\
+20 & $1.333\,10^{-25}$&$1.333\,10^{-25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $B=20$ the panel calculation encloses the unrestricted optimum by
+\[
+ 0.03125001986801806062875432687\ \le R\le\
+ 0.03125001986801806062875433105 .
+\]
+Run \texttt{join84.py} and \texttt{caps84.py} with \texttt{python -B -S}. The second script imports no code from the first. Neither uses a numerical optimizer. These are mathematical risk bounds for specified rational rules, with exact arithmetic during use. Even the first two numerical tests are admissible independently of the lower cutoff on $B$ in Theorem~\ref{onepole}.
+
+\clearpage
+\sct{64\quad Checking the same filter by local areas}
+Let $g$ denote the feasible trajectory. The excess is bounded by
+\[
+ H-R\le H-\int\rho g
+      =\int (|K|-K g'') .
+\]
+On a cell with switches $a<b$, bound twice the negative part of $K$ on the outer intervals and twice the positive part on the middle one. The tangents at $a,b$ give lower bounds on the outer intervals. For the middle use secants joining the switches to points of certified negative value between them. The intervening interval has nonpositive kernel by convexity.
+
+In each case the positive part to be charged is bounded at distance $t$ from a switch by $(v-st)_+$ with $s>0$, $v\ge0$. Its doubled integral is at most $v^2/s$. For example, if $K(a)\le v$ and $K(a+w)\le y<0$, take $s=(v-y)/w$. Nearer points with negative values can give better bounds. The checker uses the two Taylor sums of degrees 17 and 18 for $e^{-x}$ with $0\le x\le1$, also verifying the dyadic choices.
+
+On the tail scale the first tail kernel by $\hat r^j$ at age $j$ from $B$. The polygon already has this scaling. The physical exponential has factor $r^j$ instead. The integrand is 2-Lipschitz in the kernel, so add at most
+\[
+ \frac{2|r-\hat r|}{\lambda(1-r)(1-\hat r)} .
+\]
+Divide by the lower bound $R\ge S/32\ge (1-\lambda)/32$.
+
+\head{Rechecking the older rules.}
+The same upper and lower bounds on $R$ from Section 63 apply to all four integer examples of Section 51. Reintegrating their kernels more finely gives the following outward intervals for $10^6(H/R-1)$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$k$ & Lower & Upper\\
+\midrule
+3 &19731.84374255 &19731.84374256\\
+6 &757.25720375 &757.25720376\\
+12 &.40700042 &.40700043\\
+24 &3.78542408 &3.78542410\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the loss at $k=24$ exceeds nine times that at $k=12$. This concerns the particular computed coefficients in Section 51. It says nothing about monotonicity for exact window optimizers.

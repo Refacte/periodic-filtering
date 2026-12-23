@@ -1,0 +1,68 @@
+\clearpage
+\sct{140\quad Explicit bounds for every stride}
+The finite comparison does not require an effective version of the full envelope. We can nevertheless bound it above and below with explicit constants. These constants are deliberately loose. The sharper design decision uses Theorem~\ref{finite88}.
+
+\begin{theorem}[Finite order for arbitrary stride]\label{rates88}
+For $B\ge60$ and $K\ge1$, including $K$ arbitrarily large relative to $B$,
+\[
+ \boxed{\displaystyle
+ \frac{.0008\,9^{-B}}{\sqrt B+K}\ \le\
+ W^{\rm f}(B,K)\ \le\ W^{\rm p}(B,K)
+ \ \le\ \frac{180\,9^{-B}}{\sqrt B+K}.}
+\]
+The lower test works at the single rate $1/(\sqrt B+K)$ for every noise width. The upper bound uses positive taps.
+\end{theorem}
+
+\head{An amplitude estimate.}
+For $0<\lambda\le .7$ and $B\ge20$ we claim
+\[
+ .03\,\xi^B\le s^B|y_B|\le .18\,\xi^B .
+ \tag{F5}
+\]
+Use Section 132 with two boundaries of alternating sign and amplitude starting at $q$. Each successive amplitude is multiplied by $\mu$ times the corresponding entry of its row,
+\[
+\begin{array}{c|rrrrrr}
+ &1&2&3&4&5&6\text{ and later}\\ \hline
+ \text{outer}& .92&1.17&1.045&1.055&1.03&1.02\\
+ \text{inner}& .60& .97& .93& .98& .97& .98
+\end{array}
+\]
+The checker \texttt{profile88.py} uses the probes of Section 133 on 353 subintervals. It tests the first five triples, then the two signs and the full range from zero to the sixth amplitude, subdivided in four. It verifies $.32<\mu<.47$, amplitudes through site six below $.05$ after the initial site, and both site-20 amplitudes below $10^{-7}$ and between $.031\mu^{20}$ and $.17\mu^{20}$. The two strips are ordered by the entries of the rows and are inside the admissible box by Section 132. From site 20 the amplitudes decrease by factors below $.48$.
+
+\clearpage
+\sct{141\quad From a finite strip to the rate envelope}
+In the recursion of Section 134 at $i\ge21$, the coefficient errors now have modulus at most $1.66\cdot10^{-5}(.48)^{i-21}$. The tail supremum argument still gives $0<w_i\le1$. The denominator is above $.68$, so
+\[
+ |w_i-\xi|\le .000052(.48)^{i-21}+.16|w_{i+1}-\xi|.
+\]
+Iteration gives $|w_i-\xi|\le .00006(.48)^{i-21}$. Since $\xi>.30$ by $k>.29$, the sum of the absolute logarithmic ratio errors is below $.001$. The bounds at 20 therefore imply (F5).
+
+\head{Quantitative curvature of the characteristic root.}
+For $z=\lambda/2$ write $P=\int_0^1(1-u)e^{-zu}\dd u$, $Q=\int_0^1 u e^{-zu}\dd u$. We have $sP\le Q\le P$ by bounding the integrals separately and by reflection, respectively. The weighted formula in Section 74 gives
+\[
+ \kappa-\frac{10}3=\frac{1-s}{3s}
+ \frac{(3+5s)Q-s^2(3s+5)P}{(1+2s)Q+s(2+s)P}.
+\]
+The inner numerator lies between $3s(1-s^2)P$ and $14(1-s)P$. The denominator lies between $3s(1+s)P$ and $6P$. Using $s>.7$ and $.7z\le1-s\le z$ gives
+\[
+ .034\lambda^2<\kappa-10/3<.47\lambda^2,\qquad
+ .01\lambda^2\le-\log(3\xi)\le .18\lambda^2.
+\]
+The second pair uses the derivative $\xi/(1-\xi^2)$ between $.30$ and $3/8$.
+
+\head{Lower price.}
+Set $\lambda=1/(\sqrt B+K)$, so $r>.8$. In units $d p_B y_B^2$, the tests of Sections 136--138 with $j=B$ give at least $.07r^K$ for $K\ge2$. For $K=2$ the checker verifies $L_2>.07$ throughout the small-rate band. The deductions of the prices in these sections use only the stride and the prefix, independently of the comparison design.
+
+\clearpage
+\sct{142\quad A scaled continuation and the remaining rates}
+For $K=1$ the three-site mask $(v,-1-v,1)$ has contrast at least $.99999+1.99999\cdot.32>1.63$ in units $|y_B|$, by alternation. Its squared dual norm with node weights $1,r,r^2$ is below 8. The incident-cell proof of Section 138 gives a price above $.07r$ also here. A remote displacement is covered by Section 136 with the same indices. Thus, by (F5), $R\le1/8$ and $.36B\lambda^2+K\lambda\le1$, the lower constant can be taken as $.07(4.9)(.03)^2\,8/e>.0008$.
+
+\head{Small-rate upper bound.}
+Let $t=r^K$. Keep the prefix through $B-1$ and periodically repeat the normalized heights $q+(1-t)y_{B+i}$ for $0\le i<K$. These are inside the box. With $x_i=s^iy_{B+i}/y_B$, the scaled error vector relative to $B$ is the sum of two vectors. The first has blocks $-t x$ and then $t^{a/2}(1-t)x$ for $a\ge1$, with $x=(x_0,\ldots,x_{K-1})$. The second is the negative of the actual scaled tail after the first block, zero on that block. The squared norm of the first is $t\|x\|^2$. The norm of the second is at most $.34^K/\sqrt{1-.34^2}$ by Section 134. Since $s>.7$, the sum has norm at most $1.5\sqrt{t}/\sqrt{1-.34^2}$. By Section 135 the price in units $d p_B y_B^2$ is at most $4.3t$. Thus $R\ge1/66$ by Section 70 and
+\[
+ E^{\rm p}_{B,K}\le49\,9^{-B}\lambda e^{-.02B\lambda^2-K\lambda}.
+\]
+After multiplication by $\sqrt B+K$ the last two factors are bounded by $5/\sqrt e+1/e$.
+
+\head{Larger rates.}
+On $[.7,2.6]$ repeat the unscaled first block of optimal normalized heights starting at $B$. All affected endpoints remain in the neighborhood of Section 130. Each absolute height change in normalized units at $j=B+aK+i$ for $a\ge1$, $0\le i<K$, is at most $2d_0 m^{B+i-J}$ with $d_0=|E_J|$ from that section. Bounding each mixed term by the two diagonal terms doubles the price. Summation therefore gives at most $8t/(1-t)$ times the upper expression of Section 130 at $n=B$. Since $t\le e^{-.7K}<1/2$, this is at most $.96\,9^{-B}(.997)^{2B} e^{-.7K}$. Above $2.6$ use $32(.075)^{B+K-1}$. For the middle band use $\sup_{B>0}\sqrt B\exp(-.006B)<6$ and $K\exp(-.7K)<1$. For the last band, after scaling by $9^B(\sqrt B+K)$ the bound decreases in both indices from $(60,1)$, where it is below one.\hfill$\square$

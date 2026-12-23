@@ -1,0 +1,105 @@
+\clearpage
+\sct{146\quad Which pair does the optimizer select?}
+The interval width of Theorem~\ref{critical87} controls the optimal heights. Their actual critical constant and the rate of the transition in the parameter can both be determined. Keep $q(h),k,\gamma$ from Sections 120--121 and write
+\[
+ y_j(h)=X_j(2h)-q(h),\qquad
+ r_c=e^{-2h_c},\qquad
+ \rho=\frac{1+r_c}{1-r_c},\qquad
+ \widehat k=\rho k,\quad \Gamma=\rho\gamma .
+\]
+Here $X_0=0$ and $X_j$ denotes the normalized height of the unrestricted one-pole optimizer, continued to zero rate by Section 87.
+
+\begin{theorem}[Actual optimal trajectory]\label{actual88}
+For every finite $h>0$, the even optimal heights increase weakly to the least fixed point of $T_h^2$ and the odd heights decrease weakly to its greatest fixed point. They approach distinct limits exactly for $h>h_c$. Uniformly for real $\sigma$ in compact sets,
+\[
+ \boxed{\displaystyle
+ \sqrt{N}\,|y_N(h_c-\sigma/N)|
+ \longrightarrow
+ \frac1{\sqrt{\Gamma}}\left(\frac{\widehat k\sigma}
+                   {\exp(\widehat k\sigma)-1}\right)^{1/2}.}
+\]
+Use the continuous value at zero. In particular
+\[
+ \sup_{0\le h\le h_c}|y_N(h)|\sim|y_N(h_c)|
+ \sim \sqrt{\frac{\tanh h_c}{\gamma N}} .
+\]
+\end{theorem}
+
+\head{Proof. A map from a prescribed boundary.}
+Fix $h>0$. At each $x\in[0,C]$ prescribe $X_0=x$ and minimize
+\[
+ \sum_{j\ge0} r^j L(X_j,X_{j+1})
+\]
+over boxed sequences, with $L$ the absolute cell integral of Section 76. This is an auxiliary problem at arbitrary $x$. A minimizer exists by compactness and uniform geometric summability. Strict faces at each positive site give interior heights and the equations $G=0$. Conversely every boxed solution minimizes, by the tangent inequality and absolute convergence of the linear terms as in Section 76.
+
+\clearpage
+\sct{147\quad Order of the boundary map}
+Every cell is mixed. Its right endpoint has positive value. If the whole cell were nonnegative, the hat equation at that endpoint would require the entire opposite sign on the adjacent cell, impossible by continuity. Equality in convexity at the midpoint of two optimal sequences forces equal kernel signs almost everywhere in each cell. Starting at the common $X_0$, a shared interior switch fixes each subsequent height. This gives uniqueness for every $x$, including the upper face.
+
+\head{Optimal continuation.}
+Let $M_h(x)=X_1$ for that unique minimizer. The map is continuous jointly with positive $h$ by compactness and uniqueness, passing to the limit in each interior equation. Suffixes are optimal for their own boundary heights. Thus $X_{j+1}=M_h(X_j)$, including for the true optimizer starting at zero.
+
+The map is nonincreasing. Indeed $\partial_2 L(x,y)=r\int_0^1 t\,\operatorname{sgn}K(x,y;t)\dd t$ is nondecreasing in $x$. If $x<x'$ and $u=M_h(x)<M_h(x')=v$, integration gives
+\[
+ L(x,u)+L(x',v)\ \ge\ L(x,v)+L(x',u).
+\]
+Exchange the entire two suffixes starting at index one. All cost contributions except those displayed cancel in the comparison, so optimality forces equality and both exchanged sequences minimize. This contradicts uniqueness.
+
+\head{Outer limits.}
+The fixed sets of $M_h^2$ and $T_h^2$ coincide, including the partner of each fixed point. Indeed every pair interchanged by $T_h$ solves all equations when repeated, and hence gives an optimal suffix. Conversely each pair interchanged by $M_h$ gives two alternating equations, which determine the corresponding $T_h$ values. The even sequence from zero increases weakly to the least fixed point of $M_h^2$ by monotone iteration. Its image under $M_h$ is the greatest fixed point since $M_h$ reverses order and acts as an involution on this set. This proves the limit assertions by Theorem~\ref{onset87}.
+
+In particular $M_h(q)=q$. If $M_h(x)=q$, the first interior equation reads $G(x,q,q)=0$. The left derivative at the stationary triple is strictly positive and $G$ is nondecreasing in the first coordinate. Thus $x=q$. The actual errors never vanish and alternate strictly in sign.
+
+\clearpage
+\sct{148\quad A cubic approximation along the true orbit}
+Write $\Delta=h-h_c$, abbreviate $q=q(h)$ and center all three arguments by defining $g(x,y,z)=G(q+x,q+y,q+z)$ at rate $2h$. All local bounds below are uniform near $(h_c,0,0,0)$. For a scalar $y$ use the error scale
+\[
+ \mathcal E(y)=|y|(\Delta^2+|\Delta y|+|y|^3).
+\]
+The centered comparison map $t(y)=T_h(q+y)-q$ is analytic. By Section 121,
+\[
+ t(y)=-(1+k\Delta/2)y+A y^2+B y^3+O(\mathcal E(y)),
+ \qquad 2(B+A^2)=\gamma .
+\]
+Define the polynomial
+\[
+ P(y)=-(1+\widehat k\Delta/2)y+A y^2+D y^3,\qquad
+ D=\frac{(1+r_c)B+2r_c A^2}{1-r_c}.
+\]
+We claim $g(P^{-1}(y),y,P(y))=O(\mathcal E(y))$, using local inverses. Indeed $g(t^{-1}(y),y,t^{-1}(y))=0$. Inverting the expansion of $t$ changes $k$ to $-k$ and $B$ to $-B-2A^2$, retaining $A$. The same calculation applies to $P$. At the critical triple the partial derivatives $g_x,g_z$ are $a$ and $c=r_ca$ from Section 74. The difference of the two evaluations, up to $O(\mathcal E(y))$, is therefore
+\[
+ \frac{(a-c)\widehat k-(a+c)k}{2}\Delta y
+ +\{(a+c)B+2cA^2-(a-c)D\}y^3=0 .
+\]
+Here replacing partial derivatives by their critical values costs at most $O((|\Delta|+|y|)(|\Delta y|+|y|^3))=O(\mathcal E(y))$.
+
+\head{Entry and control of future errors.}
+For any prescribed small radius the orbit enters it at a fixed index for $h=h_c$. By continuity the two consecutive errors at and just after that index lie inside the radius in a neighborhood of $h_c$. Monotonicity on each parity keeps the entire later orbit there. Also $|y_{j+2}|\le|y_j|$. Applying the mean value formula to $g(y_j,y_{j+1},y_{j+2})=0$ gives $|y_{j+1}|\le C_0|y_j|$ after entry, since the central derivative stays positive. Thus every later error is at most $\max(1,C_0)|y_j|$.
+
+\clearpage
+\sct{149\quad Backward contraction and the actual critical profile}
+Put $e_j=y_j-P(y_{j-1})$. Subtracting the approximate equation of the preceding section from $g(y_{j-1},y_j,y_{j+1})=0$ gives
+\[
+ \bar a_j\{y_{j-1}-P^{-1}(y_j)\}+\bar c_j e_{j+1}
+       =O(\mathcal E(y_j)).
+\]
+The bars are segment averages. The ratio $\bar c_j/\bar a_j$ is close to $r_c<1$ and $|P'|$ is close to one. By taking the entry radius and parameter interval small enough, the mean value theorem therefore gives
+\[
+ |e_j|\le\theta |e_{j+1}|+C_1\mathcal E(y_j),\qquad 0<\theta<1 .
+\]
+Iterate toward infinity. The defects are bounded, and all $\mathcal E(y_i)$ with $i\ge j$ are at most a common multiple of $\mathcal E(y_j)$ by the parity control. Hence $e_j=O(\mathcal E(y_j))$. Since $2(D+A^2)=\Gamma$, composing twice yields
+\[
+ y_{j+2}=P(P(y_j))+O(\mathcal E(y_j))
+ = y_j\{1+\widehat k\Delta-\Gamma y_j^2+
+                  O(\Delta^2+|\Delta y_j|+|y_j|^3)\}.
+\]
+
+\head{Counting steps.}
+Put $Y_j=y_j^{-2}$. For each small $\epsilon>0$ we can choose a fixed entry index and a parameter neighborhood such that
+\[
+ |Y_{j+2}-(1-2\widehat k\Delta)Y_j-2\Gamma|
+       \le\epsilon(|\Delta|Y_j+1).
+\]
+The two entry reciprocals stay bounded by continuity and nonvanishing. For $\Delta=-\sigma/N$ apply Section 122's affine comparison on the parity of $N$. The number of steps is $N/2+O(1)$. Thus $Y_N/N$ tends uniformly on compact detuning intervals to $\Gamma(\exp(\widehat k\sigma)-1)/(\widehat k\sigma)$, strictly positive including at zero. Taking inverse square roots gives the claimed single-height limit.
+
+For $\Delta\le0$ near onset and $\epsilon<2\widehat k$, $Y_{j+2}\ge Y_j+2\Gamma-\epsilon$. The remaining compact subcritical band has uniform geometric decay by the bounding intervals of Sections 71 and 122. Let $\epsilon$ decrease to zero and test at $h_c$ for the matching lower bound. This completes the proof.\hfill$\square$

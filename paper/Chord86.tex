@@ -1,0 +1,32 @@
+\clearpage
+\sct{85\quad A second exclusion of two-cycles}
+Here is an independent check of the critical inequality in Sections 72--73. It also explains why a secant estimate is effective when the two lengths nearly coincide. Keep all definitions through (18). Assume $0<h\le11/10$, $m>n>0$, $m+n=1$. Write $a=f_\Delta$, $b=L_\Delta$.
+
+\head{Curvature and average slopes.}
+Put $g(x)=x\coth x$. Convexity of $\sinh$ on the positive axis gives
+\[
+ x\cosh x-\sinh x=\int_0^x t\sinh t\,\dd t\le x^2\sinh x/3.
+\]
+Hence $1<g(x)\le1+x^2/3$ and, up to $x=11/10$,
+\[
+ xg'(x)=x^2-g(x)(g(x)-1)\ge x^2(2/3-x^2/9)\ge x^2/2.
+\]
+Integration gives $g(x)\ge1+x^2/4$. Thus $f'(z)\ge hz/2$, $L'(z)\ge h^2z/4$ on $[n,m]$, and $a\ge h/4$, $b\ge h^2/8$. Also
+$0<f''(z)=2h(g(hz)-1)/\sinh^2(hz)\le2h/3$ for $0<z\le1$.
+
+\head{The chord contradiction.}
+Put $v=u-a$, $\chi=\log(P_m/P_n)=d(hu+b)>0$ and $T=1/W-W=2/\sinh(2h)$. Section 72 gives
+\[
+ P_m(A_m-W)=P_n(A_n-W)=T(P_m+P_n)/2 .
+\]
+Consequently $dv=A_n-A_m=T\sinh\chi$ and $v\ge hT(v+a+b/h)>0$. But $A_m,A_n$ have common part $f(m)+na=f(n)+ma$ followed by $nv,mv$ respectively. Their weighted average yields
+\[
+ v\,\frac{nP_m+mP_n}{P_m+P_n}
+       = f(1)-f(m)-na \le hmn/3 .
+\]
+For the last step extrapolate the secant of the concave function $f(z)-hz^2/3$ from $[n,m]$ to 1. Thus $v\le hm/3<h/3$ and $hT\le v/(v+a+b/h)<8/17$. Yet the successive term ratios after the constant in $\sinh x/x$ are at most $x^2/20$. This forces
+\[
+ \frac1{hT}\le1+\frac{(2h)^2}{6(1-(2h)^2/20)}
+ \le\frac{2347}{1137}<\frac{17}8 ,
+\]
+a contradiction. The separate zero-rate calculation in Section 71 completes the argument. Neither exclusion asserts uniform convergence beyond the stated range.

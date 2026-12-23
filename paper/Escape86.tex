@@ -1,0 +1,118 @@
+\clearpage
+\sct{91\quad An exact sign criterion for a bank}
+We give an implicit classification in the input parameters. It uses one scalar computed as a limit with an explicit error bound, followed by a finite number of strictly monotone scalar inversions and sign comparisons. The cutoff depends only on the input. In particular it applies to every pair of positive rates and gains, including the zero-tap boundary. Exact comparisons of real numbers are distinguished from terminating numerical tests below.
+
+On the integer grid write $p_i(j)=c_i\lambda_i r_i^j$, $r_i=e^{-\lambda_i}$, and
+\[
+ F_j^\circ(t)=\sum_i p_i(j) F_i(t),\quad B_j=\sum_i p_i(j) C_i,\qquad
+ W=\sum_i c_i\min(1/\lambda_i,\lambda_i/2).
+\]
+Here $F_i,C_i$ are the single-rate function and ceiling in Section 69. The physical kernel on cell $j$ is $(1-t)Q_j+tQ_{j+1}-F_j^\circ(t)$. Combine identical rates. Write $\sigma$ for the slowest rate, $r=e^{-\sigma}$, $d=r/(1+r)$, and use subscript $s$ for this slowest component. Choose an integer $J\ge0$ satisfying
+\[
+ \sum_{i\ne s}p_i(J)\le rd\,p_s(J)/4.
+\]
+Choose $m\ge0$ integral, and $M$, by the rules
+\[
+ 1+4W/B_{J+2}\le2^{4^m},
+ \qquad M=J+2m+3.
+\]
+Both choices exist by geometric decay or strict positivity.
+
+\begin{theorem}[Classification by one initial height]\label{class86}
+The noiseless problem has a unique optimal affine-exact rule in the linear class of Section 31 without the recurrence constraint. Its taps at $0,1$ and all $j\ge M$ are strictly positive. All nonpositive taps are isolated. For $2\le j<M$ the sign is the sign of
+\[
+ T_j(\theta)=\sum_i c_i r_i^{j-1}(1-r_i)^2/\lambda_i
+            +2Q_j(\theta)-Q_{j-1}(\theta)-Q_{j+1}(\theta)
+\]
+at the scalar $\theta_*$ of Section 94. The functions $(-1)^{j+1}T_j$ are continuous and strictly increasing. Thus nonnegativity is membership of $\theta_*$ in a single interval, possibly empty, closed relative to the shooting domain. Use strict inequalities for strict positivity. Nonnegativity is equivalent to $R(D)=R(0)$ for some, equivalently every, $D>0$.
+\end{theorem}
+
+\clearpage
+\sct{92\quad Why the good tail is absorbing}
+\head{No cell of only one sign.}
+Take the summable noiseless heights of Section 39. They solve the signed hat equations. Any cell of one sign almost everywhere forces the entire next one to have the opposite sign by stationarity. This would give a nonnegative cell with zero endpoints between two nonpositive cells, contradicting strict convexity. Thus every cell has both signs and an interior switch.
+
+On any half-line with one fixed starting height there is at most one summable solution of the interior equations. Each such solution minimizes the sum of the cell norms by the tangent inequality and absolute convergence of the linear terms. Midpoint equality forces equal signs almost everywhere on each cell. A common left height and one common interior switch determine the next height, proving uniqueness inductively. This also applies to every noiseless optimal linear competitor of finite absolute second moment since its heights are summable and compact variations are available.
+
+At a nonpositive interior tap the derivative jump makes the kernel convex across that knot. Negative points in both incident cells force the central height to be strictly negative. Consecutive nonpositive heights are impossible, and $Q_0=0$ gives $Q_1>0$. The first cell starts at zero and is negative somewhere, so $\beta_0=-K'(0+)>0$. Moreover $|Q_j|\le3W$ for all $j$. Indeed $F_j^\circ(t)\le (1-t)W$ by the incoming right hat integral at cell end. At a site attaining a larger maximum modulus both outward kernels would have the central sign through distance $3/10$, since $3(1-2t)>1$ there. The resulting hat weight $.51$ exceeds half.
+
+\head{An invariant tail.}
+Call $[0,B_j]$ the box at $j$. In cell $j$ the two comparisons of Section 78 use cuts $u_j,v_j$ defined by
+\[
+ F_j^\circ(u_j)/(1-u_j)=B_j,\qquad F_j^\circ(v_j)/v_j=B_{j+1}.
+\]
+For $j\ge J$ both cuts lie in $[1-d,1-3d/4]$. Each modal cut is at $\tau_i\ge1-d$. In the increasing and decreasing ratios the absolute slopes for the slow mode alone are at least $r p_s(j)/2$, by subtracting its constant lower curvature in the Green formula. Fast residuals at distance $d/4$ beyond the slow cut are at worst $\sum_{i\ne s}p_i(j)/2$, since each normalized ratio lies in $[0,1/2]$. The choice of $J$ suffices.
+
+Both face tests are now strict at every $j>J$ since $d^2+(1-3d/4)^2<1$. If $Q_k$ lies in its box at any $k\ge J$, fix it, minimize on finite suffixes with terminal height zero in the boxes and take a diagonal limit. Strict face signs give stationarity and geometric ceilings give summability. Uniqueness forces every later height strictly inside its box.
+
+\clearpage
+\sct{93\quad An explicit upper limit on the last bad tap}
+Two consecutive heights above their ceilings make their whole cell positive. For each mode the chord with endpoints $C_i,r_i C_i$ exceeds $F_i$ by using the left endpoint up to $\tau_i$ and the right one afterwards. Thus outside successive boxes heights alternate between negative and above the ceiling. Every such cell has just one switch.
+
+\head{A lower bound on a switch.}
+Whenever $Q_j<0$, let $s$ be the switch to $H=Q_{j+1}>0$. The next cell must have left negative hat mass $(1-s^2)/2$. Its first switch $t$ therefore satisfies
+\[
+ t\le1-\sqrt{1-s^2}\le s^2
+\]
+even if it has a second one. Write $p=\rho(j+1)$. Comparison with constant curvatures in the two cells, evaluated at the switches, gives
+\[
+ H>(1-s)p/2,\qquad
+ -Q_{j+2}\ge(1-t)(H/t-p/2).
+\]
+If $s\le1/2$, then $H>p/4$, $t\le1/4$, and $-Q_{j+2}>H$. This makes $t$ the unique switch there. The next switch $w$ to a positive height satisfies $w=1-\sqrt{1-t^2}\le1/16$ by the complementary hat weights. At that switch $Q_{j+3}>(1-w)(-Q_{j+2})/w>H$. Iteration contradicts summability. Hence $s>1/2$. In fact $s\le1/\sqrt 2$ gives $t\le1-s$, again forcing $Q_{j+2}<0$ and then $w<1/2$, impossible.
+
+\head{Counting transitions.}
+Suppose every site $J$ through $J+2m+2$ is outside. At $j=J$ or $J+1$ there is a negative height followed by $H>B_{j+1}$. Thus
+\[
+ s B_{J+2}\le sH=F_j^\circ(s)+(1-s)|Q_j|\le 4W(1-s).
+\]
+Throughout the alternating run the successive left-to-right switch locations obey the equality $s_{\rm next}=1-\sqrt{1-s^2}\le s^2$ in either orientation. Use the exact equality near one. It gives $1-s_{\rm next}=\sqrt{1-s^2}\ge\sqrt{1-s}$. Thus after $2m$ more cells the negative-to-positive switch there has complementary length at least
+\[
+ (1-s)^{1/4^m}\ge (1+4W/B_{J+2})^{-1/4^m}\ge1/2 ,
+\]
+impossible. A boxed height therefore occurs by $M-1$ and all heights from $M$ are strictly positive. The resulting geometric tail of heights and slopes gives finite absolute tap moments and affine exactness by integration by parts. This supplies existence in the asserted class.
+
+\clearpage
+\sct{94\quad Generating the thresholds from the input}
+For $0<\theta<(F_0^\circ)'(0)$ take $Q_0=0,Q_1=\theta$. The first cell has both signs. At every step solve the signed hat equation at $j$ for $Q_{j+1}$ using the two previous heights. The incoming signed hat lies strictly between $-1/2$ and $1/2$. The outgoing one varies continuously from $-1/2$ to $1/2$ as the right height ranges over the line, strictly at every intermediate value by an interior switch. Thus every step exists, varies continuously and produces a mixed cell.
+
+\head{Ordering two paths.}
+For any two distinct shots let $\Delta$ denote their difference. Sum
+$\int\Delta K\,\Delta\operatorname{sign} K$
+over the cells $0,\ldots,j-1$. Each summand is nonnegative and the first is strictly positive since the first switch moves. The sum equals $\Delta Q_j$ times the difference of incoming signed right hats by cancellation. Consequently neither factor is zero. The outgoing hat difference at $j$ has opposite sign. Since that hat is nondecreasing in both endpoints, $\Delta Q_{j+1}$ has sign opposite to $\Delta Q_j$. This proves the stated ordering of $T_j$.
+
+\head{An effective scalar.}
+For $n\ge M$ take the unique shot $\theta_n$ with $Q_n(\theta_n)=0$. It exists by unconstrained finite minimization with zero endpoints. All its cells are mixed, since a full nonnegative cell needs a positive endpoint, necessarily free, where stationarity would force the other cell fully nonpositive. A full nonpositive cell would force a full nonnegative neighbor. The infinite stationary path is a shot too, with starting value $\theta_*$. As $Q_n(\theta_*)>0$, consecutive $\theta_n$ bracket it strictly. In fact
+\[
+ \theta_*=\lim_n\theta_n,\qquad
+ |\theta_n-\theta_*|^3\le \rho(0)^2 B_n/4.
+\]
+Indeed the preceding sum through cell $n-1$ is at most $B_n$. The first contribution for switches $s,t$ is $|\Delta\theta|\,|s^2-t^2|$. The map $s\mapsto F_0^\circ(s)/s$ has absolute slope at most $\rho(0)/2$ by the Green formula. This proves the estimate.
+
+The formula therefore compares explicit real functions of the bank. A strict sign eventually separates by interval refinement. Equality has its exact place in the criterion, though finite precision alone need not detect it. Finally a nonnegative rule pays no shifted penalty. Conversely if the two risks coincide, the attained clipped optimum of Section 39 at positive width must have zero penalty and minimal integral norm, hence the same heights and nonnegative taps by uniqueness. This proves Theorem~\ref{class86}.\hfill$\square$
+
+\clearpage
+\sct{95\quad A finite certificate of the complete sign pattern}
+A short certificate can avoid shooting to the conservative cutoff. Choose $k\ge3$ with $J\le k-1$. Supply two alternating corners of intervals $[l_i,u_i]$ through $k-1$, with $l_0=u_0=0$, the last interval inside its box. At the artificial endpoint $k$ let $l_k<0$, $u_k>B_k$. At each free $1\le i<k$ check that the hat sum is strictly negative at the lower face with both neighbors upper and strictly positive at the upper face with both neighbors lower.
+
+Such inequalities prove existence inside the intervals by constrained finite minimization, continuing from $k$ in the ordinary boxes with a distant zero terminal height. At $k-1$ the artificial extremes only make the checks harder, by monotonicity. Take the diagonal limit and use uniqueness. All sites from $k$ are positive. For earlier sites, a nonnegative lower height certifies a positive tap. Otherwise enclose the tap directly using the three height intervals. In particular a negative height alone does not determine the sign.
+
+\head{Implementation.}
+Run \texttt{python -B -S classify86.py}. For each cell the rational witnesses enclose each switch by a strip of radius $10^{-18}$ or use a cell endpoint. Strict value signs and convexity enclose the negative interval, so the inner and outer hat integrals follow from quadratic primitives. The checker recomputes the tail inequality, ceilings and all signs. The separate \texttt{propose86.py} uses high precision to suggest intervals. Failed proposals are inconclusive.
+
+\head{A disconnected sign region.}
+For rates $10,1$ the following results are certified. Here $G$ is the fast-to-slow gain ratio. The column headed ``exceptions'' lists every tap that fails strict positivity.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$G$ & Exceptions & Selected enclosure or sign\\
+\midrule
+$48000$ & none & $Q_2<0$, \quad $10^7\beta_2\in(3.70,3.74)$\\
+$64000$ & $2$ & $10^7\beta_2\in(-1.77,-1.73)$\\
+$10^8$ & none & all positive\\
+$10^{13}$ & $4$ & $10^{15}\beta_4\in(-1.21,-1.19)$\\
+$10^{17}$ & none & all positive\\
+\bottomrule
+\end{tabular}
+\end{center}
+These strict checks persist locally by continuity of the certificate inequalities. Both the all-positive region and its complement on this gain line are disconnected. Parameterizing the sign criterion by the initial height for a fixed bank gives an interval. Varying the gain also moves the thresholds.

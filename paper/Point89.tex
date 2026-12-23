@@ -1,0 +1,50 @@
+\clearpage
+\sct{172\quad At a given rate the preference can reverse}
+\begin{theorem}[Parity at arbitrary stride]\label{parity89}
+Let $B\to\infty$, $N=B+K$, $p_N=\lambda e^{-N\lambda}$. For either multiplier convention, uniformly in $K\ge1$ and the noise width,
+\[
+\begin{array}{c|cc}
+ E_{B,K}/p_N & K\text{ odd} & K\text{ even}\\ \hline
+ \lambda=2h_c-2\sigma/B &\asymp B^{-1}&\asymp B^{-1}\min(1,K/B)^2\\
+ \lambda>2h_c\text{ fixed}&\asymp 1&o(1)
+\end{array}
+\]
+The first row is uniform on compact real $\sigma$ intervals. Hence at a common large budget and fixed strides, the prescribed even stride has asymptotically smaller excess than the free odd stride at and above criticality. At criticality their ratio is of order $N^{-2}$.
+\end{theorem}
+
+\head{Proof.}
+Set $A_i=\lambda^{-2}-X_i>0$ by Section 70. For each trial,
+\[
+ \widetilde A_B\widetilde A_{N+1}-\widetilde A_{B+1}\widetilde A_N=0
+\]
+by the polygon recurrence, including a vanishing tail. Write $D_B$ for the corresponding determinant of the optimum. At fixed supercritical rate its modulus tends for odd $K$ to the absolute difference of squares of the two distinct positive limiting $A_i$ values by Theorem~\ref{actual88}.
+
+In the first row $|y_B|,|y_{B+1}|\asymp B^{-1/2}$, and every later magnitude is $O(B^{-1/2})$ by parity monotonicity. Every two-step change is $O(B^{-3/2})$ by Section 149. For $B\le i\le 2B+1$, put $u=i\sigma/B$ and let $f(u)$ denote the positive limit in Theorem~\ref{actual88}. Uniformly,
+\[
+ y_{i+2}-y_i\sim(-1)^i f(u)i^{-3/2}
+ \frac{\widehat k u}{1-e^{-\widehat k u}}
+\]
+by the same recurrence, with continuous value at zero. Thus for even $K$, both $|A_N-A_B|$ and $|A_{N+1}-A_{B+1}|$ have order $B^{-1/2}\min(1,K/B)$ by summing the first $\min(K/2,\lfloor B/2\rfloor)$ two-step changes and using monotonicity. For odd $K$ both have order $B^{-1/2}$ by alternation. In either case the two differences have opposite signs, so $|D_B|$ has the same order since $A_B,A_{B+1}$ tend to the same positive limit.
+
+\clearpage
+\sct{173\quad The cost of failing the determinant test}
+\head{Lower bound.}
+At each limiting cell both endpoints are positive and both switches simple by Sections 72 and 147. The half Hessian is positive definite by the independent root vectors. In a common neighborhood its minimum eigenvalue is bounded below by a positive constant. The two critical-window cells approach the same stationary pair and in the fixed supercritical case there are just two limiting pairs. Choose a common small radius $b>0$ in the relevant neighborhoods.
+
+Let $e$ denote the largest modulus of a trial change at the four sites $B,B+1,N,N+1$. The two cells are distinct even if they share a site. By retaining the cell incident to a largest change and shortening along its ray if necessary, the tangent price is at least $c p_N\min(e,b)^2$, since $p_B\ge p_N$. For $e\le b$ the determinant is Lipschitz on the bounded neighborhood and vanishes on the trial, giving $|D_B|\le C_1e$. For $e>b$ use boundedness of the true determinant. In both cases
+\[
+ H-R\ \ge\ c' p_N D_B^2 .
+\]
+These bounds are uniform and $R$ stays bounded above and away from zero by Section 70 and the zero-height trial. No bound on the trial multiplier is needed.
+
+\head{Upper bound.}
+Repeat the true normalized block from $B$. Changes start at $N$. At fixed supercritical rate boundedness and the hat estimate give $O(p_N)$, improved to $o(p_N)$ for even $K$ by parity convergence. In the first row all errors are $O(B^{-1/2})$, and for even $K$ in copy $m\ge1$ also $O(mKB^{-3/2})$ by telescoping. Every affected pair is in the regular neighborhood. Bound each cell remainder by the sum of its two squared displacements times a constant and its weight. The first affected cell is $N-1$, and a site in copy $m$ has index at least $N+m-1$. Thus for even strides
+\[
+ H-R\lesssim p_N\sum_{m\ge1}r^{m-1}
+      \min\{B^{-1},m^2K^2B^{-3}\}
+ \lesssim p_N B^{-1}\min(1,K/B)^2 .
+\]
+The geometric series with the factor $m^2$ is uniformly summable. For odd strides use only the first term in the minimum. This proves both rows.\hfill$\square$
+
+\head{Design implication.}
+Fixing $\lambda=2h_c$ favors stride two over stride one at large budgets. Theorem~\ref{all89} orders the suprema in the other direction. Theorem~\ref{budget87} explains why this is possible. For each fixed stride the worst rates tend to zero.

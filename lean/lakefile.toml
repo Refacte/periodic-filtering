@@ -1,0 +1,12 @@
+name = "noisyFilters"
+version = "0.1.0"
+defaultTargets = ["FilterBank"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+
+[[lean_lib]]
+name = "FilterBank"
+roots = ["Geometry71", "Products71", "Dominance71", "Rolle71", "Envelope71", "Margins71", "Sharp71", "Bridge72", "Uniform72", "Energy72", "Taps73", "Mass73", "Tail73", "Realization74", "Switch74", "Cancellation74", "Matching75", "History75", "Terminal75", "Decrement76", "Inversion76", "Probe76", "Support77", "Taper77", "Brake77", "Cluster78", "Bridge78", "Decay78", "Stationary79", "Residual79", "Panel79", "Spacing79", "Centered79", "Hermite80", "Folding80", "Block80", "Panel80", "Ratio80", "Taper80", "Seam81", "Guard82", "Overlap82", "Activation83", "Rank83", "Fold83", "Degree83", "Ages84", "Panel84", "Local84", "Caps84", "Bins85", "Sharp85", "Noise85", "Witness85", "Chord86", "Energy86", "Escape86", "Trace86", "Return86", "Minimum87", "Switches87", "Threshold87", "Faces87", "Seams88", "Dual88", "Lag88", "Barrier88", "Rates89", "Orbit89", "Budget89", "Join89", "Support90", "Secant90", "Sharp90", "Price90", "Joint91", "Tie91"]

@@ -1,0 +1,4 @@
+PASS repeating prefix and infinite tail
+PASS c=(1/2)(1 +/- 1e-8), tap M+1 below -0.077 times primitive at M, all others positive
+PASS c=1000(1 +/- 1e-8), all taps strictly positive
+PASS all 50 signed face tests with margin above 0.0000009

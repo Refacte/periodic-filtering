@@ -1,0 +1,77 @@
+\clearpage
+\sct{128\quad A finite comparison on the middle band}
+Use the integer one-pole model of Sections 69 and 106. Write $q=q_\lambda$, $h=\lambda/2$, $s=e^{-h}$ and $r=s^2$. In this calculation $n$ counts free prefix sites after site zero.
+
+\begin{lemma}[Middle band]\label{band88}
+For either multiplier convention and every noise width, the one-step relative excess satisfies
+\[
+ E_{n,1}<\frac3{50}\left(\frac{997}{3000}\right)^{2n}
+ \quad\begin{cases}
+  7/10\le\lambda\le13/5,& n\ge60,\\
+  1/2\le\lambda\le7/10,& n\ge125 .
+ \end{cases}
+\]
+\end{lemma}
+
+\head{Proof by an interval certificate.}
+We trap the optimizer directly. On each rate interval the checker supplies an integer $J$, signed offsets $E_1,\dots,E_J$ of sign $(-1)^{j+1}$ at $j$, and a rational $0<m<1$. Put $E_0=-q$, $E_{j+1}=-mE_j$ from $j=J$ on. The computed $m$ is a bound parameter, independent of the characteristic root notation. Use the segment joining $q$ and $q+E_j$ as a box at each $j\ge1$ and fix $X_0=0$. The first $J+1$ segments lie inside $[0,C]$ of Section 69, hence so do the later nested segments of each parity.
+
+At the $q$ face of each box the sign of the derivative is weakly inward for descent, by monotonicity in both neighbors. At the opposite face the strict test is
+\[
+ G(q+E_{j-1},q+E_j,q+E_{j+1})/E_j>0.
+\]
+This is the worst corner by the same monotonicity. On every finite run with the next height fixed at $q$, minimize the sum of weighted cell costs in the boxes. No strict face is attained. A minimizer on a weak face must have zero derivative there. Thus all interior equations hold. A diagonal limit solves every equation. Its physical heights are summable by the box of Section 69. Uniqueness in Section 87 identifies it with the optimizer.
+
+In particular $y_j=X_j-q$ satisfies $y_jy_{j+1}\le0$ and
+\[
+ |y_j|\le d\,m^{j-J}\quad(j\ge J),\qquad d=|E_J|.
+\]
+Only these conclusions and positivity of taps in the full box will enter the cost estimate.
+
+\clearpage
+\sct{129\quad Certifying every corner, including the infinite tail}
+The stationary switches are $l=1/(2(1+s))$ and $v=l+1/2$. Put $w=e^{-\lambda l}$. At $t=l,v$ the signed slopes of $K(q,q)$ are $-A,B$, where
+\[
+ q=\frac{1-4lw}{\lambda^2},\qquad
+ A=\frac{2w(h-1+s)}{\lambda^2},\qquad B=\frac{2w(1-s-hs)}{\lambda^2}.
+\]
+The checker encloses $s,r,l,w,q,A,B$ by endpoint evaluation. For $A,B$ the quotients after removing $w/2$ are the integrals on $[0,1]$ of $(1-u)e^{-hu}$ and $ue^{-hu}$, respectively. For $q$ put $z=\lambda/4$. Then $4lw=e^{-L}$ with $L=z\tanh z+\log\cosh z$. Its derivative $\dd L/\dd(z^2)=\tanh z/z+\tfrac12\operatorname{sech}^2 z$ is positive decreasing. Hence $1-e^{-L}$ is concave in $z^2$, vanishes at zero and gives decreasing $q$. The other monotonicities are immediate.
+
+\head{Probes.}
+On a cell with endpoint offsets $x,y$ from $q$, at displacement $u$ from $t$ the kernel equals
+\[
+ u\{K'(q,q;t)+u e^{-\lambda t}P(\lambda u)\}+
+ (1-t-u)x+r(t+u)y,\quad
+ P(b)=\frac{e^{-b}-1+b}{b^2},\quad P(0)=1/2.
+\]
+For $E_j>0$, enclose the negative interval from outside by two positive probes with a negative probe between. In cell zero use zero as the left bound and a positive probe on the right. Convexity suffices there since the left endpoint value vanishes. For $E_j<0$ use two negative probes for an inner interval. The resulting bound on $G$ is a lower bound in the first case and an upper bound in the second. Relative to the stationary zero, sum the four contributions
+\[
+ \pm u(2t+u)\ \text{on the preceding cell},\qquad
+ \pm u(2-2t-u)\ \text{on the following cell},
+\]
+with plus at $l$ and minus at $v$, by integrating the signed hats.
+
+For $j>J$ put $E=E_j$, $(x,y)/E=(-1/m,1)$ or $(1,-m)$ respectively, and take $u=EU$ with fixed rational probes $U$. Divide both tests by $E$ algebraically. The checker proves strict positivity of the scaled kernels and the scaled sum for $|E|\le d$. Each $|EU|<1/8$. At the midpoint the stationary value is at most $-r/32$ by curvature, and $d<r/32$ ensures negativity. This covers every remaining site.
+
+\clearpage
+\sct{130\quad Pricing the continuation at a finite index}
+Set $X_j=q$ from $j=n$ onwards in the trial rule, leaving earlier heights unchanged. This gives multiplier $r$ and positive taps. In each affected cell the segment from the true pair to the trial pair stays within coordinate distance $d$ of the stationary pair, since $n>J$.
+
+For each $(t,k)=(l,A),(v,B)$ put $b_t=2d/k$. The checker verifies that $t\pm b_t$ are interior and $b_t<\min(k/2,1/4)$. Since the stationary curvature is at most one, its slope on that interval has modulus at least $k-b_t$. The values at the two ends have opposite signs and modulus greater than $d$. The perturbed kernel differs in value by at most $d$ and in derivative by at most $2d$. There is therefore a simple root within each interval, with slope modulus at least $k-b_t-2d>0$.
+
+\head{Adding the cell remainders.}
+The Hessian of Section 76 has nonnegative off-diagonal entries throughout this interpolation. The displacement products are nonpositive. Discarding the mixed terms and summing both diagonal contributions at each changed site gives
+\[
+ H-R\le P_*\sum_{j\ge n}\lambda r^j y_j^2,\qquad
+ P_*=\sum_{(t,k)}
+       \frac{(1-t+b_t)^2+r(t+b_t)^2}{k-b_t-2d}.
+\]
+The preceding cell carries $1/r$ times the site weight and its right coordinate has factor $r$, explaining the single $r$ in the numerator. Use $R\ge\lambda r/(32(1-r))$ as in Section 70. Hence
+\[
+ E_{n,1}\le
+ \frac{32(1-r)P_*}{r(1-rm^2)}\,r^n d^2 m^{2(n-J)} .
+\]
+The checker verifies the strict comparison in the lemma at the first allowed $n$ and checks $sm<997/3000$, proving it thereafter.
+
+\head{Reproduction.}
+Run \texttt{python -B -S band88.py}. The run used 1002 and 162 subintervals, with $J\le45$ and $J\le12$ respectively. Floating point proposes the boxes and probes only. Every acceptance uses directed integer bounds on a $2^{-72}$ grid. For $e^{-b}$ use the alternating expansion at $b/8\in[0,1/2]$ with a terminal Horner factor in $[0,1]$, then square three times. For $P(b)$ with $|b|\le2$ use its factorial series. The terminal normalized factor is in $[0,2]$ since the successive absolute ratios there are at most $1/3$. Failed checks force subdivision or halt the proof.\hfill$\square$

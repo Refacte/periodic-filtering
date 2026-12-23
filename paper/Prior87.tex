@@ -1,0 +1,29 @@
+\clearpage
+\sct{125\quad What the sign results add}
+\head{A fixed grid already has a classical theory.}
+Sard quadrature and its semicardinal limits treat the choice of weights on prescribed sites. See \href{https://www.jstor.org/stable/2005921}{Schoenberg and Silliman (1974)}, the fixed-knot problem of \href{https://doi.org/10.3176/phys.math.1976.2.15}{Girshovich (1976)} and the survey by \href{https://www.mathnet.ru/eng/rm1675}{Boyanov (2005)}. Uniqueness questions in mean approximation by splines have a separate history, including Galkin's work discussed by \href{https://doi.org/10.1016/0021-9045(76)90101-5}{Pinkus (1976)}. Here the kernel is the difference between an integrated exponential mixture and a polygon on the half-line. An infinite tail, a fixed starting value, the moment constraints and the signs of successive slope jumps all matter.
+
+\head{Negative weights have precedents.}
+In particular \href{https://arxiv.org/abs/0911.2896}{Shadimetov and Hayotov, Section 1}, report a negative coefficient at smoothness order seven in the Hilbert-space semicardinal problem. \href{https://doi.org/10.1007/s11222-019-09901-0}{Karvonen, Kanagawa and S\"arkk\"a} study positivity, magnitude and stability in Bayesian quadrature. Their local optimality assumptions involve the sites. In our question the sites and the order of smoothness stay fixed.
+
+\head{Two distinct mechanisms.}
+Sections 96--100 give many negative taps in a single bank as its scales separate. Sections 101--102 and 119 give a different effect. Fix both rates in the stated rectangle. As the gain varies, a single negative tap can appear at arbitrarily large indices, separated by intervals of complete positivity. Each regime occupies a positive lower fraction of logarithmic gain. This is consistent with the uniform bound on the number of candidate sites at any one gain in Section 104. The comparison interval in Section 94 is in the initial height for a fixed bank. It does not impose connectedness as the bank varies.
+
+\head{Interpretation.}
+With bounded sample errors the absolute sum of weights is the natural penalty, as in the noisy recovery framework of \href{https://arxiv.org/abs/2004.00192}{Ettehad and Foucart}. The first derivative of the optimized cost is an envelope calculation. The quantitative issue is which taps contribute and how much. Sections 112--115 show that in their joint limit the first negative tap accounts for an asymptotic fraction one. For fixed rates and increasing gain, the intermittent tap of Section 101 can instead be extremely small relative to one. Counting sign changes alone can overstate the effect on measured error.
+
+\clearpage
+\sct{126\quad What the two sharp limits measure}
+\head{Cost of the recurrence.}
+The sampled-data designs of \href{https://arxiv.org/abs/1308.0385}{Nagahara and Yamamoto} and \href{https://arxiv.org/abs/1407.2415}{Nagahara and Yamamoto on FIR design} optimize induced energy criteria. \href{https://doi.org/10.1016/j.automatica.2014.10.102}{Kim and Hagiwara} bound the error of an induced-norm computation as a sampling interval is subdivided. Here increasing $B$ changes the allowed taps. The ratio measures the additional cost over an unrestricted optimum in the same bounded-curvature recovery problem, at the original sample spacing. A free multiplier can change the leading constant even with the same $B,K$. At the worst rate that advantage vanishes to first order.
+
+The factors $|\pi_K|$ are the familiar disk distances $|(x-y)/(1-xy)|$ at $x=s^K$, $y=(-\xi)^K$. Blaschke products have a long history in optimal recovery of analytic functions. The calculation in Sections 108--109 uses only weighted least squares. The steps specific to this problem are the passage from the absolute integral to this quadratic cost, control of the signed taps and preservation of relative error through the three limits in $B,K,\lambda$.
+
+\head{The alternating pair.}
+The existence statement of Section 103 is local on the unstable side. The global obstacle was an additional pair even on the stable side. Sections 116--118 exclude it. They also force a nonzero cubic term for the second iterate at equality, by the branch calculation of Section 121. This supplies the uniform entry and the constants in Section 122.
+
+The shape of the transition function is already familiar. In \href{https://arxiv.org/abs/2405.19947}{Corral (2024), equations (4) and (7)}, take a cubic leading nonlinearity, time $N/2$, and multiplier $1-k\sigma/N+O(N^{-2})$. The squared single-endpoint displacement then has the factor
+\[
+ G(-k\sigma)=\frac{k\sigma}{\exp(k\sigma)-1}.
+\]
+Section 122 proves the uniform form for both endpoints of this particular implicit map, including the worst case over the closed subcritical band. It concerns the width of a comparison interval. It does not identify the actual asymptotic displacement of the optimal heights at criticality, or count all cycles at arbitrary supercritical rates.

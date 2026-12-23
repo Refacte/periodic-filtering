@@ -1,0 +1,104 @@
+\clearpage
+\sct{151\quad Short prefixes by exact signed integrals}
+Use the one-pole integer model from Section 106. At small budgets the first affected cells can be far from the stationary profile. We can compare their costs directly without approximating the true optimizing heights.
+
+\begin{lemma}[Short-prefix lower certificate]\label{zero89}
+At $\lambda=3/10$ for every width $D\ge0$, every $0\le B\le12$ and every $2\le K\le8$,
+\[
+ 9^{B+K-1}E^{\rm f}_{B,K}>
+ \begin{cases}
+ .53,&B=0,\\
+ .32,&1\le B\le12.
+ \end{cases}
+\]
+\end{lemma}
+
+\head{A linear supporting inequality.}
+Write $Y_i$ for arbitrary trial heights in normalized units, $Y_0=0$. In cell $i$, choose a function $\phi_i$ with $|\phi_i|\le1$ and set
+\[
+ L_i=\int_0^1(1-t)\phi_i(t)\dd t,\quad
+ U_i=\int_0^1 t\phi_i(t)\dd t,\quad G_i=U_{i-1}+L_i\quad(i\ge1)
+\]
+where both moments also apply in cell zero. With $F$ from Section 69 the absolute cell integrals give
+\[
+ H\ge S+\lambda\sum_{i\ge1} r^i G_iY_i,\qquad
+ S=-\lambda\sum_{i\ge0}r^i\int_0^1 F(t)\phi_i(t)\dd t .
+ \tag{S1}
+\]
+The noise penalty is nonnegative. The regrouping uses absolute summability of the physical heights, a consequence of the absolute second moment by summing the future polygon. Our $G_i$ vanish outside a finite set.
+
+\head{Bounding the multiplier.}
+For $i=B,B+K$ with $i>0$, first test the two choices $G_i=\pm 1/5$, all other entries zero. They give lower prices $S$ if $Y_i\le0$ using the minus sign and $S+\lambda r^i/20$ if $Y_i\ge1/4$ using the plus sign. It therefore suffices to give another test when $0\le Y_B,Y_{B+K}\le1/4$. The normalized multiplier $v$ in Section 136 then satisfies
+\[
+ w\le v=\frac{1-\lambda^2Y_{B+K}}{1-\lambda^2Y_B}\le 1/w,\qquad w=1-\lambda^2/4.
+\]
+
+\clearpage
+\sct{152\quad Two endpoint tests cover the whole multiplier interval}
+For each pair $(B,K)$ the accompanying table specifies a single rational $z$. For $u=w,1/w$ construct tests with
+\[
+ \sum_i r^iG_i(u)Y_i
+ =z\sum_{p=0}^{P-1}(4/5)^p r^{i_p+K+1}
+ \big[
+ (Y_{i_p+K}-Y_{i_p+K+1})-u(Y_{i_p}-Y_{i_p+1})
+ \big],
+\]
+where $i_p=B+pK$ and $P=4$ if $K=2,\ B>0$, otherwise $P=1$. The $i=0$ term on the left is omitted because $Y_0=0$. Each index receives the sum of all prescribed contributions. This choice uses the same $z$ at both endpoints.
+
+Take the convex combination of the two inequalities (S1) with weights giving $v$ as the mean of the two $u$ values. The linear terms now vanish by the exact polygon recurrence starting at $B$. The trial price is at least the smaller of the two constant terms $S$. In particular, there is no error proportional to the uncertainty in $v$.
+
+\head{Realizing the tests.}
+Use $\phi_i=1-2\mathbf1_{[x_i,y_i]}$, with $0\le x_i<y_i\le1$. The right moments $U_i$ for cells $0,\ldots,22$ are given as rational numbers. Set $x_0=0$ and $y_0=\sqrt{1/2-U_0}$. Append $U_{23}=1/4-l$, with $l=1/(2(1+\sqrt r))$. For $1\le i\le23$ set $L_i=G_i-U_{i-1}$ and solve
+\[
+ y_i-x_i=\frac{1-U_i-L_i}{2},\qquad
+ y_i+x_i=\frac{1/2-U_i}{y_i-x_i}.
+\]
+The checker validates both endpoints in every cell and strict ordering. From cell 24 use $x_i=l$, $y_i=l+1/2$. The moments there are opposite and $U_i=1/4-l$, so $G_i=0$ from site 24. This continuation is summed geometrically. All the specified $G_i$ occur at indices at most 21.
+
+\head{Evaluating the constant.}
+Use $J(t)=\int_0^t F(u)\dd u=[t+(r-1)t^2/2+(e^{-\lambda t}-1)/\lambda]/\lambda^2$. The contribution of cell $i$ to $S/(\lambda r^i)$ is $2[J(y_i)-J(x_i)]-J(1)$.
+
+\clearpage
+\sct{153\quad Certifying a relative lower bound without the optimizer}
+For the denominator, take the trial heights in the first array of the table at sites 1 through 23, zero at the origin and the last height repeated forever. Each height is checked to be nonnegative and below $r/[2(1+r)]$. The rule has positive taps and both affine moments by Section 70 and the polygon identity. Its shifted cost gives an upper bound $R_0$ for $R$.
+
+\head{The two switches.}
+In every cell the midpoint kernel is negative and both endpoints are positive, except for the origin where the kernel vanishes. By strict convexity there is exactly one switch in each half, counting the origin itself in cell zero. Bisect the two halves 38 times using strict sign comparisons, retaining zero at the origin. Use the outer endpoints to integrate against the corresponding approximate sign function. The derivative of $F$ has modulus at most $1/2$ by its curvature and zero endpoint values. The kernel therefore has slope modulus below one. A switch misplaced by at most $\epsilon$ changes the integral by at most $\epsilon^2$, by integration from the root. Add $4\cdot2^{-76}$ per normalized cell as a conservative allowance. Sum the constant tail geometrically.
+
+\head{Exact check.}
+Run \texttt{python -B -S zero89.py} alongside \texttt{low88.py} and \texttt{zero89.json}. The first array specifies the heights, the second array the pairs of single-site tests for sites 1 through 20, and the third array the 13 by 7 list of triples $(z,\text{row at }w,\text{row at }1/w)$. All stored scalar data are integers in units of $10^{-11}$. The signed integrals, feasibility of the switches, the bound $0<R_0<.0372$ and the following comparison use the directed arithmetic of Section 133.
+
+For each $(B,K)$ let $P_*$ be the minimum of the applicable single-site lower prices and the two endpoint constants. The program checks $P_*>R_0(1+c\,9^{1-B-K})$ with $c=.53$ for zero prefix and $.32$ otherwise. The lowest certified thousandths of $9^{B+K-1}(P_*/R_0-1)$, minimized over the 13 prefixes, are
+\[
+\begin{array}{c|rrrrrrr}
+ K&2&3&4&5&6&7&8\\ \hline
+ &322&1974&13158&96578&663838&4618986&31519415
+\end{array}
+\]
+Thus the finite tests give the asserted lower bound after taking the infimum over all challengers. This proves Lemma~\ref{zero89}.\hfill$\square$
+\clearpage
+\sct{154\quad Long strides from short prefixes}
+\begin{lemma}[Two separated cells]\label{zeroLong89}
+At $\lambda=1/5$ for $0\le B\le59$, $K\ge9$ and every width,
+\[
+ 9^{B+K-1}E^{\rm f}_{B,K}>.53.
+\]
+\end{lemma}
+
+\head{Proof.}
+Set $j=\max(B,2)$, $t=.36734$, $d=.013t^j<.002$. At this rate $.8<r<.82$, $\mu<.37$ and $F(1/2)>.112$. By the lower strip in Section 132, including the first ten coefficients, $|y_j|\ge .062t^j$. Also $|y_i|\le .18\mu^i$ for $i\ge11$. Indeed (F5) applies from 20, and the outer amplitude in Section 140 divided by $\mu^i$ increases from 11 through 20 with ratio $1.02$ and ends below $.17$. Thus
+\[
+ |X_{j+K}-X_{j+K+1}|
+ \le .18(1.37)(.37)^9(.37/t)^{59} t^j<.00005 t^j.
+\]
+If all endpoint errors in cells $j,j+K$ were smaller than $d$, the quotient $v$ of Section 136 would exceed $.99$ since the four trial heights lie in $[0,.13]$ by (F1). Their difference equation would imply $.99(.062-.026)<.02605$ by alternation. This is impossible.
+
+\head{Price of one cell.}
+Shorten a displacement in the offending cell along its ray to maximum norm $d$. This only reduces the tangent remainder. Throughout the shortened segment both heights are positive, one is at most $.096+.002$, the other at most $.096(1+.6^3)+.002$, by (F1) and parity. Therefore the midpoint kernel is below $-.01$. The two roots $x<y$ are interior with $(y-x)^2>.08$ by the interpolation error bound with curvature at most one. The slope moduli are below one. The half Hessian in \emph{unscaled} heights dominates the Gram matrix of rows $(1-z,rz)$ at these two roots. Its Gram determinant exceeds $(.8)^2(.08)$ and trace is at most two, giving minimum eigenvalue above $.025$.
+
+Since $R<.1$ by Section 139, the scaled relative cost exceeds
+\[
+ 9^{B+K-1}\,2(.8)^{j+K}(.025)d^2>.53 .
+\]
+The final comparison is checked at $K=9$ for the sixty values of $B$ by \texttt{zero89.py}, then increases by a factor $7.2$ per step. This proves the lemma.\hfill$\square$
+

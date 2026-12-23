@@ -1,0 +1,34 @@
+
+\clearpage
+\sct{84\quad Finite examples and necessary negative mass}
+The scale in Section 79 is sufficient for a uniform elementary proof. Much smaller rates already give a strict effect. The following certificates use rates and gains in fast-to-slow order.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Rates & Gain ratio & $D_0$ & Lower bound on $R(D_0)-R(0)$\\
+\midrule
+$10,\ 10^{-6}$&$1:1$&$1/1024$&$6\cdot10^{-10}$\\
+$12,\ 1$&$120000:1$&$1/4096$&$4\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $c,\lambda$ for the slow gain and rate. In the first row prescribe the noiseless kernel heights through knot four as
+$c\lambda(0,18,-1/5,1/7,1/13)$, then use $c\lambda(3/32)e^{-j\lambda}$. In the second row prescribe
+$c\lambda(0,.5336,-.00392,.00601,.00126,.000655,.0002)$,
+then use $c\lambda(.088)e^{-j\lambda}$. On the continuation split into a fast component with zero heights and a slow component with the displayed heights. The sum of the two geometric integral norms is an upper bound.
+
+For the noisy lower calculation put $s=\sqrt{D_0}$. Take states
+\[
+ (0,1/2),\quad(0,-1/2),\quad(-s^2,1/2-2s)
+\]
+followed by zero heights. Use velocities $(-1/8,1/24,0,0)$ in the first row. For the second take $(-.22,.04,-.11,-.035,-.07,-.06,-.06)$.
+Join by Section 10 and repeat the last cell indefinitely. All decimals specify rationals.
+
+Run \texttt{moderate85.py} and \texttt{noisecheck85.py} with \texttt{python -B -S}. Both check the inequalities strictly. The first divides exponential arguments by 128, uses 64 Taylor terms beyond the constant and squares seven times with 220-bit downward rounding. The exponential error is below $2^{-190}$ by the alternating remainder and the factor two per squaring. The per-sample allowance $2^{-120}$ covers the primitives even after division by the squared slow rate. The second uses the separate enclosure routines of Sections 49 and 82.
+
+\head{Every positive width.}
+Let $\Delta=R(D_0)-R(0)$. By mixing feasible trajectories and then using monotonicity,
+$R(D)-R(0)\ge\min(1,D/D_0)\Delta$.
+A linear rule with noiseless excess $\epsilon$ must have
+$\sum(-\beta)_+\ge(\Delta-\epsilon)/D_0$
+by the exact cost formula. In the equal-gain example every linear noiseless optimum therefore needs more than $6.144\cdot10^{-7}$ total negative mass among its taps.

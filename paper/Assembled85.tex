@@ -1,0 +1,86 @@
+
+\clearpage
+\sct{46\quad A certificate for a supplied filter}
+The filter may already have been rounded and its moments repaired. Test the resulting coefficients. Work in the units of page 1. Assume a rational prefix of $M$ periods and a rational tail of the form
+\[
+ \beta_{M+j+a}=\sum_{\nu=1}^s b_{\nu a}q_\nu^j,\qquad
+ j\ge0,\quad a\in\mathcal A,\quad 0\le q_\nu<1 ,
+\]
+where $0^0=1$. This covers the one-step recursion after its last local tap. Geometric sums give the exact mass and first moment. Unless they equal $1$ and $\sum c_i/\lambda_i$ the risk is infinite by testing arbitrary affine signals. In the sequel assume equality.
+
+\begin{theorem}[Assembled risk]\label{posterior}
+Given rational problem data and this explicit rule, one can enclose its shifted risk $H$ to any relative width $0<\epsilon\le1$ in time polynomial in the input length and $1/\epsilon$. The same holds for $H/R$. Neither bound requires a separation condition on the poles or phases. After the prefix, each spatial panel reduces to a scalar sum computable in time polynomial in the input length and the number of requested absolute accuracy bits.
+\end{theorem}
+
+\head{Reduce first, then integrate.}
+On a gap at phase $a$ with local coordinate $t$, the tail kernel has the form
+\[
+ K_j(t)=\sum_i \frac{c_i}{\lambda_i}e^{-\lambda_i(M+a+t)}
+                (e^{-\lambda_i})^j
+             -\sum_\nu (Y_{\nu a}-t Z_{\nu a})q_\nu^j.
+\]
+Indeed for each $b_{\nu u}$ set $v={\bf1}_{u\le a}$ and $w=b_{\nu u}q_\nu^v/(1-q_\nu)$. Sum $w$ into $Z_{\nu a}$ and $w(u-a+v+q_\nu/(1-q_\nu))$ into $Y_{\nu a}$. This is exactly the future-tap sum in Section 31. The prefix follows by accumulating future mass and first moments backwards, including the tail at $M$. Every tap penalty uses the \emph{sum} at its knot.
+
+For a panel $I$ inside a gap let $B_j=\int_I K_j$. Its coefficients are obtained by elementary primitives. Thus $\sum_j |B_j|$ and the summed negative tap parts require only scalar exponential sequences. The following procedure handles changes of sign at arbitrarily large ages.
+
+\clearpage
+\sct{47\quad Finding signs without separating roots}
+\begin{lemma}[Approximate sign runs]\label{runs}
+For $s\ge1$ and $u_j=\sum_{i=1}^s a_i r_i^j$ with rational data, $0\le r_i<1$, the sums $\sum_{j\ge0}|u_j|$ and $\sum_{j\in I}(u_j)_+$ for any integer interval $I\subseteq\mathbb Z_{\ge0}$ admit certified absolute error $2^{-b}$ in time polynomial in the input bit length, $b$ and the bit length of the finite endpoints.
+\end{lemma}
+
+\head{Proof.}
+Combine equal bases and remove zero coefficients. On $0\le j<N$, seek constant labels $\sigma=\pm1$ on at most $s$ consecutive runs such that $\sigma u_j\ge-\tau$. Return one arbitrary run for the identically zero sequence, handled separately. Use one run for single-sign or singleton cases. Otherwise divide by $r_{\max}^j$, retaining bases at most one. For the resulting $x_j$, the edge sequence $x_{j+1}-x_j$ loses its largest mode. Apply the same procedure to these $N-1$ edges with tolerance $\tau/(2N)$.
+
+Each edge run corresponds to a vertex interval $[l,r]$ including both ends. A positive edge label gives $x_i\le x_j+\tau/2$ whenever $l\le i\le j\le r$. A negative label gives the reversed inequality. Evaluate vertex signs deterministically to error at most $\tau/2$ in value. Equal endpoint labels fill the interval. For opposite labels, bisect until adjacent vertices with the original two labels are found. Assign those labels to their respective sides.
+
+For example, in an approximately increasing run, a negative test controls every earlier value from above and a positive test controls every later one from below. If the left test is positive and the right negative, \emph{every} value lies between $-\tau$ and $\tau$. These observations cover both equal and opposite tests. Reflection treats decreasing runs. Shared vertices receive the same sign. There is at most one change per edge run, giving at most $s$ vertex runs. Scaling back preserves the tolerance. Even an exact zero requires no equality decision.
+
+\head{Tail and sums.}
+Let $W=\sum |a_i|/(1-r_i)$ and choose an integer $T$ with $2^{-T}W\le2^{-b-4}$. Take $N=\max(1,\lceil T/(1-r_{\max})\rceil)$ and $\tau=2^{-b-4}/N$. The omitted absolute mass is at most $2^{-T}W$. Extend the last label indefinitely. Replacing $|u_j|$ by $\sigma_j u_j$ costs at most twice the wrong-sign mass. Keeping only positive runs for $(u_j)_+$ costs at most that mass, also on any subinterval. Sum each run geometrically with the remaining error budget.
+
+\clearpage
+\sct{48\quad Precision and a global spatial bound}
+There is only one recursive call at each level of Lemma~\ref{runs}. Each surviving base is a ratio of original bases. Each coefficient has acquired a product of at most $s$ factors of the form $r_i/r_l-1$, with polynomial bit size. The logarithmic accuracy requirement grows by $O(s\log(2N))$. Vertex bisections need $O(\log(2N))$ tests per run. For $0\le r\le1$, floor the base and each product to a grid of spacing $2^{-p}$. Binary powering at $j\ge1$ underestimates $r^j$ by at most $(2j-1)2^{-p}$, by adding the two input errors and one rounding error per multiplication in the expanded product tree. The zero power is exact. This proves the stated bit cost including the geometric denominator.\hfill$\square$
+
+Intervals in the coefficients and bases are harmless. For $r,\hat r\in[0,1)$,
+\[
+ \sum_{j\ge0}|a r^j-\hat a\hat r^j|
+ \le \frac{|a-\hat a|}{1-r}
+    +\frac{|\hat a|\,|r-\hat r|}{(1-r)(1-\hat r)} .                    \tag{13}
+\]
+The powers are ordered, so the second sum is geometric. Both absolute value and positive part are 1-Lipschitz. With $(1-e^{-\lambda})^{-1}\le1+1/\lambda$, Section 8 and (13) give polynomial precision for the real coefficients of Section 46, also under severe cancellation. Require the upper base enclosure to be below one.
+
+\head{A common mesh at every age.}
+Let $0<L\le R$ be the rational lower bound of Section 8. On each gap of length $h$, for even $J$, use $2J$ equal panels through $\min(h,L)$, then lengths at most $t/J$ at distance $t>0$ from its left knot. Double the distance in $J$ equal steps and trim at $h$. Include the midpoint by splitting a panel if necessary. There are $O(J(1+\log(1/L)))$ panels per gap. Let $P$ be the cost using the absolute signed integral per panel, keeping the true assembled noise term.
+
+Use $K=G-b(h-t)+Q_r$ as in Section 1, $G_h=\int G$ and $W_h$ the gap mass. With sums over the whole record, Section 7 gives
+\[
+ \sum G_h\le16R/3,\qquad \sum h^2|b|\le4(P+\sum G_h).
+\]
+The first inequality uses the feasible repeated rest profile. The second uses the two half-gap integrals and holds for arbitrary prices.
+
+\clearpage
+\sct{49\quad Uniform resolution and an adaptive check}
+Only the at most two panels with both signs on a gap can lose integral norm. On a panel of length $w$ the affine mean deviation costs $|b|w^2/4$. The corresponding integral for $G$ costs at most $w^2\sup|G'|/3$ by averaging pairwise distances. On the initial uniform portion $|G^\prime|\le W_h$. After that portion at left distance $t$ one has $t^2|G'(t)|\le2G_h$ by the second-moment formula. Thus
+\[
+ \begin{aligned}
+ J^2(H-P)
+ &\le 2(P+\sum G_h)+L^2/6+(4/3)\sum G_h\\
+ &\le 181 H/9 <21 H .
+ \end{aligned}                                                       \tag{14}
+\]
+The two possible early panels each cost at most $L^2W_h/(12J^2)$ for $G$. Here $\sum W_h=1$ and $L^2\le R$. A midpoint split preserves the length restrictions. Consequently for $J^2>21$,
+\[
+ P\le H\le P/(1-21/J^2).
+\]
+For relative width $\delta\le1$ take $J^2\ge 100/\delta$ and enclose $P$ within total interval width $\delta L/8$. Its lower endpoint is at least $(1-21/J^2-\delta/8)H$ and the resulting ratio of upper to lower is at most $1+\delta$.
+
+To enclose $H/R$ apply this procedure at $\delta=\epsilon/8$ also to a reference rule from Theorem 1 with $H_*/R\le1+\delta$. For that rule one may split its delayed recursion into $B$ residue classes in the age sum. If $[l,u]$ and $[l_*,u_*]$ are the risk intervals, then
+\[
+  \max(1,l/u_*)\le H/R\le(1+\delta)u/l_* .
+\]
+The interval ratio is at most $(1+\delta)^3\le1+\epsilon$. The $B$-stride formula uses the same future moments with phases within a length-$B$ block, offsets $vB$, increment $Bq/(1-q)$ and target bases $e^{-B\lambda_i}$ on each residue. The explicit polynomial bound in Theorem 1 suffices. This proves Theorem~\ref{posterior}.\hfill$\square$
+
+\head{Practical lower witnesses.}
+A feasible prefix and a repeated last period with identical end traces give $R\ge\int\rho g$. Section 15's switches, or Section 10 for nonzero heights, give exact checks on each gap. The repeated part sums geometrically. This often avoids the auxiliary design entirely.

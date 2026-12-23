@@ -1,0 +1,175 @@
+
+\clearpage
+\sct{36\quad Stability of the integer-grid design}
+With one knot per period we can also control errors in the finite solves. For each quintic window of Section 16 take arbitrary kernel heights with the prescribed zero endpoints. Let $\epsilon_i$ be its excess over its own optimum at the true width. Use the true density moments and exact translation factors until final rounding. Set
+\[
+ \mathcal E=\epsilon_0+\sum_{i>0}\frac{c_i\epsilon_i}{1-e^{-\lambda_i}} .
+\]
+\begin{theorem}[Inexact local solves]\label{robust}
+On the integer grid, uniformly in the positive bank and width, the assembled rule satisfies
+\[
+ 0\le H-R\le C(R/k^4+\mathcal E).
+\]
+For rational data a rational filter of relative order $B^{-4}$ can be designed in polynomial time in $B$ and the input length, with exact arithmetic on the states.
+\end{theorem}
+
+\head{Remove large penalties first.}
+Write $D'=\min(D,1/8)$. Clipping gives identical optima at both widths on each window, and also on the half-line by Section 23. Each local excess bounds the excess at $D'$ plus $(D-D')\sum(-\beta)_+$ for that window. By subadditivity the extra penalty of the assembled rule is therefore at most $\mathcal E$. Work at $D'$ until the last step. By Section 24 and the triangle inequality we may assume $\mathcal E\le R$ and $k$ sufficiently large.
+
+\head{A local measure of suboptimality.}
+Use $q=3/32$ in the rest of the paper. For a finite record with density $p$ write $\delta_j=Q_j-qp(j)$. At each interior knot let $e_j$ be the largest decrease in the clipped objective possible by varying only $Q_j$. Then
+\[
+ \sum_j e_j\le3\,(\text{excess at }D').
+\]
+Indeed changing $Q_j$ affects only the two incident cells and taps $j-1,j,j+1$. All improvements in one residue modulo three are simultaneous. Only this direction of the bound is used. The tap at $j$ is the integral of $p$ against its hat plus $2Q_j-Q_{j-1}-Q_{j+1}$. At a record endpoint use the one-sided hat integral minus the neighboring height.
+
+For either incident kernel $K_\pm$ measured outward from $j$, put
+$\mathcal H(K)=\int_0^1(1-t)\operatorname{sign}K(t)\dd t$.
+A coordinate subgradient is
+\[
+ \mathcal H(K_+)+\mathcal H(K_-)+2z_j-z_{j-1}-z_{j+1},               \tag{7}
+\]
+where $z$ equals $0$ on positive taps, $-D'$ on negative taps and any intermediate value on zero taps. In particular the last three terms have sum in $[-1/4,1/4]$.
+
+\clearpage
+\sct{37\quad A two-cell estimate for the heights}
+\begin{lemma}\label{height}
+Here and in Sections 37--41, $A$ denotes local density. At an interior knot suppose $A=p(j)>0$, $d^2\le A L$ and $|p(j+t)-A-dt|\le L$ for $|t|\le2$ within the record. For absolute $0<\theta<1$ and $C$,
+\[
+ |\delta_j|\le\theta\max_{1\le|l-j|\le2}|\delta_l|
+                   +C(L+\sqrt{A e_j}+e_j).                               \tag{8}
+\]
+Use only existing knots in the maximum.
+\end{lemma}
+
+\head{Proof.}
+Otherwise take violations with $\theta=1-1/n$, $C=n$, $n\to\infty$. Set $U=|\delta_j|>0$ and pass to a subsequence with fixed sign $\sigma$ of $\delta_j$ and a limit of $U/A$ in $[0,\infty]$. Neighbors have deviations of modulus at most $(1+o(1))U$ and $L+\sqrt{Ae_j}+e_j=o(U)$. With
+\[
+ K_*(t)=q-t(1-t)/2,\qquad P_1(t)=qt+(t^3-t)/6
+\]
+the outward kernels are
+\[
+ K_\pm=A K_*\ \pm d P_1+(1-t)\delta_j+t\delta_{j\pm1}+O(L)
+\]
+in $C^1$ by integrating the density error with given endpoint heights.
+
+First let $U/A\to0$. The three relevant taps are positive, including any outer endpoint whose leading term is $(1/2-q)A$. This persists when $Q_j$ moves by $-\sigma rU$, $0\le r\le1/10$. At the two simple roots of $K_*$ differentiation of the sign intervals gives
+\[
+ \mathcal H(K_*+V)=\mathcal L(V)+O(\|V\|_{C^1}^2),\qquad
+ \mathcal L(V)=8\{3V(1/4)/4+V(3/4)/4\}.
+\]
+Indeed the root shifts are $-V(t)/(t-1/2)$ at the old roots to quadratic accuracy. In (7) the opposite slope terms cancel. Multiplying by $A$, the remaining expression along this move is
+\[
+ 10(\delta_j-\sigma rU)+3\delta_{j-1}+3\delta_{j+1}+o(U),
+\]
+since the errors cost $O(L+U^2/A)$. Its product with $\sigma$ is at least $2U$ for large $n$. Integrating the decrease gives $e_j\gtrsim U^2/A$, impossible.
+
+\head{The other scale.}
+Now $A/U\to c<\infty$, $d=o(U)$. Fix the endpoint cases along the subsequence and pass to limits for neighbor deviations divided by $U$. The two normalized kernels converge to quadratics or lines, nonzero since their initial values are $cq+\sigma$ and their curvature is $c$.
+
+\clearpage
+\sct{38\quad Why large errors cannot persist}
+The optimality defect satisfies $e_j/U\to0$. Viewed as a function of the single change $U r$ and divided by $U$, the change in cost converges for each fixed $r$ to that computed with the limiting kernels, taps and width (take a subsequence for $D'$). This follows by continuity of costs, even at vanishing taps. No convergence of selected subgradients is needed. Thus zero minimizes the limiting function. Equation (7) must vanish for some allowed $z$ there.
+
+\head{Strict direction.}
+After multiplying by $\sigma$, the two limiting kernels dominate $\sigma c K_*+1-2t$. The sum of their hat integrals has strict sign $\sigma$. For $c=0$ this follows by integrating the sign of $1-2t$. For $c>0$ compare by monotonicity with $K_*+v(1-2t)$, $v=\sigma/c$. For $|v|\le3/32$ its hat integral is
+\[
+ \tfrac12-4\sqrt{1/16+4v^2}\,(1/2-2v).
+\]
+It vanishes at zero and increases since $2v-16v^2-1/8<0$. For $v>3/32$ only the smaller root is inside, between $3/8$ and $1/2$, giving positive integral. For $v<-3/32$ only the larger root is inside, between $1/2$ and $5/8$, giving negative integral.
+
+If $\sigma=1$, cancellation needs $z_j<0$ and hence a nonpositive limiting tap. But this tap is at least $c$. Equality at $c=0$ forces both neighboring deviations divided by $U$ to tend to one. Then both limiting kernels equal one, and their hat sum exceeds $1/4$.
+
+If $\sigma=-1$, a neighbor, say $j+1$, must have $z_{j+1}<0$. It cannot be an outer endpoint, whose limiting tap would be $(1/2-q)c+1$. The interior tap inequality forces $\lim\delta_{j+1}/U\le-c/2$, so $c\le2$. The right kernel is bounded above by $cK_*-(1-t)-ct/2$, negative for $t<1$. The left one is bounded above by $cK_*-(1-2t)$, negative through $1/4$. The hat sum is at most $-1/2+1/16<-1/4$, also impossible.\hfill$\square$
+
+\head{Iteration.}
+With $\gamma=\sqrt\theta$ we obtain
+\[
+ |\delta_j|\lesssim\sum_l\gamma^{|l-j|}(L_l+\sqrt{p(l)e_l}+e_l).          \tag{9}
+\]
+Use the actual $|\delta_l|$ instead of the parenthesis on designated boundary knots, retaining two layers at an artificial cut. Follow maximizing neighbors in (8). After $r$ steps the distance traveled is at most $2r$, so visits to $l$ have total weight at most $\gamma^{|l-j|}/(1-\theta)$. The remainder vanishes on a finite record.
+
+\clearpage
+\sct{39\quad What survives translation and summation}
+Write $J(Q)$ for the full clipped objective and $Q^a$ for the assembled heights. There is a summable array $Q^o$ with $J(Q^o)=R$ satisfying (8) with $e_j=0$. Indeed take exact finite optimizers through increasing integers and extract a diagonal limit by unit-cell interpolation and Section 23. Fatou bounds the cost by $R$, and
+$\sum |Q^o_j|<\infty$ by $|Q_j|\lesssim\int_j^{j+1}|K|+\sup_{[j,j+1]}\rho$.
+The taps are summable by their hat formula. Testing against any clipped feasible trajectory gives the opposite bound by integration by parts through integer $T$, since $Q^o_T$ and the last slope tend to zero. Pass (8) to the limit at each interior node.
+
+Fix $\alpha>0$ so $\gamma e^\alpha<1$. Put
+\[
+ T_j=\sum_{\lambda_i\le\alpha} c_i\lambda_i e^{-j\lambda_i}(\lambda_i+1/k)^2 .
+\]
+For $j\ge4k-4$ we claim there are nonnegative errors $E_j$ with
+\[
+ \begin{split}
+ |Q^a_j-q\rho(j)|+|Q^o_j-q\rho(j)|
+ &\lesssim T_j+E_j+\sqrt{\rho(j) E_j},\\
+ \sum_j E_j&\lesssim e^{-c k}R+\mathcal E
+ \end{split}                                                         \tag{10}
+\]
+for an absolute $c>0$. Apply (9) to the full and prefix records from $k+2$ onward with
+\[
+ L_l=C\sum_i c_i\lambda_i e^{-(l-2)\lambda_i}(\lambda_i+1/k)^2 .
+\]
+Their two boundary values at $k,k+1$ are $O(R)$ by interpolation, the cost bounds and $S\le32R$ from Section 3. At the other end the prefix deviation vanishes. Send a distant boundary to infinity for $Q^o$. For each unit-gain tail on its original support take
+\[
+ L_{i,l}=(C/k)\lambda_i e^{-(l-2)\lambda_i}(\lambda_i+1/k)^2 .
+\]
+Both endpoint deviations vanish. These choices follow by Taylor's theorem. For the multipliers $b=1,1-\chi$ use $|b''|\lesssim k^{-2}$ and $|b'|^2\lesssim b/k^2$. For $b=\psi$ use $b\lesssim1/k$, $|b^{\prime\prime}|\lesssim k^{-3}$ and $|b^\prime|^2\lesssim b/k^3$ by Section 21 and nonnegativity. Cauchy--Schwarz gives the derivative square condition of (8) after summing components.
+
+Slow terms in the convolution of $L_l$ contribute $O(T_j)$ by $\gamma e^\alpha<1$. The same estimate holds after translating the slow tail solves, since at most $k+2$ translates per pole meet any knot and the discount restores the exponential at the true lag.
+
+\clearpage
+\sct{40\quad A summable bound for the gradient}
+For $\lambda>\alpha$, both the full and prefix forcing sequences have exponentially small total relative to $S$, since
+\[
+ \sum_{l\ge k+2}\lambda e^{-(l-2)\lambda}(\lambda+1/k)^2
+ =\frac{\lambda}{e^\lambda-1}(\lambda+1/k)^2 e^{-(k-1)\lambda}.
+\]
+The corresponding tail sum starts at $4k+1$, carries the extra $1/k$ and gains at most $(1-e^{-\alpha})^{-1}$ on translation. The same estimates without the squared factor control fast density values. Geometric convolution preserves these total bounds. The two left boundary terms in Section 39 contribute $O(e^{-c k}R)$ over $j\ge4k-4$.
+
+For clarity let $\mathcal T$ apply convolution by $\gamma^{|j-l|}$ to the interior sites above, restrict each output to its original record and extend by zero. Then add translates, discounts and gains as for the kernels, counting prefix and full once each. The nonnegative map has
+\[
+ \sum_j(\mathcal T e)_j\lesssim\mathcal E,\qquad
+ (\mathcal T p)_j\lesssim\rho(j)+F_j,\qquad
+ \sum_j F_j\lesssim e^{-c k}R,\quad F_j\ge0 .
+\]
+Here $p$ represents the respective densities. The first inequality uses Section 36 and the second repeats the slow and fast estimates without derivative factors. Thus
+$\mathcal T(\sqrt{pe})\le\sqrt{(\mathcal T p)(\mathcal T e)}$
+pointwise. Absorb the fast cross term by the arithmetic mean. Since the assembled densities sum exactly to $\rho$, this proves (10).
+
+\head{Compare only in the tail.}
+Set $m=4k-1$ and form $Q'$ by replacing $Q^a_j$ by $Q^o_j$ for $j<m$. Every changed cell and tap in this comparison is in the prefix alone. In particular $Q^a_{4k}=Q^0_{4k}$ for prefix heights $Q^0$, and the last affected tap is $m$. The identical substitution in the finite prefix is allowed. Therefore $J(Q^a)-J(Q')\le\epsilon_0$.
+
+For $j\ge m$ enlarge $E_j$ by adding its neighbors up to distance two and
+$\sum_{\lambda_i>\alpha} c_i\lambda_i e^{-(j-2)\lambda_i}(1+\lambda_i)^2$.
+The total estimate persists. Set $A=\rho(j)$ and $U=T_j+E_j+\sqrt{A E_j}$. All height errors in (10) within two sites are $O(U)$, since the slow densities there are comparable and the fast ones are covered. Also
+$\rho(j+t)=A+d t+O(U)$ for $|t|\le2$, $d^2\lesssim A U$, by the same Taylor estimates with $d=\rho^\prime(j)$.
+
+\clearpage
+\sct{41\quad The quartic upper bound}
+Take a subgradient $G_j$ of $J$ at $Q'$ as in (7), choosing the same $z$ for each tap throughout. For $j\ge m$,
+\[
+ |G_j|\lesssim\min(1,U/A).
+\]
+The constant bound is immediate. If $U/A$ is sufficiently small the three taps are $A+l d+O(U)>0$ at offsets $l=-1,0,1$, because the affine height terms cancel in their second differences. Thus the three $z$'s vanish. The two outward kernels divided by $A$ have expansions $K_*\pm (d/A)P_1+O(U/A)$ in $C^1$. Their hat sum has size $O(U/A)$ by the first variation in Section 37. This proves the claim even at the join.
+
+Sum the convex supporting inequalities cell by cell and tap by tap. The heights are absolutely summable and $Q'$ agrees with $Q^o$ before $m$. Hence
+\[
+ \begin{aligned}
+ J(Q')-R
+ &\le\sum_{j\ge m}|G_j|\,|Q'_j-Q^o_j|\\
+ &\lesssim\sum_{j\ge m} \{T_j^2/\rho(j)+E_j\}.
+ \end{aligned}
+\]
+Indeed $U\min(1,U/A)\lesssim T_j^2/A+E_j$ by splitting at $E_j=A$ and using $T_j=O(A)$ for the slow terms. Cauchy--Schwarz gives
+\[
+ \sum_{j\ge m}T_j^2/\rho(j)
+ \le\sum_i \frac{c_i\lambda_i}{e^{\lambda_i}-1}
+           (\lambda_i+1/k)^4 e^{-(4k-2)\lambda_i}
+ \lesssim S/k^4\lesssim R/k^4 .
+\]
+Combining (10), the prefix comparison and the true-width allowance proves the error estimate of Theorem~\ref{robust}.
+
+\head{Rational synthesis.}
+Use $J_{\rm pan}=2k^2$ panels in place of $J=2k$ in Section 24, with the prescribed first-period refinement. Use $L/k^4$ in place of $L/k^2$ in both the LP and final perturbation budgets of Sections 24--25, where $L$ is the rational lower bound of Section 8. The panel error is proportional to $J_{\rm pan}^{-2}$, so $\mathcal E\lesssim R/k^4$ before final rounding. There are $O((n+1)k^3+k^4)$ variables and nonzeros in total. Section 25 then bounds the change after rounding and affine repair by $R/k^4$ at polynomial bit cost. The two recent corrections preserve the recurrence with roots $\hat r_i^B$ for the rounded one-step factors $\hat r_i$. This proves Theorem~\ref{robust} and the remaining upper bound of Theorem~\ref{rates}.\hfill$\square$

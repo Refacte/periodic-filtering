@@ -1,0 +1,52 @@
+\clearpage
+\sct{200\quad A larger separation at every budget}
+We return to the all-rate supremum. A longer test in Section 137 and finer bounds in the short cases improve the certified factor. The optimal uniform factor remains open.
+
+\begin{theorem}[Strengthened all-budget comparison]\label{boost90}
+For every integer $N\ge2$ and $2\le K\le N$,
+\[
+ W^{\rm f}(N-K,K)\ge \tfrac65 W^{\rm p}(N-1,1)>0 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $n=N-1$. In Section 150 use the following rows in units of $1000\cdot 9^n$.
+\[
+\begin{array}{c|rrrrr}
+ n&1&2\text{--}13&14\text{--}30&31\text{--}45&46\text{--}59\\ \hline
+ U_n&440&266&170&143&120\\
+ L_n&530&320&205&172&145
+\end{array}
+\]
+The lower row is unchanged. For the upper row \texttt{support90.py} runs the upper certificate of Sections 157--161 with just the integer targets changed, and tests the separate high-rate inequality. The run used 2950 rate boxes and 28108 suffix boxes. Each column has $6U_n<5L_n$.
+
+\head{The difficult challenger for $n\ge60$.}
+On $0<\lambda\le .7$ retain Section 135 with stride $h=1$ and coefficient $U_1$ in that section's units. For $K=2$, take $j=B=n-1$ and every cell between sites $-3$ and $12$ relative to $j$. The earliest site is at least 56. By (F1) all deviations from stationarity there have magnitude below $10^{-9}$. In units $d p_j y_j^2$ an endpoint displacement reaching $10^{-6}$ costs more than one by shortening in an incident cell as in Section 136, since
+\[
+ .994\cdot .16\cdot .49^{12}\cdot10^{-12}>10^{-18}>y_j^2 .
+\]
+Otherwise all retained cells admit the local prices and $v\in[.99999,1.00001]$ by that section.
+
+\clearpage
+\sct{201\quad Four constraints and the absolute witness}
+Put $c=4r^2/5$. Use the coefficients $m_i$ of
+\[
+ (1-z)(v-z^2)(1+cz^2+c^2z^4+c^3z^6).
+\]
+These combine the four difference constraints of Section 136 at offsets $0,2,4,6$. Hence $m$ annihilates every trial at its own $v$, and has zero sum. Set $f_i=m_i/s^i$ for $0\le i\le9$, extending by three zeros at each end. With the tridiagonal $T$ of Section 137 on these sixteen sites and $F=\sum_{i=0}^9 m_i y_{j+i}/y_j$, weighted Cauchy gives the lower price $L_4=.994F^2/(f^{\mathsf T}T^{-1}f)$.
+
+On 1400 intervals \texttt{support90.py} verifies positive pivots by reverse elimination and
+\[
+ 1>L_4>\tfrac65 U_1(\xi+.0002)^2,\qquad L_4(1/5)>.20 .
+\]
+The powers used for $F$ enclose products of independently varying negative ratios. The price comparison follows since $p_n y_n^2/(p_j y_j^2)=w_n^2$. At rate $.7$ the old test of Section 137 gives a ratio to $U_1(\xi+.0002)^2$ below $1.18$, so it would be insufficient.
+
+For $K\ge3$ keep $.099r^K$ from Section 138 with $j=\max(B,36)$. For $j=B$ the same boxes give $\tfrac65 U_1 t_*^4<.099r$ with $t_*=(\xi+.0002)/s<.47$. For $j=36>B$ use $m'=n-j\ge24$, $K-m'\le37$ and $\tfrac65(.9)(.47)^{48}<.099(.49)^{37}$. These are the comparisons of Section 138 with the new factor.
+
+\head{Remaining rates.}
+In Section 139 put $b=(997/3000)^2$, $M=10(.2)(4.9)(.065)^2$. At the witness rate $.2$ the three comparisons for a challenger price above $.072 b^n$ are
+\[
+ .20M>.072b,\quad .099M(.8)^3>.072 b^2,\quad
+ .099M(.8)^{37}(.8/b)^{24}>.072 .
+\]
+They cover stride two, longer strides at $j=B$ (each further step gains $.8/b$), and $j=36>B$. The established upper bound beyond the low band is $.06 b^n$. Taking suprema and using positivity from Section 161 finishes the proof.\hfill$\square$

@@ -1,0 +1,2 @@
+PASS frozen mixed filter, exact coefficients, moments and shifted gap < 1.04%
+PASS frozen four-rate recursive rule, exact moments and shifted gap < 0.00174%

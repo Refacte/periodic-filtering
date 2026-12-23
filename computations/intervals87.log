@@ -1,0 +1,4 @@
+PASS 50 uniform face tests with margin above 9e-7
+PASS a in [9.99999,10.00001], s in [.99999,1.00001]
+PASS 990 <= c <= 1010 all positive
+PASS .495 <= c <= .505 single negative tap below -P_M/20

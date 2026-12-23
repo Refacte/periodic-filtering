@@ -1,0 +1,65 @@
+
+\clearpage
+\sct{81\quad Turning the witness into a verified computation}
+The implementation in \texttt{compressed85.py} reads proposed rational kernel heights for each local solve and proposed rational states for a constrained lower witness. It computes the assembled physical heights before evaluating the risk. The generator \texttt{make85.py} uses floating linear programs. Its solver flags play no role in accepting the resulting certificate.
+
+\head{Recover feasibility with both terminal traces.}
+Clip the proposed heights into the box. Fix the terminal sample at zero and its velocity at the prescribed rational $v$, with $|v|\le1/8$. For any pair $(z,u),(y,w)$ of consecutive states, define
+\[
+ B=(w-u)^2+4|y-z-(u+w)/2| .
+\]
+Reachability is precisely $B\le1$ by Section 10. The reference with every coordinate zero except the fixed terminal speed has $B\le17/64$. For maximum violation $e=\max(B-1)_+$, mix the proposal with this reference, retaining a fraction $(47/64)/(47/64+e)$ of the proposal. Convexity restores feasibility everywhere. The verifier recomputes the switches and checks both moments exactly. This procedure includes the zero-width case.
+
+\head{An independent upper bound for the prefix problem.}
+Use a second set of prices on the physical prefix $[0,m]$, $Q_0=0$, with $Q_m$ free. The continuous optimum with terminal traces $0,v$ is bounded above by
+\[
+ \sum_{j<m}\left(\int_j^{j+1}|K|+D'(-\beta_j)_+\right)-Q_m v .
+\]
+Indeed the terminal height gives no contribution, and integration by parts leaves the displayed boundary term. Subtract the lower reward of the verified prefix to obtain its optimization gap bound, even if the discrete LP was poorly solved. This gap enters additively in Section 56's argument.
+
+\head{Precision of a speed proposal.}
+After factoring out the slowest active exponential, take its zero-argument value exactly one. Let $S_0$ be the sum of gain times rate over those slowest terms, $\Lambda$ the largest active rate. If exponential errors are at most $2^{1-p}$ with nonnegative outputs, both denominators are at least $S_0$. Subtracting ratios bounds the speed error by $2^{-p}\Lambda^2/(4S_0)$ before final rounding. The program increases precision accordingly and checks feasibility at the actual proposed speeds.
+
+\clearpage
+\sct{82\quad Two independent ways to measure a filter}
+The first calculation uses Sections 66--68. On each bin it can also use the smaller of the chord bound and the separate-mode bound for its clamped mass. Subadditivity gives the opposite bound by applying the cost once to the vector of summed \emph{physical} weights on the bin. Use the same lower test on the remaining infinite tail. The computation charges the true width on the finite part and adds $(D-D')\sum_i(-b_i)_+/(1-r_i)$ on the tail. This is at most the corresponding allowance from Section 53. All lost mass and geometric sums are enclosed outwards.
+
+\head{The second route.}
+The future-tap polygon has knot values
+\[
+ A_j=\sum_i c_i e^{-\lambda_i j}/\lambda_i-Q^a_j .
+\]
+Form these independently by a forward recurrence on the translated local heights. Keep $A_0$ exact, round the other prefix values, and from $M$ on use rounded amplitudes and geometric multipliers. Call the result $\widehat A$. The tap at zero is $1+\widehat A_1-\widehat A_0$ and subsequent taps are second differences. Telescoping proves both affine moments. The checker verifies them again by geometric sums.
+
+For $E_A=\sum_{j\ge0}|A_j-\widehat A_j|$, enclose the finite sum directly and apply (13) to each tail mode. Then
+\[
+ |\widehat H-H|\le(1+2D)E_A .
+\]
+Indeed the integral of the absolute change in the piecewise linear polygon is bounded by $E_A$, and the sum of absolute tap changes by $4E_A$. Since total tap mass is fixed, the change in total negative mass is at most half the latter sum. This transfers a verified upper bound to the rational filter. The program \texttt{polygon85.py} also submits those rational coefficients to the separate age-sign method of Section 50. Disjoint bounds after allowing for the transfer would reject the computation.
+
+\head{An example with cancellation.}
+Take equal gains, rates $10^{-5},2\cdot10^{-5}$, $D=1/2$, $k=4$. Set all local heights to zero except the second tail's first interior height $3\cdot10^{-6}$. The separate-mode upper bound is $0.075025$. With $K=160$ the compressed bounds give $0.03713791\le H\le0.03717116$. The test deliberately uses poor local prices to expose cancellation.
+
+\clearpage
+\sct{83\quad Noisy multiscale tests}
+Run \texttt{python -B -S verify85.py} in the companion directory, then repeat with arguments \texttt{original} and \texttt{cross}. These three tests use the saved proposals and require only the Python standard library. For each row we use $J=2k^2$ for the constrained LP and $\max(48,8k)$ panels per cell for the local height proposals. The new mesh uses $K=\max(40,2k^2)$. Column three counts the original bins of Section 54 and column four the bins of Section 66. The last column bounds $\widehat H/R-1$ for the rational filter.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Bank & $k$ & Original & New & $D$ & Upper bound\\
+\midrule
+Mild &4&127&53&$1/64$&.00057029\\
+Mild &8&438&152&$1/64$&.00008449\\
+Wide &4&241&53&$1$&.00087061\\
+Three &4&469&92&$1/8$&.00140319\\
+Deep &4&773&131&$1/16$&.00139516\\
+Near &4&241&102&$1/4$&.00211666\\
+Stiff &4&116&50&$1/2$&.00070372\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mild uses rates $10^{-3},1$ with gains $1/3,2/3$. Wide uses $10^{-6},1$ with equal gains. Three uses $10^{-12},10^{-6},1$ with gains $1/4,1/2,1/4$. Deep has rates $10^{-20},10^{-8},10^{-3},1$ with equal gains. Near has rates $10^{-6},1.000001\cdot10^{-6},1/32$ with equal gains. Stiff has rates $1/500,16$ with gains $1/4,3/4$.
+
+The transfer allowance was below $10^{-50}$ in every row. All independent intervals overlapped. The two Mild prefix optimization gaps are at most $1.712\cdot10^{-5}$ and $5.291\cdot10^{-7}$ respectively. The Deep cutoff exceeds $3.9\cdot10^{21}$ periods. Its 131 bins concern the verification workload. The comparison gives no runtime guarantee. A certified filter still presumes full history and exact arithmetic during operation.
+
+The five designs of Section 63 also have strictly positive rational taps including their geometric tails. Their lower witnesses have zero knot heights. Thus their bounds on shifted relative excess apply unchanged to every width.

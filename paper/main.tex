@@ -1,0 +1,447 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.90in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,xcolor,microtype,fancyhdr,booktabs,titlesec}
+\definecolor{teal}{HTML}{006760}
+\definecolor{ink}{HTML}{12344B}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp relative bounds for recursive low-pass filtering on periodic grids},pdfauthor={Henry Shin}}
+\newcommand{\head}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Lags}{\mathcal J}
+\newcommand{\sct}[1]{\section*{#1}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OPTIMAL RECOVERY\quad / \quad PERIODIC FILTERS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}H. SHIN}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research preprint\quad / \quad Version 1.0.0}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\newtheorem{lemma}{Lemma}
+\setlength{\parskip}{3pt}
+\linespread{1.11}
+\begin{document}
+\noindent{\sffamily\bfseries\LARGE\color{ink}Sharp relative bounds for recursive\\[3pt]low-pass filtering on periodic grids}
+\par\vspace{7pt}
+\noindent Henry Shin\quad{\small\color{teal}Preprint 1.0.0\quad / \quad 23 December 2026}
+
+\head{Summary.}
+A positive bank of analog first-order filters is to be emulated at a fixed sampling phase. Past observations can be irregular within a period. Each can have arbitrary bounded error. We give a finite design whose excess over the unavoidable noise level is at most $1+39/B$ times the smallest possible excess, for a window length $B\ge12$. The factor is independent of the rate ratios, number and spacing of phases and noise width. The order $1/B$ is necessary for this independent-window design. A matched construction with overlapping targets achieves a uniform $1+O(B^{-2})$ ratio and uses one recursive state per pole (Theorem~\ref{quad}). Rational approximation preserves both affine moments. The certificate uses $O(nk^2)$ age bins for the integer design. For one pole on the integer grid stride one is optimal at every lag budget in the worst case (Theorems~\ref{all89} and \ref{boost90}). At fixed rates the large-budget winner changes from stride one to two (Theorem~\ref{phase90}). At the threshold the winner alternates with the parity of the budget (Theorem~\ref{tie91}).
+
+\head{Units and model.}
+Take the period as time unit. Divide signal amplitudes by the physical derivative Lipschitz bound times the squared period. In lag coordinates at the query, let $\operatorname{Lip}(f')\le1$ on $[0,\infty)$. Observe $f(j+a)+e_{j,a}$ for all integers $j\ge0$ and
+\[
+ a\in\mathcal A=\{0=a_1<\cdots<a_m<1\},\qquad |e_{j,a}|\le A .
+\]
+Each period gives a new query with the same lag pattern. Write $D=2A$. The target, density and remaining mass are
+\[
+ I(f)=\int_0^\infty \rho f,\qquad
+ \rho(t)=\sum_{i=1}^n c_i\lambda_i e^{-\lambda_i t},\qquad
+ N(x)=\sum_i c_i e^{-\lambda_i x},
+\]
+with $\lambda_i,c_i>0$, $\sum_i c_i=1$. The risk of a rule is its supremum absolute error over these signals and errors. Let $A+R$ be the infimum over all rules, including nonlinear ones.
+
+\begin{theorem}[Relative design]\label{design}
+For any integer $B\ge12$, one mixed finite problem and $n$ single-rate finite problems on the same $mB+1$ nodes specify a causal linear rule with shifted risk $H$ satisfying
+\[
+ \boxed{\qquad R\le H\le T\le(1+39/B)R .\qquad}
+\]
+Here $T$ is an explicit sum of finite optimal shifted risks. For rational inputs and rational $0<\epsilon\le1$, a rational recursive rule satisfying $H\le(1+\epsilon)R$ can be designed in time polynomial in input length and $1/\epsilon$.
+\end{theorem}
+
+\head{Sharp rates.} For two poles and any fixed recurrence degree $d\ge2$, the best worst-case relative excess $H/R-1$ has order $B^{-2}$ over periodic patterns and $B^{-4}$ on the integer grid (Theorem~\ref{rates}, page~\pageref{rates}). Theorems~\ref{robust} and \ref{fold} quantify the effects of inexact solves and of adding overlapping kernels before measuring error.
+
+The guarantee presupposes the full past. Theorem 1 uses $B$-period delays. Section 16 uses a one-period delay. Initializing a filter from a short record is a separate question.
+
+\clearpage
+\sct{1\quad What each finite solver computes}
+Call $g$ feasible when $\operatorname{Lip}(g')\le1$ and $-D\le g\le0$ at the observation nodes. For any continuous positive density $p$ on $[0,B]$ define
+\[
+ C(p)=\max_g\int_0^B p(t)g(t)\dd t
+\]
+using every observation through $B$. Its minimax error is $A\int p+C(p)$. Indeed the opposite inputs $\pm(A+g)$ give the same zero data. Half the difference of two inputs consistent with any data, shifted down by $A$, is feasible, proving the converse via the midpoint of possible outputs. This argument also gives $R=\sup_g\int_0^\infty\rho g$. Interpolation bounds $g$ between $-D-1/8$ and $1/8$, and the bounded chord slopes give compactness in $C^1$ on finite intervals.
+
+\head{Dual certificate.}
+Write $x$ for consecutive left knots, $h$ for their gap lengths and use subscripts $l,r$ for the two ends of a gap. Set
+\[
+ W=\int_0^h p(x+t)\dd t,\quad U=\int_0^h tp(x+t)\dd t,\quad
+ G(t)=\int_t^h(s-t)p(x+s)\dd s .
+\]
+Choose one real number $Q$ at each knot, zero at both outer endpoints. On each gap put
+\[
+ b=(U+Q_r-Q_l)/h,\qquad K(t)=G(t)-b(h-t)+Q_r .
+\]
+Add $W-b$ to the left tap and $b$ to the right tap. Let $\beta$ be the resulting taps. Integration by parts yields
+\[
+ \int_0^B pf=\sum_i\beta_i f(x_i)+\int_0^B K f'',\qquad
+ C(p)=\min_Q\left(\int_0^B |K|+D\sum_i(-\beta_i)_+\right).
+\]
+The first identity is exact for all $Q$. It gives affine reproduction and the upper direction. The curvature and noise errors can attain their upper bounds simultaneously for any fixed rule.
+
+\head{Attainment.}
+The integral norm is coercive in $Q$, since the difference between kernels is a linear interpolant and the knot space is finite dimensional. At a minimizer choose $z_i=0$ on positive taps, $-D$ on negative taps and $z_i\in[-D,0]$ on zero taps so the resulting subgradient vanishes. This uses ordinary finite convex calculus. The kernel has at most two zeros on each open gap by strict convexity, so the integral term is differentiable by dominated convergence.
+
+\clearpage
+\sct{2\quad A bounded witness even at high noise}
+On each gap prescribe $g''=\operatorname{sign}K$ and the two heights $z_l,z_r$. This determines a unique local trajectory. The derivative of the integral norm with respect to an interior $Q_i$ integrates $g''$ against the corresponding piecewise linear hat. The term $\sum z_i\,\delta\beta_i$ adds the left chord slope minus the right chord slope. Together these equal the incoming derivative minus the outgoing derivative. Thus stationarity joins the pieces in $C^1$. This gives equality in the finite dual formula.
+
+\begin{lemma}[Clipping]\label{clip}
+There is a maximizing witness at sample width $D'=\min(D,1/8)$ for the problem at width $D$. Such witnesses satisfy $|g|\le1/4$ and $|g'|\le5/8$.
+\end{lemma}
+\head{Proof.}
+Assume $D>1/8$ and take the preceding stationary witness. Call a node with $g=0$ an upper contact. At each interior upper contact the slope lies in $[-1/2,1/2]$ by Taylor towards both neighboring nodes. Between successive contacts all intervening taps are nonpositive. Hence $K$ is strictly convex there, because its derivative jumps by $-\beta_i$. Its signs can only occur in the order $+,-,+$, allowing missing parts. Each end arc of positive curvature from an interior contact stays above $-1/8$ by the velocity bound. The concave arc lies above its chord.
+
+At an upper origin $K(0)=0$ excludes a positive arc preceding a negative arc. From a depressed origin $K'(0+)=-\beta_0\ge0$, so curvature is positive up to the first upper contact. Work backwards from that contact if interior. If $\beta_B>0$, the final node is upper and $K'(B-)=\beta_B>0$ with $K(B)=0$, excluding the final positive arc. A depressed origin with no earlier upper contact is then impossible by strict convexity.
+
+If $\beta_B\le0$, some interior positive tap exists by the positive first moment. After the last such tap the kernel is strictly convex with final derivative nonpositive and final value zero. It is positive on this final arc, which is bounded as before. This proves the sample claim. Interpolation then gives the amplitude bound. On each unit interval between integers the derivative differs from its chord slope by at most $1/2$ by averaging the Lipschitz bound. The chord slope is at most $1/8$ in modulus.\hfill$\square$
+
+\head{Noise convention.}
+Clipping is for a primal witness. The dual certificate for a proposed filter must use the true $D$ in the tap penalty.
+
+\clearpage
+\sct{3\quad Finite windows and the geometric recursion}
+Use the preceding finite solver with $p=\rho$ to get a rule $F$ with shifted cost $C=C(\rho)$. Use it separately with $p=p_i=\lambda_i e^{-\lambda_i t}$ to get rules $F_i$ with shifted costs $C_i=C(p_i)$. At the query indexed by $k$ let $F[k]$ and $F_i[k]$ denote those rules applied to the latest $B$ periods, including both endpoints. Put $r_i=e^{-B\lambda_i}$ and use
+\[
+ H_i[k]=F_i[k]+r_i H_i[k-B],\qquad
+ \widehat Y[k]=F[k]+\sum_i c_i r_i H_i[k-B] .
+\]
+Thus the first block is estimated jointly. Beyond it, each section repeats with a geometric multiplier. The sums converge since the signal grows at most quadratically. They reproduce affine trends exactly. Shared boundary observations pose no difficulty for an upper bound by the triangle inequality. Since the noise baselines sum to $A$,
+\[
+ R\le H\le T=C+W_{\rm tail},\qquad
+ W_{\rm tail}=\sum_i\frac{c_i r_i}{1-r_i} C_i .
+\]
+
+\head{A common scale.}
+With $h$ now ranging over the gaps of one period, define
+\[
+ E=\sum_h h^3/12,\qquad S=\sum_{j\ge1}\rho(j),\qquad X=E S.
+\]
+Every feasible $g$ satisfies $\int_j^{j+1}g_+\le E$ since on each gap $g(x+t)\le t(h-t)/2$. The nonnegative rest profile
+\[
+ q(t)=t^2/2-(t-1/4)_+^2+(t-3/4)_+^2,\qquad 0\le t\le1,
+\]
+vanishes with its derivative at the ends and integrates to $1/32$. Repeating $h^2q(t/h)$ on each gap and using the minimum density in each period gives
+\[
+ \boxed{\ R\ge 3X/8>0.\ }
+\]
+This pays for the boundaries even when the mass is highly concentrated at the origin. Two useful monotonicity consequences are
+\[
+ B\rho(B)\le S,\qquad
+ \sum_i\frac{c_i\lambda_i}{e^{B\lambda_i}-1}
+   =\sum_{k\ge1}\rho(kB)\le S/B .
+\]
+
+\clearpage
+\sct{4\quad Comparing a free window to one cycle}
+Let $M$ be the maximum of $\int_0^1 g$ for a periodic $C^{1,1}$ trajectory at width $D'$ with matched values and velocities. The maximum exists by compactness and $M>0$ by the rest profile.
+
+\head{Resetting the endpoints.}
+Put $a=2/3$, $w(r)=2r-r^2$. Multiply a clipped trajectory by $(1-r)^2$ where $r=e^{-as}$ at distance $s$ from a chosen end. This sets both traces there to zero and keeps every sample in the box. More generally the same conclusion on curvature holds for $0<r\le1$, $|r'|\le ar$, $0\le r''\le a^2 r$ almost everywhere with Lipschitz derivative. Indeed
+\[
+ |((1-r)^2)'|\le2ar(1-r),\quad
+ |((1-r)^2)''|\le2a^2r\max(r,1-r).
+\]
+By Lemma \ref{clip}'s amplitude and velocity estimates, valid for every clipped trajectory on complete periods, it suffices that
+\[
+ 2-r\ge\tfrac53(1-r)+\tfrac29\max(r,1-r).
+\]
+This holds by checking the endpoints of a concave difference. The loss uses only the positive part of $g$. With $v=e^{-a}<8/15$,
+\[
+ \sum_{j\ge0}w(v^j)=2/(1-v)-1/(1-v^2)<3 .
+\]
+
+\head{The end effect.}
+For any $k$ complete periods of a clipped witness, apply the two resets successively. After the first the trajectory is still clipped and admissible, so the same estimates apply again. Each costs at most $3E$ in the unweighted integral. The average of the $k$ pieces of the resulting trajectory is an admissible cycle, since the overall end states agree. Thus every initial sum of period integrals $s_j$ of the original trajectory satisfies
+\[
+ \sum_{j=0}^{k-1}s_j\le kM+6E.
+\]
+
+\head{Restoring the weights.}
+For decreasing $p$, period $j$ contributes at most $p(j+1)s_j+E[p(j)-p(j+1)]$. Summation by parts gives $C(p)\le M\int_0^B p+7Ep(0)$ by using a clipped optimizer. Applying this separately to each pole and summing the geometric series yields
+\[
+ W_{\rm tail}\le N(B)M+7X/B .
+\]
+
+\clearpage
+\sct{5\quad A join that protects the first period}
+A flat initial multiplier is important. A pointwise positive-part estimate on the first period alone can be much larger than the radius. Take a clipped optimizer for $C$ and multiply it by $(1-r(t))^2$, with
+\[
+ r(t)=\frac{\cosh(a(t-1)_+)}{\cosh(a(B-1))},\qquad
+ d=w(r(0))\le4e^{-a(B-1)}\le1/(4B).
+\]
+For the last inequality use the degree-six term of the exponential series at $B=12$ and monotonicity of $(B-1)^6/B$. This multiplier meets the derivative bounds of Section 4 and reaches zero at rest at $B$.
+
+Charge $dC$ against the entire signed prefix. The remaining cost vanishes on $[0,1]$. For $1\le j\le B-1$,
+\[
+ w(r(j+1))-d\le w(r(j+1)-r(0))\le w(v^{B-1-j})
+\]
+by subadditivity on $[0,1]$ and $\cosh(aj)-1\le e^{aj}/2$. These last weights increase in $j$, whereas $\rho(j)$ decreases. Pairing indices bounds their sum of products by the product of sums divided by $B-1$. Hence the extra cost is at most $3X/(B-1)$.
+
+Repeat an attaining cycle from $B$ onwards. Its weighted integral before reset is at least $N(B)M-E\rho(B)$. Indeed use $\rho(j)M$ on each period and charge the decrease only to the positive part. Reset at $B$ from this side at additional cost at most $3E\rho(B)$. The two pieces join with zero value and derivative, proving
+\[
+ R\ge (1-d)C+N(B)M-\left(3/(B-1)+4/B\right)X .
+\]
+
+\head{Conclusion.}
+Multiply by $B$ and use $B\ge12$ to obtain
+\[
+ B(C+N(B)M)\le BR+C/4+(80/11)X .
+\]
+Dropping the mean and using $X\le8R/3$ first gives $C\le3R$. Combining with Section 4 then yields
+\[
+ B(T-R)\le C/4+(7+80/11)X\le39 R .
+\]
+This proves the real-coefficient comparison. The construction never needs to compute the periodic optimum to obtain the stated factor.
+
+\clearpage
+\sct{6\quad A lower bound for independent windows}
+The estimate is uniform in the time constants, which makes the following slow-rate limit relevant.
+
+\begin{theorem}[Order of the boundary cost]\label{sharp}
+Take the noiseless integer grid with a single pole of rate $\lambda$. For fixed integer $B\ge2$, the independently optimal windows satisfy
+\[
+ \lim_{\lambda\downarrow0}\frac{H}{R}\ \ge\
+ 1+\frac{22}{21B}.
+\]
+The comparison is with the full minimax risk. It applies to the architecture of Section 3 with locally affine-exact windows.
+\end{theorem}
+\head{Proof.}
+Here $M=1/32$. Indeed the periodic kernel $3/32-t(1-t)/2$ gives the upper bound by two integrations by parts, since both sampled heights vanish and the endpoint derivatives agree. The rest profile attains it. The weighted comparison of Section 4, applied on arbitrarily many periods, gives $R\le M+7E\lambda$. Repeating the rest profile gives $R\ge M-E\lambda$.
+
+As noise is zero, there is no cancellation of noise terms at shared endpoints. The Peano kernels of the different rules are supported on disjoint open windows by local affine exactness. One may set $f''$ equal to their signs independently and integrate twice to obtain one admissible signal. Thus
+\[
+ H=T=C(p_\lambda)/(1-e^{-B\lambda}) .
+\]
+On the fixed record, $p_\lambda/(1-e^{-B\lambda})$ tends uniformly to $1/B$. The feasible signals are uniformly bounded, so the optimum converges to $1/B$ times the unweighted optimum.
+
+Use the profile
+\[
+ \phi(t)=2t/5-12t^2/25+(49/50)(t-5/7)_+^2
+\]
+in the first cell and its reversal in the last. It vanishes at both ends, finishes at rest and has curvatures $-24/25,1$ with integral $1/21$. Use the rest profile on the other $B-2$ cells. The resulting lower bound divided by the limiting full risk is
+\[
+ \frac{(B-2)/32+2/21}{B/32}=1+\frac{22}{21B} .
+\]
+This proves the claim.\hfill$\square$
+
+\head{Interpretation.}
+An individual window can exploit two free terminal states. The full signal must match its velocity across each boundary. Connecting the dual kernels across windows is a natural way to seek faster convergence. Sections 14--25 treat this possibility.
+
+\clearpage
+\sct{7\quad A polynomial design by finite linear programs}
+Here is one direct discretization for the existence claim. In each of the $mB$ gaps subdivide into $J$ equal panels, $J$ even. In the first period alone refine further as described below. Restrict accelerations to be constant on panels. Use the two linear equations for changes in height and velocity, the sample box and $|g''|\le1$. The zero solution is feasible. Use the original width $D$ in the LP.
+
+\head{Dual gap.}
+Let $C_{\cal P}$ be this optimum and $C=C(p)$ for a single window. The dual formula in Section 1 holds with $\int|K|$ replaced by $\sum_I|\int_I K|$. To see this, multiply the height and velocity residuals (next state minus predicted state) by $b$ and $-Q_r$, respectively. The free velocities impose the given $b$ and zero outer $Q$. Maximizing over height and acceleration boxes gives the stated dual, with equality by finite LP duality.
+
+Put $G_h=\int_0^h G(t)\dd t$. On the gap, $2h^2 q(t/h)/t^2$ is decreasing, as is $p(x+t)$. Under the measure $t^2\dd t$ their covariance is nonnegative. Since $G_h=\int_0^h t^2p(x+t)/2\dd t$, this gives
+\[
+ \sum G_h\le(16/3)\sum\int_0^h p(x+t)h^2 q(t/h)\dd t\le(16/3)C .
+\]
+For a dual minimizer the difference of the half-gap integrals of $K-G$ has magnitude $h^2|b|/4$. Both half gaps are unions of panels, hence
+\[
+ \sum h^2 |b|\le4(C_{\cal P}+\sum G_h).
+\]
+
+On a panel of length $\ell$ the difference $\int_I|K|-|\int_I K|$ is at most $\int_I|K-\overline K_I|$. Only panels with both signs contribute, at most two per gap. The affine part costs at most $|b|\ell^2/4$. On the first period limit each $\int_I G$ to at most $(G_h+\eta_h)/J^2$, so the remaining part costs at most $2(G_h+\eta_h)/J^2$. On later periods $j\ge1$, $|G'|\le h p(j)$, giving the bound $h p(j)\ell^2/2$ by averaging pointwise differences.
+
+\clearpage
+\sct{8\quad Precision, panel counts and finite synthesis}
+Choose $\sum\eta_h\le C/2$ using a rational lower bound. With $h_1$ the initial gap and any component $(c,\lambda)$ of the window, take
+\[
+ L=c\lambda\min(h_1/4,1/\lambda)^3/18 .
+\]
+Indeed $e^{-1}>1/3$ on the scale used here and the initial rest arc is $t^2/2$. Hence $L\le C$. The rest trial also gives $\sum_h h^3\sum_{j=1}^{B-1}p(j)\le32 C$, where $h$ ranges over one period. Substituting the estimates of Section 7,
+\[
+ C-C_{\cal P}\le
+ J^{-2}\bigl[2 C_{\cal P}+6\sum G_h+2C+32C\bigr]
+ \le68 C/J^2 .
+\]
+The same error budget bounds the excess of the resulting dual rule over $C$, since the discrete dual value plus the integral correction bounds its risk.
+
+\head{Rational construction.}
+Take $\eta_h=L/(2m)$. On each initial uniform panel advance the right endpoint until the integrated $G$ reaches half the local budget, unless the entire remainder fits. Approximate areas and the budget to absolute error $\eta_h/(64J^2)$. Take a whole remainder when its estimated area is at most $3/4$ of the estimated budget. Otherwise bisect for a cut, accepting estimated ratios in $[3/8,5/8]$. The true area then lies between one quarter and one budget unit. Each rejected midpoint keeps a half-budget point in the search interval. Bisection suffices since $0\le G\le1$ for these unit-mass targets on gaps of length at most one. Thus at most $4J^2$ extra cuts per first-period gap suffice. The bit cost of the cut coordinates is polynomial, using a dyadic grid finer than one sixteenth of the smallest budget. Exponentials at rational arguments are computable by truncating the argument range and using Taylor series with guard bits for inverse rates.
+
+\head{LP precision.}
+Only objective data are transcendental in the primal. Equivalently use the dual with rational approximations to $W,U,\int_I G$, retaining exact rational $Q$ variables and the affine formula for $b$. There are $O(m(BJ+J^2))$ variables and nonzero entries. If the input errors are at most $\xi$, a gap costs at most
+\[
+ \xi\bigl[\#\text{panels}+h+D(1+2/h)\bigr]
+\]
+in objective perturbation, uniformly in $Q$, by the triangle inequality. At the output use the true moments. A polynomial-time rational LP solver and polynomial precision therefore give the desired additive allowance. The next page quantifies it.
+
+\clearpage
+\sct{9\quad Rational filters with exactly two moment constraints}
+If the total uniform perturbation of one LP is $\tau$, its optimal rational $Q$ costs at most $C_{\cal P}+2\tau$ in the true discrete dual. The half-gap slope estimate incurs the same substitution. Hence the true shifted risk is at most
+\[
+ (1+68/J^2)C+(2+4/J^2)\tau .
+\]
+Choose the least admissible $B\ge156/\epsilon$, $J^2\ge272/\epsilon$ with $J$ even. The two multiplicative factors together cost at most $(1+\epsilon/4)^2$. All LP errors add with multiplier at most
+$1+\sum c_i/(e^{B\lambda_i}-1)\le1+1/(B\lambda_{\min})$.
+Take $L$ from the mixed window of Section 8, which also satisfies $L\le R$. Choose $\tau$ so the resulting additive error is at most $\epsilon L/8$.
+
+\head{The danger in rounding.}
+The input has unrestricted affine part. A nonzero moment error gives infinite risk. Round all local coefficients and geometric factors, taking the latter in $[0,1)$. Include the gains in the tail coefficients. Compute the resulting total mass $m_0$ and first moment $m_1$ exactly using geometric series. Add $\Delta=\sum c_i/\lambda_i-m_1$ at lag one and $1-m_0-\Delta$ at zero in the recent window. These corrections are rational.
+
+\head{Error bound.}
+After correction the change annihilates affine inputs. Subtract $f(0)+t f'(0)$ to see that the cost at lag $x$ per unit of coefficient error is at most $A+x^2/2$. For a tail coefficient $b$ at local lag $x$, with multiplier $r$ on successive blocks starting at block one, put
+\[
+ F_x(t)=\sum_{k\ge1}(A+(x+kB)^2/2)t^k
+ =(A+x^2/2)\frac t{1-t}
+ +xB\frac t{(1-t)^2}+\frac{B^2}2\frac{t(1+t)}{(1-t)^3}.
+\]
+Rounding to $\hat b,\hat r$ costs at most $|b-\hat b|F_x(t)+|\hat b||r-\hat r|F'_x(t)$ with $t=\max(r,\hat r)$. Charge the final corrected recent coefficients directly.
+
+Section 25 gives an explicit rounding budget. All constants in this bound have polynomial bit length at the required precision. Indeed $(1-r_i)^{-1}\le1+1/(B\lambda_i)$, the rational basic LP solutions have polynomial encoding length, and the moment corrections use geometric sums through first order. Using lower enclosures for the multipliers and increasing precision makes the total cost at most $\epsilon L/8$ in polynomial bit time. This completes Theorem \ref{design}.\hfill$\square$
+
+\clearpage
+\sct{10\quad A posteriori checks on actual filters}
+The large uniform factor is a worst-case budget. In practice the prototype uses small LPs and recomputes bounds from the two sides. Each trial filter is specified by rational knot values $Q$. For an upper bound, evaluate the exact dual with outward arithmetic. On subintervals where a tangent certifies $K\ge0$ or both endpoints certify $K\le0$, the signed integral suffices. Otherwise bisect. At the last level use the secant of $K_+$ to majorize it and integrate $2K_+-K$.
+
+For a lower bound a proposed state $(z,u)$ to $(y,v)$ on a gap is feasible precisely when
+\[
+ (v-u)^2+4|y-z-h(u+v)/2|\le h^2 .
+\]
+Indeed $(1-g'')/2$ has mass $w=(h+u-v)/2$ and first moment $(hw+y-z-h(u+v)/2)/2$. The extreme moments fill the left or right interval of length $w$. The centered interval at the required barycenter realizes all intermediate values, with constant curvature if $w=0$. Clip the heights to the box and reduce all states by a common factor at most $h^2$ divided by the left side on every violated gap. This preserves both neighboring traces. Integrating these trajectories gives lower bounds on $C,C_i$. Use these in $T/(1+39/B)$, also testing a repeated periodic witness and the join in Section 5.
+
+\head{Results.}
+The table encloses shifted risk between a lower bound $L$ on the optimum and an upper bound $U$ for the rational filter. Displayed endpoints are rounded out. Percentages bound $100(U/L-1)$ from the unrounded enclosures. The last column gives the approximate shifted error for integrating the linear interpolant on the identical samples.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case & $B$ & $L$ & $U$ & Gap & Linear\\
+\midrule
+Two phases &12&.02261666&.02290915&1.30\%&.030429\\
+Irregular slow &12&.00512742&.00516454&.73\%&.009947\\
+Irregular mixed &12&.00392251&.00396293&1.04\%&.006904\\
+Four rates &12&.03124999&.03491450&11.8\%&.083333\\
+Fast &12&.00039896&.00040001&.27\%&.00040016\\
+Three rates &12&.00245116&.00257520&5.1\%&.004496\\
+Three rates &36&.00253315&.00257376&1.61\%&.004496\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every rule reproduced the two affine moments exactly. The code certifies the rational coefficients and the steady-state mathematical recursion. A floating-point device running that recursion would need an additional stability analysis.
+
+\clearpage
+\sct{11\quad Matching across the boundaries}
+There is a useful way around the lower example in Section 6. The requirement is continuity of the global kernel. The local kernels need not vanish at shared knots.
+
+\begin{theorem}[Slow-rate limit on any fixed pattern]\label{slow}
+Fix the phases and the noise width. A cyclic design gives shifted risk $H_{\rm cyc}$ with
+\[
+ R\le H_{\rm cyc}\le R+C_{\mathcal A,D}\rho(0),\qquad
+ \rho(0)=\sum_i c_i\lambda_i .
+\]
+Consequently $H_{\rm cyc}/R\to1$ as the weighted mean rate tends to zero. The constant is independent of the number of poles and their relative separation.
+\end{theorem}
+
+\head{Proof.}
+Let $M_D$ be the unweighted one-cycle optimum at the true width $D$. Its cyclic dual has one free kernel height per phase, including zero. The proof in Sections 1--2 works on the circle. Coercivity follows from the linear interpolant norm, and stationarity at phase zero joins the endpoint velocities. Choose a minimizing height vector $Q^*$, its taps $\beta^*$ and its right-end contribution $b_m^*$ from the last gap. Since the clipped cycle is also feasible, $M_D\ge M>0$. Repetition gives $R\ge M_D-E\rho(0)$ by the lower comparison in Section 5.
+
+Put $p_j=\rho(j)$ and $\Delta_j=p_j-p_{j+1}$. Use the true gap density. At each node $j+a$ prescribe $p_j Q^*_a$ except that the initial kernel height is zero. The price at the right of a period is the left price of the next. The local equations of Section 1 then give one continuous kernel $K$ and summed taps $\beta$. Exponential decay of all terms makes the integration by parts valid on the half-line, even for quadratic growth.
+
+Compare on period $j$ with the periodic kernel scaled by $p_j$. The density differs by at most $\Delta_j$. With fixed ends the kernel difference is a zero-endpoint interpolation error, bounded by $\Delta_j h^2/8$ on a gap. At the last endpoint the height change is $-\Delta_j Q^*_0$. At the origin it is $-p_0Q^*_0$. Summing their linear interpolants and using $\sum\Delta_j=p_0$ gives
+\[
+ \int_0^\infty |K|
+ \le \sum_{j\ge0}p_j\int_0^1 |K^*|
+    +(1/8+2|Q_0^*|)p_0 .
+\]
+
+\clearpage
+\sct{12\quad Summed taps and a practical test}
+The two density contributions to the taps of a gap are integrals against its nonnegative linear endpoint hats. Their total absolute change summed over all gaps is at most $p_0$. Changing an endpoint by $\xi$ on length $h$ costs at most $2|\xi|/h$ in the two taps. Finally, when comparing with $p_j\beta^*$, at a period boundary the previous right contribution is scaled by $p_{j-1}$ instead of $p_j$ and is missing at the origin. Thus
+\[
+ \sum_{j,a}|\beta_{j,a}-p_j\beta_a^*|
+ \le p_0\bigl[1+2|Q^*_0|(1/h_1+1/h_m)+2|b_m^*|\bigr]=p_0 C_b .
+\]
+Here $h_1,h_m$ are the first and last gaps. Taking negative parts is 1-Lipschitz. Since $\sum p_j\le1+p_0$, the exact rule satisfies
+\[
+ H_{\rm cyc}\le M_D+p_0\bigl[M_D+1/8+2|Q_0^*|+D C_b\bigr].
+\]
+Together with the lower bound on $R$ this proves Theorem \ref{slow}.\hfill$\square$
+
+\head{Realization.}
+All local formulas are linear in the density and the chosen kernel heights. A single pole reproduces the same pattern after multiplying by $e^{-\lambda_i}$ each period, apart from the initial correction. Grouping into $B$ periods gives Section 3's recursion with modified coefficients. The recent window has terminal price $\sum c_i r_i s_i$, and each unit-gain section has initial and final prices $s_i,r_i s_i$ with $s_i=\lambda_i Q_0^*$. These terms telescope. An alternative keeps these prices and reoptimizes the interior knot heights. Each variant still conserves both global affine moments.
+
+\head{Four rates.}
+At $D=0$ on the integer grid $Q^*_0=3/32$. For the four rates in Section 10, matching the end prices and reoptimizing the interiors at $B=12$ reduces the certified relative gap from $11.73\%$ (rounded up) to $1.32\%$. Repeating the scaled cycle gives the following independent certificate with $B=2$ after rational rounding.
+\[
+ .03124999999<R\le H_{\rm rat}<.031250544,\qquad
+ H_{\rm rat}/R-1<.0000174.
+\]
+The percentage gap is below $.00174\%$ using the unrounded interval. The program charges shared noise separately for a safe upper bound. Theorem \ref{slow} exploits cancellation after summing taps. These bounds can differ at positive width.
+
+\clearpage
+\sct{13\quad Reproduction and relation to prior work}
+\head{Cases in table order.}
+All unspecified widths are zero. All patterns are in lags from the current query. Single poles have gain one.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Two phases $0,2/3$, rate one.
+\item The irregular pattern $0,.01,.23,.45,.91$ with rate $10^{-10}$.
+\item The same pattern with $D=.001$, gains $.3,.7$ and rates $10^{-6},4$.
+\item Phase zero only, four equal gains, rates $10^{-30},10^{-20},10^{-10},10^{-4}$.
+\item Phases $0,.1,.7$, rate $100$.
+\item For both three-rate rows, phases $0,1/7,3/8,1/2,8/9$, $D=1/50$, gains $1/4,1/4,1/2$ and rates $1/10,2,5$.
+\end{itemize}
+Run \texttt{python -B replay81.py} from the companion directory. The examples use $J=16$ except the fast case, which uses $J=8$ with extra first-period cuts. Precision is 155 bits or 430 for the four rates. These are illustrative runs with a floating LP proposal. Section 8 specifies a polynomial rational solver for its complexity claim. Use \texttt{coupled81.py} for Section 12 and \texttt{witness81.py} to check two saved rules without a floating solver. The measured gaps do not estimate run-time speedup. At the shared knots, aggregating the actual signed taps may tighten the noise charge. The linear baseline has positive weights and its chord bound is attained by constant curvature.
+
+\head{Scope in the literature.}
+The finite dual is a Peano kernel form of optimal recovery. Classical fixed-knot problems are discussed by \href{https://www.etera.ee/api/oai2/download/18990.pdf\#page=103}{Girshovich (1976)}. For computation with bounded observation errors see \href{https://doi.org/10.1137/20M1328476}{Ettehad and Foucart}. For integral operators from incomplete data see \href{https://arxiv.org/abs/1509.04381}{Babenko et al.} The corresponding causal differentiation problem on a uniform grid is treated by \href{https://arxiv.org/abs/2106.05320}{Haimovich et al.}
+
+\href{https://arxiv.org/abs/1308.0385}{Nagahara and Yamamoto} use sampled-data $H^\infty$ design for analog-filter discretization. \href{https://doi.org/10.1016/j.automatica.2014.10.102}{Kim and Hagiwara} obtain first- and second-order bounds in sampled-data induced-norm analysis. Here the proposed contribution is a relative bound on the shifted minimax error of a specific implementable window architecture, uniform over periodic patterns and positive banks. Establishing priority requires further review.
+
+\head{Scope of the extension.} Sections 14--25 give a new proof for the matched class. The earlier literature comparison has not established priority for this extension.
+
+\head{Status.}
+This research preprint has not been peer reviewed. OpenAI Codex assisted with mathematics, computation, drafting and the literature search. The Lean companion verifies selected inequalities under stated premises.
+\input{Quadratic83}
+\input{Sharp84}
+\input{Integer84}
+\input{Fold84}
+\input{Assembled85}
+\input{Checks84}
+\input{Witness85}
+\input{One84}
+\input{Degree85}
+\input{Trial84}
+\input{Compact85}
+\input{SharpSingle85}
+\input{Positive85}
+\input{Noise85}
+\input{Tests85}
+\input{Gaps85}
+\input{Chord86}
+\input{Energy86}
+\input{Escape86}
+\input{Trace86}
+\input{Count86}
+\input{Islands86}
+\input{Boundary86}
+\input{Fixed87}
+\input{Sensitivity87}
+\input{Gate87}
+\input{Critical87}
+\input{Budget87}
+\input{Prior87}
+\input{Readings87}
+\input{Band88}
+\input{Finite88}
+\input{Rates88}
+\input{Kernel88}
+\input{Actual88}
+\input{All89}
+\input{Rates89}
+\input{Orbit89}
+\input{Point89}
+\input{Sharp90}
+\input{Super90}
+\input{Phase90}
+\input{Boost90}
+\input{Tie91}
+\end{document}

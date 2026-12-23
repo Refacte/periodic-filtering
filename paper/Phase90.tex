@@ -1,0 +1,155 @@
+\clearpage
+\sct{194\quad Removing the stride from the quadratic coefficient}
+The even coefficient above onset admits a closed formula. The same calculation covers the critical quadratic problem of Section 190, for both parities. Use the cell notation of Section 187. Define
+\[
+ V_i=A'_i+M_i,\quad g_i=H'_i/V_i,\quad
+ H_i=h_i+g_i h_{i+1},\quad P_i=a_i+g_i a_{i+1}.
+\]
+In this section $H_i,P_i$ are scalar sequences on $i\ge0$. Put
+$\langle X,Y\rangle=\sum_{i\ge0} r^i V_i X_iY_i$.
+All three inner products needed below are sums of geometric series on the two parities.
+
+\begin{theorem}[Exact stride dependence]\label{price90}
+Above onset take even $K=2k$ and put $y=\theta^k$. At criticality take any $K$ and $y=(-1)^K$. For a fixed phase of $N$ the quadratic coefficients in Sections 187 and 190 are
+\[
+ \boxed{\displaystyle I_K=\frac{I_\infty}{(1-r^K y)^2},\qquad
+ I_\infty^{\rm p}=\langle H,H\rangle,\qquad
+ I_\infty^{\rm f}=I_\infty^{\rm p}-
+      \frac{\langle H,P\rangle^2}{\langle P,P\rangle}.}
+\]
+In the critical case use the critical data throughout. In particular $I_\infty^{\rm p}=\Omega$ and $I_\infty^{\rm f}=\chi\Omega$ there.
+\end{theorem}
+
+\head{Proof.}
+By Section 187,
+\[
+ Q_i(u,v)=V_i(u+g_i v)^2-M_i u^2+rM_{i+1}v^2 .
+\]
+On sequences with $\sum_{\mathbb Z}r^i w_i^2<\infty$ the last two terms telescope in the weighted sum. These are exactly the finite-energy sequences by uniform positive definiteness and boundedness for the two cells.
+
+The change $\xi_i=w_i+g_i w_{i+1}$ is boundedly invertible on this space and on the right half-line. Indeed $g_0g_1<r$. The derivative of the two-step map for $M$ at its positive fixed point is $(g_0g_1/r)^2$, strictly below one. For a fractional linear map with all four entries positive, subtract the identity and clear the positive denominator. The resulting downward quadratic has one negative and one positive root, with negative slope at the latter. The square of the weighted shift $w_i\mapsto g_i w_{i+1}$ therefore has norm at most $g_0g_1/r<1$, proving invertibility by a geometric series.
+
+\clearpage
+\sct{195\quad One geometric variance per residue}
+Since $g_{i+K}=g_i$, invertibility on the half-line makes the constraint equivalent to
+\[
+ \xi_i-\xi_{i-K}=H_i-bP_i,\qquad i\ge0 .
+\]
+For infinite stride omit the earlier term. All unconstrained negative $\xi_i$ can be set to zero. This gives the formula for $I_\infty$ by a scalar projection, taking $b=0$ when prescribed. At criticality $g_i=r_c$ and $V_i=U$ by the stationary square completion (substitute $g_i=r_c$ in the mixed and diagonal coefficients, taking the contracting root). Thus $H_i=(1-r_c)(-1)^i$ and $P_i$ is a positive constant, giving the stated values.
+
+For finite stride put $t=r^K$. For $0\le l<K$ the constraint becomes
+\[
+ \xi_{l-K+jK}=\xi_{l-K}+H_l S_j-bP_l j,\qquad
+ S_j=\sum_{d=0}^{j-1}y^d,\quad j\ge0 .
+\]
+All choices give summable squares on these half-lines since $|y|\le1$. Under the probability weights $(1-t)t^j$, minimizing over $\xi_{l-K}$ subtracts the mean. Direct summation gives
+\[
+ \operatorname{Var} S_j=\frac{t(1-t)}{(1-ty^2)(1-ty)^2},\quad
+ \operatorname{Cov}(S_j,j)=\frac{t}{(1-ty)^2},\quad
+ \operatorname{Var} j=\frac{t}{(1-t)^2}.
+\]
+Indeed $\mathbb E S_j=t/(1-ty)$, its second moment is $t(1+ty)/((1-ty)(1-ty^2))$, and the covariance is $t$ times the derivative of the mean in $t$. These hold at $y=1$ by continuity.
+
+Multiply the variance of $H_l S_j-bP_l j$ by $r^l V_l/[t(1-t)]$ and sum in $l$. Since $H_{l+K}=y H_l$ and $P_{l+K}=P_l$, the factors extending the three sums to infinity are $(1-ty^2)^{-1},(1-ty)^{-1},(1-t)^{-1}$ respectively. The cost is exactly
+\[
+ \left\langle\frac{H}{1-ty}-\frac{bP}{1-t},
+              \frac{H}{1-ty}-\frac{bP}{1-t}\right\rangle .
+\]
+Minimizing proves the theorem, including the multiple-zero case.\hfill$\square$
+
+\clearpage
+\sct{196\quad A second transition determines the best stride}
+There are two distinct questions. At what rate does the optimal trajectory develop a two-cycle? At what rate should a designer change stride? For the second question define $h_0$ by
+\[
+ \frac{2\sinh h_0}{h_0}
+ \frac{e^{-2h_0}+4e^{-h_0}-1}{e^{-2h_0}+3}=1,\qquad h_0>0 .
+\]
+
+\begin{theorem}[Fixed-rate classification]\label{phase90}
+At each fixed $\lambda>0$, under either multiplier convention separately and uniformly in the noise width, the unique best stride among $1\le K\le N$ for all sufficiently large budgets $N$ is
+\[
+ \boxed{\begin{array}{ll}
+  1,&0<\lambda<2h_0,\\
+  2,&\lambda>2h_0 .
+ \end{array}}
+\]
+The positive root is unique, with $1.147479794<2h_0<1.147479796$. At equality the first two strides have ratio tending to one and all others are eventually strictly worse than both. For fixed $\lambda\ge2h_c$, every prescribed finite number of top places is eventually occupied by the consecutive even strides in order. This last conclusion also holds along every sequence $\lambda\to2h_c$.
+\end{theorem}
+
+Theorem~\ref{tie91} below resolves the leading tie at $2h_0$ for sufficiently large budgets. No common budget threshold over all fixed rates is asserted.
+
+\head{Proof. Bounded prefix.}
+At and below criticality Section 179 excludes fixed $B$ whenever the benchmark excess is $o(p_N)$. The same argument works at fixed rates above criticality. Indeed the determinant would require $A_B/A_{B+1}=a_0/a_1$ in the limit, passing to fixed parity of $N$. On the parity of $B$ the positive $A_B$ lies strictly outside the limiting interval on its own side, and $A_{B+1}$ lies strictly beyond the opposite endpoint, by Section 185. Their ratio is outside the closed interval between the two possible limiting ratios. For a bounded prefix pass to a fixed one. It remains to take $B\to\infty$ throughout.
+
+\clearpage
+\sct{197\quad Below onset only two strides compete}
+Fix $0<h<h_c$. Here $b>a+c$ by the stationary derivative test of Section 103. Define $\mu,\xi$ as in Section 74. Thus $0<\mu<1$ and
+\[
+ 1+r\mu^2=(b/a)\mu,\qquad \xi=\sqrt r\,\mu.
+\]
+The equivalent of Section 106 holds pointwise throughout this open range. To see the extension, the orbit tends to $q$ without finite contact by Sections 146--147. On this tail the ratios $v_i=|y_i/y_{i-1}|$ obey
+\[
+ v_i=\bar a_i/(\bar b_i-\bar c_i v_{i+1}),
+\]
+using partials averaged from stationarity to the actual triple. A ratio $\ge1$ would force every later ratio above $1+\epsilon$ by the strict inequality $b>a+c$, an impossibility. The backward maps on $[0,1]$ eventually contract uniformly since their limiting derivative is bounded by $ac/(b-c)^2<1$. Hence $v_i\to\mu$ by iteration with vanishing defects. The heights now decay geometrically, so the errors in the maps are geometrically small by analyticity, and backward iteration gives $\sum|v_i-\mu|<\infty$. The amplitude in Section 106 is positive and finite. This supplies all the orbit estimates of Sections 107--110, including a uniform geometric majorant for $|y_{B+i}/y_B|$ at this rate.
+
+At common budget, dropping a positive factor independent of $K$, the leading prices under either convention are proportional to
+\[
+ \left(\frac{\mu^{-K}-(-1)^K}{1-(-1)^K(r\mu)^K}\right)^2 .
+\]
+Indeed divide $\pi_K^2$ by $\xi^{2K}$. The odd values strictly increase. So do the even values, since $(\mu^{-K}-1)/K$ increases and $(1-(r\mu)^K)/K$ decreases by geometric averaging. Both lists diverge. The ratio of square roots for stride two over one is
+\[
+ \frac{\mu^{-1}-1}{1-r\mu},\qquad
+ (\mu^{-1}-1)-(1-r\mu)=b/a-2 .
+\]
+Thus the scalar sign of $b-2a$ decides the comparison at leading order.
+
+\clearpage
+\sct{198\quad Locating the change of stride}
+With $s=e^{-h}$, Section 74 gives the sign of $b-2a$ as the sign of
+\[
+\begin{aligned}
+ &(5s^2-1)(1-s-hs)+s(s^3+4s^2+3s-4)(h-1+s)\\
+ &\qquad=(1-s)\{(1-s^2)(s^2+4s-1)-hs(s^2+3)\}.
+\end{aligned}
+\]
+Here both denominators in the weights are positive. Divide by $(1-s)hs(s^2+3)$, giving the left side of the threshold equation minus one.
+
+Put $Q(s)=(s^2+4s-1)/(s^2+3)$. Where $Q>0$ we have $sQ'(s)/Q(s)>1$, since
+\[
+ s(8s+12-4s^2)-(s^2+3)(s^2+4s-1)
+       =(1-s)(s^3+9s^2+3s+3)>0.
+\]
+But $\coth h-1/h<1$ since $e^{2h}>1+2h$. Thus $(2\sinh h/h)Q(e^{-h})$ strictly decreases while positive. It starts at $2$ and reaches zero. The two rational endpoint tests in \texttt{price90.py} give the stated bracket, strictly below $2h_c$.
+
+\head{Fixed supercritical rates.}
+Odd strides have excess comparable to $p_N$ by Theorem~\ref{parity89}. Consider $K=2k$. Set $n_0=\lfloor N/2\rfloor$ and fix the phase of $N$ by extraction. In the simple case, Sections 186 and 194 give the leading prices up to a common factor proportional to
+\[
+ \left(\frac{\theta^{-k}-1}{1-(r^2\theta)^k}\right)^2.
+\]
+They strictly increase to infinity by the same averaging argument. The common scale is $p_N\theta^{2n_0}$ times a positive constant. In the multiple case the scale is a positive constant times $p_N n_0^{-2\nu-2}$. For fixed $k$ the relative factors are proportional to $(k/(1-r^{2k}))^2$. For $k\to\infty$ use
+\[
+ (n_0-k)^{-\nu}-n_0^{-\nu}\ge \nu k n_0^{-\nu-1}
+\]
+to get divergence in these units. This proves the fixed-rate assertions.
+
+\clearpage
+\sct{199\quad Ranking along arbitrary approaches to onset}
+It remains to compare at a common $\lambda=\lambda_N\to2h_c$, including deviations much larger than $1/N$. By Theorems~\ref{join90} and \ref{price90}, division by the common factor $p_N I_\infty^c/R$ leaves the equivalent
+\[
+ \left(\frac{X_{N-K}-X_N}{1-(-r_c)^K}\right)^2 .
+\]
+There is a short comparison that does not require resolving the size of a potentially exponentially small difference. Put $d_N=|X_{N-2}-X_N|>0$.
+
+\head{Even strides.}
+For each fixed $j\ge0$,
+\[
+ |X_{N-2j-2}-X_{N-2j}|\sim d_N .
+\]
+Indeed apply the ratio estimate of Section 190 with stride two starting at $N-2j-2$ and shift through $2j$ sites. All increments on the parity have the same sign. Hence for fixed $k$ the stride $2k$ gap is asymptotic to $k d_N$. For $k\to\infty$ keep any fixed number of the last increments. The ratio to $d_N$ diverges. The ordering is therefore exactly the one in Section 179 in the limit.
+
+\head{Odd strides.}
+All these gaps are at least $|y_N|$ by strict alternation. By the one-step approximation in Section 149 the ratios $y_{N-1}/y_{N-2}$ and $y_N/y_{N-1}$ tend to $-1$ along every approach to onset. Thus $d_N=o(|y_N|)$. Each fixed positive even stride beats all odd strides eventually. These subsequence comparisons give the result.\hfill$\square$
+
+\head{Interpretation.}
+When the rate is fixed in advance, the best stride changes well before the alternating limiting pair appears. This is compatible with the all-budget worst-case theorem because the maximizing rates there move toward zero. None of these rankings compares bit complexity, cost of identifying the rate, or numerical error in implementing the recursion.

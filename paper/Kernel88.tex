@@ -1,0 +1,81 @@
+\clearpage
+\sct{143\quad Negative taps directly from the kernel}
+Here is a second proof of the sharp orders in Theorem~\ref{sensitivity87}. It avoids the departure-time and trace perturbation estimates (N7) and (C). Keep the notation of Sections 112--115. For $L\ge10$ we show
+\[
+ e^{-68}\le\delta_0\sqrt Z\le2200,\qquad
+ e^{-140}\le\frac{-\beta_j}{A_0\,2^{j-1}(r/2)^L Z^{2^{1-j}}}
+          \le6\cdot10^7
+ \quad(2\le j\le L-8,\ j\ \text{even}).
+\]
+These conservative constants make the uniformity explicit.
+
+\head{First stop.}
+Here $X=G/(a\sigma)$ and $a\ge\log X\ge1024$. From site 2 on the fast-to-slow density ratio is at most $a e^{-a+2}<.001$, so $J=2$ works in Section 92. For $i\ge1$ both $F_i^\circ(t)/(1-t)$ and $B_i$ are bounded above by $2A_i$ by the modal estimate of Section 113. Also $B_i/A_i\ge C_s>1/8$ by Section 100.
+
+Let $n$ be the first index $i\ge1$ with $Q_i>0$ and $Q_{i+1}\ge0$. Such a site exists by absorption and the cutoff of Section 93. Since $Q_1>0$ and no two consecutive heights are nonpositive, $n$ is odd. Heights alternate strictly from 1 through $n$. All cells before $n$ have a single interior switch $1-\delta_i$, including cell zero by mixedness. Define $\delta_n$ artificially by the same equation
+\[
+ \delta_{i+1}^2=\delta_i(2-\delta_i),\qquad 0\le i<n.
+\]
+For $i<n-1$ this follows from the two signed hats at the join.
+
+\head{Control from the far end.}
+Cell $n$ has a negative point, so $0<P_n<2$. For $1\le i<n$ the switch equation of Section 113 gives, with $V_i=\delta_i^2 P_i$,
+\[
+ V_i=\delta_i^2 h_i-\frac{r(1-\delta_i)}{2-\delta_i}V_{i+1}.
+\]
+Since $h_i\le2$ and the coefficient is at most $1/2$, $|V_i|\le4$ back to $i=1$. The fast contribution to $F_0^\circ(t)/A_0$ is $X[1+(e^{-a}-1)t-e^{-at}]$. The bracket is concave, zero at the ends and above $1/4$ at the midpoint. Evaluating at the switch gives $P_1\ge X\delta_0/2$. Hence $\delta_0\le\sqrt{8/X}$ since $\delta_1^2\ge\delta_0$. Thus
+\[
+ \delta_i\le 2\delta_0^{2^{-i}}\le6\exp(-2^{L-i-1})
+ \quad(0\le i\le n).
+\]
+
+\clearpage
+\sct{144\quad Why the alternating run cannot stop early}
+Suppose $n\le L-5$. Then $\delta_n\le6e^{-16}<10^{-6}$. For cell $i$ let $u_i,v_i$ denote twice its negative left and right hat masses, respectively, local notation. We have $v_i+u_{i+1}=1$. For any measurable set of length $b$ in the cell, either doubled hat mass lies between $b^2$ and $2b$ by filling from either end. This also applies to the complementary set.
+
+\head{The two neighboring cells.}
+Cell $n-1$ ends positive, so $v_{n-1}=(1-\delta_{n-1})^2$. Consequently
+\[
+ u_n=\delta_n^2,\quad v_n\le2\delta_n,\qquad
+ 1-u_{n+1}\le2\delta_n,\quad u_{n+2}=1-v_{n+1}<.003.
+\]
+In particular the positive set in cell $n+1$ has length below $.0015$.
+
+All $|Q_i|$ from $n$ onward are at most $6A_n$. Otherwise a larger maximum modulus $M$ is attained after $n$, since $Q_n<2A_n$ and the heights decay. Through distance $.3$ on either side of this maximum the interpolated value has its sign and modulus at least $.4M>2A_n$. The kernel retains that sign since $F_i^\circ\le2A_n$ there. The combined hat weight $.51$ contradicts stationarity.
+
+Now $P_{n+1}<.001$. Otherwise, as $|Q_{n+2}|\le6A_n$ and $F_{n+1}^\circ(t)\le tA_{n+1}$ by the upper curvature bound, the cell kernel divided by $A_{n+1}$ is at least $(1-t).001-(6/r+1)t>0$ for $0\le t\le10^{-5}$. This gives positive left mass, doubled, exceeding $2\delta_n$. Hence $Q_{n+1}$ is boxed. Absorption boxes all later sites. Cell $n+1$ has a negative point at $t>1-.0015$. There $t r P_{n+2}<1-t$ by the same curvature bound, so $P_{n+2}<.005$.
+
+\head{Contradiction.}
+Put $j=n+2$ and $\tau=1/(1+r)$. Since $B_{j+1}/A_j\le r(C_s+.0005)$ and $F_s(t)/t$ decreases with slope at most $-r/2$ to the value $r C_s$ at $\tau$ (Section 92), we have
+\[
+ \frac{F_j^\circ(t)-tQ_{j+1}}{A_j}
+ \ge tr\big((\tau-t)/2-.0005\big)>.005
+ \quad(1/8\le t\le1/4).
+\]
+Thus this entire interval is negative, impossible since $u_{n+2}<.003$. This proves $n>L-5$.
+
+\clearpage
+\sct{145\quad Effective product bounds and successive terms}
+Let $m$ be the largest odd integer at most $L-5$, so $m\ge5$ and $L-7<m<n$. Then $P_m>1/8$ since $Q_{m+1}<0$ precludes absorption. Through $m$ we have $\delta_i<10^{-6}$ and $T_i<4\cdot10^{-6}$. Also $X/2\le h_0\le2X$ by the midpoint comparison and $1-\delta_0>1/2$. For $1\le i\le m$ the product calculation of Section 113 gives
+\[
+ \tfrac14(2/r)^i(\delta_0^2)^{1-2^{-i}}\le\Pi_i
+ \le2(2/r)^i(\delta_0^2)^{1-2^{-i}} .
+\]
+Indeed $\delta_i$ lies between $\delta_0^{2^{-i}}$ and twice this value, and the product correction lies in $[1,2]$ by backward squaring. The accumulated error in $P_i$ from the terms $T_\ell h_\ell$ with $\ell\ge1$ is below $10^{-5}$ by a geometric sum. Thus $h_0\Pi_i\ge h_0\Pi_m>1/10$ and $X\Pi_i/4\le |P_i|\le3X\Pi_i$.
+
+\head{First switch.}
+Using the exact product and $V_m\le4$ gives $X(2/r)^m\delta_0^2\le16$, so $Z\delta_0^2\le16\cdot6^7$. Conversely $P_m>1/8$ gives
+\[
+ Z\delta_0^2\ge\frac{(2/r)^{L-m}}{48}
+ \exp\left(-\frac{\log(48X(2/r)^m)}{2^m-1}\right)>e^{-136}.
+\]
+Indeed $2^{-m}\log X<128$, $(\log48+m\log6)/2^m<1$ and $1-2^{-m}\ge31/32$.
+
+\head{Taps and derivative.}
+For the stated even $j$, $j+1\le m$ and $P_{j+1}>1/8$ by absorption. Applying the two preceding switch equations backwards gives $P_{j-1}>4$. The small factors and $H_j\le2A_{j-1}$ then give $Q_{j-1}/2\le-\beta_j\le2Q_{j-1}$. Substituting the product bounds proves the advertised constants. For fixed $j$ the individual equivalent follows as in Section 115.
+
+Finally $\delta_m\ge(e^{-68}/\sqrt Z)^{2^{-m}}>e^{-67}$ by $L<m+7$. Hence all $|P_i|$ from $m$ through $n$ are uniformly bounded by the $V_i$ estimate. One of $n,n+1$ is boxed by Section 93, so the bound continues. The cutoff proof of Section 100 gives positivity after $L+12$ independently of (C). Including the two earlier heights as proved in Section 163, the remaining negative mass past $L-8$ is $O(A_0 r^L)$. For any fixed integer $p\ge1$,
+\[
+ R'(0+)+\sum_{q=1}^p\beta_{2q}\sim-\beta_{2p+2}.
+\]
+Indeed later forced terms sum to $O(A_0(r/2)^L 2^L Z^{2^{-2p-3}})$, negligible compared with the next term since $2^L=\log X$. Apply Section 104.\hfill$\square$

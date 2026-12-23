@@ -1,0 +1,394 @@
+
+\clearpage
+\sct{14\quad What matching can and cannot do}
+We now separate three design questions. Can we scale the periodic optimizer without a transition? Can we charge the two copies of each shared sample independently? Can we choose a transition and still obtain a short recursive rule?
+
+\head{The raw prescription is not uniform.}
+Take $D=1$, phases $0,\delta$ with $0<\delta\le1/4$ and one rate $\lambda$. Both cyclic heights equal
+$q=(1-\delta)^2/8-1/32\ge1/32$. Indeed the two jumps are $1/2$, the short arc has curvature one and the long arc has a centered negative-curvature interval of length $1/2$. The short arc $t(t-\delta)/2$ joins the long arc with zero sample values. Symmetry and the total curvature give the matching slopes. This proves optimality. Every minimizing kernel must switch at both long-arc switches by equality against this trajectory, fixing the heights. At the origin the tap in Theorem~\ref{slow} satisfies
+\[
+ \beta_0\le\lambda(\delta/2-q/\delta).
+\]
+Taking $\delta=\lambda^2$ sends $D(-\beta_0)_+$ to infinity while $R\le1/8$. This obstruction holds for the actual rule when the grid varies. The fixed-pattern statement stands.
+
+\head{Charging each side of a seam.}
+There is also a fixed-pattern obstruction for a particular upper bound. Let $U_{\rm sep}$ sum the shifted kernel costs of consecutive hard blocks, with zero initial height, arbitrary matched interior heights and the noise charged on each side of a cut before adding the taps. Use one pole, width $1/8$ and phases $0,3/16,15/16$. Then for every $B\ge2$,
+\[
+ \liminf_{\lambda\downarrow0} U_{\rm sep}/R\ge1+\frac{1619}{130944 B}.
+\]
+Here the short arc of length $a=1/4$ is cut at $t=1/16$. It has profile $s(s-a)/2$, split state $(Z,V)=(-3/512,-1/16)$. The long arc has length $b=3/4$, endpoint velocities $(1/8,-1/8)$, zero endpoint heights and negative curvature between $1/8$ and $5/8$. The kernels are $5/128-s(h-s)/2$ for $h=a,b$. Their jumps are $1/2$ at the two upper contacts and zero at the split. Thus the periodic optimum is $M=3/128$, also the limit of $R$ by Sections 4--5.
+
+\clearpage
+\sct{15\quad A discontinuous test and a positive result}
+Put $e=1/32$. In a $B$-period block change both exterior velocities to $V-e$, keeping curvature one on both short fragments. Keep the adjacent upper heights zero. The exterior heights become $Z+e(a-t)=0$ and $Z-et=-1/128$. On the first and last long arcs use velocity pairs $(1/8-e,-1/8)$ and $(1/8,-1/8-e)$ with zero heights. Keep the other arcs. With endpoint speeds $u,v$ the switches and integral are
+\[
+ \begin{gathered}
+ w=(b+u-v)/2,\quad l=b/2-b(u+v)/(4w)-w/2,\quad r=l+w,\\
+ J(u,v)=ub^2/2+b^3/6-[(b-l)^3-(b-r)^3]/3 .
+ \end{gathered}
+\]
+Both pairs give $0<l<r<b$. The gain over $BM$ is
+\[
+ e((a-t)^2-t^2)/2+J(1/8-e,-1/8)+J(1/8,-1/8-e)
+ -2J(1/8,-1/8)=1619/5586944.
+\]
+Test each local certificate with this same block. Velocity terms telescope for matched prices with vanishing final trace, even for rate-dependent prices. Finite cost forces this vanishing by the last-gap interpolant bound in Section 17, since its length is fixed and the density decays. The two exterior heights need not agree for this separate charge. Summing the geometric translates and taking the limit proves the bound. The test is inadmissible once the shared observation is charged only once.
+
+\begin{theorem}[Uniform quadratic approximation]\label{quad}
+There is an absolute $C_0$ such that for every integer $B\ge12$ a matched linear rule has shifted risk
+\[
+ \boxed{\qquad R\le H\le (1+C_0/B^2)R.\qquad}
+\]
+The phases, positive bank and noise width may all vary with $B$. One mixed finite solve and one finite solve per pole suffice. A direct implementation uses at most $B$ periods of observations and one scalar state per pole. Its exact kernel can also be grouped in $B$-period blocks with free matched heights. With rounded multipliers and exact state arithmetic a rational rule of the same order can be designed in time polynomial in $B$ and the rational input length.
+\end{theorem}
+
+The freedom to choose the heights matters. We prove an upper bound for the best matched design by giving one construction. We impose neither the particular prices $\lambda_i Q_0^*$ nor separate noise charges after regrouping. The lower bound follows separately in Section 35. Implicit constants in Sections 16--25 are absolute.
+
+\clearpage
+\sct{16\quad The overlap and its implementation}
+Take $k=\lfloor B/8\rfloor$ and first suppose $k\ge100$. Set $F(v)=10v^3-15v^4+6v^5$ on $[0,1]$, continued by zero to the left and one to the right. Define
+\[
+ \chi(x)=F((x-4k)/k),\quad \psi(x)=\chi(x)-\chi(x-1),\qquad
+ p_0=\rho(1-\chi),\quad p_i=\lambda_i e^{-\lambda_i x}\psi(x)\quad(i>0).
+\]
+Here $p_i$ denotes the new tapered density. Solve on $[0,5k]$ for $p_0$ and on $[4k,5k+1]$ for each $p_i$. Densities are positive on the open intervals. Zeros at the outer ends do not affect strict convexity, compactness, the moment argument or clipping. Use the resulting linear rules $L_i$ at the stated absolute lags. For query $j$ the recursion is
+\[
+ Z_i[j]=L_i[j]+e^{-\lambda_i}Z_i[j-1],\qquad
+ \widehat Y[j]=L_0[j]+\sum_{i>0}c_i Z_i[j].
+\]
+Indeed $\sum_{d\ge0}\psi(x-d)=\chi(x)$, and the translated densities have the same telescoping sum after multiplying by $e^{-d\lambda_i}$. Thus their sum with gains is exactly $\rho\chi$. The baseline is $A$ and
+\[
+ H\le T_{\rm ov}=C(p_0)+\sum_{i>0} c_i C(p_i)/(1-e^{-\lambda_i}).
+\]
+Here $C$ uses the indicated support. Each original piece has both outer kernel heights zero. Their translates overlap. The upper bound above charges these pieces separately, which is legitimate and different from charging the sides of a hard cut.
+
+\head{Grouping into hard blocks.}
+Extend each local kernel by zero. The full kernel is their weighted sum, continuous at all nodes. For one tail pole let $P_i$ be the sum of its discounted translated kernels without its gain. Once $x\ge B$, $P_i(x+B)=e^{-B\lambda_i}P_i(x)$ because $5k+1<B$ and all the earlier translates then vanish. Its density there is the untapered pole. Thus the section on $[0,B]$ with kernel $P_i(B+\cdot)/r_i$ has matched end heights $s_i,r_i s_i$, where $r_i=e^{-B\lambda_i}$. The recent kernel ends at $\sum c_i r_i s_i$. Derivative jumps of the sum are the assembled taps. This proves membership in the matched family.
+
+\clearpage
+\sct{17\quad A local estimate for optimal kernels}
+We give the estimates needed to compare the overlapping solves to one global optimum. Write $\lesssim$ for inequality up to an absolute factor. For unit density on the circle use $K_*,\beta^*,g_*$ from Theorem~\ref{slow}. In fact $M_D=M$. Repeating any true-width cycle on $l$ periods, then using finite clipping and Section 4, gives $l M_D\le l M+6E$. Thus a clipped maximizing cycle exists and attains equality against any minimizing dual. In particular $\int_0^1|K_*|\le M\le E$.
+
+\begin{lemma}[Local size]\label{size}
+On any interior unit period $I=[j,j+1]$ with its two adjacent periods available, let $K$ be an optimal finite kernel for density $p$, or the periodic one. On $I^+=[j-1,j+2]$ set $P=\sup p$ and $V=\int |K|$. Then
+\[
+ \sup_I |K|\lesssim P+V.
+\]
+In particular $\|K_*\|_\infty\lesssim1$.
+\end{lemma}
+\head{Proof.}
+On a gap of length $h$, $K$ differs from its endpoint interpolant by at most $Ph^2/8$. The integral of the absolute interpolant is at least $h/4$ times its maximum absolute endpoint value, by integrating a line. In each neighboring period one can therefore find an endpoint with $|K|\le4V+P$ by length averaging. Bracket $I$ by these nodes. Let $M_0$ be the largest absolute knot value between them, including the ends. Suppose $M_0> 40P+8V$.
+
+At each interior knot with $|K_i|\ge .9 M_0$, the sign agrees with that knot throughout the first $2/5$ of each adjacent gap measured from it, since $.9(1-2/5)-2/5>1/16$. These portions carry more than half of the linear hat integral. The right chord slope minus the left chord slope for the optimal witness is the integral of $\operatorname{sign}K$ against the hat. Hence a large positive knot cannot have a positive tap, since it would be an upper sample. A large negative knot cannot have a negative tap by the lower sample constraint.
+
+A positive maximum $M_0$ necessarily has a positive tap by strict convexity on the two incident gaps. Around a negative minimum use the nearest knots on both sides at or above $-.9M_0$. Between them $K''\le P$ distributionally, since all interior jumps in slope are nonpositive. Chord comparison gives $M_0\le .9M_0+P(4^2)/8$, a contradiction.\hfill$\square$
+
+\clearpage
+\sct{18\quad Why a small defect controls velocity}
+For a unit interval $I$, let $G$ extend it by ten units on either side. Set $\delta=10^{-12}$. For any $C^{1,1}$ function $y$ on $G$ with $|y'|,|y''|\le2$, put
+\[
+ \mu(J)=\int_J |K_*|\,|y''|+\sum_{x_i\in J}|\beta^*_i y(x_i)|.
+\]
+The sums use the periodized taps. If $y=g-g_*$ with $g$ feasible, both summands are precisely the losses in the dual inequalities.
+
+\begin{lemma}[Velocity]\label{velocity}
+For $u>0$ and any bounded nonnegative measurable weight $W$,
+\[
+ |\{x\in I:|y'(x)|>2u\}|\le\frac{\mu(G)}{\delta u^2},\qquad
+ \int_I W|y'|\le4\sqrt{\|W\|_\infty\|W\|_1\mu(G)/\delta}.
+\]
+\end{lemma}
+\head{Proof.}
+Write $K=K_*$. We need only $0<u<1$. Change the sign of $y$ if needed and take an open component $J=(a,b)$ of $y'>u$ in the interior of $G$ reaching $y'>2u$ in $I$. At a minimizer $z$ of $|y|$ on its closure,
+$|y(t)|\ge u|t-z|$. Extrapolate the two quadratics $q_-,q_+$ of curvature one from $a+,b-$ respectively. On each side of $z$ we have
+\[
+ |K-q_\pm|\le\mu(J)/u,\qquad
+ |K'-q_\pm'|\le\mu(J)/(u|t-z|)
+\]
+away from knots and $z$ for the second inequality. Indeed each crossed slope jump is multiplied in the value by a distance at most $|x_i-z|$. The first bound extends by continuity. An empty side can be discarded. A jump at $z$ need not be controlled because each extrapolation stops there. Using the slopes from inside $J$ excludes atoms at its endpoints.
+
+If $J$ touches a guard boundary, it has length at least ten. Were $\mu(J)<\delta u^2$, on one side of length at least five the kernel would be within $\delta$ of one quadratic. The strip $|q|\le\delta$ has length at most $4\sqrt\delta$ by completing the square. The complement consists of at most three intervals, one longer than one. There $g_*''$ would be constant of modulus one, impossible since $|g_*'|\le1/2$ by periodicity and averaging. So the claim holds for this component.
+
+\clearpage
+\sct{19\quad The two possible near tangencies}
+For an interior $J$ let $\alpha,\gamma$ be the infimum and supremum of $y'>2u$ in $J$ and set $L=\gamma-\alpha+u$. Suppose $\mu(J)<\delta u^2 L$. On each of $[a,\alpha]$ and $[\gamma,b]$ the integral of $|y''|$ is at least $u$. Where $|K|>2\delta uL$ the contribution is less than $u/2$. Thus at least length $u/4$ remains with $|K|\le2\delta uL$. Discard the $u/8$ closest to $\alpha$ or $\gamma$, respectively. Split at $z$ and the two vertices. On a monotone branch of one quadratic a subset of length at least $u/32$ remains. Choose two nonknots distinct from $z$ separated by at least $u/64$ there. Both have $|q|\le3\delta uL$. At the one nearer the vertex the derivative has modulus at most $384\delta L$ by the secant slope.
+
+Call the points so obtained on the two outer intervals $x_1<x_2$. Then $d=x_2-x_1\ge L/4$. The derivative of one quadratic increases at unit speed, so $x_1<z<x_2$. At each $x_i$ the appropriate quadratic has magnitude at most $48\delta d^2$ and slope at most $1536\delta d$ in modulus. The extrapolations at $z$ differ by at most $32\delta d^2$. Expanding gives
+\[
+ |(z-x_1)^2-(x_2-z)^2|\le4000\delta d^2 .
+\]
+Both lengths lie between $.49d$ and $.51d$. On each side,
+\[
+ K(t)\ge (t-x_i)^2/4-(64\delta+1536^2\delta^2)d^2.
+\]
+Consequently $K$ can be nonpositive only within $d/100$ of the respective $x_i$.
+
+At nonknots to the left and right of $z$ at distances between $d/100$ and $d/50$, the derivative estimates give $K'>d/3$ and $K'<-d/3$. An intervening positive tap is necessary. At its knot $g_*=0$. Travel in a direction with nonnegative initial derivative. Until the next sample, negative curvature is possible only in a strip of length $d/50$ beginning after distance $.4d$. If that next sample lies beyond $J$, the crossed endpoint of $J$ is a nonknot. Its outer quadratic continues exactly to the next sample. At distance $s>0$ the height is at least $s^2/2$ before the strip and $s^2/2-sd/25>0$ upon reaching or passing it. This contradicts the sample constraint.
+
+Thus $\mu(J)\ge\delta u^2L$. The measured portion in an interior component is at most $\gamma-\alpha$. Sum over disjoint open components of both signs, omitting endpoint atoms. For the weighted estimate integrate $\min(\|W\|_1,4\|W\|_\infty\mu(G)/(\delta t^2))$ over $t>0$.\hfill$\square$
+
+\clearpage
+\sct{20\quad Charging a slowly varying weight}
+Let $g$ be any clipped feasible trajectory on a whole number of periods and $y=g-g_*$. We have $|y|\le1/2$ and $|y'|\le5/4$. For a nonnegative compactly supported $C^{1,1}$ weight $w$ with support in this record, extended by zero with zero derivative at its ends, testing $wy$ against the cyclic kernel gives
+\[
+ \int wy=-\int w\dd\mu +2\int w' K_* y'+\int w''K_*y.
+\]
+For each unit cell $I_j=[j,j+1]$ write $G_j=[j-10,j+11]$, $m_j=\inf_{G_j}w$ and $P_j=\mu(G_j)$ when this guard fits. Each point belongs to at most 22 such guards, including endpoint atoms.
+
+Suppose on $I_j$ that $|w''|\lesssim b_j$ almost everywhere and $|w'|\lesssim\sqrt{m_j b_j}+b_j$, for some $b_j\ge0$. Without a full guard require just $|w'|\lesssim b_j$. Lemmas~\ref{size} and \ref{velocity} and the crude velocity bound give
+\[
+ 2\int_{I_j}|w' K_* y'|
+ \le C\bigl(\sqrt{m_j b_j E P_j}+E b_j\bigr)
+ \le m_j P_j/100+C' E b_j ,
+\]
+by Young's inequality. Drop the first term on the right for cells without a guard. The last integral in the identity costs at most $C E\sum b_j$. Since $\sum m_j P_j\le22\int w\dd\mu$, we obtain
+\[
+ \boxed{\quad \int wy\le-\tfrac12\int w\dd\mu+C E\sum_j b_j .\quad} \tag{1}
+\]
+Only the weighted first moment of the velocity error is used.
+
+\head{Checking the derivative condition.}
+We will take $b_j=L=\|w''\|_\infty$ globally. Taylor's inequality and nonnegativity on the line imply $|w'|^2\le2L w$ by taking the step $-w'/L$ when $L>0$. Evaluate this at a guard minimum and use the Lipschitz bound for $w'$ over distance at most 21. Near a record end use the vanishing derivative there. The zero case is immediate. This proves the required bounds without dividing by a taper that vanishes.
+
+\clearpage
+\sct{21\quad The entire tail to second order}
+The quintic transition has $F'=30v^2(1-v)^2$ on $(0,1)$. Its extension has Lipschitz second derivative. The unit difference defining $\psi$ therefore satisfies
+\[
+ 0\le\psi\lesssim k^{-1},\quad |\psi'|\lesssim k^{-2},\quad
+ |\psi''|\lesssim k^{-3}.
+\]
+This last estimate is important near the first and last cells. For a pole of rate $\lambda$ the tapered density $w=\lambda e^{-\lambda x}\psi$ satisfies
+\[
+ L=\|w''\|_\infty\lesssim
+ \lambda e^{-4k\lambda} k^{-3}(1+k\lambda)^2 .
+\]
+Apply (1) to a clipped maximizer for that window. There are $k+1$ cells. With $S_i=\lambda_i/(e^{\lambda_i}-1)$, the total loss for that unit-gain section is bounded by
+\[
+ \frac{C(p_i)-\int p_i g_*}{1-e^{-\lambda_i}}
+ \lesssim \frac{E}{k^2}\, S_i e^{-(4k-1)\lambda_i}(1+k\lambda_i)^2
+ \lesssim E S_i/k^2 .
+\]
+This also covers rates much higher than the sampling frequency. Periodicity of $g_*$ permits shifting the integrals back to their actual lags. Since $S=\sum c_i S_i$, we have proved
+\[
+ T_{\rm ov}\le\int p_0 g_0+\int\rho\chi g_*+O(ES/k^2), \tag{2}
+\]
+where $g_0$ is a clipped optimizer for the mixed prefix.
+
+\head{A density bound for the transition.}
+For $d=0,1,2$ and $x\ge k$ with $k\ge100$,
+\[
+ |\rho^{(d)}(x)|\lesssim S/k^{d+1}.
+\]
+Indeed the contribution divided by $c_i S_i$ is
+$\lambda_i^d(e^{\lambda_i}-1)e^{-\lambda_i x}\le\lambda_i^{d+1}e^{-(k-1)\lambda_i}$.
+Taking the supremum proves the claim. The bound uses no estimate of the density at the initial sample.
+
+\clearpage
+\sct{22\quad A local bound for the full-record dual}
+Take an integer $T\ge 8k$, let $K_T$ be an optimal kernel for $\rho$ through $T$ and let $g_T$ be a clipped maximizing witness. Then
+$\int|K_T|\le C_T\le3R$ by Section 5, where $C_T$ denotes the finite optimum. For $2k\le j<3k$ put
+\[
+ d_j=\rho(j+11),\qquad \sigma=(S+R)/k^2,\qquad
+ V_j=\int_{j-1}^{j+2}|K_T|.
+\]
+We claim
+\[
+ V_j\lesssim E d_j+R/k^2,\qquad
+ \|K_T\|_{\infty,I_j}\lesssim d_j+\sigma . \tag{3}
+\]
+
+Set $a=1/16$ and $\theta(t)=e^{-a\sqrt{1+(t-j)^2}}$. Then $|\theta'|\le a\theta$ and $|\theta''|\le(a+a^2)\theta$. Use $\zeta(t)=\theta(t)F(t-1)$, vanishing on the initial period. Testing $\zeta g_T$ in the dual identity gives
+\[
+ \int\zeta|K_T|\le \int\zeta\rho g_T
+   +\int |K_T|(2|\zeta'g_T'|+|\zeta''g_T|).
+\]
+The omitted tap term is nonnegative by complementary slackness. The derivative cost from $\theta$ alone is at most $(5a/4+(a+a^2)/4)\int\zeta|K_T|$, less than half that integral. Derivatives on the fixed cutoff cost $O(e^{-a(j-2)} R)$ by the total norm estimate.
+
+The integral of the positive part is bounded above by
+$C E\sum_{l=1}^{T-1} e^{-a|l-j|}\rho(l)$ using the positive envelope cell by cell. Terms with $l<k$ cost $O(E S e^{-ak})$. For $l\ge k$ use
+$\rho(l)\le d_j+C S(|l-j|+11)/k^2$
+by Section 21. The two geometric sums are bounded, and $ES\le8R/3$. Since $\zeta$ is bounded below by an absolute positive constant on $[j-1,j+2]$, absorption proves the first estimate. Lemma~\ref{size} and the same density comparison prove the second.
+
+\clearpage
+\sct{23\quad Paying for the join}
+Move the transition earlier by setting $\eta(x)=F((x-2k)/k)$ and put $w=\rho(\eta-\chi)\ge0$. On the mixed record put $y=g_0-g_*$. Use
+\[
+ f=(1-\eta)g_0+\eta g_*,
+\]
+continuing by $g_*$ after the join. Its heights are in the box. Its curvature can exceed one. Testing directly against $K_T$ charges precisely the following allowance,
+\[
+ \int_0^T\rho f\le C_T+
+ \int_{2k}^{3k}|K_T|(2|\eta'y'|+|\eta''y|).
+\]
+The second derivative term costs $O(R/k^2)$ by the total norm. In (2) the two main terms sum to $\int_0^\infty\rho f+\int wy$. By Section 21, $\|w''\|_\infty\lesssim S/k^3$ and (1) gives
+\[
+ \int wy\le-\tfrac12\int w\dd\mu+O(ES/k^2).
+\]
+
+It remains to absorb the first derivative term. Write $a_j=\inf_{G_j}\eta$. On the relevant guards $\chi=0$, so $m_j\ge d_j a_j$. The derivative estimate of Section 20 gives $|\eta'|\lesssim\sqrt{a_j}/k+1/k^2$ on $I_j$. If $d_j<\sigma$, use $|y'|\le5/4$ and (3) directly. Summing the cost over at most $k$ such cells gives $O(R/k^2)$, since $E(S+R)\lesssim R$.
+
+Otherwise apply Lemma~\ref{velocity} with $W=|K_T|$ and (3). The cost on one such cell is at most
+\[
+ C\sqrt{a_j d_j P_j V_j}/k+C V_j/k^2
+ \ \le\ m_j P_j/100+C' V_j/k^2.
+\]
+Now $\sum V_j\le 3\int|K_T|$, and the guard charges use at most $22/100$ of the defect integral. This proves $T_{\rm ov}\le C_T+O(R/k^2)+o_T(1)$ as $T\to\infty$, with the last term from the bounded tail of $f$. Finally $C_T\to R$. Restriction gives the lower limit, while clipped finite optimizers have a locally $C^1$ convergent subsequence along any upper limit, and the tail is uniformly integrable. This proves the real comparison. The bounded range of smaller $B$ is treated next.
+
+\clearpage
+\sct{24\quad The rational version of the overlap}
+\head{The bounded range.}
+For any $k\ge1$, apply the flattened reset of Section 5 to $g_0$ through $4k$, then extend by zero. Its multiplier $m$ has initial value $\alpha\ge(1-1/\cosh 2)^2>0$. Everywhere $0\le m\le\alpha(1-\chi)$, with equality on $[0,1]$. Thus $R\ge\alpha C(p_0)-E S$ by the positive envelope on the later cells. Also
+\[
+ \sum_{i>0}\frac{c_i}{1-e^{-\lambda_i}}\sum_{j=4k}^{5k}
+       \sup_{I_j} p_i \lesssim S
+\]
+by $\psi\lesssim1/k$ and $e^{-4k\lambda}/(1-e^{-\lambda})\le1/(e^\lambda-1)$. Hence $T_{\rm ov}\lesssim R$ for all $k$. Increasing the absolute constant proves the stated order even for $1\le k<100$.
+
+\head{Panel error.}
+Use even $J=2k$ and the first-period refinement of Sections 7--8 only in the mixed prefix. Its density is decreasing and agrees with $\rho$ on $[0,1]$. Thus the same rational $L$ is available. On each tail window use uniform panels on each gap. Write $P_j=\sup_{I_j} p_i$ here. The slope argument and two-straddle estimate from Section 7 give the continuous cost of a discrete dual optimizer at most
+\[
+ C_{\cal P}+J^{-2}\left(2C_{\cal P}+2\sum G_h+
+     \sum_{j,h} h^3 P_j\right),\qquad
+ \sum G_h\le\tfrac16\sum_{j,h} h^3 P_j .
+\]
+Here the inner sum ranges over the gaps of one period. The preceding bound on the summed cell maxima pays for these terms. Thus the total excess is $O(R/k^2)$, including the mixed prefix. The LP sizes sum to $O((n+1)m k^2)$ in variables and nonzeros. This counts the programs, not the work of solving them.
+
+With the perturbation convention of Section 9 replace $C_{\cal P}$ on the right by $C_{\cal P}+2\tau$. Take $(2+4/J^2)(2+1/\lambda_{\min})\tau\le L/k^2$. All moments are differences of integrals of exponentials times rational polynomials of degree at most seven on individual gaps. Integration by parts and the same guard-bit argument suffice.
+
+\clearpage
+\sct{25\quad Exact moments and the numerical test}
+\head{One rounding budget for both designs.}
+Let $P=(n+1)(mB+1)$, $Y=1+1/\lambda_{\min}$ and $M_0=3+4\max|Q|/h_{\min}$ with the maximum over the selected rational LP solutions. The latter bounds each rounded local tap, gains included, by the hat representation. Use tap errors at most $\xi\le1$ and dyadic lower enclosures $0\le\hat r\le r$ of width at most $\xi$ for the geometric multipliers. No exact floor of a transcendental number is needed. Before moment repair, absolute coefficient changes summed with weights $1+A+x+x^2/2$ at the actual lags $x$ are at most
+\[
+ Z=P\xi(1+A+B+B^2/2)(2Y^3+6M_0Y^4).
+\]
+Indeed at translate $l\ge0$ of a section the coefficient change is at most $\xi r^l+M_0\xi l r^{l-1}$ with second term zero at $l=0$. The lag is at most $(l+1)B$. Use $(l+1)^2\le2\binom{l+2}2$ and the generating series $2/(1-r)^3$ and its derivative. The same bound covers a recent tap alone or a tail starting at $l=1$. The sum of absolute mass and first moment errors is at most $Z$. Each of the two corrections in Section 9 is therefore at most $Z$, and the final risk increment is at most $(3/2+2A)Z$. Making this at most $L/k^2$ has polynomial bit cost. This completes Theorem~\ref{quad}.\hfill$\square$
+
+\head{Interpreting the result.}
+The quadratic rate belongs to a family of implementable rules, including their exact real version and the rationally corrected version with exact state arithmetic. For the rational version the rounded multipliers need not equal the original exponentials. Matching with the original geometric factors describes the real-coefficient construction. The proof gives a uniform order and makes no claim of a small leading constant. In particular the velocity estimate is deliberately conservative. The algorithm does not require evaluating that estimate.
+
+The new code in \texttt{overlap82.py} uses rational moment corrections, interval checks and a floating LP proposal. The solver can fail to propose a useful filter. Each accepted bound uses the actual tap errors and the periodic witness lower bound. It does not rely on the size of the asymptotic constant.
+
+\clearpage
+\sct{26\quad Stress tests and an independent lower bound}
+For a noiseless integer grid and rate $10^{-6}$ we increased the panel count in proportion to $k$. A repeated rest cycle supplies the lower bound. The table displays the relative gap $U/L-1$ of the rational filter upper bound against the lower witness. Values are rounded for comparison. The column labeled history gives the largest explicit lag in the finite rules, in addition to the recursive state.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $J$ & History & $U$ & Gap & $k^2$ times gap\\
+\midrule
+3 & 24 & 16 & .03749863 & 19.996\% & 1.800\\
+6 & 48 & 31 & .03301192 & 5.638\% & 2.030\\
+12 & 96 & 61 & .03173435 & 1.550\% & 2.232\\
+24 & 192 & 121 & .03137907 & .413\% & 2.379\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \texttt{scale82.py} for this table. With $J=32$ fixed, the same $k=24$ case instead has gap $.590\%$. Panel resolution matters. In the split pattern of Section 14 at the same slow rate, $J=32$ and $k=24$ give gap below $.0371\%$. A second stress test with phases $0,2^{-16}$, $D=1$, rates $10^{-6},1/256$ and gains $2/3,1/3$ gives a much wider gap of $11.65\%$ (rounded up) at $k=4$. See \texttt{replay82.py}. The prototype uses uniform panels, clipped proposals and capped nearest rounding. Its certificates charge the true noise width and actual coefficient perturbations.
+
+\head{Sharper obstruction for independent blocks.}
+The coefficient in Theorem~\ref{sharp} can be increased. On the first unit interval use acceleration $-1$ through $s=1/\sqrt2$ and $+1$ thereafter, integrating backwards from final height and velocity zero. The initial height is $\int_0^1 t g''(t)\dd t=0$. The integral is $\int_0^1 t^2g''(t)\dd t/2=(1-s)/6$. Subtracting $st/2$ from the weight proves optimality under these endpoint conditions. Using the reversal at the far end gives
+\[
+ \lim_{\lambda\downarrow0}H/R\ \ge\
+ 1+\frac{(32/3)(1-1/\sqrt2)-2}{B}.
+\]
+For $B=2$ this limiting expression is exact, since reflection averaging enforces zero central velocity. The assembled lower bound in Section 35 requires a different argument.
+
+\clearpage
+\sct{27\quad A sharp constant for the overlap certificate}
+The trend in Section 26 admits an exact comparison for ideal finite solves. For this slow-rate calculation alone, allow a transition $F$ whose derivative $a$ is positive on $(0,1)$, vanishes outside it, is $C^{1,1}$ on the line and integrates to one. Let $F$ be its cumulative integral. Use the same $k$-period rise and unit shift as in Section 16.
+
+\begin{theorem}[Optimal taper for the summed cost]\label{taper}
+On the noiseless integer grid for a single rate, the sum of the optimal local costs satisfies
+\[
+ \lim_{k\to\infty} k^2\left(\lim_{\lambda\downarrow0}
+ \frac{T_{\rm ov}}{R}-1\right)
+ =\frac{1}{16}\int_0^1\frac{a'(s)^2}{a(s)}\dd s\ \ge\ \frac{\pi^2}{4}.
+\]
+The quintic transition gives $5/2$. The minimum is attained by $a(s)=2\sin^2(\pi s)$ on $[0,1]$. This result concerns the certificate before cancellation of overlapping kernels. It gives no lower bound on the risk of the assembled filter.
+\end{theorem}
+\head{Proof.}
+Keep $k$ fixed first. The prefix cost goes to zero by the bounded envelope. Divide the tail density by $1-e^{-\lambda}$ and translate by $4k$. It converges uniformly on $[0,k+1]$ to
+\[
+ p(x)=F(x/k)-F((x-1)/k)=\int_0^1 a((x-v)/k)\dd v/k .
+\]
+Thus the inner ratio tends to $C(p)/M$ with $M=1/32$. The repeated rest cycle $q$ has integral $M$ against $p$, since the integer translates of $p$ sum to one. Use a trial dual with heights $Q_j=3p(j)/32$, zero at the outer endpoints. On the cell $j+t$ denote its kernel by $K_j$. Put $A_j=p(j),\ d_j=p'(j)$ and $K_*(t)=3/32-t(1-t)/2$. Since $\|p''\|_\infty=O(k^{-3})$,
+\[
+ K_j(t)=A_j K_*(t)+d_j\left(3t/32+(t^3-t)/6\right)+O(k^{-3}).
+\]
+The remainder holds in $C^1$ by integrating the density error twice with the prescribed endpoint errors. Here and below constants may depend on the fixed shape $a$.
+
+\clearpage
+\sct{28\quad The switch displacement}
+Write $E_j=\int_0^1(|K_j|-K_j\operatorname{sign}K_*)$. This gives $C(p)-M\le\sum E_j$. Set $s=j/k$ and first restrict to $\varepsilon\le s\le1-\varepsilon$. There
+$A_j=a(s)/k+O(k^{-2})$ and $d_j=a'(s)/k^2+O(k^{-3})$.
+At the two simple roots $1/4,3/4$ the slopes of $K_*$ are $-1/4,1/4$ and the linear correction in parentheses is $-1/64,1/64$. Uniformly on this compact range the two roots of $K_j$ therefore move by
+\[
+ -\frac{a'(s)}{16k\,a(s)}+O_\varepsilon(k^{-2}).
+\]
+The discrepancy integrates twice the unsigned area between the old and new roots at each switch. Taylor's formula gives the absolute slope times squared displacement per switch, up to $O_\varepsilon(k^{-4})$ since the curvature is $O(1/k)$. Hence
+\[
+ E_j=\frac{a'(s)^2}{512\,k^3 a(s)}+O_\varepsilon(k^{-4}).
+\]
+
+\head{End cells.}
+In every cell $|K_j-A_jK_*|\le b=C(|d_j|+k^{-3})$. The discrepancy is at most $2b$ and confined to $|A_jK_*|\le b$. The simple roots give $E_j\lesssim b\min(1,b/A_j)$ with the first alternative at zero. Taylor's bound $d_j^2\le2A_j\|p''\|_\infty$ gives $E_j=O(k^{-3})$ whether $A_j$ is above or below $k^{-3}$. Thus the end cells cost $O(\varepsilon/k^2+k^{-3})$.
+
+\head{Attainment to leading order.}
+Keep zero heights and use velocities $a'(s)/(16k a(s))$ on the compact range, zero elsewhere. On each gap apply Section 15's switches with $b=1$ and the two indicated speeds. These switches lie strictly inside for large $k$. With both nodes in range the speeds differ by $O_\varepsilon(k^{-2})$, so both switches track the new roots within $O_\varepsilon(k^{-2})$. The loss against $|K_j|$ is then $O_\varepsilon(k^{-5})$ per cell. At either interface the displacement is $O_\varepsilon(k^{-1})$, costing $O_\varepsilon(k^{-3})$ per crossing cell. Elsewhere the rest cycle loses just $E_j$.
+
+\clearpage
+\sct{29\quad Optimization and cancellation}
+Multiply by $k^2$, take Riemann sums first at fixed $\varepsilon$, then send $\varepsilon$ to zero. The end estimates are uniform in the cutoff. Since $|a'|^2\le2a\|a''\|_\infty$, the integral exists and $\sqrt a$ is Lipschitz with zero boundary values. Dividing the coefficient $1/512$ by $M$ gives $1/16$. The sharp Dirichlet inequality yields
+\[
+ \tfrac1{16}\int a'^2/a=\tfrac14\int|(\sqrt a)'|^2
+ \ge\tfrac{\pi^2}4\int a=\tfrac{\pi^2}4 .
+\]
+Equality holds for $\sqrt a=\sqrt2\sin(\pi s)$. For the quintic the integrand $a'^2/a$ is $120(1-2s)^2$. This proves Theorem~\ref{taper}.\hfill$\square$
+
+\head{The actual rule.}
+In the same setting, for exact local optimizers we in fact have
+\[
+ \lim_{k\to\infty}k^2\limsup_{\lambda\downarrow0}(H/R-1)=0.
+\]
+To see this, fix $k$ and pass along any sequence of rates to zero. Normalize the tail kernel by dividing by $1-e^{-\lambda}$ and translate as in Section 27. Its heights have a convergent subsequence by coercivity, since the densities converge uniformly and the optimal costs stay bounded. The limiting kernel $K^o$ minimizes for $p$ by continuity against each fixed competitor.
+
+Denote the Section 27 trial kernel by $K^c$. For either kernel and the Section 28 velocity trial $g$ let $D_j=\int_{\text{cell }j}(|K|-K g'')$. The estimates there show
+$\limsup k^2\sum D_j\le C\varepsilon$
+for $K^c$, hence also for every $K^o$ by optimality. Put $L_j=\sup_{\text{cell }j}|K'|$ in local coordinates, using interior derivatives. Then $\sum L_j=O(1)$ since $L_j\lesssim\int_{\text{cell }j}|K|+\sup_{\text{cell }j}p$ by unit-length interpolation. Both total costs are bounded and $\sum\sup p=O(1)$.
+
+At either switch $v$ of $g''$ one has
+$|K(v)|\lesssim\sqrt{L_j D_j}+D_j$.
+Indeed, go to the side of opposite prescribed sign for distance $\min(1/10,|K(v)|/(2L_j))$, using $1/10$ for zero slope bound. The switches stay uniformly separated from each other and the ends once $k$ is large for fixed $\varepsilon$.
+
+\clearpage
+\sct{30\quad The effect of summing the kernels}
+On every cell $K^o-K^c$ is affine. Its values at the two separated switches bound both endpoint values by an absolute multiple of the sum of their moduli. Thus by Cauchy--Schwarz and Section 29,
+\[
+ \limsup_{k\to\infty} k\sum_j |Q^o_j-Q^c_j|\lesssim\sqrt\varepsilon.
+\]
+This holds uniformly over limiting optimizers because the separation is eventually at least $1/3$ for each fixed cutoff and the cost bounds are absolute. Sending $\varepsilon$ to zero gives $\sum_j Q_j^o=3/32+o(k^{-1})$, since $\sum_j p(j)=1$.
+
+For clarity write $r=e^{-\lambda}$, and let $\widetilde K_{\lambda,j}$ be the normalized translated tail kernel in cell $j=0,\ldots,k$. On the physical cell $n+t$ with $n\ge5k+1$, $0<t<1$, the actual kernel equals
+\[
+ (1-r) r^{n-4k}\sum_{j=0}^k r^{-j}\widetilde K_{\lambda,j}(t).
+\]
+The earlier cells have total norm tending to zero for fixed $k$ by the prefix bound and the finite number of translates. The outer geometric factors sum to $r^{k+1}\to1$. Pass to the subsequential limit. There is no noise. The shifted error tends to
+\[
+ \int_0^1\left|\sum_{j=0}^k K_j^o(t)\right|\dd t
+ =\int_0^1\left|\sum_j Q_j^o-t(1-t)/2\right|\dd t,
+\]
+since the aggregate curvature is one and both end sums agree. A constant perturbation $b$ of $K_*$ changes its norm by $O(b^2)$. The first variation vanishes by equal sign lengths and the changed signs lie in a set of length $O(|b|)$ by the simple roots. This proves the asserted cancellation, since $R\to M$ at fixed $k$ and the estimates hold on every limit subsequence.\hfill$\square$
+
+\head{An independent rational check.}
+For the quintic, \texttt{sharp82.py} bounds $k^2(C(p)/M-1)$ without a floating solver. It uses velocities $p'(j)/(16p(j))$ at positive knots and zero at the two ends, checking every switch. For the upper bound it integrates the trial kernel with rational root brackets and charges the unresolved strips by a derivative bound. Selected outward bounds are
+\[
+ \begin{array}{c|rrrr}
+ k&16&64&256&1024\\\hline
+ \text{lower}&2.2482529&2.4300351&2.4818351&2.4954018\\
+ \text{upper}&2.8641152&2.6193307&2.5328888&2.5084975
+ \end{array}
+\]
+
+\head{From the certificate to the rule.}
+The uniform bound in Theorem~\ref{quad} compares actual risk to the full optimum without taking limits. The sharp constant in Theorem~\ref{taper} describes its particular summed upper bound in two successive limits. Sections 31--45 give lower bounds for the best matched rule and a sharper integer-grid analysis. A complete simultaneous asymptotic and a stable finite-register implementation remain separate problems. The sine taper optimizes the displayed functional. The executable and polynomial arithmetic proof use the quintic.

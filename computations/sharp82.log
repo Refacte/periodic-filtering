@@ -1,0 +1,10 @@
+k lower upper, scaled excess on the slow-pole limit
+8 2.0455989 3.0544813
+16 2.2482529 2.8641152
+32 2.3655809 2.7153944
+64 2.4300351 2.6193307
+128 2.4641719 2.5634434
+256 2.4818351 2.5328888
+512 2.4908449 2.5167924
+1024 2.4954018 2.5084975
+PASS direct exact bounds, switch states, partition, folded kernel and rest test

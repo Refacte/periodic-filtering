@@ -1,0 +1,4 @@
+PASS alternating outer strip at small rates, 422 rectangles
+PASS fixed witness, ten initial faces and both infinite tails
+PASS 700 rate intervals for curvature, ratios and prices
+PASS fixed witness dominates 0.066 times (997/3000)^(2n) for short strides

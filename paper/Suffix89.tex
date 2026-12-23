@@ -1,0 +1,106 @@
+\clearpage
+\sct{157\quad An upper certificate for a prescribed boundary}
+We turn to the first row of the table in Theorem~\ref{all89}. Set $i=n-1$ and keep all optimal heights through site $i$, writing $X_i=q+d$. The trial from site $i+1$ on has constant normalized height $q+dc$, with $c$ chosen by the certificate. This gives the prescribed multiplier $r$ from the required site. We check that the new height belongs to $[0,C]$, so the polygon gives positive taps and the affine moments.
+
+\head{A conditional lower bound.}
+Use functions $\phi_j$ of the form in (S1), now indexed by cells starting at $i$, to bound the cost of the \emph{true} suffix from below. Choose them so that $U_{j-1}+L_j=0$ at every free site $j\ge1$. Since the boundary at $j=0$ agrees in both designs, the signed integral is exactly the same on the trial and optimal suffixes. Thus, with $K_j$ the trial kernel in cell units,
+\[
+ H-R\le\lambda r^i\sum_{j\ge0}r^j
+ \int_0^1(|K_j|-\phi_jK_j)\dd t .
+\]
+All sums converge absolutely. Each summand measures the error caused by displacing two switches. This avoids subtraction of nearly equal full risks.
+
+\head{Construction near zero amplitude.}
+Write $v=l+1/2$. The negative interval of $\phi_j$ has endpoints $l+dV_1,v+dV_2$. The stationary right moment is $1/4-l$. Choose the two displacements in cell zero, and calculate the normalized right moment increment
+\[
+ m_0=V_1(2l+dV_1)-V_2(2v+dV_2).
+\]
+When $i=0$ the first endpoint is fixed at zero, so $V_1=l/q$. Choose increments $m_1,m_2,m_3$ freely and set $m_j=0$ thereafter. For $j\ge1$ put $b=m_j-m_{j-1}$ and
+\[
+ h=\frac{(l+v)b/2-m_j}{1-db},\qquad V_1=h+b/4,\quad V_2=h-b/4.
+\]
+The interval width is $(1-db)/2$. Substitution gives right moment $1/4-l+dm_j$ and left moment $l-1/4-dm_{j-1}$. Check positive width, ordering and containment. From cell five these are the stationary switches.
+
+\clearpage
+\sct{158\quad Computing the cost of a displaced sign}
+Use offsets $(dx,dy)$ with $(x,y)=(1,c)$ in cell zero and $(c,c)$ afterwards. At a stationary switch $t$ with slope $S$ the trial root is $t+dU$. Its scaled equation is
+\[
+ f(U)=U\{S+dUe^{-\lambda t}P(\lambda dU)\}
+        +(1-t-dU)x+r(t+dU)y=0
+\]
+with $P$ from Section 129. At zero amplitude this is a linear equation. Its derivative in $U$ is the physical cell slope and its second derivative has modulus at most $|d|$ while the probe stays in the cell. Thus a proposed center $U_0$ and radius $b$ enclose a root when
+\[
+ |f(U_0)|<b\big(|f'(U_0)|-|d|b\big)
+\]
+and the probe interval stays inside the cell. We test both slopes with their proper signs and require ordered root intervals. For $i=0$ the left root of cell zero is exactly zero. Strict convexity then gives the entire sign pattern.
+
+\head{A quadratic bound.}
+For each trial switch $t+p$ and corresponding test switch $t+z$, with $p=dU,\ z=dV$, the contribution from that interval is bounded by
+\[
+ (z-p)^2\left|2\int_0^1(1-u)K_j'(t+p+u(z-p))\dd u\right|.
+\]
+Indeed the signed integral from one switch to the other has this modulus after doubling, by integration from the trial root. Summing the two bounds follows from the signed primitive identity for the two negative intervals and the triangle inequality, even if the displacement intervals overlap.
+
+Put $M=\max(|p|,|z|)$. Since $K_j'''(t')=-\lambda e^{-\lambda t'}$, the expression inside the absolute value belongs to
+\[
+ S+d(ry-x)+e^{-\lambda t}\frac{2p+z}{3}
+       +[-\lambda M^2/2,0].
+\]
+Call the sum of the two resulting upper prices divided by $d^2$ the number $A_j$. Use $(U-V)^2$ directly, extending continuously at zero. Neither the root test nor the price bound divides by a small amplitude.
+
+\clearpage
+\sct{159\quad The denominator and the last rate band}
+Let $J,H_*$ be the signed integrals of $-F$ using a negative interval $[0,1/\sqrt2]$ and $[1/4,3/4]$, respectively. The first sign annihilates $t$ and is used in the cell with left endpoint fixed at zero. The second annihilates both affine modes and is used independently in all remaining cells. Hence
+\[
+ R\ge R_-=\lambda J+\frac{\lambda r}{1-r}H_* .
+\]
+Both signed integrals are positive and decrease with rate. For two ordered rates the difference of their $F$ functions is concave by the curvature formula. Subtract its chord through the two switch points. The signed integral of the chord vanishes, and the remainder has the required sign on each interval. This also proves positivity by comparison with zero.
+
+\head{Evaluation without subtraction near zero rate.}
+Put $P_k(z)=\sum_{j\ge0}(-z)^j/(j+k)!$. Then
+\[
+ \int_0^t F(u)\dd u=t^2 P_2(\lambda)/2-t^3P_3(\lambda t),
+ \qquad \lambda/(1-r)=1/P_1(\lambda).
+\]
+On an interval use its low endpoint for the leading $\lambda$ in $\lambda J$, its high endpoint for $J,H_*$, and enclose the other positive factors directly.
+
+\head{The range $\lambda\ge2.6$.}
+Repeat the true height $X_n$ from site $n$ on. The two hat contributions give the Lipschitz bound
+$H-R\le\lambda C r^{n+1}/(1-r)$. With $b=1/\sqrt2$,
+\[
+ \lambda^2 J=\sqrt2-1-(1-2e^{-b\lambda}+r)/\lambda>.12 .
+\]
+This expression increases, since the derivative of the subtracted term equals $-\int_0^b t e^{-\lambda t}\dd t+\int_b^1 t e^{-\lambda t}\dd t<0$ by equal unweighted $t$-masses. The program \texttt{mid89.py} checks the endpoint and $r<.075$. By Section 70, $\lambda^2 C<1-3.6r$. The increasing function $r(1-3.6r)$ on $[0,.075]$ then gives
+\[
+ 9^n E^{\rm p}_{n,1}
+ \le (.675)^n\,\frac{.075(.73)}{.925(.12)}< U_n/1000 .
+\]
+
+\clearpage
+\sct{160\quad Covering the rate and boundary variables}
+Run \texttt{python -B -S upper89.py} beside \texttt{band88.py}. The checker partitions $[0,2.6]$ starting with 260 adjacent intervals, rounding the last endpoint upward. It subdivides an interval whenever its bounds are inconclusive. Each completed run checks every prefix $1\le n\le59$ on every accepted rate interval.
+
+\head{Endpoint and tail bounds.}
+The alternating strip construction of Sections 128--129 gives $|X_j-q|\le D_j=|E_j|$ with the geometric continuation there. In that proof the scaled tail probes use $|E|\le D_J$, while midpoint negativity only needs actual centers $|E|\le mD_J$ so both neighbors have modulus at most $D_J$. The code uses the integral formulas of Sections 129 and 133 to include rate zero. For $P_k$ it evaluates 34 Horner steps starting with the remaining normalized series factor in $[0,2]$. This follows by absolute summation since $|z|\le3$ and all remaining denominators exceed 34. All inequalities use directed integer enclosures on the $2^{-72}$ grid.
+
+\head{Tests.}
+For some larger rates the program first tries repeating $X_n$. By Theorem~\ref{actual88} every subsequent value is between $X_n$ and $X_{n+1}$. Replace $C$ by $D_n+D_{n+1}$ in the Lipschitz bound. For all remaining cases verify
+\[
+ 1000\cdot9(9r)^i D_i^2
+ \left(\lambda\sum_{j=0}^4 r^j A_j+\frac{r^5 A_5}{P_1(\lambda)}\right)
+ <U_n R_- ,\qquad i=n-1 .
+\]
+The final term sums the identical later cells. For $i=0$ take $d=-q$. At $i=1,2$ use the alternating half-interval and replace $D_i$ on each subinterval by its maximum $|d|$. In each group $3\le i\le5$ or $6\le i\le58$ take a common symmetric range using the largest remaining $D_i$ and the maximum of the rational bounds on $(9r)^iD_i^2/U_{i+1}$. Keep this latter maximum on subdivision. All powers in this comparison are formed as exact integer ratios.
+
+\clearpage
+\sct{161\quad Completion of the all-budget comparison}
+\head{The role of numerical proposals.}
+The floating computation suggests boxes and test functions. To reproduce the proposal for a conditional suffix, start with a geometric approximation to the normalized deviations, solve a five-site tridiagonal Newton problem with its next site fixed, and use the proposed switch shifts for the first cell and right moments for the following three cells. The new continuation height is a damped first deviation. A failed guess cannot certify a box. The checker recomputes the first right hat moment from the actual proposed displacements, checks the trial height against the box, encloses all trial switches and checks all dual intervals. It certifies the upper price from these inequalities alone. The run used 2725 rate intervals and 23661 suffix intervals. No finite sampling of rates is used as evidence between sample points.
+
+\head{Strictness.}
+The prescribed one-step price is positive at the single rate $.3$ for every finite prefix. Otherwise a minimizing sequence would have every fixed cell tangent remainder tending to zero by Section 76. At each cell after the first the true endpoints are positive, the cell is mixed and its two interior switches are simple. Thus the tangent remainder has a positive definite Hessian at the true pair, since the two switch vectors are independent. Convex shortening along any ray then forces convergence of both heights. This contradicts strict alternation about $q$ since prescribed trials have equal normalized heights from $n$ on.
+
+The table now gives Theorem~\ref{all89} for $2\le N\le60$, and Theorem~\ref{finite88} supplies the same separation for $N\ge61$. The case $N=1$ admits the prescribed positive tail $\beta_j=(1-r)r^{j-1}/\lambda$ for $j\ge1$, with $\beta_0=1-(1-r)/\lambda$. There is no competing stride. This completes the proof.\hfill$\square$
+
+\head{Scope of verification.}
+The proofs use the interval programs for the stated finite inequalities. The companion \texttt{Budget89.lean} checks the signed-moment inversion, interpolation between the multiplier endpoints, an integrated slope identity, the last-band factor and the final comparison for every pair of indices under the table and large-budget bounds. A formal verification of the entire interval computation remains open.

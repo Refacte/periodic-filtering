@@ -1,0 +1,118 @@
+\clearpage
+\sct{112\quad Leading negative taps and sensitivity to noise}
+Retain the two rates and gain range of Section 96, so $a\ge4$, $0<\sigma\le1$ and $0<G\le\sigma e^a$. Let $\beta_j$ be the noiseless optimal taps on the integer grid. Write
+\[
+ r=e^{-\sigma},\qquad A_i=\frac{\sigma r^i}{1+G},\qquad
+ X=\max(e,G/(a\sigma)),\quad L=\log_2\log X,\quad Z=X(2/r)^L.
+\]
+Here $A_i$ denotes the slow density at site $i$. All estimates in this section and the next three sections concern $X\to\infty$ uniformly in these data.
+
+\begin{theorem}[Sharp orders for the forced taps]\label{sensitivity87}
+For every even $2\le j\le L-8$ with absolute comparison constants,
+\[
+ \boxed{\displaystyle
+ -\beta_j\asymp A_0\,2^{j-1}(r/2)^L Z^{\,2^{1-j}}.}
+\]
+The first such tap controls the initial noise response,
+\[
+ R'(0+)\sim-\beta_2\asymp A_0\sqrt{X(r/2)^L},\qquad
+ \frac{R'(0+)}{-\beta_2}-1\asymp Z^{-3/8}.
+\]
+Let $\delta_0$ be the length of the final positive interval in the first cell of the optimal kernel. Then $\delta_0\asymp Z^{-1/2}$, and for each fixed even $j\ge2$,
+\[
+ -\beta_j\sim A_0 X\,2^{\,j-3+2^{2-j}}\delta_0^{\,2-2^{2-j}} .
+\]
+\end{theorem}
+
+The derivative concerns arbitrarily small widths for each fixed bank. It need not approximate the finite-width increment of Section 96. For instance, equal gains with $\sigma=a^{-2}$ give
+$R'(0+)\asymp a^{-3/2}/\sqrt{\log a}$, whereas the risk increment at any fixed positive width has order $a^{-2}\log\log a$.
+
+\head{Where the proof starts.}
+Assume $L\ge18$. Let $k+1$ be the largest even integer at most $L-8$, so $L-11<k\le L-9$ and $k$ is odd. By (C) and Section 92 the even heights from 2 through $k+1$ are strictly negative, and both neighbors of each are strictly positive. Every cell $i=0,\ldots,k+1$ has exactly one interior switch $s_i$, since the first cell starts at zero and the rest have opposite endpoint signs. Put $\delta_i=1-s_i$.
+
+\clearpage
+\sct{113\quad An exact product of complementary lengths}
+The optimal kernel signs are the acceleration of a maximizing zero-knot trace by the signed hat equations. Indeed the zero-endpoint solutions join in velocity, and integration by parts gives equality in the integral norm. In the notation of Section 99, $u_i$ is twice the indicator of the final interval of length $\delta_i$ for $0\le i\le k+1$. Hence $\epsilon_i=\delta_i^2$ there. By (N7),
+\[
+ \delta_i\le5\exp\{-\log X/(8\cdot 2^i)\}
+       \le5 e^{-32}<10^{-10}.
+\]
+For successive cells in this run the hat equation gives
+$\delta_{i+1}^2=\delta_i(2-\delta_i)$.
+In particular
+\[
+ \delta_0^{\,2^{-i}}\le\delta_i\le2\delta_0^{\,2^{-i}},
+ \qquad \delta_i\le\delta_{i+1}^2 .
+\]
+
+\head{Normalize by the slow density.}
+Write $P_i=Q_i/A_i$, local notation for heights. At each single switch set
+\[
+ h_i=\frac{F_i^\circ(s_i)}{A_i\delta_i},\qquad
+ T_i=\frac{\delta_i}{r(1-\delta_i)},\qquad
+ P_{i+1}=T_i(h_i-P_i).
+\]
+The last identity is the zero equation. For $i\ge1$, even outside the initial run whenever the switch is defined, $0<h_i\le1/2+e/a<2$. Indeed the slow contribution is at most $1/2$ by Section 92, and the fast contribution is at most $G e^{-ai}/(a\sigma r^i)\le e/a$. At $i=0$ the fast term is
+\[
+ X\left(1-e^{-a}-\frac{e^{-as_0}-e^{-a}}{\delta_0}\right)\sim X,
+\]
+since the fraction is bounded by $a e^{-as_0}$, $a\ge\log X$ and $s_0>1/2$. Thus $h_0\sim X$.
+
+\head{The product.}
+For $1\le i\le k+1$ we obtain
+\[
+ \Pi_i=\prod_{\ell=0}^{i-1}T_\ell
+  =(2/r)^i\frac{\delta_0^2}{\delta_i^2}
+           \prod_{\ell=0}^{i-1}\frac{1-\delta_\ell/2}{1-\delta_\ell}.
+\]
+This follows by telescoping with $\delta_\ell=(2-\delta_\ell)\delta_\ell^2/\delta_{\ell+1}^2$. The final product lies between 1 and 2 since $\sum_{\ell<i}\delta_\ell\le2\delta_i$ by backward squaring and each logarithm is at most $2\delta_\ell$.
+
+\clearpage
+\sct{114\quad Matching the product to the first boxed height}
+Write $\tau=10^{-8}$. The factors $T_i$ through $k+1$ are below $\tau$. Since $P_0=0$ the inhomogeneous recurrence gives
+\[
+ |P_i-(-1)^{i-1}h_0\Pi_i|
+   \le2\tau/(1-\tau),\qquad 1\le i\le k+1 .
+\]
+Use $J=4$ as in Section 100. Since $Q_{k+1}<0$, the positive height at $k$ is above its ceiling by absorption. Thus $P_k>1/8$ by the slow ceiling bound of that section. It follows that $h_0\Pi_k>1/10$ and
+\[
+ |P_i|\asymp X\Pi_i\qquad(1\le i\le k),
+\]
+since $\Pi_i\ge\Pi_k$ there. Also $\Pi_k\le12^k\delta_0$ by $T_i\le6\delta_i$, the upper length bound of Section 113 and $\sum_{i=0}^{k-1}2^{-i}\ge1$. This implies $\delta_0\ge X^{-2}$ for sufficiently large $X$, as $12^k=O((\log X)^{\log_2 12})$. Consequently
+\[
+ \delta_k\ge\delta_0^{\,2^{-k}}\ge e^{-4096}
+\]
+by $k>L-11$. Only a positive absolute lower bound is needed.
+
+\head{A backward bound at the exit.}
+Let $b$ be the first boxed site from 4 onward. The proof of Section 100 gives $k+1<b<L+12$. Until that site the heights alternate outside the boxes. If $Q_{b-1}<0$, take $n=b$, so $0<P_n\le B_n/A_n\le2$ by the same modal bounds as for $h_i$. If $Q_{b-1}>0$, take $n=b-1$. Then $Q_b\ge0$ and cell $n$ is mixed, so for some $t$ we have $Q_n<F_n^\circ(t)/(1-t)\le2A_n$.
+
+From $k$ through $n-1$ every cell joins opposite signs. Continue the complementary recurrence to $\delta_n$, using the recurrence itself to define this last number. For $V_i=\delta_i^2 P_i$ we have
+\[
+ V_i=\delta_i^2 h_i-\frac{r(1-\delta_i)}{2-\delta_i}V_{i+1}.
+\]
+Since $|V_n|\le2$ and the coefficient is at most $1/2$, all $|V_i|\le4$ back to $k$. The lengths are nondecreasing, so $|P_i|$ is uniformly bounded for $k\le i\le n$, and also thereafter by the box bounds.
+
+\clearpage
+\sct{115\quad From the first switch to the derivative}
+Combining $1/8<P_k\lesssim1$, the product formula and $\delta_k\asymp1$ gives
+\[
+ 1\asymp X(2/r)^k\delta_0^2\asymp Z\delta_0^2 .
+\]
+Here $L-k$ is bounded and $r>1/3$. For $1\le i\le k$ the same formula now gives
+\[
+ |P_i|\asymp X(2/r)^i\delta_0^2/\delta_i^2
+            \asymp (2/r)^{i-L} Z^{2^{-i}} .
+\]
+
+\head{Taps.}
+For even $2\le j\le k+1$ write the formula of Section 91 as
+\[
+ -\beta_j=Q_{j-1}-2Q_j+Q_{j+1}-H_j .
+\]
+Here $H_j$ is the density hat mass. It lies between zero and $2A_{j-1}$ by $(1-r)^2\le\sigma^2$ and the fast estimate $G e^{-a(j-1)}/(a\sigma r^{j-1})\le e/a$. The first three terms all contribute positively. Their sum is $O(Q_{j-1})$ since $P_{j-1}$ is bounded below by an absolute positive constant and the next two normalized heights obey the small-factor recurrence. If $P_{j-1}\ge4$, then $-\beta_j\ge Q_{j-1}/2$. Otherwise (C) gives $-\beta_j\ge2^{-24} A_{j-1}\ge2^{-26}Q_{j-1}$. Multiplication by $A_{j-1}$ in the preceding estimate of $P_{j-1}$ proves the uniform tap order.
+
+For fixed $j$, $P_{j-1}\to\infty$, the next two factors tend to zero, and $-\beta_j\sim Q_{j-1}$. The product correction in Section 113 tends to one and $\delta_i\sim2^{1-2^{-i}}\delta_0^{2^{-i}}$ for each fixed $i$. This proves the individual equivalent.
+
+\head{Dominant contribution.}
+By Sections 100 and 104 it remains to sum even negative taps. Beyond $k+1$ their total mass is $O(A_0r^L)$ by the bounded normalized heights and the absolute limit on the number of remaining sites. Up to $k+1$ the sum from 6 onwards is $O(A_0(r/2)^L 2^L Z^{1/32})=o(-\beta_4)$ since $2^L=\log X$. Thus $R'(0+)+\beta_2\sim-\beta_4$, giving the asserted ratio and slope.\hfill$\square$

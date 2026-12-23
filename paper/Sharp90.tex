@@ -1,0 +1,176 @@
+\clearpage
+\sct{174\quad Sharp constants in the critical window}
+In the one-pole model of Section 106 put $\lambda=2h$, $h=h_c-\sigma/B$, $N=B+K$, $r=e^{-\lambda}$ and $p_N=\lambda r^N$. A subscript $c$ denotes evaluation at $h_c$. In particular $s_c=\sqrt{r_c}$. Use the critical partial derivative $a_c$ of Section 148 and set
+\[
+ U=a_c/2,\qquad \Omega=U(1-r_c),\qquad D_1=\frac{4Ur_c}{1-r_c},
+ \qquad \chi=\frac{4r_c}{(1+r_c)^2}.
+\]
+With $f$ from Section 164 and $m=(-1)^K$, define
+\[
+ F_\sigma(T)=\frac{f(\sigma T)}{\sqrt T},\qquad
+ L=F_\sigma(1)-m F_\sigma(1+K/B),\qquad t=r_c^K.
+\]
+These definitions use the actual orbit constants $\widehat k,\Gamma$. For every real $\sigma$, $F_\sigma$ is positive and strictly decreasing on $T>0$. In particular $L>0$.
+
+\begin{theorem}[Sharp parity law]\label{sharp90}
+As $B\to\infty$, uniformly in $K\ge1$, $D\ge0$ and $\sigma$ in any fixed compact interval,
+\[
+ \boxed{\displaystyle
+ E^{\rm p}_{B,K}\sim\frac{\Omega}{R_c}\frac{p_N}{B}
+                    \left(\frac{L}{1-mt}\right)^2,
+ \qquad E^{\rm f}_{B,K}\sim\chi E^{\rm p}_{B,K}.}
+\]
+Here $R_c$ is the unrestricted shifted optimum at $\lambda=2h_c$.
+\end{theorem}
+
+For $K=o(B)$ and $W(u)=\widehat k u/(1-e^{-\widehat k u})$, $W(0)=1$,
+\[
+ L\sim
+ \begin{cases}
+  2f(\sigma),&K\text{ odd},\\
+  K f(\sigma) W(\sigma)/(2B),&K\text{ even}.
+ \end{cases}
+\]
+Indeed $-2T F_\sigma'(T)=F_\sigma(T)W(\sigma T)$. All factors in the equivalent except $p_N$ use critical coefficients or the detuning profile. Replacing $r^N$ by $r_c^N$ would lose the factor $\exp(2\sigma N/B)$, which need not even be bounded.
+
+\clearpage
+\sct{175\quad A relative estimate for the difference}
+\head{Proof.}
+Write $\delta=X_B-X_N=y_B-y_N$, with $\eta_j=(-1)^{j+1}$. We first prove
+\[
+ \delta\sim\eta_B L/\sqrt B,\qquad
+ h_i:=\frac{X_{B+i}-X_{N+i}}{\delta}\longrightarrow(-1)^i
+ \quad(i\ge0\text{ fixed}),\qquad \sup_{i\ge0}|h_i|=O(1).
+\]
+Take any sequence, passing to subsequences with fixed parities, $\sigma\to\sigma_0$ and $K/B\to x\in[0,\infty]$. For $x<\infty$ apply Theorem~\ref{actual88} at both sites with their respective detunings, also after shifting by fixed $i$. The only cancellation occurs for even $K$ and $x=0$. There sum the $K/2$ consecutive two-step changes of Section 172. All have the same sign and magnitude asymptotic to $B^{-3/2}f(\sigma)W(\sigma)$, including after a fixed shift. This gives the required relative precision.
+
+\head{Strides longer than every fixed multiple of the prefix.}
+When $x=\infty$, monotonicity along each parity bounds $\limsup\sqrt B\,|y_{N+i}|$ by $F_{\sigma_0}(T)$ for every fixed $T>1$, by testing at a site of matching parity within two of $TB$. As $T\to\infty$ this decreases to
+\[
+ \ell=\sqrt{(-\widehat k\sigma_0)_+/\Gamma}.
+\]
+Also $F_\sigma(1+K/B)\to\ell$, directly from the formula (at $\sigma_0=0$ use $F_\sigma(T)^2\le(1/T+|\widehat k\sigma|)/\Gamma$).
+
+For $\ell>0$ take the parity limit $y_\infty$ at each current rate. It is nonzero by Section 147 and tends to zero by common entry. With $\Delta=h-h_c>0$ Section 149 gives
+\[
+ \Gamma y_\infty^2=\widehat k\Delta+
+ O(\Delta^2+\Delta |y_\infty|+|y_\infty|^3).
+\]
+The error is $o(\Delta+y_\infty^2)$, so $\sqrt B\,|y_\infty|\to\ell$, supplying the matching lower bound. For $\ell=0$ use nonnegativity. Since $F_{\sigma_0}(1)>\ell$, subtraction is safe. Finally $L\asymp1$ for odd strides and $L\asymp\min(1,K/B)$ for even strides. The uniform bound on $h_i$ now follows by the parity bounds and telescoping estimate of Section 172.
+
+\clearpage
+\sct{176\quad Rescaling by the mismatch}
+Take $K$ fixed or tending to infinity. For the lower bound take any sequence of trials with $H-R=O(p_N\delta^2)$, sufficient by Section 173. Put
+\[
+ E_j=(\widetilde X_j-X_j)/\delta,\qquad A_j=\lambda^{-2}-X_j.
+\]
+By the cell test in Section 173, for each fixed integer $i$,
+\[
+ E_{N+i}=O_i(1),\qquad E_{B+i}=O_i(r^{K/2}).
+\]
+Here the estimate at the earlier site uses its own price weight. At either site the true pair tends to the critical stationary pair by common entry. For $v=z/r^K$ put $d=(1-v)A_B/\delta$. The exact equation is
+\[
+ E_{N+i}=vE_{B+i}+h_i+d A_{B+i}/A_B\qquad(i\ge0).
+\]
+At $i=0$ the trial ratio $v=(A_N-\delta E_N)/(A_B-\delta E_B)$ tends to one since $A_B,A_N$ tend to the same positive limit. The equation then bounds $d$. Pass to a limiting $d$ and coordinatewise limits on the relevant windows. In the prescribed case $d=0$.
+
+\head{The limiting price.}
+Take $j_0=B$ for fixed $K$, and $j_0=N$ for $K\to\infty$. Write $e_i=\lim E_{j_0+i}$ for $i\in\mathbb Z$, $g_i=s_c^i e_i$. Divide $H-R$ by $p_{j_0}\delta^2$. The lower limit is at least
+\[
+ \Omega e_0^2 + U\sum_{\pm}\sum_{i\ge0}
+        (g_{\pm(i+1)}+s_c g_{\pm i})^2 .
+\]
+Indeed the argument of Section 107 applies with $b_c=a_c(1+r_c)$ by the critical slope identity. The cell Hessian is positive definite even at this parameter. First take finite windows of the nonnegative Taylor remainders and discard the noise penalty. Then enlarge the windows. Finite cost gives square summability of $g$, permitting the regrouping. The minimum over the left side is attained by $e_{-i}=(-r_c)^i e_0$. The right sum including its factor is $Ur_c\sum_{i\ge0}r_c^i(e_{i+1}+e_i)^2$.
+
+\clearpage
+\sct{177\quad Minimizing without dividing by the parity gap}
+For fixed $K$ the limiting equation is $e_{i+K}=e_i+(-1)^i+d$ for $i\ge0$. Set $u=e_0$ and $b_i=e_{i+1}+e_i$. Then
+\[
+ b_{i+nK}=b_i+2nd,\qquad
+ \sum_{i=0}^{K-1}(-1)^{K-1-i}b_i=(1-m)u+1+d .
+\]
+For given $u,d$ this single constraint suffices, by solving successively for $e_1,\ldots,e_K$ and extending by the limiting equation. In particular it also applies when $1-m=0$.
+
+The normalized geometric weights in $n$ have mean $t/(1-t)$ and variance $t/(1-t)^2$. Translate each seed $b_i$ by $2dt/(1-t)$. The right side of the constraint becomes $(1-m)u+1+\alpha d$, with $\alpha=(1-mt)/(1-t)$. The squared dual norm is
+\[
+ \sum_{i=0}^{K-1} r_c^{-i}=r_c^{1-K}(1-t)/(1-r_c).
+\]
+Weighted Cauchy--Schwarz is attained by taking translated seeds proportional to $(-1)^{K-1-i}r_c^{-i}$. Thus the minimum with $u,d$ fixed equals
+\[
+ \Omega u^2+\frac{t}{(1-t)^2}
+  \left[\Omega\{(1-m)u+1+\alpha d\}^2+D_1d^2\right].
+\]
+Since $(1-t)^2+t(1-m)^2=(1-mt)^2$, minimizing over $u$ and converting from $p_B$ to $p_N$ gives
+\[
+ \frac{\Omega(1+\alpha d)^2+D_1(\alpha d)^2}{(1-mt)^2}.
+\]
+For growing $K$, the earlier errors vanish and $e_i=(-1)^i+d$ for $i\ge0$. Summing directly gives the same expression with $t=0$. In both cases set $d=0$ if prescribed. If free take $\alpha d=-\Omega/(\Omega+D_1)$. This multiplies the minimum by $D_1/(\Omega+D_1)=\chi$. In particular no gain is lost by requiring a positive multiplier in the recovery construction.
+
+\clearpage
+\sct{178\quad Recovering the minimum with positive taps}
+Choose the minimizing limiting data. Set $v=1-d\delta/A_B$ at the current parameters. For fixed stride use the minimizing errors on $B,\ldots,N-1$. In both cases insert the reflected errors on the $J$ sites immediately to the left of $j_0$. Set all other errors strictly before $N$ to zero. For growing stride we take $K>J+2$, and for either choice take $B>J+2$. From $N$ on, impose the exact equation of Section 176. For each fixed $J$ the rescaled errors converge on fixed windows to the selected profile with the reflected left side truncated at $J$ terms.
+
+\head{Feasibility.}
+The polygon has multiplier $z=r^K v\in(0,1)$ for large $B$. Geometric summability gives finite absolute second moment for its second differences, and summing them back gives the required first moment because the polygon at zero is unchanged. The origin tap restores the total mass. Through $N+1$ all altered normalized heights are $o(1)$ from the true ones near the interior critical height. They lie in the box for large $B$. Hence taps through $N$ are positive by Section 70. Every later tap follows by recurrence with positive multiplier. This avoids a box assumption arbitrarily far along a free tail.
+
+\head{Passage to the price.}
+Choose $M>1$ with $r_c M^2<1$. Eventually $|v|\le M$ and $r M^2$ is bounded away from one on the lower side. The forcing terms in Section 176 are uniformly bounded by Section 175 and the box. Iteration gives
+\[
+ |E_{N+i}|\le C_J(1+i)M^{1+i}\quad(i\ge0).
+\]
+All affected reference pairs lie in a common regular neighborhood. Their cell tangent remainders are bounded globally by a constant times the squared displacement, by Taylor locally and the uniform Lipschitz bound outside. Geometric domination therefore gives the desired limiting price for fixed $J$. The cut in the reflected side costs $O(r_c^J)$ by its explicit form. Let $J\to\infty$. These arguments also work along every noise sequence since the penalties vanish.
+
+Finally $R\to R_c>0$ by coordinatewise continuity, the common box and geometric domination. Each sequence of strides has a constant or divergent subsequence, and in the latter case $t\to0$. Combining with Section 175 proves the uniform equivalents.\hfill$\square$
+
+\clearpage
+\sct{179\quad The pointwise winner at common budget}
+\begin{theorem}[Ranking through the transition]\label{order90}
+Fix $S<\infty$ and any positive integer $j$. Let $h=h_c-\tau/N$, $|\tau|\le S$. For all sufficiently large $N$, under either convention separately, the first $j$ strides in increasing order of excess among $1\le K\le N$ are uniquely $2,4,\ldots,2j$, uniformly in $\tau$ and $D$. In particular
+\[
+ \frac{E_{N-4,4}}{E_{N-2,2}}\longrightarrow\frac4{(1+r_c^2)^2},\qquad
+ \frac{N^2 E^{\rm p}_{N-2,2}}{E^{\rm f}_{N-1,1}}
+ \sim\frac{(1+r_c)^2}{16r_c(1-r_c)^2}\,W(\tau)^2 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $\sigma=B\tau/N$. For fixed $K$, $\sigma-\tau\to0$ uniformly. By Theorem~\ref{sharp90} the odd excess has order $p_N/N$ and the even excess has order $p_N/N^3$. For fixed even $K$ its ratio to that of stride two tends to
+\[
+ \left(\frac{K(1-r_c^2)}{2(1-r_c^K)}\right)^2 .
+\]
+This increases strictly since $(1-r_c^{2k})/k$ is a positive constant times the average of the first $k$ terms of a strictly decreasing geometric sequence. Substitution gives both displayed comparisons.
+
+If $K,B\to\infty$, division by $p_N/N^3$ gives at least a constant times $N^3\min(1,K/B)^2/B$, which diverges. It remains to treat each fixed $B\ge0$. If excess were $o(p_N)$ along a subsequence, take trials attaining that order. At $N,N+1$ their heights converge to $q(h_c)$ by Section 173. At $B,B+1$ they converge to the actual critical heights by the same proof using the mixed cell of Section 147. When $B=0$ the first site is fixed and the single interior simple switch gives strictly positive curvature in the second coordinate alone. But the limiting determinant of Section 172 is
+\[
+ ((2h_c)^{-2}-q(h_c))(X_{B+1}(2h_c)-X_B(2h_c))\ne0
+\]
+by strict alternation. This contradicts the exact recurrence. Subsequence extraction now gives the uniform ranking.\hfill$\square$
+
+\clearpage
+\sct{180\quad Enclosing the leading prices}
+At $h=h_c$, write $C_1^*$ for the limit of $N E^{\rm p}_{N-1,1}/p_N$ and $C_2^*$ for that of $N^3 E^{\rm p}_{N-2,2}/p_N$. Then
+\[
+ C_1^*=\frac{4\Omega}{R_c\Gamma(1+r_c)^2},\qquad
+ C_2^*=\frac{\Omega}{R_c\Gamma(1-r_c^2)^2}.
+\]
+The following entries are strict lower bounds, each with an upper bound one unit higher in the last decimal place.
+\[
+\begin{array}{lr|lr}
+ R_c & 0.065370509&\Omega/R_c &196.184232790\\
+ C_1^*&1.524049799&C_2^*&0.398110183\\
+ \chi&0.083186043&C_2^*/(\chi C_1^*)&3.140173598
+\end{array}
+\]
+These constants describe relative excess over the shifted optimum. The free design saves about $91.68\%$ of that leading excess at either stride. Theorem~\ref{all89} concerns a different experiment, taking the supremum over rates after designing the rule.
+
+\head{Certificate.}
+The program \texttt{price90.py} uses the critical enclosures of \texttt{orbitcoeff89.py}. At $\lambda=2h_c$ use the proposed heights $X_0,\ldots,X_{13}$ listed as integers in units of $10^{-14}$ in the program and continue at the last value. All sites after zero pass the box test. For each cell let $[u,v]$ be the negative interval, including $u=0$ in the first cell. Strict sign probes and 44 bisections per interior switch enclose these roots by convexity. Write
+\[
+ l_i=\tfrac12-(v-u)(2-v-u),\quad w_i=\tfrac12-(v^2-u^2),
+ \quad J(t)=\frac{t+(r-1)t^2/2+(e^{-\lambda t}-1)/\lambda}{\lambda^2}.
+\]
+The normalized price of cell $i$ is $X_i l_i+rX_{i+1}w_i+2(J(v)-J(u))-J(1)$, by integrating the signed kernel. Sum with weights $p_i$, including the exact geometric tail, to get the trial price $H$. Convexity and the box for the true optimizer give
+\[
+ H-C\sum_{i\ge1}p_i|w_{i-1}+l_i|\le R_c\le H .
+\]
+The subtracted amount is below $10^{-14}$. All comparisons use outward integer arithmetic including the enclosure of $H$ itself.

@@ -1,0 +1,139 @@
+\clearpage
+\sct{116\quad Exact onset of the alternating pair}
+We can settle the existence question left open in Section 103, including the critical point. We use the one-pole map $T$ and its box from Sections 69--71.
+
+\begin{theorem}[Exact two-cycle threshold]\label{onset87}
+For $h=\lambda/2>0$, a pair $x\ne y$ with $x=T(y)$ and $y=T(x)$ exists if and only if $h>h_c$, where $h_c$ is the positive solution of $h=2\tanh h$. The nested intervals of Section 71 shrink to the stationary point uniformly on $0\le h\le h_c$.
+\end{theorem}
+
+\head{Proof.}
+Section 103 gives existence above the threshold, and $h_c<2$. Assume $0<h\le h_c$ and a distinct pair. Use the two alternating cells of Sections 71--72, including their definitions of $u,f,L,P_m,A_m$. Thus $m+n=1$, $d=m-n\in(0,1)$, $u>0$. Write
+\[
+ \begin{gathered} C=\cosh h,\quad R_*=\frac{1}{\sinh h\cosh h},\quad A=1-hR_*\in(0,1),\\
+ \quad t=L(m)-L(n),\quad \chi=\log(P_m/P_n)=dhu+t .\end{gathered}
+\]
+Here $C$ is local notation. Section 85 gives
+$A_m-\tanh h=R_*(1+e^{-\chi})/2$ and the analogous formula with $e^\chi$ for $A_n$. Adding and subtracting yields
+\[
+ u=2\coth h-f(m)-f(n)+R_*(\cosh\chi-1),\qquad
+ du=f(m)-f(n)+R_*\sinh\chi .
+\]
+Eliminating $u$ gives the identity
+\[
+ \sinh\chi-d(\cosh\chi-1)=C(1-d^2)\sinh t .
+\]
+Indeed $R_*$ times the left side equals
+$2[d\coth h-m^2\coth(hm)+n^2\coth(hn)]$.
+Use $d=m^2-n^2$, $\coth h-\coth(hm)=-\sinh(hn)/(\sinh h\sinh(hm))$
+and $e^t=n\sinh(hm)/(m\sinh(hn))$.
+
+Consequently $J=(\chi-t)/d-hu$ must be zero, with
+\[
+ \begin{aligned}
+ J={}& C(1-d^2)\frac{\sinh t}{d}-\frac{t}{d}
+       -h\{2\coth h-f(m)-f(n)\}\\
+     &+A(\cosh\chi-1)-\frac{\sinh\chi-\chi}{d}.
+ \end{aligned}
+\]
+We prove strict negativity without dividing an uncontrolled error by $d$.
+
+\clearpage
+\sct{117\quad Comparing unequal lengths to equal lengths}
+The comparison value is
+\[
+ J_0=(C-1)L'(1/2)-h\{2\coth h-2f(1/2)\}
+     =(C-1)(h\coth h-2)\le0 .
+\]
+We need a strict gap even when $J_0=0$.
+
+\head{A secant bound.}
+The function $L'$ is concave. In fact
+$L'''(v)=2(h^3\cosh(hv)/\sinh^3(hv)-v^{-3})<0$.
+To see this, $(\sinh x/x)^3/\cosh x$ increases from one, since the sign of its logarithmic derivative is the sign of
+$x(3+2\sinh^2 x)-3\sinh x\cosh x$. This last expression vanishes at zero and has derivative $4\sinh x(x\cosh x-\sinh x)>0$.
+Therefore $t/d\le L'(1/2)$. The polynomial lower estimate of Section 73 for $x\coth x$ holds for all $x>0$, as does the upper estimate $1+x^2/3$ in Section 85. Integration of $L'$ thus gives
+\[
+ h^2/6-h^4/180\le t/d\le h^2/6,
+\]
+since the mean of $v^3$ on $[n,m]$ is $(m^2+n^2)/4\le1/4$.
+Also $f(m)+f(n)-2f(1/2)\le hd^2/6$ by $f''\le 2h/3$.
+We have $0<t\le2/3$, so $\sinh t-t\le t^3/5$ by geometric majorization from the cubic term.
+
+\head{Maximizing over the log ratio.}
+For $\chi\ge0$ the maximum of
+$A(\cosh\chi-1)-(\sinh\chi-\chi)/d$
+is at $\chi=2\operatorname{arctanh}(dA)$ by differentiation. The value is
+\[
+ 2\{\operatorname{arctanh}(dA)/d-A\}\le
+ 2d^2\{\operatorname{arctanh}(A)-A\}
+\]
+by the positive series. Substituting these bounds, using the lower bound on $t/d$ in $-Cd^2(t/d)$, gives
+\[
+ J\le J_0-d^2 D(h^2),\qquad
+ D(h^2)=C\left(\frac{h^2}6-\frac{h^4}{180}-\frac{h^6}{1080}\right)
+          -\frac{h^2}6-2\{\operatorname{arctanh}(A)-A\}.
+\]
+
+\clearpage
+\sct{118\quad An elementary positive polynomial}
+Here is a purely algebraic sign check of the derivative after bounding the elementary functions. Put $z=h^2$, $y=\sinh(2h)/(2h)$ and $H=z/6-z^2/180-z^3/1080$. Since $A=1-1/y$,
+\[
+ D(z)=\cosh(\sqrt z)H-z/6-\log(2y-1)+2-2/y,\qquad D(0)=0.
+\]
+All derivatives below are in $z$. On $0<z\le4$ we have $H,H'>0$. The first three terms of the two positive series give
+\[
+ \begin{aligned}
+ (\cosh(\sqrt z)H-z/6)'&\ge
+ (1+z/6+z^2/120)H/2+(1+z/2+z^2/24)H'-1/6\\
+ &=z B,\qquad
+ B=\frac7{45}+\frac{7z}{720}-\frac{z^2}{480}
+      -\frac{7z^3}{32400}-\frac{z^4}{259200}.
+ \end{aligned}
+\]
+From $y=\sum_{k\ge0}(4z)^k/(2k+1)!$ use
+\[
+ Y=1+2z/3+2z^2/15+4z^3/315\le y,\quad
+ \frac{y-1}{z}\le U=\frac23+\frac{2z}{15}+\frac{4z^2}{245},
+ \qquad y'\le V=\frac23+\frac{4z}{15}+\frac{36z^2}{665}.
+\]
+The ratios starting with the $k=3$ term of the last two series are at most $2/9$ and $8/27$, respectively. The derivative of $\log(2y-1)-2+2/y$ is
+$2(y-1)^2y'/[y^2(2y-1)]$. Hence
+\[
+ D'(z)\ge \frac{zP(z)}{Y^2(2Y-1)},\qquad
+ P=B Y^2(2Y-1)-2zU^2 V .
+\]
+For transparency write $p_i=[z^i]P$. Direct expansion gives
+\[
+ \begin{gathered}
+ p_0>.155,\quad p_1>-.169,\quad p_2>-.022,\quad p_3>.063,
+ \quad p_4>.044,\quad p_5,p_6,p_7>0,\\
+ p_8,\ldots,p_{13}<0,\qquad
+ \sum_{i=8}^{13}4^{i-4}p_i=-15354536/843908625>-.019 .
+ \end{gathered}
+\]
+Thus $P>.063z(z-1)^2+.104z^2-.232z+.155>0$ by the negative discriminant of the quadratic. This proves $D>0$ and rules out the pair. At zero use Section 71. The nested endpoints now converge uniformly by monotonicity and continuity on the compact parameter interval. No strict local contraction at criticality is needed.\hfill$\square$
+
+\clearpage
+\sct{119\quad Robust intervals for two varying rates}
+The isolated negative tap and the intervening positive intervals persist on an open set of pairs of rates. We give a quantitative check with rational data.
+
+\begin{theorem}[Rate and gain windows]\label{windows87}
+Take $|a-10|,|s-1|\le10^{-5}$ for the fast and slow rates and let $G$ be the fast-to-slow gain ratio. For each odd $M\ge9$ put
+\[
+ c=(a/s)e^{(a-s)M}/G,\qquad P_j=(G e^{-aj}/a+e^{-sj}/s)/(1+G).
+\]
+If $990\le c\le1010$ every optimal noiseless tap is positive. If $.495\le c\le.505$ the sole nonpositive tap satisfies $\beta_{M+1}<-P_M/20$.
+For either sign regime $E$ the lower logarithmic density obeys
+\[
+ \liminf_{T\to\infty}\frac{1}{\log T}\int_1^T {\bf1}_E(G)\frac{\dd G}{G}
+ \ \ge\ \frac{\log(101/99)}{2(a-s)} .
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the normalization of Section 101 with $w_{M+k}=c/(c+e^{-(a-s)k})$. Retain $L,H,U$ and the two table locations. The new rational tables in \texttt{intervals87.py} pass all 50 face inequalities with slack above $9\cdot10^{-7}$. The checker uses the endpoint bounds on $c$ and $a-s$ for each weight. Run \texttt{python -B -S intervals87.py}. The exponential enclosures use degrees 25 and 24 at argument $x/16$, directed integer rounding on a $2^{-128}$ grid and four squarings.
+
+For right height $y\ge0$, $K_b$ decreases with $b$ because
+$\partial_b K_b=t e^{-b}(1-y-e^{b(1-t)})$. For an inner negative interval use the minimum rates and intersect the two enclosed negative intervals at the weight extremes. For an outer interval use the maximum rates and take the hull of both enclosing intervals. For $y<0$ there is only a left switch. At the chosen test point the program checks the required derivative signs separately for each mode by $1+x\le e^x\le1/(1-x)$, using the upper bound only for $0\le x<1$. It then certifies the kernel sign at both weight extremes.
+
+The last prefix and first tail checks apply as in Section 102. For the exceptional tap multiply the polygon formula by $1+c$. Bound each exponential in the required direction and test both ends of the resulting affine expression in $c$. This proves the signs. In $\log G$ each certified interval has length $\log(101/99)$ and repeats at spacing $2(a-s)$, giving the claim.\hfill$\square$

@@ -1,0 +1,52 @@
+\clearpage
+\sct{123\quad Worst-case error for every stride}
+Theorems~\ref{allstrides87} and \ref{onset87} have a design consequence. Keep the order of quantifiers in Section 86. Optimize the taps for each bank and noise width before taking the supremum. Use either convention for the multiplier. Write
+\[
+ W(B,K)=\sup_{\lambda>0,\ D\ge0} E_{B,K},\qquad
+ c_*=\frac{17}{144},\qquad
+ \ell=\frac{2}{K+\sqrt{K^2+8c_*B}}.
+\]
+Here $W$ denotes a relative excess, distinct from the interval width in Section 120.
+
+\begin{theorem}[Optimal stride under a lag budget]\label{budget87}
+Uniformly over all positive integer strides as $B\to\infty$,
+\[
+ \boxed{\displaystyle
+ W(B,K)\sim128A_*^2\,9^{-B}\ell\,\exp(-K\ell-c_* B\ell^2).}
+\]
+Every asymptotically worst rate has $\lambda/\ell\to1$. For an integer lag budget $B+K=N$ the unique best stride for all sufficiently large $N$ is one. The smallest worst-case excess among all $K\ge2$ is asymptotic to nine times the best.
+\end{theorem}
+
+\head{Rate range.}
+Theorem~\ref{allstrides87} in fact holds on each band $0<\lambda\le\Lambda<2h_c$. To see this, Theorem~\ref{onset87} gives uniform entry. Section 103 gives $b>a+c$ with a uniform margin by compactness, including the known limit at zero. Thus $\sup\mu<1$. The regular neighborhood, contraction and Hessian arguments of Sections 75--76 apply unchanged. The stationary height stays strictly between the faces and $\lambda^{-2}-q_\lambda$ stays bounded below by a positive constant, since the stationary chord has positive endpoints. The constructions and lower bounds of Sections 106--111 use just these estimates on the part of the band away from zero.
+
+For the supremum choose any fixed $\log9<\Lambda<2h_c$. Above this band keep the optimal heights through $B+K-1$ and repeat the normalized length-$K$ block from $B$ onward. This rule has positive taps and prescribed multiplier. Changed heights start at $B+K$, so the Lipschitz estimate of Section 70 gives
+\[
+ E_{B,K}\le 32 C r^{B+K-1}\qquad (\lambda\ge\Lambda).
+\]
+Here $C$ is the bounded box height of that section.
+
+\clearpage
+\sct{124\quad The transition and the cost of a longer block}
+\head{Uniform maximization.}
+For $m=(-\mu)^K$, $t=r^K$ we have $\pi_K^2/t=((1-m)/(1-tm))^2$. This quotient is uniformly bounded on the band and tends to one uniformly in $K$ as $\lambda\to0$. Indeed for bounded strides use continuity and for escaping strides use $\sup\mu<1$. The same limit holds for $\pi_1^2$. Sections 74 and 106 give, with a constant $c'>0$ on the band,
+\[
+ E_{B,K}\lesssim9^{-B}\lambda e^{-K\lambda-c'B\lambda^2}.
+\]
+In particular the large-rate estimate of Section 123 is negligible compared with $9^{-B}\ell$, since $\ell^{-1}\asymp K+\sqrt B$ and $\Lambda>\log9$.
+
+Write $p=K\ell$, $q=c_* B\ell^2$. Then $p+2q=1$. Set $x=\lambda/\ell$. On compact positive $x$ intervals we have $B\lambda^3=O(B^{-1/2})$ and
+\[
+ \frac{E_{B,K}}{128 A_*^2\,9^{-B}\ell}
+       = x e^{-p x-q x^2}(1+o(1)).
+\]
+This follows from $2\log(3\xi)=-c_*\lambda^2+O(\lambda^3)$, $\Omega\to4$ and $R\to1/32$. Escaping $x$ cannot contribute since one of $p,2q$ is at least $1/2$. Each limiting envelope has its strict maximum at $x=1$, by the sign of $1-px-2qx^2$. Compactness of $p\in[0,1]$ proves the equivalent and the assertion about rates.
+
+\head{Fixed budget.}
+Compare to $W(N-1,1)$. For each fixed $K$ the ratio tends to $9^{K-1}$. For $K\to\infty$ with $B\to\infty$ it is bounded below by a constant times
+\[
+ 9^{K-1}\frac{\sqrt N}{K+\sqrt B}\ \ge\ \frac{9^{K-1}}{K+1}.
+\]
+If $B$ stays bounded, increase it to $\lceil\sqrt N\rceil$ at the same stride just for the lower estimate. This relaxes the recurrence and hence decreases the infimum weakly. Even this relaxed error is at least a constant times $9^{-\lceil\sqrt N\rceil}/N$. The ratio again diverges. Taking subsequences proves the budget claims.\hfill$\square$
+
+The transition is at $K$ of order $\sqrt B$. This comparison counts the last freely specified lag. It does not equate that budget to state dimension, arithmetic work, or the number of bits in the taps.

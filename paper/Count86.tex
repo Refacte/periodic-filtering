@@ -1,0 +1,11 @@
+
+\begin{theorem}[Sharp length of the signed prefix]\label{count86}
+Under the assumptions of Section 96 put $L=L_0=\log_2\log X$. The last strictly negative index (zero for an empty set) lies in $(L-10,L+12)$. The number of strictly negative taps lies in $[L/2-5,L/2+6)$. For $L\ge12$ all nonpositive taps have even index.
+\end{theorem}
+\head{Proof.}
+Take $J=4$ in Section 91. The fast-to-slow density ratio is at most $a e^{-3a+4}\le4e^{-8}<rd/4$ with the $d$ of that section. We have
+\[
+ W\le\frac{G/a+\sigma/2}{1+G},\qquad
+ B_6\ge\frac{\sigma e^{-6} C_s}{1+G}.
+\]
+By constant lower curvature $C_s\ge d/2>1/8$. Thus $1+4W/B_6\le1+32e^6(X+1/2)<2^{14}X$ using $2.5<e<2.72$. Choose the least $m$ with $4^m\ge14+\log_2 X$. Then $2m<2+\log_2(14+\log_2 X)<L+6$ since $\log X\ge1$ and $\log 2>1/2$. The last possible nonpositive index is at most $M-1=2m+6<L+12$. Since these indices are isolated and start no earlier than 2, the upper count follows. The simultaneous lower bound (C) proves both matching estimates. When $L\ge12$ it forces negative heights at 2 and 4. From 4 until the first entry the heights alternate outside their boxes, and after entry every tap is positive (also at entry). This gives the parity claim.\hfill$\square$

@@ -1,0 +1,2 @@
+PASS upper 3/50 times (997/3000)^(2n) from n = 60 bands 1002 longest prefix 45
+PASS upper 3/50 times (997/3000)^(2n) from n = 125 bands 162 longest prefix 12

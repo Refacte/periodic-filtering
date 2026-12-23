@@ -1,0 +1,46 @@
+\clearpage
+\sct{155\quad The intermediate prefixes at a single test rate}
+For $K\ge9$ use Lemma~\ref{zeroLong89}. When $2\le K\le8$ and $B\le12$ use Lemma~\ref{zero89}. The only remaining lower bounds concern $13\le B$, $2\le K\le8$, $n=B+K-1\le59$. We stay at $\lambda=.3$ and use $R<.0372$ from the same short-prefix certificate.
+
+\head{Two close amplitude bounds.}
+Put $t_-=.385$, $t_+=.3855$. Use the inner and outer alternating faces of Sections 132--133 with amplitudes $d_i^\pm=a_i^\pm t_\pm^i$ for $i\ge1$, $d_0^\pm=q$. The coefficients in units of $10^{-9}$ are
+\[
+\begin{array}{r|rr@{\qquad}r|rr}
+ i&-&+&i&-&+\\ \hline
+1&66202966&66208636&6&68627097&68522157\\
+2&69990070&69969104&7&68595242&68469199\\
+3&68119097&68077163&8&68616346&68469369\\
+4&68775993&68713205&9&68617024&68449273\\
+5&68521898&68437800&10&68625005&68438571
+\end{array}
+\]
+Continue each sequence with its tenth coefficient. The program \texttt{mid89.py} checks strict ordering of the amplitudes through 11, both corner signs at each of the first ten sites and both parities of the geometric tails. Each range from zero to $d_{11}^\pm$ is split into ten equal parts. Both boundaries lie in the box since the amplitudes after the origin are below $.03$ and $q+.03<r/[2(1+r)]$. Thus the trapping proof applies.
+
+In particular $|y_i|<2\cdot10^{-6}$ from site 11 and $|y_i|<3\cdot10^{-7}$ from site 13. The lower face gives
+\[
+ s^B|y_B|>.068(.33137)^B.
+\]
+In Section 134's ratio proof from $i=14$ use coefficient error $166(3\cdot10^{-7})<.00005$. The same ten substitutions checked at this rate give $|w_i-\xi|<.0002$ and $.32<w_i/s<.47$.
+
+\clearpage
+\sct{156\quad Two buffer sites suffice}
+Take $j=B$ and normalize by $d p_B y_B^2$ as in Section 136, with $d$ again the trace of the stationary price matrix. In Section 134 we may use radius $4\cdot10^{-6}$ with lower price factor $.99$. Indeed $.16(6.3)-(6.3)^2(4\cdot10^{-6})/2>1$, and $8.3/(.16(.16-8.3\cdot4\cdot10^{-6}))<325$. The relative bound is at most $2(166)(4\cdot10^{-6})/.16<.01$.
+
+\head{Stride two.}
+Keep the cells between nodes $-2$ and $7$ relative to $B$. If some endpoint displacement has modulus at least $2\cdot10^{-6}$, the shortened-ray test costs more than $.18$ in our units, since
+\[
+ .99(.16)(.74)^7(2\cdot10^{-6})^2>.18(3\cdot10^{-7})^2.
+\]
+Otherwise $|v-1|<10^{-5}$ by the quotient in Section 136. Use the six coefficients of Section 137 with $c=r^2/2$, padding by two zeros on each side. With this padding the same elimination verifies
+$.99F^2/(f^{\mathsf T}T^{-1}f)>.18$. This calculation encloses $v$ and every ratio independently.
+
+\head{Strides three through eight.}
+Use the cells incident to $0,1,K,K+1$. At a large displacement the preceding test with $r^{K+2}$ gives more than $.099r^K$. Otherwise the four-site argument of Section 138 gives the same bound, since $.99(.32)(1.16)^2/4.0001>.099$.
+
+\head{Final comparisons.}
+Put $P=.18$ for $K=2$ and $P=.099(.74)^K$ otherwise. The scaled price before multiplication by 1000 exceeds
+\[
+ 9^{K-1}\frac{(.3)(4.9)(.068)^2}{.0372}
+ (.99411)^{2B}P.
+\]
+The checker compares this rational number with $.205,.172,.145$ on the three remaining ranges of $n$, respectively. This completes the lower row, including all signed challengers.

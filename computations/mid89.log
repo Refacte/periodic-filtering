@@ -1,0 +1,4 @@
+PASS two fixed strips and both parities of both infinite tails
+PASS normalized ratio, two buffers and lower price 0.18
+PASS lower bounds 0.205, 0.172, 0.145
+PASS final band from 2.6 and all 59 upper thresholds

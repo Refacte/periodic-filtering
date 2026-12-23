@@ -1,0 +1,54 @@
+
+\clearpage
+\sct{58\quad What changes with one pole}
+There is a qualitative difference between optimizing the interface and folding independently optimized windows.
+
+\begin{theorem}[A stationary continuation]\label{onepole}
+For one pole on the integer grid, uniformly for $\lambda>0$ and $D\ge0$, a rule with free taps through $B$ and a geometric continuation of multiplier $e^{-\lambda}$ satisfies
+\[
+ H/R-1\le C e^{-c B},\qquad B\ge12 ,
+\]
+for absolute $C,c>0$. This is an exact design assertion.
+\end{theorem}
+
+\head{A stationary cell.}
+Set $r=e^{-\lambda}$, $p_j=\lambda r^j$. For the moment take $\lambda$ small. Define
+\[
+ l=\frac1{2(1+\sqrt r)},\quad C_\lambda=\frac{2 e^{-\lambda l}}{1+\sqrt r},
+ \quad q_\lambda=\frac{1-C_\lambda}{\lambda^2},\qquad
+ \Phi(t)=\frac{e^{-\lambda t}-C_\lambda(1+(r-1)t)}{\lambda^2}.
+\]
+The heights $q_\lambda p_j$ generate kernel $p_j\Phi$ on cell $j$. Its two zeros are $l,l+1/2$ by substitution. The internal taps are
+$p_j C_\lambda(r+r^{-1}-2)/\lambda^2>0$. The left and right hat integrals in (7) add to $\int_0^1\operatorname{sign}\Phi=0$. With $u=\lambda/4$,
+$\log C_\lambda=-\log\cosh u-u\tanh u$, so $q_\lambda=q+O(\lambda^2)$ and $\Phi\to K_*$ in $C^1$.
+
+\head{Enter a regular neighborhood.}
+Take the limit $Q^o$ in Section 39 using finite optimizers at the true width. Their clipped costs are also optimal. Fatou at the true width gives cost at most $R$, and the clipped lower bound gives equality. For $X_j=Q^o_j/p_j$ we have
+\[
+ |X_j-q|\lesssim\lambda^2+\alpha^j,\qquad
+ \alpha=\gamma e^{\lambda_0}<1,\quad 0<\lambda\le\lambda_0.
+\]
+Indeed use (9) with $L_j=C\lambda^2 p_j$, $e_j=0$ and $|\delta_0|=qp_0$. Discard the distant boundary by summability and sum the resulting geometric majorant. First choose a fixed preliminary $\lambda_0$ with $\alpha<1$, then shrink it as needed. The constant can be held fixed.
+
+\clearpage
+\sct{59\quad Exponential recovery at the join}
+For $j>j_0$ with $j_0$ sufficiently large and $\lambda_0$ sufficiently small the three taps in (7) are positive by the hat formula. A compact variation therefore gives a vanishing hat sum. Put $y_j=X_j-q_\lambda$. The two outward kernels divided by $p_j$ are
+\[
+ \Phi(t)+(1-t)y_j+rt y_{j+1},\qquad
+ r^{-1}\Phi(1-t)+(1-t)y_j+r^{-1}t y_{j-1}.
+\]
+The hat sum is smooth in the three deviations near zero, uniformly for small rates, by simplicity of the roots. At the limiting triple its derivatives in left, center, right order are $3,10,3$ by Section 37. On the whole segment from zero to the actual deviations the central derivative exceeds nine and the sum of the absolute outside derivatives is below seven, by a further common choice of $j_0,\lambda_0$. Subtract stationarity at zero and integrate the derivatives. Then
+\[
+ |y_j|\le(7/9)\max(|y_{j-1}|,|y_{j+1}|)\lesssim(7/9)^{j-j_0}.
+\]
+For the last estimate iterate $j-j_0$ times and use uniform boundedness.
+
+Replace all heights from $B$ on by $q_\lambda p_j$. For large $B$ all affected taps remain positive, even at the seam. The extra integral norm is at most $\sum_{j\ge B}p_j|y_j|\lesssim S(7/9)^{B-j_0}$, with $S\le32R$. The resulting taps have geometric decay and both moments by integration by parts, since kernel and slope decay exponentially and the origin height is zero. Minimize the true objective over the free heights before $B$ to dispense with $Q^o$. The minimum exists by cell interpolation and continuity.
+
+\head{The remaining rates.}
+For $\lambda\ge\lambda_0$ take a finite optimum through $L=B-1$ and integrate the linear interpolant thereafter. Positive tail taps cost at most $r^L/8\le4R r^{L-1}$ in added risk. Section 5's flat reset followed by zero gives
+\[
+ R\ge(1-d)C_L-E\sum_{j=1}^{L-1}p_j w(e^{-2(L-1-j)/3}),\qquad
+ d\le4e^{-2(L-1)/3}.
+\]
+Use $C_L\le3R$ for $L\ge12$. Through $L/2$ the weights are exponentially small, and later the mass is at most $Sr^{\lfloor L/2\rfloor}$. This proves the bound. For bounded $B$, including 12, use Section 24 and enlarge $C$. One can compare the designs by their actual costs without knowing the cutoff.\hfill$\square$

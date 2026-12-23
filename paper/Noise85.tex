@@ -1,0 +1,67 @@
+\clearpage
+\sct{79\quad Two poles can force signed taps}
+Write $R(D)$ for the shifted optimum at sample width $D$ on the integer grid. The independence of width in Section 70 fails already for two poles with equal gains.
+
+\begin{theorem}[A strict noise effect]\label{noise85}
+Give equal gains to rates $a\ge 2^{48}$ and $\lambda=a^{-2}$. Then
+\[
+ R(1/256)-R(0)\ge \lambda/512 .
+\]
+In particular, no nonnegative affine-exact rule attains the noiseless optimum for these banks.
+\end{theorem}
+
+\head{A three-cell witness.}
+Use $p(t)=t(1-t)/2$, $0\le t\le1$, and write $w_j(t)=w(j+t)$. Take
+\[
+ \begin{aligned}
+ w_0(t)&=p(t),\\
+ w_1(t)&=-p(t)-(t-15/16)_+^2,\\
+ w_2(t)&=-1/256+3t/8+t^2/2-(t-1/44)_+^2+(t-125/176)_+^2 .
+ \end{aligned}
+\]
+Repeat the rest profile of Section 3 from knot 3 onward. The traces at knots 1, 2 and 3 are $(0,-1/2),(-1/256,3/8),(0,0)$. Each acceleration has modulus one almost everywhere. Thus $w$ is feasible at width $1/256$. Direct integration gives
+\[
+ \int_0^1 w_2=2129/45056,\qquad \int_0^3 w=797/16896 .
+\]
+
+\head{Propagation from the first interval.}
+For any noiseless feasible $g$ put $g_j(t)=g(j+t)$ and
+$\epsilon_j=1/2-(-1)^j g'(j)$. Since all sampled heights vanish, $|g_j|\le p$ and $|g'(j)|\le1/2$. With $u(t)=1+(-1)^jg_j''(t)\in[0,2]$ almost everywhere, integration gives
+\[
+ \epsilon_j=\int_0^1(1-t)u(t)\dd t,\qquad
+ \epsilon_{j+1}=\int_0^1 t u(t)\dd t .
+\]
+For mass $m=\int u$ the first integral is at least $m^2/4$ by filling from the right at density two. Therefore
+$\epsilon_{j+1}\le 2\sqrt{\epsilon_j}$. Also $g_1\le -p+\epsilon_1 t$ by Taylor's bound from knot 1.
+
+\clearpage
+\sct{80\quad Comparing the two rewards}
+Write $I_b(f)=\int_0^\infty b e^{-bx} f(x)\dd x$ for a unit-gain pole. On cell zero $p-g_0\ge\epsilon_0 t-t^2$ and $p-g_0\ge0$. Since $|g-w|\le1$ elsewhere,
+\[
+ I_a(g-w)\le e^{-a}+\min\left(0,\frac{2}{a^2}
+           -\frac{\epsilon_0}{a}(1-(a+1)e^{-a})\right).
+\]
+On the first three cells the slow reward difference is at most
+$\lambda(611/16896+\epsilon_1/2)$. Indeed the first cell gives no gain, the second has nonnegative majorant $\epsilon_1 t+(t-15/16)_+^2$, and the third has majorant $p-w_2\ge0$ by interpolation.
+
+\head{A one-sided tail estimate.}
+Set $q=3/32$, $r=e^{-\lambda}$. On each cell $j\ge3$ use the kernel
+$\lambda r^j K(t)$, where $K''=e^{-\lambda t}$ and the endpoint heights of $K$ are $q,rq$. For $K_*=q-p$,
+\[
+ \|K-K_*\|_\infty\le(q+1/8)\lambda\le\lambda/4
+\]
+by interpolation. On the rest profile $w_j''=\operatorname{sign}K_*$. A sign discrepancy requires $|K_*|\le\lambda/4$, hence distance at most $2\lambda$ from $1/4$ or $3/4$ by factorization. Thus
+$\int_0^1(|K|-Kw_j'')\le4\lambda^2$.
+Integrate by parts on every cell. The sampled heights agree, the kernel heights match, and $w'(3)=0$. Since $\sum_{j\ge3}\lambda r^j\le2$, this bounds the slow tail reward difference by $q\lambda r^3g'(3)+8\lambda^2$.
+
+\head{Conclusion.}
+If $\epsilon_0\ge4/a$, the fast bound is below $-\lambda$ and the slow bound is below $.6\lambda$. Otherwise
+\[
+ \epsilon_1\le4a^{-1/2}\le2^{-22},\qquad
+ \epsilon_3\le4a^{-1/8}\le1/16,\qquad g'(3)\le-7/16 .
+\]
+Using $e^{-a}\le\lambda^2$ and $r^3\ge1-3\lambda$, the combined difference divided by $\lambda$ is at most
+\[
+ 611/16896+2^{-23}-(21/512)(1-3\lambda)+9\lambda<-1/256 .
+\]
+Average the two unit gains and take the supremum over $g$. A nonnegative rule has zero shifted noise penalty at every width, proving the last assertion.\hfill$\square$

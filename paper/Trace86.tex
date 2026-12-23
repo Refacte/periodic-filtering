@@ -1,0 +1,171 @@
+
+\clearpage
+\sct{96\quad The time scale for noise to matter}
+Write \(I_b(g)=\int_0^\infty b e^{-bt}g(t)\,dt\). Use the rates and fast-to-slow gain ratio
+\[
+ a\ge4,\qquad 0<\sigma\le1,\qquad 0<G\le \sigma e^a,\qquad
+ I=(G I_a+I_\sigma)/(1+G).
+\]
+Write \(D\) for the sample width and \(R(D)\) for the shifted minimax error. Set
+\[
+ p(t)=t(1-t)/2,\quad
+ P_a=\int_0^1 a e^{-at}p(t)\,dt,\quad
+ X=\max(e,G/(a\sigma)),\quad d=\min(D,1/8),
+\]
+\[ L_D=\log_2\log\min(X,1/d)
+\]
+
+Here $1/0=\infty$ and the inner logarithm is natural.
+\begin{theorem}[Crossover and simultaneous signs]\label{forced}
+With an absolute remainder,
+\[
+ \boxed{\displaystyle (1+G)R(D)=G P_a+\frac{e^{-\sigma L_D}}{32}
+                  +O(\sigma).} \tag{A}
+\]
+The formula is most informative when \(\sigma\to0\). In particular for equal gains, \(\sigma=a^{-2}\) and each fixed \(D>0\),
+\[
+ \boxed{\displaystyle R(D)-R(0)\sim\frac{\log_2\log a}{64a^2}.} \tag{B}
+\]
+For \(D=a^{-b}\), fixed \(b>0\), the difference between \(L_0\) and \(L_D\) in that family stays bounded, so (A) gives just an upper order \(O(a^{-2})\) for the gap. No leading equivalent is inferred at that scale.
+
+There is also an individual sign result, with no asymptotic remainder. Every noiseless optimal affine-exact linear rule with Peano cost \(R(0)\) satisfies, simultaneously,
+\[
+ \boxed{\displaystyle
+ \beta_j\le -\frac{2^{-24}\sigma e^{-(j-1)\sigma}}{1+G}
+                    X^{\,3/2^{j+3}},
+ \qquad j\ \text{even},\quad 2\le j\le L_0-8.} \tag{C}
+\]
+
+\end{theorem}
+The constant and power in this inequality need not be optimal. In particular the number of forced negative taps is unbounded already for equal gains. For \(G=\sigma e^a\) the last guaranteed even index is \(\log_2 a-O(1)\). Each qualifying index alone gives a strict noise effect at every positive width by a one-sample perturbation and convex mixing. Section 100 matches the length of this region up to an additive constant.
+
+
+\clearpage
+\sct{97\quad A stationary comparison and the departure time}
+Use \(r=e^{-\sigma}\), and \(l,C_\sigma,q_\sigma,\Phi\) of Section 58. The zero-knot trace \(w\) with acceleration \(\operatorname{sign}\Phi\) repeated each cell has the same velocity \(v_*=1/4-l\) at each knot. Indeed the negative acceleration interval is \((l,l+1/2)\), and the starting velocity is minus the left hat integral of acceleration. In particular \(-1/4<v_*\le0\). Write \(W=I_\sigma(w)\). For every trace \(g\) feasible at clipped width,
+\[
+ I_\sigma(g)-W\le \sigma q_\sigma(g'(0)-v_*),
+ \qquad 1/64\le q_\sigma\le3/32,\qquad W=1/32+O(\sigma).
+ \tag{N1}
+\]
+For the support inequality, integrate twice against the kernel \(\sigma r^j\Phi(t)\) in cell \(j\). Its slope drops at the positive integer knots are positive by Section 58. The origin coefficient is
+\(-K'(0+)=(\sigma-C_\sigma(1-r))/\sigma>0\).
+The sampled terms are therefore nonpositive, the starting velocity term is as displayed, and the integral against acceleration is maximized by \(w\). Bounded traces and slopes justify the infinite sum. The comparison also applies after an integer shift.
+
+For the bounds on \(q_\sigma\), put \(u=\sigma/4\). Then
+\(-\log C_\sigma=\log\cosh u+u\tanh u\) lies between \(u^2/2\) and \(3u^2/2\), using \(u/2\le \tanh u\le u\) for \(0\le u\le1/4\). Apply \(x/2\le1-e^{-x}\le x\) on this range of exponents. Finally, as \(\sigma\to0\), the switch locations differ from \(1/4,3/4\) by \(O(\sigma)\). Integrating the acceleration differences gives uniform \(O(\sigma)\) change of the zero-endpoint trace. The limiting trace has cell integral
+\(-\int_0^1 p\,\operatorname{sign}(3/32-p)=1/32\).
+Periodicity and \(\sigma e^{-\sigma t}/(1-r)=1+O(\sigma)\) on a cell give the last assertion in (N1).
+
+\head{Leaving alternating parabolas.}
+Write \(v_j=g'(j)\), \(\epsilon_j=1/2-(-1)^jv_j\), and let \(N\) denote a joining index for the stationary tail. The noiseless cells
+\[
+ g(j+t)=(-1)^j\{p(t)-\epsilon_jt+
+                            (t-1+\sqrt{\epsilon_j})_+^2\}
+ \tag{N2}
+\]
+have zero endpoint heights and admissible accelerations. Their exit deficits are
+\(\epsilon_{j+1}=2\sqrt{\epsilon_j}-\epsilon_j\). Prescribe
+\(\epsilon_N=1/2-(-1)^Nv_*\in[1/4,3/4]\) and solve backwards by
+\[
+ \epsilon_j=(1-\sqrt{1-\epsilon_{j+1}})^2
+       \le\epsilon_{j+1}^2,\qquad
+ \epsilon_j\le (3/4)^{2^{N-j}}. \tag{N3}
+\]
+This joins the tail exactly. Each cell differs from \((-1)^jp\) by at most \(\epsilon_j\).
+
+Put \(N_0=\lceil\log_2(\log X/\log(4/3))\rceil\le L_0+3\).
+If \(X\le 1/d\), take \(N=N_0\), so \(\epsilon_0\le1/X\).
+The fast reward before normalization is at least
+\(G P_a-G\epsilon_0/a-G e^{-a}/8\ge G P_a-9\sigma/8\).
+
+
+\clearpage
+\sct{98\quad The shortcut available with noise}
+If \(X>1/d\), take
+\(N=1+\lceil\log_2(\log(1/d)/\log(4/3))\rceil\ge4\).
+Use (N2) from cell 3 on, with \(\eta=\epsilon_3\le d^{1/4}\).
+Start with \(p\), then use the next two cells
+\[
+ -p(t)-(t-1+s)_+^2,\qquad
+ p(t)-s^2-2st+(t-1+h)_+^2,\qquad
+ s=\frac{\eta^2}{8-4\eta},\quad h=s+\eta/2.
+ \tag{N4}
+\]
+Here \(0<h<1\) and \(h^2=s^2+2s\). The traces at the three bounding knots are \((0,-1/2),(-s^2,1/2-2s),(0,-1/2+\eta)\). The only lowered sample has magnitude \(s^2\le d\). The first cell is exact, and the weighted fast tail costs at most \(G e^{-a}/4\le\sigma/4\).
+
+In both cases \(N=L_D+O(1)\). The sum of the errors in (N3) is bounded by an absolute constant, and the two special cells cost a bounded additional amount before multiplication by \(\sigma\). The alternating parabolas over any prefix give slow reward of modulus at most \(\sigma/12\) by a geometric sum. Hence the slow reward is \(r^N W+O(\sigma)\), proving the lower direction of (A).
+
+\head{Why the transition cannot be earlier.}
+Let \(g\) maximize the clipped problem. Such a trace exists by compactness on finite intervals and the uniform amplitude bound. Section 23 gives the same supremum after clipping. Put
+\(u_j(t)=1+(-1)^jg''(j+t)\in[0,2]\) almost everywhere,
+\(M=\int_0^1u_0\). The fast loss in cell zero satisfies
+\[
+ P_a-\int_0^1ae^{-at}g(t)\,dt
+ \ \ge\ \int_0^1 F_a(t)u_0(t)\,dt\ \ge\ M^2/(32a),
+\]
+\[ F_a(t)=\frac{1+(e^{-a}-1)t-e^{-at}}a .
+ \tag{N5}
+\]
+Indeed \(p-g\) lies above the Dirichlet solution for minus its second derivative \(u_0\), since both endpoint heights of \(g\) are nonpositive. Integrating this solution gives the displayed kernel. By concavity and \(F_a(1/2)=(1-e^{-a/2})^2/(2a)\ge1/(8a)\), it dominates \(\min(t,1-t)/(4a)\). A density bounded by two minimizes the distance moment by filling both ends, with moment \(M^2/8\).
+
+Use the noiseless comparator (N2) with \(N_0\) cells even when the width is positive. Its slow reward is at least \(W-\sigma N_0/4\) by comparing to \(w\) cell by cell, and its weighted fast reward is at least \(G P_a-9\sigma/8\). On the other hand the maximizer has slow reward at most \(W+\sigma\) by (N1), and its fast contribution after the first cell is at most \(G e^{-a}/8\le\sigma/8\). Optimality and (N5) give
+\[
+ \frac{G M^2}{32a}\le \sigma(N_0/4+9/4),\qquad
+ M\le 11 X^{-1/4}.
+ \tag{N6}
+\]
+For \(X=e\) use \(M\le2\). Otherwise use \(N_0+9\le 12+\log_2\log X\le14\sqrt X\). The last inequality follows, for \(z=\log X\ge1\), from \(\log z\le z\le e^{z/2}\).
+
+
+\clearpage
+\sct{99\quad Propagating a small velocity defect}
+Put \(E_j=\epsilon_j+2d\), \(\Delta_j=g(j+1)-g(j)\).
+Direct integration gives
+\[
+ \int_0^1(1-t)u_j=\epsilon_j+(-1)^j\Delta_j,\qquad
+ \int_0^1 t u_j=\epsilon_{j+1}-(-1)^j\Delta_j.
+\]
+Consequently \(E_j\ge d\),
+\(E_0\le M+3d\le14Y^{-1/4}\), \(Y=\min(X,1/d)\).
+The first integral is at least \((\int u_j)^2/4\) by filling from the right. Thus
+\[
+ E_{j+1}\le2\sqrt{E_j}+3d\le5\sqrt{E_j},\qquad
+ E_j\le25\exp\{-\log Y/(4\cdot2^j)\}.
+ \tag{N7}
+\]
+The cell error relative to \((-1)^jp\) is at most \(3E_j\), by integrating from the left with the initial offset, velocity error and acceleration excess. When \(d=0\) the sharper bound is \(\epsilon_j\), since \(0\le\int_0^t(t-z)u_j(z)\,dz\le t\epsilon_j\).
+
+For \(J=\lfloor L_D\rfloor\), the sum of \(E_j\) for \(0\le j<J\) is bounded by \(25\sum_{k\ge1}e^{-2^k/4}\). The slow prefix is therefore \(O(\sigma)\) by the alternating comparison. The tail is at most \(r^J(W+\sigma)\) by (N1). This proves the upper direction of (A) since \(J\) and \(N\) both differ from \(L_D\) by bounded amounts. Subtraction at the two widths and \(1-e^{-x}\sim x\) give (B).
+
+\head{Depressing one sample.}
+Now take \(D=0\) and any even \(2\le j\le L_0-8\). Put \(m=j-1\) and
+\[
+ E=X^{-1/(4\cdot2^{m+2})}\le e^{-32},
+ \qquad \eta=64E,\qquad \kappa=-2v_m=1-2\epsilon_m.
+\]
+By (N7),
+\[
+ \epsilon_m\le25E^4,\qquad
+ \epsilon_{m+1}\le25E^2,\qquad
+ \epsilon_{m+2}\le25E.
+\]
+Keep the maximizing trace unchanged up to knot \(m\). Use the two cells (N4) starting there, multiplying both by \(\kappa\in(0,1]\). This has the correct entering velocity. The new exit velocity \(v'=\kappa(-1/2+\eta)\) lies between \(v_{m+2}\) and \(v_*\), with \(v'-v_{m+2}\ge39E\). To continue from that new velocity, mix the original tail starting at \(m+2\) with the trace \(w\). This keeps all later samples at zero. By (N1) the slow tail gain, with discount restored, is at least
+\[
+ r^{m+2}\sigma q_\sigma(v'-v_{m+2})
+ \ \ge\ \sigma r^m E/16 ,
+\]
+since \(r>1/3\) and \(39/(9\cdot64)>1/16\).
+
+
+\clearpage
+\sct{100\quad How many taps must be negative?}
+Here \(s\le600E^2\). Before scaling, the first special cell differs from \(-p\) by at most \(s^2\) and the second from \(p\) by at most \(s^2+2s\), since the added square is at most \(h^2=s^2+2s\). Scaling costs at most \(2\epsilon_m/4\) on each cell by the clipped amplitude bound. The original two cells differed from the ideal parabolas by at most \(\epsilon_m,\epsilon_{m+1}\). The total slow loss on these cells is therefore below \(4000\sigma r^m E^2\).
+
+Even for \(m=1\) one must account for the fast reward. The first half of the first altered cell is \(-\kappa p\). Its difference from the original is at most \(2\epsilon_m\). Everywhere later both traces have modulus at most \(1/4\). As \(G e^{-am}\le3\sigma r^m\) and \(e^{-a/2}\le E^4\) by \(\log X\le a\), the fast loss after weighting by \(G\) is below \(160\sigma r^m E^4\). The net reward gain is thus at least \(\sigma r^m E/(32(1+G))\).
+
+There is only one nonzero sample, at \(j\), of value \(-\kappa s^2\). The exact cost identity applied to this trajectory with any noiseless optimal linear rule bounds its reward by \(R(0)-\beta_j\kappa s^2\). Using \(s^2\le360000E^4\) gives (C), since \(32\cdot360000<2^{24}\) and \(E^{-3}=X^{3/2^{j+3}}\). To fit any prescribed positive width, mix the new trace with the original noiseless maximizer by a sufficiently small positive fraction. This preserves a strict gain.
+
+\hfill$\square$
+(A) is an additive uniform expansion. The slow transition term can be smaller than its remainder. (C) is a simultaneous sign bound, proved with separate test trajectories. Its range does not require solving any numerical program. The method uses the stationary one-pole kernel only as a support for an incoming velocity. It never assumes that an unrestricted half-line optimizer starts with that velocity.
+

@@ -1,0 +1,233 @@
+\clearpage
+\sct{202\quad The leading tie breaks by budget parity}
+At the crossing $\lambda_0=2h_0$ of Section 196, the winner changes with each successive large budget. Write
+\[
+ P_{N,K}=R E_{N-K,K}/p_N ,
+ \qquad \epsilon=y_N(\lambda/2)=X_N(\lambda)-q_\lambda .
+\]
+The convention is the same on both sides of a comparison. We use $P_{N,K}$ only in these final sections. A positive difference $P_{N,2}-P_{N,1}$ favors stride one.
+
+\begin{theorem}[Tie at the stride threshold]\label{tie91}
+At $\lambda=\lambda_0$, for all sufficiently large budgets, uniformly over $D\ge0$, the unique best stride is
+\[
+ \boxed{\quad 1\text{ for even }N,\qquad 2\text{ for odd }N .\quad}
+\]
+This holds under both multiplier conventions. More precisely
+\[
+ P_{N,2}-P_{N,1}=\mathcal C\epsilon^3+O(\epsilon^4),
+\]
+with certified strict bounds
+\[
+ \begin{array}{c|rr}
+ &\text{lower}&\text{upper}\\ \hline
+ \mathcal C^{\rm p}&-1312.667535&-1312.667534\\
+ \mathcal C^{\rm f}&-409.550873&-409.550872
+ \end{array}
+\]
+\end{theorem}
+
+The earlier leading comparison has an error potentially much larger than the signal here. We compute the cubic term of the optimized price. Three features matter. The true trajectory itself has a quadratic correction. The free multiplier changes the repeated heights at second order. Finally the entire optimized prefix must be priced to a precision better than cubic, although it becomes longer with $N$.
+
+\head{Proof.}
+Work throughout in a small closed neighborhood of $\lambda_0$ contained in the positive band of Section 106. Constants in the estimates below can be taken uniform there. Put $B=N-K$, $K=1,2$, $\delta=y_B$, $z=-\mu$, $t=r^K$, $m=z^K$ and $A=\lambda^{-2}-q_\lambda>0$. Here $z$ denotes the signed spatial ratio of the optimum. We denote the actual multiplier of the trial taps by $tv$.
+
+\clearpage
+\sct{203\quad Cubic price of one cell}
+Write $Q,T$ for the homogeneous quadratic and cubic terms of the absolute cell integral $L$ at $(q,q)$. At either stationary switch $u$, let $k$ be the signed kernel slope and $E=e^{-\lambda u}$. For displacements $(x,y)$ write $l=(1-u)x+ruy$ and $j=ry-x$. Then
+\[
+ Q(x,y)=\sum_u\frac{l^2}{|k|},\qquad
+ T(x,y)=\sum_u\frac1{|k|}
+ \left(-\frac{l^2 j}{k}+\frac{E l^3}{3k^2}\right).
+\]
+Indeed the switch velocity is $-l/k$, so the total slope derivative is $j-E l/k$. Differentiate the quadratic formula along the displacement and divide by three. The simple interior switches give bounded derivatives of every fixed order locally.
+
+\head{The tangent remainder.}
+Write $\mathcal B(X,e)$ for the cell price at $(q,q)+X+e$ less its affine tangent there based at $(q,q)+X$. In a fixed neighborhood,
+\[
+ \mathcal B(X,e)=Q(e)+T(e)+DT(e)[X]
+             +O\big((|X|+|e|)^2|e|^2\big).
+\]
+This follows by integrating the Hessian on the segment. In particular the linear term in $X$ uses the derivative of the cubic at $e$. The exact total excess above $R$ is the weighted sum of these remainders plus the nonnegative noise penalty by Section 76.
+
+\head{Second-order trajectory.}
+Let $T_1,T_2$ denote the two partial derivatives of $T$ and $a,b,ra$ the partials of $G$ at stationarity. Define
+\[
+ \beta=-\frac{T_2(1/z,1)/r+T_1(1,z)}{a/z^2+b+ra z^2},
+ \qquad x_i=z^i,\qquad b_i=\beta(x_i^2-x_i).
+\]
+Substitute $y_j=v+\beta v^2$ and the analogous expressions with $v/z,zv$ at the adjacent sites in the centered equation $G=0$. The linear term vanishes by $a+bz+ra z^2=0$. Since the equation is the sum of the preceding right derivative divided by $r$ and the following left derivative, the displayed choice cancels the quadratic term. Equivalently, for $P(y)=zy+\beta(z^2-z)y^2$, the triple $(y,P(y),P(P(y)))$ has centered residual $O(|y|^3)$.
+
+\clearpage
+\sct{204\quad Trajectory control and the trial coordinates}
+Subtract this last identity from the true equation centered at site $j+1$. For $e_j=y_{j+1}-P(y_j)$ the second and third argument errors are $e_j$ and $e_{j+1}+P'(\zeta)e_j$ for an intermediate $\zeta$. The coefficient on $e_j$ tends to $b+ra z=-a/z>0$, and the absolute backward factor tends to $r\mu<1$. Iteration toward infinity using the uniform geometric bounds in Sections 75 and 106 gives $e_j=O(|y_j|^3)$. Since $|P'|$ stays below one locally, forward iteration gives
+\[
+ y_{B+i}=\delta x_i+\delta^2 b_i+O(|\delta|^3)
+ \qquad(i\ge0).
+\]
+Indeed the proposed terms have one-step residual $O(|\delta|^3)$ uniformly by substitution. Backward to the origin one has
+\[
+ |y_{B-l}|\lesssim|\delta|\mu^{-l},\qquad
+ |y_{B-l}-\delta z^{-l}|\lesssim\delta^2\mu^{-2l}
+ \quad (0\le l\le B).
+\]
+The first bound uses $|y_j|\asymp\mu^j$, including the fixed prefix by continuity. For the second, sum the one-step errors $O(y_j^2)$ of the linear recurrence backwards as a geometric series.
+
+\head{Parameterizing the trial.}
+It suffices to consider excess $O(p_B\delta^2)$ by Section 106. For $0\le l<K$ write $\widetilde X_{B+l}=q+\delta w_l$, $u=w_0$, $d=A(1-v)/\delta$. These parameters stay bounded by local coercivity on the first $K+1$ sites and the polygon equation at $B$. Prescribed means $d=0$. For $i=l+nK$ define
+\[
+ W_i=w_l+nd,\qquad
+ V_i=-\left(ndw_l+\tbinom n2 d^2\right)/A.
+\]
+The exact scaled heights obey $w_{i+K}=v w_i+d$, $v=1-\delta d/A$. Thus
+\[
+ \widetilde X_{B+i}=q+\delta W_i+\delta^2 V_i+
+        O\big(|\delta|^3(1+i)^3 M^i\big)
+\]
+for any fixed $M>1$ and sufficiently large $B$, by expanding $v^n w_l+d\sum_{j<n}v^j$.
+
+\clearpage
+\sct{205\quad Can optimizing the prefix change the cubic term?}
+Hold the trial height at $B$ fixed. As a reference trial use
+\[
+ \widetilde X_{B-l}=X_{B-l}+\delta(u-1)(rz)^l
+ \quad(1\le l<B),\qquad \widetilde X_0=0.
+\]
+We prove that optimizing all earlier sites can save at most $O(p_B\delta^4)$ in the unpenalized price. This order is essential at the tie.
+
+\head{Gradient defect.}
+Divide prefix cost by $p_B$. In the inner product with weights $r^{-l}$ at sites $B-l$ the gradient entries are the signed hat equations. They vanish at the true solution before the displacement. At constant stationary coefficients they would remain zero for the uncut displacement, because
+\[
+ a(rz)^2+b(rz)+ra=0.
+\]
+On the segment to the reference trial the coefficient errors are $O(|\delta|\mu^{-l})$ by Section 204 and smoothness. The neighboring displacements are $O(|\delta|(r\mu)^l)$. These estimates also hold on the fixed initial sites with enlarged constants, since $|\delta|\mu^{-B}\asymp1$ and the derivatives there are bounded. At the first interior site omitting the displacement of the origin adds only $O(|\delta|(r\mu)^B)=O(\delta^2 r^B)$. Thus the gradient norm squared is bounded by
+\[
+ C\sum_{l=1}^{B-1}r^{-l}(\delta^2 r^l)^2=O(\delta^4).
+\]
+
+\head{Uniform lower curvature.}
+On a fixed small ball in this weighted norm, every coordinate varies by at most the radius. By Section 147 the true cells are mixed. For positive endpoints the two simple interior switches persist on a sufficiently small common ball, giving positive definite Hessians. The first cell has positive curvature in its sole free coordinate. The strict bounds are uniform by stationary convergence and compactness on the remaining finite prefix. Hence in the ball a change of norm $x$ costs at least $c x^2-C\delta^2 x$, with $c>0$ independent of $B$. This is positive at the fixed radius for large $B$, so convexity excludes any further gain outside the ball. The loss inside is at most $C^2\delta^4/(4c)$ as claimed.
+
+\clearpage
+\sct{206\quad The prefix and the repeated tail}
+We now price the reference trial by summing tangent remainders. Divide by $p_B$. Set $e=u-1$, $f=rz e$. The prefix contribution through cell $B-1$ is $\delta^2 Q_-+\delta^3 C_-+O(\delta^4)$, where
+\[
+ Q_-=\frac{Q(f,e)}{r(1-rz^2)},\qquad
+ C_-=\frac{T(f,e)}{r(1-r^2z^3)}
+       +\frac{DT(f,e)[(1/z,1)]}{r(1-rz)}.
+\]
+Indeed on cell $B-l$, $l\ge1$, the displacement pair is $\delta(rz)^{l-1}(f,e)$ before cutting at the origin. The true centered pair has first term $\delta z^{1-l}(1/z,1)$. Inserting these in Section 203 gives the three geometric sums. Both the fourth-order error and the error from linearizing the true pair cost $O(\delta^4 r^l)$ per cell after weighting, by Section 204. The finitely many initial cells outside the stationary neighborhood need only the local quadratic bound there. Their entire contribution and the omitted geometric tails are $O(\delta^4)$ since $\mu^B\asymp|\delta|$.
+
+\head{From cell $B$ onwards.}
+For any sequence $v$ use $[v]_i=(v_i,v_{i+1})$. Put $H_i=[W-x]_i$, $J_i=[V-b]_i$ with $b_i$ from Section 203. The analogous coefficients on the right are
+\[
+ \begin{aligned}
+ Q_+&=\sum_{i\ge0}r^i Q(H_i),\\
+ C_+&=\sum_{i\ge0}r^i\{DQ(H_i)[J_i]+T(H_i)+DT(H_i)[[x]_i]\}.
+ \end{aligned}
+\]
+The remainder in the cell expansion of Section 203 holds globally in the displacement when based near the stationary pair. Indeed outside a fixed small ball the quadratic and cubic polynomials and the Lipschitz growth are bounded by a constant times the fourth power. Choose $M>1$ with $r M^4$ uniformly below one. Section 204 then bounds the total error by $O(\delta^4)$, since each discarded term is bounded before weighting by $C|\delta|^4(1+i)^{12}M^{4i}$. Thus a growing normalized trial tail is harmless.
+
+\clearpage
+\sct{207\quad Extracting the optimized price}
+Let $Q_K=Q_-+Q_+$, $C_K=C_-+C_+$ as functions of the seeds and $d$. Uniformly on any bounded set, the conditional infimum divided by $p_B$ after subtracting $R$ is
+\[
+ \delta^2 Q_K+\delta^3 C_K+O(\delta^4).
+\]
+For the lower bound use Section 205 and drop the penalty. For the upper bound the reflected reference trial lies in the box through $N+1$ for large $B$, by uniform interiority off the fixed origin. Taps are positive through $N$ and remain so by the exact recurrence since $0<tv<1$. The moments follow as in Section 109.
+
+The quadratic is exactly that of Sections 107--109 with the optimal reflected left side. Its Hessian in the seeds and the allowed drift is positive definite. A zero direction would require zero perturbation at every site by cell coercivity, forcing zero seeds and drift. The lower eigenvalue is uniformly positive by continuity. The cubic coefficient has bounded first derivatives on compact parameter sets by geometric summation. Consequently moving distance $x$ from the quadratic minimizer can save at most $O(\delta^4)$, by minimizing $c\delta^2 x^2-C|\delta|^3x$. The boundedness reduction in Section 204 covers all competing trials, since the explicit reference value is uniformly bounded in the scaled units.
+
+\head{Values to use.}
+From now on evaluate $Q_K,C_K$ at this minimizer. Write $\chi_0=1$ if prescribed and $\chi_0=\pi_1^2$ if free, using Section 106. Completing the two squares of Section 108 gives
+\[
+ Q_K=\Omega\pi_K^2\chi_0,\quad
+ u=1-\pi_K^2\chi_0,\quad
+ d=(\chi_0-1)\frac{(1-t)(1-m)}{1-tm}.
+\]
+For $K=2$, equality in the weighted constraint gives
+\[
+ w_1=z u+\frac{z(1-m)(u+\chi_0-1)}{\mu^2+1/r}
+              -\frac{(1+\mu)dt}{1-t}.
+\]
+Here $\Omega$ is evaluated at the current rate as in Section 106.
+
+\clearpage
+\sct{208\quad Common normalization and certified signs}
+Section 204 at $i=K$ gives
+\[
+ \epsilon=m\delta+\beta(m^2-m)\delta^2+O(|\delta|^3),\qquad
+ \delta=\frac{\epsilon}m+\beta(m^{-2}-m^{-1})\epsilon^2+O(|\epsilon|^3).
+\]
+Since $p_N=t p_B$ the common comparison is
+\[
+ P_{N,K}=L_K\epsilon^2+M_K\epsilon^3+O(\epsilon^4),\qquad
+ L_K=\frac{Q_K}{t m^2},\qquad
+ M_K=\frac{C_K+2\beta Q_K(1-m)}{t m^3}.
+\]
+At the threshold Section 197 gives $L_1=L_2$ exactly. Set $\mathcal C=M_2-M_1$ there. The sign of $m^3$ is essential.
+
+\head{Reproducible sign test.}
+The directed integer program \texttt{tie91.py} encloses $h_0$ between the consecutive integers $573739897405706886$ and $573739897405706887$ times $10^{-18}$ using Section 198. It evaluates at this root using $b=2a$, $\mu=1/(1+\sqrt{1-r})$. The switch slopes have modulus above $1/20$, $A>1/2$, $\mu\in(1/2,3/5)$, $|\beta|<100$, $r<1/3$, and all seed and drift moduli are below two. All comparisons are strict interval tests using the arithmetic of Sections 132--133 and the degree-22 exponential enclosure with arguments halved before squaring.
+
+For $j=i+2$, the sup norms of $H_i,J_i,[x]_i$ are at most $3j,220j^2,1$ respectively. For each switch $|l|$ is at most the sup norm and the affine slope variation at most twice that norm. Thus the two formulas of Section 203 and their directional derivatives bound either undiscounted right summand by $10^9 j^3$ (use $E\le1$). From $i=100$ successive discounted majorants have ratio below $.35$. The entire omitted tail is below $2\cdot10^9\cdot102^3/3^{100}<10^{-24}$. Adding that enclosure gives the intervals in Theorem~\ref{tie91}.
+
+Since $\epsilon$ has sign $(-1)^{N+1}$, the negative cubic difference yields the asserted choice. Section 196 already excludes every other stride at equality.\hfill$\square$
+
+\clearpage
+\sct{209\quad Two different shifts of the decision boundary}
+\begin{theorem}[Local comparison]\label{shift91}
+Write $\epsilon_0=y_N(h_0)$ and take the full rate $\lambda=\lambda_0+\sigma\epsilon_0$. Uniformly for bounded real $\sigma$ and all noise widths,
+\[
+ \frac{P_{N,2}-P_{N,1}}{\epsilon_0^3}
+     =J(\sigma-\sigma_*)+o(1),\qquad
+ J=(L_2-L_1)'(\lambda_0)<0,\qquad
+ \sigma_*=-\mathcal C/J .
+\]
+The two multiplier conventions have different shifts,
+\[
+ -26.491205<\sigma_*^{\rm p}<-26.491204,\qquad
+ -14.979340<\sigma_*^{\rm f}<-14.979339 .
+\]
+In particular at $\sigma=-20$ and sufficiently large odd budgets the prescribed design favors stride two and the free design favors stride one. At even budgets these choices reverse.
+\end{theorem}
+
+\head{Proof.}
+Section 106 and continuity of the positive amplitude imply $\epsilon/\epsilon_0\to1$, since $N|\epsilon_0|\to0$ and $\mu$ is smooth and positive near the crossing. The coefficients in Section 208 are smooth by the explicit formulas and geometric convergence of the moment sums, also after differentiation. In the notation of Section 197,
+\[
+ \sqrt{L_2/L_1}=1+\frac{b/a-2}{1-r\mu},
+ \qquad
+ J=\left.\frac{2L_1}{1-r\mu}\frac{d(b/a)}{d\lambda}\right|_{\lambda_0}.
+\]
+Section 198 gives strict negative derivative at the crossing. Specifically divide its first displayed polynomial by
+$(1+2s)(1-s-hs)+s(2+s)(h-1+s)$ to obtain $b/a-2$. The checker differentiates this quotient at its zero with $dh/d\lambda=1/2$, giving the stated enclosures. Substitution proves the comparison.
+
+All other strides are separated uniformly for these rates. For $B\to\infty$ use the uniform equivalent of Section 106 and the two increasing lists of Section 197, starting at three and four. For $B$ bounded take the limiting determinant as in Section 179, here at $\lambda_0$. Thus the strict sign comparison decides the winning stride away from the limiting shift.\hfill$\square$
+
+This describes the transition on its exponentially small scale. It does not assert uniqueness of a finite-budget crossing or give a common starting budget.
+
+\clearpage
+\sct{210\quad A quantitative check on the critical comparison}
+We record two details of the proofs in Sections 190 and 196. Neither requires a lower bound on the height gap.
+
+\head{Arbitrarily small positive gaps.}
+Use $D_i'$ from Section 190. Set $t_i=D'_{i+1}/D'_i$,
+$q_i=c'_{i+1}/a'_{i+1}$ and
+$e_i=(b'_{i+1}-a'_{i+1}-c'_{i+1})/a'_{i+1}$. The subtracted equations give
+\[
+ t_i-1=t_i\{q_i(t_{i+1}-1)-e_i\}.
+\]
+Once $0<q_i\le1/4$ and $|e_i|\le\varepsilon<1/4$ for all $i$, we have
+\[
+ \boxed{\sup_{i\ge0}|t_i-1|\le4\varepsilon .}
+\]
+Indeed $t_i\ge2$ would imply $q_i(t_{i+1}-1)\ge1/2-\varepsilon>1/4$, whence $t_{i+1}>2$. Continuing contradicts boundedness of the gaps. Thus $|t_i-1|\le1$ and the equation gives
+\[
+ |t_i-1|\le2\varepsilon+\tfrac12|t_{i+1}-1|.
+\]
+Taking suprema proves the bound. Section 190 provides the hypotheses as the true triples enter a common neighborhood, since $r_c<1/4$. The estimate covers every stride simultaneously.
+
+\head{A bounded prefix on either side.}
+When $B$ stays bounded and $\lambda\to2h_c$ from either side, pass to a fixed $B$. The first pair converges by finite-site continuity. The final pair converges to $(q(h_c),q(h_c))$ by uniform tail entry in Section 148, also for approaches from above. Thus Section 179's limiting determinant applies unchanged. The exterior-ratio argument of Section 196 is needed for a fixed strictly supercritical rate.
+
+\head{Independent checks.}
+The accompanying Lean modules \texttt{Joint91} and \texttt{Tie91} check the positive-gap estimate under the indicated bounds, the backward comparison, local cubic and optimization identities, and sign implications. The interval program and the full analytic convergence arguments require separate verification.

@@ -1,0 +1,105 @@
+
+\clearpage
+\sct{53\quad A lower witness at quartic resolution}
+The general comparison in Section 49 can require a long reference calculation. For the integer-grid design of Theorem~\ref{robust} we can instead target a lower witness with only a short optimized prefix. The construction below is an analytic alternative to the preceding replay tests.
+
+\begin{theorem}[Resolution of an assembled bracket]\label{witness}
+Use Theorem~\ref{robust} with rational problem data, true moments and physical translation factors. Supply rational heights or arbitrarily accurate certified enclosures. There is a computable bracket
+\[
+ P_*\le R\le H\le U_*,\qquad
+ U_*-P_*\lesssim k^{-4}R+\mathcal E .
+\]
+The lower witness uses a prefix of fewer than $4k$ periods and piecewise constant knot velocities thereafter. The upper check needs $O(k^2(1+\log(N+1)))$ tail bins for $k\ge2$, with $N=\lceil\lceil4\log_2 k\rceil/\lambda_{\min}\rceil$. The tests do not require the contraction factor in (8).
+\end{theorem}
+
+\head{Compressing the assembled cost.}
+Work at $D'=\min(D,1/8)$, adding to the upper bound the discounted sum of the extra local penalties at $D$ from Section 36. This increment is computable and at most $\mathcal E$. Write $\eta=k^{-4}$, $M=5k+2$ and $r_i=e^{-\lambda_i}$. The kernel and left tap of cell $M+n$ are $\sum_i r_i^n B_i(t)$ and $\sum_i r_i^n b_i$ by translation. The $i$th sums at $M$ include gains. Sum local cells $l=4k,\ldots,5k$ and local taps through $5k+1$, with factors $c_i r_i^{M-l}$. In particular $B_i''(t)=c_i\lambda_i e^{-\lambda_i(M+t)}$.
+
+Let $h_n$ be the clipped assembled cost of this cell and its left tap. Set
+\[
+ W_i=\max_{t=0,1}|B_i(t)|+c_i\lambda_i e^{-M\lambda_i}/8+D'|b_i|,
+ \qquad F_n=\sum W_i r_i^n,\qquad W=\sum_n F_n.
+\]
+Then $h_n\le F_n$ by interpolation, and $W\lesssim R+\mathcal E$. Indeed the discounted integral norms are bounded by the local costs. Interpolation bounds endpoints by a constant times the norm plus the displayed curvature scale, whose discounted sum is at most $S$. Absolute local tap mass equals target mass plus twice the negative part. The discounted tail mass is $\int\rho\chi\le N(4k)\le S$, using here the remaining-mass function of page 1.
+
+\clearpage
+\sct{54\quad An explicit cost for compressing age}
+The shifted sequence $P_n=h_n+F_n$ is decreasing and convex. Indeed it is a supremum over $|z(t)|\le1$ and $-D'\le v\le0$ of
+\[
+ \sum_i r_i^n\left(W_i+\int_0^1 z B_i+v b_i\right)
+\]
+with every coefficient nonnegative. Partition ages $0,\ldots,N-1$ into consecutive bins $[a,a+s)$ of length $s=\min(N-a,\max(1,\lfloor a/k^2\rfloor))$. For each bin use
+\[
+ \tfrac{s+1}2 P_a+\tfrac{s-1}2 P_{a+s}
+        -\sum_i W_i r_i^a(1-r_i^s)/(1-r_i).
+\]
+Add the geometric remainder $\sum_i W_i r_i^N/(1-r_i)$ and the exact earlier cell costs with left taps. The chord excess on this bin is
+\[
+ \tfrac12\sum_{t=a+1}^{a+s-1}(t-a)(a+s-t)(P_{t-1}-2P_t+P_{t+1}),
+\]
+by collecting coefficients. It vanishes for $s=1$. Otherwise $s^2\le\eta a^2$. Summation by parts, justified by geometric decay, gives
+\[
+ \sum_{t\ge1}t^2(P_{t-1}-2P_t+P_{t+1})=P_0+2\sum_{t\ge1}P_t\le4W.
+\]
+Thus the aggregate chord cost is at most $\eta W/2$, and the omitted tail costs at most $\eta W$. After $2k^2$ the bin starts grow by a factor at least $1+1/(2k^2)$ except at the last bin. This proves the count and an explicit $3\eta W/2$ upper allowance before the width correction.
+
+\head{The lower trajectory.}
+Put $m=4k-1$ and $b=m-1$. Use zero sampled heights from $m$ on. The reference velocity is
+\[
+ v(x)=\operatorname{clip}_{[-1/8,1/8]}\frac{\rho'(x)}{16\rho(x)}.
+\]
+Join adjacent speeds by Section 32's two switches. The interval length is in $[3/8,5/8]$ and its center in $[1/3,2/3]$, leaving at least $1/48$ at either end. The switches depend Lipschitz continuously on both speeds. Write $d_j$ for the absolute error of a chosen speed from $v(j)$, remaining in the allowed interval.
+
+\clearpage
+\sct{55\quad Charging the witness against the kernel}
+The shifted clipped cost minus the feasible reward is a sum of nonnegative curvature and tap charges, as in Section 34. On a zero-height cell $j\ge b$ with zero right height, the total charge including its left tap is
+\[
+ \int_j^{j+1} (|K^a|-K^ag'')+D'(-\beta^a_j)_+
+ \lesssim T_j^2/A_j+E_j+A_j(d_j^2+d_{j+1}^2),\qquad A_j=\rho(j).       \tag{16}
+\]
+Use (10) and the enlarged error of Section 40, valid at $b$ since $b-2=4k-4$. If $U_j/A_j$ is above a fixed small threshold, interpolation bounds the charge by $O(A_j+U_j)$, paid by the first two terms alone as in Section 41. Otherwise the tap is positive. The rightward normalized kernel is
+\[
+ K_*+(\rho'(j)/A_j)P_1+O(U_j/A_j)
+\]
+in $C^1$. Its roots move by $-\rho'(j)/(16A_j)+O(U_j/A_j)$ from the two base roots. Here clipping of the speed is inactive, and $v(j+1)-v(j)=O(U_j/A_j)$ by the local derivative bounds. The assigned switches therefore miss the roots by $O(U_j/A_j+d_j+d_{j+1})$. Integrate the slope bound from the two roots on the mismatched intervals. This gives (16).
+
+Keep $v$ up to $M$ and freeze at each bin's left endpoint through its last knot before the next bin. At and beyond $M+N$ take speed zero. Allow $O(\eta)$ further perturbations for rational evaluation. Then
+\[
+ \sum_{j\ge m} A_j d_j^2\lesssim\eta S .
+\]
+Indeed on a bin starting at $x_0=M+a$ of length $s>1$, the sum for the freezing error is at most
+$s^2\int_{x_0}^{x_0+s}\rho|v'|^2\le\eta\int_{x_0}^{x_0+s} x^2\rho|v'|^2$
+by monotonicity and Cauchy--Schwarz. The derivative of the log slope is the variance of the rates under weights proportional to $c_i\lambda_i e^{-\lambda_i x}$. Hence
+$\rho|v'|^2\le\sum_i c_i\lambda_i^5e^{-\lambda_i x}/256$.
+Integration from $M\ge4$ with weight $x^2$ costs $O(S)$ by bounding $(\lambda_i x)^2 e^{-\lambda_i x/2}$ first. The omitted mass in this discrete sum is at most $\eta S$. The good cells have $A_j\le2A_{j+1}$, while the others need no speed terms. Thus (16) sums to the required order by Section 41.
+
+\clearpage
+\sct{56\quad Joining an optimized prefix}
+Maximize the clipped prefix reward through $m$ with terminal height zero and speed $v(m)$. To see that this suffices, pair an \emph{exact} mixed-prefix optimizer with a clipped witness $g_0$. This pair is used only for comparison. At the seam $b$ estimate (9) gives exact-prefix height errors within two sites bounded by $C T_b+F$, where $F\lesssim e^{-ck}R$ includes fast terms. The slow convolution constant stays bounded as the cutoff $\alpha$ decreases below $-\log(\gamma)/2$. Include $F$ in $E_b$.
+
+If $(T_b+F)/A_b$ is small enough, both exact-prefix taps at $b,m$ are positive. The heights of $g_0$ there are zero and
+\[
+ g'_0(b)=-\mathcal H(K^0_*)=\rho'(b)/(16A_b)+O((T_b+F)/A_b)
+\]
+by the first hat variation on the rightward cell. Follow $g_0$ through $b$, then join to the prescribed state at $m$. The charges through the preceding cell and taps before $b$ are a subset of those of the proposed prefix against $g_0$, totaling at most $\epsilon_0$. Use (16) on the bridge, paying its initial speed error by $T_b^2/A_b+E_b$.
+
+Otherwise $A_b\lesssim e^{-ck}R$ for sufficiently small fixed $\alpha$ and large $k$, since $T_b/A_b\le(\alpha+1/k)^2$. Log convexity between $k$ and $b$ with $\rho(k)\le S$ gives $\rho(b/2)\lesssim e^{-c' k}R$. Use Section 5's flat reset of length $b$ on $g_0$, reaching zero height and velocity at $b$, then bridge to $m$. The lost prefix reward is $O(e^{-c''k}R)$. Indeed the omission from $b$ to $5k$ costs $O(k A_b)$. The constant initial multiplier loss acts on the signed prefix of size $O(R)$. The remaining loss is zero in the first period, exponentially small through $b/2$ where $\int_1^\infty\rho\le S$, and costs $O(k\rho(b/2))$ thereafter. Both terminal traces at $b$ vanish, so integration by parts charges the earlier cells and taps alone. Their clipped cost is at most $C(p_0)+\epsilon_0$. The bridge and its left tap cost $O(A_b+U_b)$.
+
+In either case the optimized prefix can only improve the reward with these traces. A rational perturbation of the prescribed speed by at most $\eta$ costs $O(\eta\rho(b))$ on the bridge. Factor out the slowest exponential when evaluating the velocity ratio. The remaining denominator is bounded below by the gain times rate of a slowest pole.
+
+\clearpage
+\sct{57\quad Retaining both terminal constraints}
+Use the acceleration LP of Section 7 on the prefix with $J=2k^2$, the first-period refinement of Section 8 and width $D'$. Impose terminal height zero and terminal speed $(1-\delta)\bar v$, with $\delta=4/J^2$ and $\bar v$ a rational approximation to $v(m)$ projected to $[-1/8,1/8]$.
+
+First put each comparison cell into two-switch form with the same endpoint states. This cannot decrease the integral because $G$ is convex. Subtract its line through the switches, which contributes zero against the acceleration change by the two moment constraints. Existence follows from Section 10, by placing an interval of the required mass at the required barycenter. The remaining weight has the sign of the new acceleration. The degenerate constant-sign cases are forced by the velocity difference.
+
+Let $u$ be that acceleration and $\bar u$ its panel averages. The mass is unchanged. Put $\Delta=\int_0^1(1-t)(\bar u-u)$. Only two panels can contribute. Subtracting the midpoint weight bounds each error by half the squared panel length, so $|\Delta|\le J^{-2}$. Use
+\[
+ (1-\delta)\bar u - 4(1-\delta)\Delta
+       ({\bf1}_{[0,1/2)}-{\bf1}_{[1/2,1]}).
+\]
+Its modulus is at most one and its two moments are exactly those of $(1-\delta)u$. Thus every endpoint state scales correctly. The common scaling costs $O(\delta R)$ by the signed finite optimum bound. In the first cell the changed panels cost at most $4(G_h+L/2)/J^2$ by refinement. In later cells use $|G'|\le\rho(j)$ and midpoint subtraction, giving $O(S/J^2)$ in total. The half-cell corrections cost at most $4\sum G_h/J^2=O(R/J^2)$.
+
+The rational LP may approximate its objective uniformly to $\eta L$ on the clipped feasible set, using the velocity bound $5/8$. Keep feasibility exact. This costs at most $2\eta L$ in true optimality. Use the same terminal speed for the tail. On each bin sum the repeated cells geometrically and evaluate its final transition separately. At the end repeat the zero-speed rest profile. Take $P_*$ to be the larger of zero and a lower enclosure of this reward. For $U_*$ in Section 54 evaluate the signed cell integrals with outward bounds, subtracting a lower enclosure of the geometric compensation. Finite chords and tangents as in Section 50 suffice. Allocate a total numerical error at most $\eta L$ on each side. For bounded $k$ the coarse bound $U_*\lesssim R+\mathcal E$ suffices by Section 24 and the envelope estimate. It also suffices for $\mathcal E\ge R$, without testing this condition. This finishes Theorem~\ref{witness}.\hfill$\square$
+
+Feasibility certifies endpoints. The width order also requires the optimization error bound. For a rounded realization one may add Section 25's perturbation bound or evaluate the actual coefficients by Sections 46--50.

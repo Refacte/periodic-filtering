@@ -1,0 +1,77 @@
+\clearpage
+\sct{120\quad Birth of the alternating pair}
+Write $T_h$ for the map of Section 71 at $\lambda=2h$, $q(h)=q_{2h}$ for its fixed point, and $W_N(h)$ for the width of the nested interval after $N$ iterations starting from the full box.
+
+\begin{theorem}[Branch and critical width]\label{critical87}
+For $h>h_c$ sufficiently close to $h_c$ there is exactly one unordered distinct pair interchanged by $T_h$. Its separation is asymptotic to $2\sqrt{k(h-h_c)/\gamma}$ with the positive constants of Section 121. Moreover
+\[
+ \sup_{0\le h\le h_c}W_N(h)\ \sim\ W_N(h_c)\ \sim\
+ \frac{2}{\sqrt{\gamma N}} .
+\]
+Uniformly for $\sigma$ in compact real intervals,
+\[
+ \sqrt N\,W_N(h_c-\sigma/N)\ \longrightarrow\
+ \frac{2}{\sqrt\gamma}\left(\frac{k\sigma}{e^{k\sigma}-1}\right)^{1/2},
+\]
+with the continuous value at zero. These are widths of the comparison intervals.
+\end{theorem}
+
+\head{Proof.}
+Use $m=(1+d)/2$, $n=(1-d)/2$ and $t=L(m)-L(n)$ as in Section 116. Solve
+\[
+ \sinh\chi-d(\cosh\chi-1)=\cosh h\,(1-d^2)\sinh t
+\]
+for $\chi$ near $(d,h)=(0,h_c)$. At $d=\chi=0$ the derivative in $\chi$ is one. The solution is analytic and odd in $d$ by uniqueness and symmetry, with $\partial_d\chi(0,h)=\cosh h\,L'(1/2)>0$. In the formula of Section 116 for $J$ substitute this solution. The removable quotients give an even analytic function, written $\mathcal J(d^2,h)$. At zero $\mathcal J(0,h)=J_0(h)=(\cosh h-1)(h\coth h-2)$.
+
+The strict bound in Sections 117--118 applies at $h_c$ for small positive $d$ even without an actual pair. It uses only $\chi\ge0$ in the displayed formula for $J$. Thus $\partial_1\mathcal J(0,h_c)\le-D(h_c^2)<0$. Also $J_0'(h_c)>0$ since $h\coth h$ is strictly increasing with positive derivative. The implicit function theorem gives a unique nearby root in $d^2$, with
+\[
+ d^2=b_*(h-h_c)+O((h-h_c)^2),\qquad
+ b_*=-J_0'(h_c)/\partial_1\mathcal J(0,h_c)>0 .
+\]
+
+\clearpage
+\sct{121\quad From the branch to the second iterate}
+\head{Why the necessary equations suffice.}
+As $h\downarrow h_c$, every sequence of actual pairs must approach $(q(h_c),q(h_c))$ by compactness, continuity and Theorem~\ref{onset87}. The two stationary switches are simple, so their lengths converge to $1/2$. Hence $d\to0$ and $\chi\to0$, using bounded $u$ in Section 116. Order the cells by $m>n$. Given the unique possible $d>0$, the solution for $\chi$ fixes $u=(\chi-t)/(dh)$. The chord identities of Section 72 then fix both endpoint heights. This proves uniqueness, since Section 103 already supplies an actual pair.
+
+\head{The separation.}
+The sum formula for $u$ gives $u\to2\coth h_c-\coth(h_c/2)=\tanh(h_c/2)$. Both $P_m,P_n$ of Section 72 tend to
+$P_*=2e^{-h_c\tanh(h_c/2)/2}\sinh(h_c/2)$. Subtracting the two chord half-differences gives
+\[
+ |x-y|=\frac{P_m-P_n}{(2h)^2\cosh h}\sim B_*d,\qquad
+ B_*=\frac{P_* L'_{h_c}(1/2)}{(2h_c)^2}>0 ,
+\]
+where $L'_{h_c}$ uses $h=h_c$. This uses $P_m/P_n=e^\chi$ and the derivative of $\chi$ at zero.
+
+\head{The cubic term.}
+Set $F_h=T_h\circ T_h$ and $k=\frac{\dd}{\dd h}F_h'(q(h))|_{h=h_c}$. The maps are analytic near the critical fixed point by the simple switches and positive central derivative. Section 103 gives $T_{h_c}'(q(h_c))=-1$ and $k>0$. Indeed $b-a-c$ there is a positive smooth factor times $2\tanh h-h$, with a simple downward crossing by strict concavity. Thus $F_{h_c}''(q(h_c))=0$ by the chain rule.
+
+Write $\Delta=h-h_c$. With $-\gamma$ the cubic coefficient at criticality, analyticity yields
+\[
+ F_h(q(h)+e)-q(h)
+ = e\{1+k\Delta-\gamma e^2+O(\Delta^2+|\Delta e|+|e|^3)\}.
+\]
+At a distinct pair the two deviations from $q(h)$ are asymptotically opposite by the mean value theorem applied to $T_h$. Each therefore has square asymptotic to $B_*^2 b_*\Delta/4$. Substitution at either fixed point of $F_h$ gives $\gamma=4k/(B_*^2 b_*)>0$ and the separation stated above.
+
+\clearpage
+\sct{122\quad Iteration at and across the threshold}
+Follow either endpoint at even iterations. Write $e_j$ for its signed displacement from $q(h)$ after $2j$ steps, so the next displacement is given by $F_h$. No finite endpoint reaches the fixed point near criticality. Indeed $T_h$ is nonincreasing with strictly negative derivative at the fixed point, so this value has no other preimage. The two endpoints remain on opposite sides.
+
+\head{A common entry time.}
+For any small radius, Theorem~\ref{onset87} gives entry by a fixed even iteration at $h_c$. By continuity the same holds in a neighborhood on both sides, after slightly increasing the radius. Nesting keeps all later endpoints there. With $Y_j=e_j^{-2}$, expansion of the reciprocal square in Section 121 gives
+\[
+ Y_{j+1}=(1-2k\Delta)Y_j+2\gamma+
+           O\big((\Delta^2+|\Delta e_j|)Y_j+|e_j|\big).
+\]
+In particular, for every small $\epsilon>0$, by shrinking the radius and parameter neighborhood there is a fixed entry index $j_0$ after which the absolute error is bounded by $\epsilon(|\Delta|Y_j+1)$. At $j_0$ the two values of $Y_{j_0}$ are bounded above uniformly near $h_c$ by continuity and nonvanishing.
+
+\head{The transition profile.}
+Take $\Delta=-\sigma/N$ and $N$ even. From $j_0$ to $N/2$ compare with affine recurrences of multipliers $1+(2k\sigma\pm\epsilon|\sigma|)/N$ and increments $2\gamma\pm\epsilon$. Their multipliers are positive for large $N$. After division by $N$, the initial terms vanish and the geometric sums tend to
+\[
+ (2\gamma\pm\epsilon)\int_0^{1/2}
+               \exp\big((2k\sigma\pm\epsilon|\sigma|)v\big)\dd v ,
+\]
+uniformly on compact $\sigma$ intervals by the elementary exponential limit and Riemann sums. Sending $\epsilon$ to zero gives $Y_{N/2}/N\to\gamma(e^{k\sigma}-1)/(k\sigma)$, positive also at zero by continuity. Add the two absolute displacements. Odd iterations follow by nesting between adjacent even ones at the same $h$, rescaling $\sigma$ by $(N\pm1)/N$.
+
+\head{Uniform worst case.}
+For $\Delta\le0$ in this neighborhood and $\epsilon<2k$, the lower recursion gives $Y_{j+1}\ge Y_j+2\gamma-\epsilon$. On the remaining compact subcritical interval $|T_h'(q(h))|<1$ uniformly by Sections 74 and 103. Simple switches and the common entry from Theorem~\ref{onset87} give uniform geometric decay there. Letting $\epsilon$ decrease to zero, the resulting upper bound matches the critical value, proving Theorem~\ref{critical87}.\hfill$\square$

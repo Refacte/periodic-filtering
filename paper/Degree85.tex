@@ -1,0 +1,70 @@
+
+\clearpage
+\sct{60\quad A lower bound when the degree grows}
+In Section 35, a determinant at fixed dimension suffices. To keep track of the degree we refine both the contact approximation and the matrix estimate.
+
+\begin{theorem}[Variable degree]\label{degree}
+For the three fixed phases of Section 32, two poles and all integers $B\ge B_0$, $d\ge2$,
+\[
+ \sup_{\rho,D}\ \inf_{\mathcal F_{B,d}}(H/R-1)\ \ge\ \frac{c}{B^2d^5}
+\]
+with absolute $B_0,c>0$. The power of $d$ is an upper estimate on the loss in this argument. Its optimal value remains open.
+\end{theorem}
+
+Use Section 32 with $h=1/(Bd)$, $\nu=26/25$, $s_0=\log48$. All bands now lie in a fixed compact subinterval of positive slow time containing $[1,6]$ in its interior. Write $e=(H-R)/h$. We may assume $e\le h$ since $R\le1/8$.
+
+\head{One more order of matching.}
+On each principal arc with initial phase $c=0,a$ use the two switches $l,r$ assigned by Section 32. The exact kernel before adding any hinge is
+\[
+ F(y)-\frac{(r-y)F(l)+(y-l)F(r)}{r-l},\qquad
+ F(y)=\int_0^y (y-v)\frac{f(s+h(c+v))}{f(s)}\dd v .
+\]
+It has the required signs by strict convexity. The zeros remain uniformly simple and the construction is smooth near the base values. Write $L,H_1,X,Y$ for its four endpoint values in the order of Section 33. Put $A=(U,V,z)$ and use a superscript $+$ for evaluation at $s+h$, including $U^+$ in the speed ending the long arc. The mismatch is
+\[
+ \mathcal M_h(A)=16\left(H_1-X,\quad
+        Y-\frac{f(s+h)}{f(s)}(L^++tz^+)\right).
+\]
+On each branch separately extend the first-order assignment $hA_1$ of Section 32 smoothly, using $\mu-\nu$ or zero in place of the positive part. By Section 33, $\mathcal M_h(hA_1)=h^2 R_2(s)+O(h^3)$ on each extension. The coefficient is smooth with bounded derivative, by Taylor expansion on a slightly enlarged band.
+
+\clearpage
+\sct{61\quad Controlling the crossing strip}
+Adding $h^2 A_2$ with smooth bounded coefficients changes the mismatch by
+\[
+ h^2(7U_2+9V_2,\ 9U_2+7V_2-16tz_2)+O(h^3)
+\]
+by the endpoint derivatives of Section 33 and $A_2^+-A_2=O(h)$. Set the pair equal to $-R_2$ with $U_2=0$ on the active branch and $z_2=0$ on the inactive one. The determinants in the remaining variables are $-144t$ and $-32$. The solutions have bounded first derivatives.
+
+Use the corrected assignments outside $|s-s_0|\le C_0h$ and the original first-order formula inside. On the active side $hd_0+tU=0$ exactly and the leading positive $z$ dominates the correction for sufficiently large fixed $C_0$, since $-\mu'$ is bounded below on the band. On the inactive side $z=0$ and the slack remains nonnegative for the same reason. At the strip and its neighbors the mismatch is $O(h^2)$, affecting only $O(1)$ cells. Elsewhere it is $O(h^3)$.
+
+Use reference heights $f(s)(L+tz), f(s)H_1$ and slope jump $f(s)z$ at the auxiliary point, in normalized units. On the short arc this gives the exact kernel with hinge. On the long arc the difference from the two-zero kernel is affine, with both endpoint errors controlled by the mismatch. Let $r_j$ bound these errors, including the bounded density factor. Thus $\sum r_j^2=O(h^4)$. Anchor taps stay positive and all reference tap charges vanish.
+
+\head{Local recovery.}
+In (4) replace $h^2$ by $r_j$ and in (5) replace $h^4$ by $r_{j-1}^2+r_j^2$, with profile $b_h(s)=-f(s)z(s,h)/h$. The squared switch errors bound the undisturbed reference cost by $C\sum r_j^2$. Cut arcs already allow $O(h^4)$, so (6) becomes $A_i\le e+ChA_o+Ch^4$. Five nested comparisons with fixed margins take $A_0=O(1/h)$ to $A_5=O(e+h^4)$. Since $e\le h$, every individual defect on this last band is small. Keeping a margin around $[1,6]$ yields
+\[
+ \sum_{1\le hj\le6}|\beta_{j+t}/h^2-b_h(hj)|^2
+ \ \lesssim\ (H-R)/h^3+h^2 .                                         \tag{17}
+\]
+
+\clearpage
+\sct{62\quad A rank test uniform in the dimension}
+Take integers $j$ with $\alpha=d(s_0-2)-j/B\in[9/10,19/20]$. For large $B$ there are at least $B/40$, all distinct modulo $B$ and beyond $B$. The $4d+1$ slow times
+\[
+ hj+l/d=s_0-2+(l-\alpha)/d,\qquad 0\le l\le4d ,
+\]
+lie in $[1,6]$ and are at least $1/(20d)>C_0 h$ from the threshold. Form the square Hankel matrices of order $2d+1$ of the scaled taps and the comparison profile on these samples. Reverse the columns. The first matrix has rank at most $d$ by the recurrence.
+
+The second matrix $T$ is upper triangular Toeplitz because the inactive profile vanishes. With $r=e^{1/d}$, $z_*=r^\alpha$, its superdiagonal $k\ge0$ is
+\[
+ -\frac{7}{576000}\big(z_*^2 r^{2k}-z_*r^k\big)
+       +h\,w(s_0-(k+\alpha)/d).
+\]
+Indeed substitute $e^{s_0}=48$ into $-7 f(\mu-\nu)/240$, with $w=-fz_2$ smooth and bounded on the active side. Write $S_+$ for the upper shift. Multiply on the right by $D_*=(I-rS_+)(I-r^2S_+)$. The leading part becomes
+\[
+ -\frac{7}{576000}z_*(z_*-1)(I-\theta_* S_+),\qquad
+ \theta_*=\frac{r(z_*-r)}{z_*-1}.
+\]
+We have $|\theta_*|\le e^{2/d}(1-\alpha)/\alpha\le \exp(1)/9$ by the mean value theorem, and $z_*-1\ge 9/(10d)$. The correction after the first factor has first coefficient $O(h)$ and later coefficients $O(h/d)$ by the derivative bound. Their absolute sum is $O(h)$. The second factor and $D_*$ have bounded norm. Hence $\sigma_{\min}(TD_*)\gtrsim1/d$ for large $B$, uniformly in $d$, and so $\sigma_{\min}(T)\gtrsim1/d$ by invertibility and the norm bound.
+
+On $d+1$ orthonormal null vectors of the tap matrix the difference therefore has squared Frobenius norm at least $c(d+1)/d^2$. Each scalar discrepancy occurs at most $2d+1$ times. Summing over the distinct residues forces the left side of (17) to be at least $c'B/d^2$. Absorb $O(h^2)$ uniformly to obtain $H-R\gtrsim h^3 B/d^2$. Use $R\le1/8$ to conclude.\hfill$\square$
+
+In fact the lower bound extends to $B\ge1$ after changing the absolute constant. A recurrence of stride $B$ induces one of stride $mB$ of no greater degree by Cayley--Hamilton on the $m$th power of its companion matrix. Take a fixed integer $m\ge B_0$. Degree one is covered by inclusion in degree two.

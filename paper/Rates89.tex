@@ -1,0 +1,65 @@
+\clearpage
+\sct{162\quad Tighter bounds at every stride}
+In Theorem~\ref{rates88} both constants can be improved. For $B\ge60$ and all $K\ge1$,
+\[
+ \boxed{.0018\ \le\ 9^B(\sqrt B+K) W^{\rm f}(B,K)
+ \ \le\ 9^B(\sqrt B+K) W^{\rm p}(B,K)\ \le\ 67.}
+\]
+
+\head{A shorter curvature estimate.}
+In Section 141 put $u=Q/P\in[s,1]$ and
+\[
+ U=(3+5s)u-s^2(3s+5),\qquad V=(1+2s)u+s(2+s).
+\]
+The identities
+\[
+ \begin{aligned}
+ U-(1-s)V&=2(1+s)^2(u-s),\\
+ 3(1-s)V-U&=2s\big[(1+3s)(1-u)+2(1-s)\big]
+ \end{aligned}
+\]
+show that $(1-s)^2/(3s)\le\kappa-10/3\le(1-s)^2/s$.
+The lower bound is $4\sinh^2(\lambda/4)/3\ge\lambda^2/12$.
+Thus $-\log(3\xi)\ge .025\lambda^2$ on $(0,.7]$ by Section 141.
+
+\head{Upper bound.}
+On this band $R\ge\lambda/[32(e^\lambda-1)]>1/47$ by monotonicity and $e^{.7}<2.014$ from the exponential series. The construction of Section 142 with (F5) now gives the scaled upper bound
+\[
+ (4.3)(5.3)(47)(.18)^2(x+y)e^{-.05x^2-y},\qquad
+ x=\sqrt B\lambda,\quad y=K\lambda .
+\]
+For $0\le x\le1$ maximize in $y\ge0$ at $1-x$. The variable factor is then at most one. For $x\ge1$ choose $y=0$ and maximize at $x=\sqrt{10}$. The factor is at most $\sqrt{10/e}$, giving a total below 67. Above rate $.7$ the bounds in Section 142 already give a total below seven.
+
+\head{Lower bound.}
+Test at $\lambda=1/(\sqrt B+K)<.12$. Then $r>.88$, and $R\le\lambda/[12(1-r)]<.09$ by the zero-height trial and $1-r\ge\lambda-\lambda^2/2$. Section 134 gives $w_i/s<.34/\sqrt{.88}<.37$ in the tail. For every $K\ge2$, the four distinct sites of Section 138 give contrast at least $.99999\cdot1.32-.37^2\cdot1.37>1.13$. The denominator is at most $(1+1/r)(1+1.00001^2 r^2)\le4.0001$ by convexity on $[.88,1]$. The price exceeds $.1r^K$ since $.994\cdot.32\cdot1.13^2/4.0001>.1$. For $K=1$ use $.994\cdot.32\cdot1.63^2/8>.1$ as in Section 142. Distant errors are covered by Section 136 in either case. The lower constant is therefore at least $.1(4.9)(.03)^2/(.09e)>.0018$.
+
+\clearpage
+\sct{163\quad Two consequences for the finite and signed problems}
+\head{Comparing two arbitrary strides.}
+Fix the last initially specified lag $N$ in the one-pole problem. Let $K=h+d$ with $h\ge1$ and $B=N-K\ge60$. For $d\ge5$ the longer stride has strictly larger worst-case relative excess, even against the prescribed shorter design. For $d\ge6$ it has more than eight times the excess.
+
+Indeed the tightened bounds give
+\[
+ \frac{W^{\rm f}(B,K)}{W^{\rm p}(B+d,h)}
+ \ \ge\ \frac{.0018}{67}\,9^d\,
+ \frac{\sqrt{B+d}+h}{\sqrt B+h+d}
+ \ \ge\ \frac{.0018}{67}\,9^d\,\frac{8.7}{8.7+d}.
+\]
+The last expression increases with $d$, exceeds one at five and exceeds eight at six. Both strides may grow with the budget. No estimate on the separation of consecutive large strides follows from this argument.
+
+\head{The end of the negative run.}
+In the two-pole setting of Section 145, the remaining mass there means \emph{negative} tap mass. Its bound needs two more heights. Write $j_*=2\lfloor(L-8)/2\rfloor$. The largest odd integer at most $L-5$ is $m=j_*+3$. Since $m<n$, $Q_{m-2}>0$ and the tap at $m-2$ is positive. The first possible subsequent negative tap is at $m-1$ and uses $P_{m-2}$.
+
+From $\delta_{i+1}^2\le2\delta_i$ we get
+\[
+ \delta_{m-2}\ge\delta_m^4/8>e^{-271}.
+\]
+Consequently $|P_i|\le4e^{542}$ from $m-2$ through $n$, by monotonicity of the lengths and the bound on $V_i$. The bounds from $n+1$ onward follow from absorption. The cutoff in Section 100 leaves only a bounded number of candidate sites, all within bounded distance of $L$. This proves the required $O(A_0r^L)$ estimate uniformly, including $\sigma$ approaching zero.
+
+\head{A growing number of terms.}
+The final equivalent in Section 145 holds even for a varying integer $p\ge1$ with $D_*=L-2p\to\infty$. In fact for $D_*\ge10$,
+\[
+ 0\le\frac{R'(0+)+\sum_{q=1}^p\beta_{2q}}{-\beta_{2p+2}}-1
+ \ \lesssim\ 2^{D_*}\exp\big(-3\cdot2^{D_*}/8\big).
+\]
+Divide the two tail estimates of Section 145 by the lower bound for the next forced tap in Section 143. The remaining forced terms cost at most a constant times $2^{D_*}Z^{-3\cdot2^{-2p-3}}$, and the rest at most a constant times $2^{D_*}Z^{-2^{-2p-1}}$. Use $\log Z\ge2^L$ and the negative-mass formula of Section 104.

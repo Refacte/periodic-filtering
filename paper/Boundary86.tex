@@ -1,0 +1,14 @@
+
+\clearpage
+\sct{105\quad Boundaries and numerical decisions}
+The previous results distinguish three questions about a fixed two-rate bank. Strict positivity asks for all signs to be positive. Absence of a noise effect permits zero taps. A strict effect requires just one negative tap.
+
+\head{Continuity including the boundary.}
+On a compact neighborhood of any given pair of distinct positive rates and positive gains one can choose common $J,m$ in Section 91, using strict inequalities. There is a common geometric bound on $B_n$, with base below one. Each finite shot $\theta_n$ is continuous. Indeed the inverse at every step has an interior root with opposite strict signs on either side, which persist for sufficiently small changes of the data. This applies also to $Q_n(\theta)=0$ by the strict ordering. Section 94 therefore gives a uniform limit on that neighborhood. In particular each fixed tap varies continuously.
+
+At fixed rates let $b(G)$ be the minimum over $0\le j<M$ of the optimal taps, using any common cutoff valid on the compact gain interval under consideration. A larger valid cutoff preserves the sign of this minimum, including zero. The strict positivity set is open, and the no-effect set is relatively closed in $G>0$. The alternating gains of Theorem~\ref{islands} therefore force infinitely many distinct boundary banks with a zero tap and no negative tap. Take, for example, the leftmost point of the closure of the strict-effect set between successive all-positive and strict-effect centers. Continuity gives $b(G)=0$ there.
+
+\head{Computing strict signs.}
+For computable positive input with the two rates ordered, select strict versions of the cutoff inequalities. The hats on a cell can be enclosed by refining rational partitions. Bound the kernel by interval evaluation, using the trivial bound on sign where the enclosure contains zero. Strict convexity leaves at most two zeros, so the uncertain weight tends to zero with increasing precision. For an inverse choose rational endpoints with certified opposite signs, enumerating pairs in parallel to avoid a tie at an exact root. Strict monotonicity at the solution gives arbitrarily small brackets. This also computes $\theta_n$ and, with the cube error, $\theta_*$. Refinement terminates for each nonzero tap. A certified negative tap already decides the strict-effect question.
+
+The short proof records of Sections 95 and 102 use alternative sufficient tests. A failed record is inconclusive. The necessary and sufficient real comparisons of Section 94 include all boundary cases, without a claim that equality of arbitrary computable reals is decidable by finite rounding.

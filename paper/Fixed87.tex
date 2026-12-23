@@ -1,0 +1,158 @@
+\clearpage
+\sct{106\quad The sharp constant for an arbitrary stride}
+Keep the one-pole integer model of Sections 69--77. Choose any positive integer stride $K$, independently of the integer prefix length $B$. Impose the two affine moments, the absolute second moment of Section 31, and
+\[
+ \beta_{j+K}=z\beta_j\quad(j>B).
+\]
+Let $E_{B,K}^{\rm p},E_{B,K}^{\rm f}$ be the infima of $H/R-1$ with $z=r^K$ prescribed and with $z$ free, respectively. A nonzero tail forces $|z|<1$. A zero tail admits that choice too.
+
+Use $a,b,s,\xi,\mu$ from Section 74, including $a=3$ at zero rate. Define
+\[
+ U=\frac{sa}{2\xi},\qquad \Omega=U(1-\xi^2),\qquad
+ \pi_K=\frac{s^K-(-\xi)^K}{1-(-s\xi)^K},
+ \qquad A(\lambda)=\lim_{j\to\infty}\frac{|X_j-q_\lambda|}{\mu^j}.
+\]
+Here $A(0)=A_*$ and $R(0)$ in a rate limit means $1/32$. In this section $R$ always denotes the shifted one-pole optimum at the current rate.
+
+\begin{theorem}[Uniform equivalent for every stride]\label{allstrides87}
+As $B\to\infty$, uniformly in $K\ge1$, $0<\lambda\le\lambda_*$ and $D\ge0$,
+\[
+ \boxed{\displaystyle
+ E_{B,K}^{\rm p}\sim\frac{\Omega A(\lambda)^2}{R}
+             \lambda\xi^{2B}\pi_K^2,\qquad
+ E_{B,K}^{\rm f}\sim E_{B,K}^{\rm p}\,\pi_1^2 .}
+\]
+In particular the leading relative improvement from freeing the multiplier at a fixed positive rate is independent of the stride.
+\end{theorem}
+
+\head{Uniform reduction.}
+The uniqueness argument in Section 87 and compactness give continuity of the boxed solution coordinatewise on the closed band. Start the product of Section 75 at its common $J$. The logarithmic errors have uniformly summable tails, and $|y_J|$ has a positive lower bound. Thus $A$ exists, is continuous and positive, and, for $\delta=y_B$,
+\[
+ P=p_B\delta^2\sim A(\lambda)^2\lambda\xi^{2B}
+\]
+uniformly. It suffices to compare $H-R$ to $P$ times the stated energy factors. Along any parameter sequence pass to a converging rate and to either a constant stride or strides tending to infinity. All upper-bound constructions below have positive taps.
+
+\clearpage
+\sct{107\quad The local quadratic problem at positive rate}
+Take a positive limiting rate. Use the limiting parameters in every limiting expression and the current parameters in finite designs. At a seam $j_0$ put $f_k=(\widetilde X_{j_0+k}-X_{j_0+k})/\delta$ for the scaled errors, and $g_k=s^k f_k$. Use $j_0=B$ or $j_0=B+K$. Divide the cost by $p_{j_0}\delta^2$.
+
+On fixed windows at $j_0\to\infty$, bounded scaled excess gives bounded errors by Section 76. Pass to coordinatewise limits by extraction. The cell Hessian $H_*$ in Section 76 has
+\[
+ H_{*,11}+H_{*,22}/r=b,\qquad H_{*,12}=ra .
+\]
+Thus the limiting energy on the line is
+\[
+ \begin{aligned}
+ \mathcal E_\lambda(g)
+ &=\sum_{k\in\mathbb Z}\left(\tfrac b2 g_k^2+sa\,g_k g_{k+1}\right)\\
+ &=\Omega g_0^2+U\sum_{\pm}\sum_{k\ge0}
+                    (g_{\pm(k+1)}+\xi g_{\pm k})^2 .
+ \end{aligned}
+\]
+Indeed first sum the nonnegative cell remainders on finite windows, then enlarge them. Positive definiteness gives $g\in\ell^2$ for finite limiting cost, so regrouping is valid. Expansion uses $b=sa(\xi+\xi^{-1})$. The energy is a lower bound on the scaled excess. For a prescribed center the left sum can be made zero by reflection $g_{-\ell}=(-\xi)^\ell g_0$.
+
+\head{Exact recurrence for trial heights.}
+The future polygon has value $p_j(\lambda^{-2}-\widetilde X_j)$. Its recurrence starts already at $j=B$. With
+\[
+ w_i=(\widetilde X_{B+i}-q_\lambda)/\delta,\quad t=r^K,\quad v=z/t,
+ \quad Z=(\lambda^{-2}-q_\lambda)/\delta ,
+\]
+we obtain
+\[
+ w_{i+K}=v w_i+d,\qquad d=(1-v)Z,\qquad i\ge0.
+\]
+Whenever $w_0,w_K$ stay bounded, $|Z|\to\infty$ forces $v\to1$. Along convergent center subsequences the offset $d$ therefore has a finite limit. It is zero for the prescribed multiplier. For any chosen finite offset in the free class one may conversely set $v=1-d/Z$.
+
+\clearpage
+\sct{108\quad Solving the fixed-stride problem}
+Let $K$ be fixed and retain a positive limiting rate. Use $j_0=B$. For a lower bound take a bounded scaled-cost subsequence. If none exists the lower bound is automatic. Write $w_i,d$ for the limits of the trial coordinates and offset. Then $w_{i+K}=w_i+d$ and
+\[
+ g_i=s^i w_i-(-\xi)^i\quad(i\ge0).
+\]
+This follows from $y_{B+i}/\delta\to(-\mu)^i$. Put $u=w_0$, $b_i=w_{i+1}+\mu w_i$, and $m=(-\mu)^K$. Discarding the left sum gives
+\[
+ \mathcal E_\lambda(g)\ge
+ \Omega(u-1)^2+Us^2\sum_{i\ge0}r^i b_i^2.
+\]
+The first $K$ values of $b_i$ are subject to exactly one condition for given $u,d$,
+\[
+ \sum_{i=0}^{K-1}(-\mu)^{K-1-i}b_i=(1-m)u+d.
+\]
+Solving the first-order recursion from $u$ proves sufficiency. Later values satisfy $b_{i+nK}=b_i+n(1+\mu)d$.
+
+\head{Eliminating the $K$ entries.}
+The geometric weights in $n$ have normalized mean $t/(1-t)$ and variance $t/(1-t)^2$. Translate each $b_i$ by $(1+\mu)dt/(1-t)$. The right side of the linear condition becomes $(1-m)u+(1-tm)d/(1-t)$. Weighted Cauchy--Schwarz is attained, with squared dual norm
+\[
+ \sum_{i=0}^{K-1}r^{-i}\mu^{2(K-1-i)}
+      =r^{1-K}\frac{1-\xi^{2K}}{1-\xi^2}.
+\]
+The resulting minimum for fixed $u,d$ is
+\[
+ \Omega(u-1)^2+D_K(u+\alpha d)^2+
+                   D_1\frac{t}{(1-t)^2}\,d^2,
+\]
+where
+\[
+ D_K=\frac{\Omega t(1-m)^2}{(1-t)(1-\xi^{2K})},
+ \quad \alpha=\frac{1-tm}{(1-t)(1-m)},\qquad
+ D_1=\frac{U(s+\xi)^2}{1-r}.
+\]
+Here and below $D_K$ denotes an energy coefficient, independent of the noise width.
+
+\clearpage
+\sct{109\quad Attainment and the multiplier factor}
+Since $(1-t)(1-\xi^{2K})+t(1-m)^2=(1-tm)^2$,
+\[
+ 1+\Omega/D_K=\pi_K^{-2}.
+\]
+Setting $d=0$ and minimizing over $u$ yields $\Omega\pi_K^2$. In the free case minimizing in $d$ replaces $D_K$ by $J_K$ with
+\[
+ J_K^{-1}=D_K^{-1}+\frac{\alpha^2(1-t)^2}{D_1 t}
+         =D_K^{-1}+\frac{\pi_K^{-2}}{D_1}.
+\]
+Hence $1+\Omega/J_K=\pi_K^{-2}\pi_1^{-2}$. Minimizing over $u$ yields $\Omega\pi_K^2\pi_1^2$.
+
+\head{Realizing these lower bounds.}
+Use the limiting minimizing $w_0,\ldots,w_{K-1},d$ as the first $K$ scaled trial heights and the offset. In the finite design continue by the exact recurrence of Section 107. For $1\le\ell\le L$ change $X_{B-\ell}$ by $\delta(u-1)(-s\xi)^\ell$ and leave earlier heights unchanged. This realizes the reflected left profile through distance $L$.
+
+To verify the tail, the physical polygon values from $B$ on scale by $z=t(1-d/Z)$ every $K$ sites. For large $B$, $0<z<1$. The values and slopes have finite moments and the origin is unchanged, giving affine exactness by integration by parts. Taking second differences gives the tap recurrence from $B+1$. All heights through $B+K+1$ stay inside the box because the perturbations there tend to zero in a regular neighborhood. Thus taps through $B+K$ are positive by the local box test. All later taps inherit positivity by recurrence. This argument allows the normalized heights to leave the box far out on a free tail.
+
+\head{Summing the trial costs.}
+At regular optimal pairs the tangent remainder is globally bounded above by a uniform constant times the squared displacement. Use the local Hessian bound near the base pair and the Lipschitz bound elsewhere. The exact scaled trial coordinates in block $n$ from the first block $n=0$ grow at most as $C(1+n)(1+\epsilon)^n$ for any fixed $\epsilon>0$ eventually, by $v\to1$. Choose $\epsilon$ with $t(1+\epsilon)^2$ uniformly below one along this subsequence. The geometric weights dominate the costs, so their sum tends to the computed energy with truncated left reflection. Then $L\to\infty$ attains the full constant in the limit.
+
+\clearpage
+\sct{110\quad Moving the seam an unbounded distance}
+Now $K\to\infty$ and the limiting rate is positive, so $t\to0$ and $\pi_K^2/t\to1$ since $\pi_K^2/t=((1-m)/(1-tm))^2$ with $|m|\le(\sup\mu)^K\to0$ by Section 74. Divide the excess by $Pt$. On a bounded-cost subsequence the first-window errors at $B+i$ for each fixed $i\ge0$ are $O_i(\sqrt t)$ by Section 76. Indeed the normalized weight there is $r^i/t$. At $j_0=B+K$ the limiting right errors satisfy
+\[
+ f_i=(-\mu)^i+d,\qquad i\ge0 ,
+\]
+by Section 107, because $y_{B+K+i}/\delta\to0$. In particular $w_0,w_K$ are bounded before taking limits. The minimum energy over the left half-line is now
+\[
+ \Omega(1+d)^2+D_1d^2.
+\]
+It gives $\Omega$ for prescribed multiplier and $\Omega\pi_1^2$ for free multiplier, as required.
+
+\head{Matching upper bound.}
+Use the minimizing $d$, equal to zero in the prescribed case. At the first $K$ entries from $B$ use the actual optimal heights except at $B+K-\ell$, $1\le\ell\le L$. At these sites add the normalized changes $\delta(1+d)(-s\xi)^\ell$. Leave the earlier prefix unchanged. Continue the block with the exact affine recurrence. The local sign test and recurrence of Section 109 again apply. Only finitely many left cells change before $B+K$. For the blocks starting at $B+K+nK$, $n\ge0$, the scaled height errors are bounded by $C_L(1+n)(1+\epsilon)^{n+1}$ independently of the offset $0\le i<K$, including the next right endpoint after enlarging $C_L$. Weights are $t^n r^i$. Since $r$ stays below one, summable geometric bounds in both indices leave just the limiting right half of the second seam. Sending $L\to\infty$ gives the stated constant.
+
+\head{Zero limiting rate with fixed stride.}
+Here $\Omega\to4$ and $\pi_K,\pi_1\to1$. Use the first seam as in Section 88. The limiting trial coordinates on the right satisfy $w_{i+K}=w_i+d$ and form a square-summable sequence, being the sum of the limiting errors and $(-1/3)^i$. Thus all vanish. The energy lower bound is 4. The one-step prescribed construction belongs to this class and attains it asymptotically.
+
+\clearpage
+\sct{111\quad Unbounded stride and vanishing rate}
+When $\lambda\to0$ and $K\to\infty$, pass to $t=r^K\to\tau\in[0,1]$. Again $\pi_K^2/t\to1$, and $\Omega\to4$, $\pi_1\to1$. The target absolute excess is $4Pt$. For clarity the moving windows in Sections 88--89 now start at
+\[
+ j_n=B+(n-1)K,\qquad n\ge1,
+ \qquad p_{j_n+i}/(p_B t)=t^{n-2}r^i.
+\]
+They are asymptotically disjoint on each fixed finite set of offsets. The optimal deviations divided by $\delta$ tend to $(-1/3)^i$ at the first window for fixed $i\ge0$, and to zero at each later one. Thus the first two limiting right trial rows differ by the same constant $d$ from Section 107. Both are square summable, so $d=0$. As in Section 88 the lower bound is 4, including when the first error is forced to vanish at $\tau=0$ or infinitely many later centers are forced to vanish at $\tau=1$.
+
+For $\tau=1$ use the one-step prescribed upper bound. Otherwise put $a_0=-1/3$. Change the $L$ immediately preceding heights by $-t\delta a_0^\ell$ at $B-\ell$. Assign the first block by
+\[
+ \widetilde X_{B+i}=q_\lambda+
+ (1-t)\left(y_{B+i}+\delta a_0^{K-i}{\bf1}_{K-i\le L}\right),
+ \qquad 0\le i<K,
+\]
+then repeat this normalized block. Partition cells by $j_n+i$ with $-L-1\le i\le K-L-2$. Through the last right endpoint of the first window every scaled error has a factor $t$. Dividing these errors by $t$ gives the limiting profile $-g^{(L)}$ of Section 87. In later windows the scaled errors tend to $(1-\tau)g^{(L)}$. For $i\ge0$ the respective bounds are $\theta^i$ and $2\theta^i$ by Section 75. The finitely many negative offsets are uniformly bounded. Section 89's summation gives $\tau E_L+(1-\tau)E_L=E_L$, tending to 4. The box ensures positivity. No comparison of the sizes of $B$ and $K$ is needed, since only the first seam uses the free prefix.
+
+All subsequential cases give the claimed limits, with the penalty discarded below and zero above. This proves Theorem~\ref{allstrides87}.\hfill$\square$

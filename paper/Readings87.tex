@@ -1,0 +1,20 @@
+\clearpage
+\sct{127\quad Details needed when using the formulas}
+\head{Which errors survive division?}
+In Section 88 take the statement about $f^{(n)}_0$ for $n\ge2$ only on controlled rows. If $\tau=0$ this means row two. Row one is pinned by its diverging weight and row two has unit weight. The two right half-rows of trial coordinates are square summable in that limit. Their common offset must be zero, which forces the unit center on row two. Discard the nonnegative remainders on later rows. No convergence on those rows is required. In the upper bound the last right endpoint of the first window lies strictly before the first correction. Every scaled error in that window has the factor $t$, which is essential after division by $t$. Section 111 uses the same convention for arbitrary strides.
+
+\head{A sign decision.}
+The cube bound of Section 94 encloses $\theta_*$. The sign test can be evaluated on shrinking brackets at a fixed candidate site. If the true tap vanishes, strict interval signs may fail indefinitely. The positive and negative certificates of Sections 102 and 119 avoid this problem by keeping strict slack. They involve a finite number of checks for an infinite record because a single pair of alternating boxes covers the entire prefix up to the table and a single box covers every site after it.
+
+\head{Two normalizations.}
+The kernel $F_a$ in (N5) is $a$ times $F$ in Section 69 evaluated at $\lambda=a$. The former is in physical units for a single mode of unit gain on cell zero. The latter has been divided by the local density. Similarly, at a general cell $x_j=Q_j/P_j$ in Section 101 is a normalization by the integrated tail. For one mode $x_j=\lambda^2 X_j$.
+
+\head{Where the double logarithm enters.}
+In the alternating run of Section 93, if $s$ is the current switch then $s_{\rm next}=1-\sqrt{1-s^2}$. With $d=1-s$ this gives
+\[
+ d_{\rm next}^2=d(2-d),\qquad
+ d_{i+n}\ge d_i^{\,2^{-n}}.
+\]
+Use the exact equality when $s$ is close to one. Replacing it simply by $s_{\rm next}\le s^2$ would give a much weaker bound on escape from the endpoint. Sections 113--115 use the equality again to control the mass of the negative taps.
+
+The open threshold question recorded at the end of Section 103 is resolved in Sections 116--118. Uniqueness above onset in Section 120 is local in the parameter.

@@ -1,0 +1,234 @@
+\clearpage
+\sct{131\quad A finite lag-budget theorem}
+Write $W^{\rm p}$ and $W^{\rm f}$ for the two conventions in Section 123. The budget $N=B+K$ fixes the last initially specified lag. Take $B\ge0$ integral, $K\ge1$. At $B=0$ use the recurrence from tap one. The infimum of an empty class is infinite.
+
+\begin{theorem}[Finite separation of the two best strides]\label{finite88}
+For $h\in\{1,2\}$, put $n=N-h$. If $n\ge60$, then for every $h<K\le N$,
+\[
+ \boxed{\displaystyle
+ W^{\rm f}(N-K,K)\ \ge\ \frac{11}{10}\,W^{\rm p}(n,h).}
+\]
+Moreover $W^{\rm f}(N-K,K)>.066(997/3000)^{2n}$.
+Consequently the unique best stride is one from $N=61$ and the unique runner-up is two from $N=62$. These rankings hold for either multiplier convention.
+\end{theorem}
+
+Here $h$ is a stride index, unrelated to the half-rate in the preceding lemma. The result compares even a freely optimized challenger with a prescribed-multiplier design. In particular it does not depend on being able to tune a pole at the end of a very small tail. The cutoffs are sufficient. We make no assertion that either is minimal.
+
+\head{Proof strategy.}
+At $0<\lambda\le .7$ compare two designs at the \emph{same} rate. A local quadratic upper bound for the shorter stride and a finite linear constraint on the longer one allow us to cancel the unknown amplitude of the unrestricted optimizer. A second test at the single rate $1/5$ then rules out all remaining rates for the shorter stride. Only this last comparison needs an absolute lower bound for the amplitude. This argument does not invoke the asymptotic remainder in Theorem~\ref{budget87}.
+
+We give full details because ignoring the displacement of even one end of the repeated block can change a finite conclusion. In Sections 132--138 the numerical inequalities are rational certificates. The two executables are \texttt{low88.py} and \texttt{band88.py}. The latter was explained in Sections 128--130. We keep $s,r,q,X_j,y_j=X_j-q,p_j=\lambda r^j$ as above. All trial errors below are errors of the normalized heights.
+
+\head{Reading the earlier limits.}
+In Section 110 one minimizes the full energy over the left variables holding the right profile fixed. Section 123 extends the equivalent to bands ending strictly below the critical rate. A worst rate in Theorem~\ref{budget87} is asymptotically optimal in ratio. The taps are optimized separately at each rate and width before taking the supremum of $H/R-1$.
+
+\clearpage
+\sct{132\quad A shrinking strip and a fixed test rate}
+For $0<\lambda\le .7$ we use
+\[
+ 0<(-1)^{j+1}y_j\le q(.6)^j,\qquad .08<q<.096 .
+ \tag{F1}
+\]
+At $\lambda=1/5$ we also use
+\[
+ s^j|y_j|\ge .065\,b_0^j \quad(j\ge10),\qquad b_0=997/3000 .
+ \tag{F2}
+\]
+Here is the certificate behind both. Use the trapping argument of Section 128 with the alternating outer amplitude $q(.6)^j$. These boxes are inside the admissible box since $1.6q<r/(2(1+r))\le C$ by the curvature lower bound. At a central amplitude $d>0$ and sign $\epsilon=(-1)^{j+1}$ test the triple of offsets from $q$
+\[
+ d\epsilon\,(-1/.6,1,-.6).
+\]
+The derivative has sign $\epsilon$ for $d\le .058$ on odd sites and $d\le .035$ on even sites, as certified below. The opposite face at $q$ has the weak reverse sign. A zero deviation would propagate backwards. Indeed on the $q$ face the two neighbors have the same weak sign relative to $q$, and at stationarity both outer derivatives are positive. By monotonicity a zero therefore requires both neighbors equal to $q$, contradicting $X_0=0$.
+
+\head{Lower strip at one rate.}
+Use the second boundary $q+(-1)^{j+1}d_j$ in place of $q$, where $d_j=a_j t^j$, $t=.36734$ and
+\[
+\begin{aligned}
+10^7(a_0,\ldots,a_4)&=(850000,627880,658442,644668,649665),\\
+10^7(a_5,\ldots,a_9)&=(648153,649084,649125,649493,649738),\\
+a_j&=.065\qquad (j\ge10).
+\end{aligned}
+\]
+At this inner face use neighboring amplitudes $d_{j-1},d_{j+1}$ and check the sign $-\epsilon$. At zero the actual amplitude $q$ exceeds $d_0$, which only improves the inner test at site one. The lower strip lies inside the upper by direct comparison through 10 and then by $t<.6$. For a finite minimization choose the right endpoint inside the corresponding strip. Section 128 gives the result since $st>b_0$.
+
+\clearpage
+\sct{133\quad Root probes at arbitrarily small amplitude}
+Each incident cell has offsets $du,dv$. Use the stationary switches $l,l+1/2$ from Section 129. At either stationary switch $z$, signed slope $S$, displace the probe by $dW$. The exact perturbed kernel divided by $d$ is
+\[
+ WS+e^{-\lambda z}dW^2 P(\lambda dW)
+       +(1-z-dW)u+r(z+dW)v .
+\]
+No interval division by a vanishing amplitude occurs. For a positive derivative test we use positive probes to enclose each negative interval from outside. Verify negativity between them at $l+1/4$. For a negative test use two strictly negative probes inside the cell. In both cases the probes straddle $l+1/4$. The same corner order applies to either bound by convexity and integration.
+
+\head{Subtracting the baseline.}
+The sum of the two doubled negative hat masses at stationarity is one. For shifts $dx,dy$ on the preceding cell the change divided by $d$ is
+\[
+ y(2l+1+dy)-x(2l+dx).
+\]
+For shifts $du',dv'$ on the following cell the expression is
+$v'(1-2l-dv')-u'(2-2l-du')$.
+The required sign is the negative of the sign of their sum. If the outer left probe in the preceding cell is below zero, clipping to zero adds $(l+dx)^2/d$ to this estimate. Use the corresponding correction at the right end of the following cell. For $c>0$ the correction $\max(0,-c-dx)^2/d$ increases in $d$ where positive. At the other two ends extending the integral already enlarges the upper bound.
+
+\head{Arithmetic.}
+The program uses directed integer intervals on a $10^{-24}$ grid. For $|\zeta|\le1$ it encloses $e^{-\zeta}$ and $P(\zeta)$ by degree 22 and absolute remainder $10^{-21}$. The two slope integrals of Section 129 have coefficients $1/(i+2)!$ and $(i+1)/(i+2)!$ in powers of $-\lambda/2$, with the same remainder bound. For the height use $q=l[P(\lambda)-lP(\lambda l)]/(1-l+rl)$. Floating point proposes shifts only. The run used 70 rate intervals with 422 amplitude rectangles in total. The lower strip uses ten initial triples, then $0<d\le .065t^{11}$ with both signs and neighbor ratios $1/t,t$.
+\clearpage
+\sct{134\quad Local prices and the alternating ratios}
+Use scaled displacements $(e_i,se_{i+1})$ in cell $i$. At stationarity the half Hessian of $L$ in these coordinates is
+\[
+ M=\sum_{z=l,l+1/2}\frac{(1-z,sz)^{\mathsf T}(1-z,sz)}{|K_*'(z)|},
+ \quad d=\operatorname{tr} M,\qquad
+ M/d=\begin{pmatrix}a&k\\k&1-a\end{pmatrix}.
+\]
+Here $K_*=K(q,q)$ and $d$ now denotes a price. The checker verifies $4.9<d<5.3$, $.29<k<.31$, $M/d>.16 I$ by minors, $r>.49$, $.24<l<.30$ and both slope moduli greater than $.16$. All price tests use 700 closed intervals of width $.001$.
+
+At coordinate distance at most $\varepsilon\le2\cdot10^{-6}$ from $(q,q)$ in the original heights, each switch moves by at most $6.3\varepsilon$. Indeed $.16(6.3)-(6.3)^2\varepsilon/2>1$, and curvature is at most one. Slopes change by at most $8.3\varepsilon$, their reciprocal moduli by at most $325\varepsilon$. Each entry of the scaled half Hessian divided by $d$ changes by less than $166\varepsilon$, using the two root vectors and $2(325+12.6/.16)/4.9<166$. The relative quadratic error is below $.006$ by the minimum eigenvalue. Thus the tangent remainders in Section 76 lie between $.994$ and $1.006$ times the stationary quadratic prices along such segments.
+
+\head{Ratios.}
+By (F1), $|y_i|<10^{-8}$ for $i\ge32$. Write $\xi=2k/(1+\sqrt{1-4k^2})$ and $w_i=-s y_i/y_{i-1}$ for $i\ge33$. Averaging derivatives as in Section 75 gives
+\[
+ w_i=\frac{k+\epsilon_1}{1+\epsilon_2+\epsilon_3-(k+\epsilon_4)w_{i+1}},
+ \qquad |\epsilon_u|\le10^{-5}.
+\]
+Indeed the two diagonal terms sum to one in these units. Also $0<w_i\le1$ by applying the tail supremum argument of Section 75 to $s^iy_i$, with ratio at most $2(.31+10^{-5})/(1-2\cdot10^{-5})<1$. Subtract the fixed-point identity for $\xi$. An error bound $e$ at $i+1$ gives the bound
+\[
+ \frac{10^{-5}(1+3\xi)+\xi k e}{1-k-3\cdot10^{-5}}
+\]
+at $i$. Ten steps from one give $|w_i-\xi|<.0002$. In particular $w_i<.34$ and $.32<w_i/s<.47$.
+
+\clearpage
+\sct{135\quad Two explicit upper constructions}
+Fix $h=1,2$ and $n=N-h\ge60$. Use $\delta=y_n$ and
+\[
+ u=\begin{cases}(1-r)/2& h=1,\\ 1-r^2&h=2.\end{cases}
+\]
+Change height $n-1$ by $s\delta\,\xi(1-u)$. Starting at $n$ repeat the normalized block $q+\delta u(-\mu)^i$, $0\le i<h$, where $\mu=\xi/s$. Earlier heights are unchanged. The changes are inside the original box by (F1) and Section 132. The taps are positive, the moments exact and the prescribed multiplier is $r^h$ by the polygon construction of Section 107.
+
+Measure excess in units $d p_n\delta^2$. For scaled errors $g_i=s^i(\widetilde X_{n+i}-X_{n+i})/\delta$ the stationary quadratic form is
+\[
+ Q(g)=\sum_i(g_i^2+2k g_i g_{i+1}).
+\]
+First replace $s^i y_{n+i}/\delta$ on the right by $(-\xi)^i$. For this idealization $g_{-1}=\xi(1-u)$, $g_0=u-1$ and the earlier terms vanish. The factorization in Section 107, with $U/d=1/(1+\xi^2)$, gives the exact ideal price
+\[
+ I_h=\frac{(1-\xi^2+\xi^4)(1-u)^2+J_h}{1+\xi^2},\qquad
+ \begin{aligned}
+ J_1&=(s+\xi)^2(1-r)/4,\\
+ J_2&=r^2(1-r^2)(1-\mu^2)^2 .
+ \end{aligned}
+\]
+Indeed on the left only the next omitted reflection contributes a square. On the right $g_{i+1}+\xi g_i$ vanishes inside each repeated block. At the block ends it equals $s^{i+1}u(1-(-\mu)^h)$, whose squared sum is $J_h$.
+
+\head{Returning to the true heights.}
+By the product difference formula, the error of the idealization at $i\ge1$ is at most $.0002\,i(.34)^{i-1}$. Since $Q\le1.62\|\cdot\|_2^2$ and $\sum_{i\ge1}i^2(.34)^{2i-2}<2$, the error in the square root of the price is below $.001$. Put
+\[
+ U_h=1.006(\sqrt{I_h}+.001)^2<.9 .
+ \qquad E^{\rm p}_{n,h}\le U_h\,d p_n y_n^2/R .
+ \tag{F3}
+\]
+Here Section 134 applies on every changed cell, including the preceding one.
+
+\clearpage
+\sct{136\quad Why every multiplier faces the same test}
+For the challenger take $K>h$, $j=\max(N-K,36)$, $\delta=y_j$ and $m=n-j$. We now use units $d p_j\delta^2$ for absolute excess. Write $e_i=\widetilde X_{j+i}-X_{j+i}$ and $g_i=s^i e_i/\delta$. The polygon identity gives
+\[
+ \widetilde X_{j+K+i}-\widetilde X_{j+K+i+1}
+   =v(\widetilde X_{j+i}-\widetilde X_{j+i+1}),\qquad
+ v=\frac{\lambda^{-2}-\widetilde X_{j+K}}{\lambda^{-2}-\widetilde X_j}
+\]
+whenever the denominator is nonzero, for $i\ge0$. This uses only $j\ge N-K$, including equality. We first check when these identities can be used with $|v-1|\le10^{-5}$.
+
+\head{Excluding distant competitors.}
+If $K=h+1$ use all cells between nodes $-3$ and $8$ relative to $j$ for $K=2$, or $-3$ and $7$ for $K=3$. We seek a lower bound less than one in the current units. If any endpoint error reaches $10^{-6}$, shorten a displacement in an incident cell along its ray to that maximum norm. Convexity of the tangent remainder makes this a lower estimate. Since the optimal heights here differ from $q$ by less than $10^{-8}$, Section 134 applies on the shortened segment. Its cost in our units exceeds one since
+\[
+ .994\cdot.16\cdot .49^8\cdot10^{-12} >10^{-18}>\delta^2 .
+\]
+For $K\ge h+2$ use only the cells incident to $0,1,K,K+1$. Their endpoint indices are at most $K+2$. The same calculation using $r^{K+2}$ in place of $.49^8$ yields a cost greater than $r^K$. Count each cell just once. The desired lower bound here will be $.099r^K$.
+
+In the remaining case all the tested errors are smaller than $10^{-6}$. Then $\lambda^{-2}-\widetilde X_j>1$ and the displayed quotient is within $10^{-5}$ of one. All retained cell prices have the quadratic lower factor $.994$. Any further terms and the noise penalty are nonnegative.
+
+\clearpage
+\sct{137\quad A finite price for each short challenger}
+For $K=h+1$ take the following vectors on consecutive sites starting at $j$,
+\[
+ \begin{array}{ll}
+ K=2: &(v,-v,cv-1,1-cv,-c,c),\qquad c=r^2/2,\\
+ K=3: &(v,-v,0,-1,1).
+ \end{array}
+\]
+Write $b_i$ for their entries. Each vector annihilates constants and the trial heights by Section 136. For stride two this combines two difference tests two sites apart. Consequently
+\[
+ \left|\sum_i b_i s^{-i}g_i\right|=|F|,\qquad
+ F=\sum_i b_i\prod_{u=1}^i(-w_{j+u}/s).
+\]
+Append three zeros at either end of $(b_i s^{-i})$ to form $f$. Let $T$ be the tridiagonal matrix with off-diagonal $k$, diagonal entries one except for the left entry $a$ and right entry $1-a$. These are just the stationary prices of the consecutive retained cells, so $T$ is positive definite. The Cauchy inequality gives the following lower bound on the absolute excess in the units of Section 136,
+\[
+ L_K=.994 F^2/(f^{\mathsf T}T^{-1} f).
+\]
+The checker bounds the quotient with $v$ in the full indicated interval and each $w_i$ independently in $\xi\pm.0002$. It evaluates the denominator by elimination. Starting with $P_0=T_{00},b'_0=f_0$ in the extended indexing, take
+\[
+ P_i=T_{ii}-k^2/P_{i-1},\qquad
+ b'_i=f_i-k b'_{i-1}/P_{i-1}.
+\]
+The sum of $(b'_i)^2/P_i$ is the denominator. All pivots are checked positive. Completing squares proves the formula, or see the general price inequality in \texttt{Dual88.lean}.
+
+On every rate interval the tests give
+\[
+ 1>L_K>1.1\,U_h(\xi+.0002)^2,\qquad L_K\big|_{\lambda=1/5}>.18 .
+ \tag{F4}
+\]
+For the first inequality use the interval upper endpoint of the price as well. Since $j=n-1$, the ratio $p_n y_n^2/(p_j y_j^2)=w_n^2$. Thus (F4) beats (F3) by the required factor, even after allowing arbitrary free multipliers.
+
+
+\clearpage
+\sct{138\quad A uniform obstruction for all longer strides}
+Suppose $K\ge h+2$. The four sites $0,1,K,K+1$ have both incident cells in the test. Each scaled cell has minimum eigenvalue greater than $.16$ in the units of Section 136. Their combined cost is at least
+\[
+ .994\cdot .32\sum_{i\in\{0,1,K,K+1\}} r^i(e_i/\delta)^2 .
+\]
+Use the constraint with coefficients $v,-v,-1,1$. For the true heights the absolute contrast divided by $|\delta|$ is at least
+\[
+ .99999\cdot1.32-(.47)^3\cdot1.47>1.16 .
+\]
+The first difference has opposite-signed deviations with ratio above $.32$ and the second starts after at least three contractions. By weighted Cauchy the cost is at least
+\[
+ \frac{.994\cdot .32\cdot1.16^2 r^K}{(1+1/r)(1+v^2 r^K)}
+       > .099r^K.
+\]
+Indeed the denominator is at most $4.0001$ by convexity of $1+1/r+1.00001^2(r^2+r^3)$ and endpoint evaluation on $[.49,1]$. Section 136 already handles any large displacement.
+
+\head{Comparing to the shorter stride.}
+We have $m=n-j\ge2$. If $j=N-K$ then $m=K-h$. The same rate boxes of Section 134 verify, with $t_*=(\xi+.0002)/s$,
+\[
+ 1.1\,U_h t_*^4<.099 r^h .
+\]
+Hence $1.1\,U_h p_n y_n^2/(p_j y_j^2)\le1.1\,U_h r^m t_*^{2m}<.099r^K$. This proof permits very large $K$ without unweighting distant errors.
+
+If $j=36>N-K$, then $m\ge24$ and $K-m\le38$. Use $1.1\,U_h<1$ and
+\[
+ (.47)^{2m}\le(.47)^{48}<.099(.49)^{38}\le .099r^{K-m}.
+\]
+Again the lower bound exceeds $1.1$ times the upper comparison. This last step is needed even when only finitely many prefix taps are free as the lag budget grows.
+
+\clearpage
+\sct{139\quad Taking the supremum at finite budget}
+We have proved the desired pointwise comparison through rate $.7$. Here we prove that no rate outside this band upsets the worst-case comparison.
+
+\head{An absolute challenger price.}
+Use $\lambda=1/5$. The unrestricted risk is at most $.1$. Indeed, zero heights give positive taps, and the cell integrals are at most $1/12$ by curvature, giving $R\le\lambda/(12(1-r))<.1$. With $b_0=997/3000$ and $M_0=10(1/5)(4.9)(.065)^2$, (F2) gives
+\[
+ d p_j y_j^2/R\ge M_0 b_0^{2j}.
+\]
+For $K=h+1$ use $.18 M_0>.066 b_0^2$ in (F4). For $K\ge h+2$ use the bound $.099r^K$ with $r>.8$. If $j=N-K$, it suffices that
+\[
+ .099 M_0(.8)^{m+h}>.066 b_0^{2m}.
+\]
+Check $m=2,h=2$ directly and use $.8>b_0^2$. For the relaxed case $j=36$ use $.099 M_0(.8)^{38}(.8/b_0^2)^{24}>.066$. This proves the absolute lower bound uniformly over all widths and challengers.
+
+\head{The remaining rates.}
+The prescribed one-step rule with prefix $n$ belongs to both prescribed classes with that prefix. Lemma~\ref{band88} gives an upper bound $.06 b_0^{2n}$ on $[.7,2.6]$. Above that band $C<1$ by Section 70 and $r<.075$ by the exponential series. Thus
+\[
+ E^{\rm p}_{n,h}\le32C r^{n-1}<32(.075)^{n-1}<.06 b_0^{2n}.
+\]
+The final inequality holds at 60 and persists geometrically. Since $1.1\cdot .06=.066$, the challenger supremum dominates $1.1$ times the shorter-stride price also here. This reasoning never requires that a supremum be attained. It proves Theorem~\ref{finite88}.\hfill$\square$
+
+The comparison covers exact taps at every noise width with the lag convention of Section 123. The factor is a certified separation of worst-case excesses. It does not measure total-error reduction, wall time or fixed-precision cost.
+

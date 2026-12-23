@@ -1,0 +1,105 @@
+
+\clearpage
+\sct{65\quad A spatial mesh independent of the rates}
+Two separate discretizations occur in the certificate. We first sharpen the spatial part of Section 48. Sections 66--68 will remove the slowest-rate dependence from the number of age bins.
+
+\begin{theorem}[Spatial resolution]\label{shell}
+For every positive integer $J$ one can use $O((n+1)J)$ panels per gap, at every age, with
+\[
+ 0\le H-P\le \frac{115}{24J^2}H.
+\]
+The breakpoints are rational for rational data. Here $n$ counts target poles and $P$ keeps the assembled penalty as in Section 48.
+\end{theorem}
+
+\head{Proof.}
+Start with $4J$ equal panels on a gap of length $h$. For each pole with $\lambda h>1$ add the cuts of the shells
+\[
+ 2m\le\lambda t\le 2m+2,\quad 0\le m<T,\qquad T=\lceil\log_2(16J)\rceil .
+\]
+Split shell $m$ into $\lceil 8J/2^m\rceil$ equal parts before trimming at $h$. Each pole adds at most $16J+T+1$ intervals. All cuts are shared across ages.
+
+Take a component $p_0 e^{-\lambda t}$ of the gap density. Its curvature primitive $G_i$ of Section 1 satisfies
+$G_{i,h}=\int_0^hG_i\ge p_0\min(h,1/\lambda)^3/18$
+by the second moment formula. On a panel of width $w$ the integral of its absolute deviation from the mean is at most $w^2\sup|G_i'|/3$. For $\lambda h\le1$ this is at most $p_0h^3/(48J^2)$. In a shell use $w\le2^m/(4J\lambda)$ and $|G_i'|\le p_0 e^{-2m}/\lambda$. Both bounds give at most $3G_{i,h}/(8J^2)$. On the remaining tail bound the deviation by twice the integral of $G_i$, at most $2p_0e^{-2T}/\lambda^3$, also sufficient.
+
+Only two panels per gap can straddle signs of the \emph{sum}. The midpoint is present and $w\le h/(4J)$. Adding the affine contribution of Section 49 gives
+\[
+ J^2(H-P)\le(P+\sum G_h)/8+3\sum G_h/4\le115H/24 .
+\]
+This proves the assertion.\hfill$\square$
+
+\clearpage
+\sct{66\quad Compressing an arbitrary range of rates}
+\begin{theorem}[Rate-independent bin count]\label{compact}
+In Theorem~\ref{witness}, given any integer $K\ge k^2$, $k\ge2$, one can use at most $n(K-1)$ age bins and a final rest state. The analytic overhead on the clipped upper cost is at most $272W/K^2$ with $W$ from Section 53. The lower construction has the same quartic resolution as before. The count concerns bins, not arithmetic operations or bit lengths.
+\end{theorem}
+
+\head{Nodes and cutoff.}
+Use $d_i=\lambda_i/(1+\lambda_i)$, $\delta_i=1-r_i$ so $d_i\le\delta_i\le2d_i$ by $1+\lambda\le e^\lambda$ and $\delta_i\le\min(1,\lambda_i)$. Take the sorted union of
+\[
+ \left\lfloor x_{ij}\right\rfloor,\qquad
+ x_{ij}=\frac{j}{(K-j)d_i},\qquad 0\le j<K .
+\]
+Every list starts at zero. Write $N_i=\lfloor x_{i,K-1}\rfloor$, $N=\max N_i$ and
+$u_i(t)=(r_i^t-r_i^{N_i})_+$ for integer age $t\ge0$. This convex decreasing sequence is zero from $N_i$ on. The removed amount includes a plateau as well as a geometric series. Its total is
+\[
+ r_i^{N_i}(N_i+1/\delta_i)
+ \le (2K-1)e^{1-K}/\delta_i\le 6/(K^2\delta_i).
+\]
+Indeed $\lambda_iN_i\ge K-1$, $\delta_i N_i\le2(K-1)$, and $x^2(2x-1)e^{1-x}$ decreases for $x\ge4$.
+
+Let $h(v)$ be the cost of the cell and left tap formed with nonnegative weights $v_i$ on the pairs $(B_i,b_i)$ of Section 53, using $D'$. It is subadditive, positively homogeneous and
+$|h(v)-h(w)|\le\sum W_i|v_i-w_i|$.
+Replace the weights by $u_i(t)$ and pay the removed amount times $h(e_i)$, where $e_i$ is the unit vector. This covers the cost by subadditivity. The excess from this step is at most $12W/K^2$ including the change of the norm itself.
+
+\clearpage
+\sct{67\quad Curvature at the cutoff}
+Put $Q_t=\sum W_i u_i(t)$ and $P_t=h(u(t))+Q_t$. The support representation in Section 54 uses coefficients between zero and $2W_i$, so $P$ is decreasing and convex and
+\[
+ 0\le P_{t-1}-P_t\le2(Q_{t-1}-Q_t).
+\]
+Take the maximizing support at $t-1$ for the upper inequality. For $1\le t\le N$ let
+\[
+ \phi_t=\min_{i:N_i\ge t}\frac{(1+d_it)^4}{d_i^2}.
+\]
+These weights increase. In a bin $[a,a+s)$ with $s\ge2$, for any interior integer $t$ and any $i$ in this minimum, consecutive nodes of pole $i$ bracket the bin. For their indices $j,j+1$ one has $x_{ij}<a+1\le t$ and $x_{i,j+1}\ge a+s$. Thus
+\[
+ s\le2(x_{i,j+1}-x_{ij})
+ =\frac{2K}{d_i(K-j)(K-j-1)}
+ \le\frac{4(1+d_i t)^2}{K d_i}.
+\]
+Write $\Delta^2 P_t=P_{t-1}-2P_t+P_{t+1}$. Summation by parts gives
+$\sum_{t=1}^N\phi_t\Delta^2P_t\le2\sum_{t=1}^N\phi_t\Delta^2 Q_t$.
+Indeed the successive first differences are weighted by $\phi_1$ and the nonnegative increments of $\phi$. Both terminal first differences vanish.
+
+If $G$ has the geometric law on the positive integers with success probability $\delta_i$, then $\Delta^2u_i(t)$ is $\delta_i$ times the mass of $\min(G,N_i)$ at $t$. In particular its final atom is $\delta_i r_i^{N_i-1}$. For $j=1,\ldots,4$ one has $\mathbb E(\delta_iG)^j\le j!$ by bounding $G^j$ by the rising factorial and summing the binomial series. With $z=d_i/\delta_i\in[1/2,1]$ this gives
+\[
+ \sum_t\phi_t\Delta^2u_i(t)
+ \le\frac{\delta_i}{d_i^2}\mathbb E(1+d_iG)^4
+ \le\frac{z^{-2}+4z^{-1}+12+24z+24z^2}{\delta_i}\le\frac{65}{\delta_i}.
+\]
+The numerator is convex with endpoint values $42,65$. Section 54's chord identity and $s^2\le16\phi_t/K^2$ now bound the chord cost by $16(130W)/(8K^2)$. Adding the cutoff allowance gives $272W/K^2$.
+
+\clearpage
+\sct{68\quad Which poles enter the lower trajectory}
+Use the same nodes for the lower construction. At age $t$ retain rates with $t<N_i$ when forming the speed. Use the original physical densities of these rates. Freeze the resulting clipped speed at each left endpoint up to the last knot before the next bin. Take zero speed if none remain. Integrate the resulting trajectory against \emph{all} physical rates, including those omitted from the speed calculation.
+
+Write $A=\rho(M+t)=B+C$ for active density $B$ and expired density $C$. Write $v_A,v_B$ for the two clipped speeds at this knot, and $A_i$ for its individual densities. All removed rates are at least as large as all surviving rates. By nonexpansiveness of clipping and Cauchy--Schwarz,
+\[
+ 16|v_A-v_B|\le A^{-1}\sum_{t\ge N_i}\lambda_i A_i,\qquad
+ A|v_A-v_B|^2\le\frac1{256}\sum_{t\ge N_i}\lambda_i^2 A_i .
+\]
+Here the sums are over expired modes. For the freezing error we may replace the weight $A$ by $B$ at cost $C/64$, since both speeds are in $[-1/8,0]$. The sum of the expired terms is bounded by a constant times
+\[
+ \sum_i S_i(1+\lambda_i^2)e^{-\lambda_i(M-1+N_i)}
+ \lesssim e^{1-K} S,\qquad S_i=c_i\lambda_i/(e^{\lambda_i}-1).
+\]
+
+On each bin continue its active density smoothly up to its right endpoint. The freezing calculation of Section 55 gives an upper bound $s^2\int B|v_B'|^2$, zero for a singleton by direct inspection. For $s\ge2$ the node calculation of Section 67 gives
+$s^2\le256(1+d_i x)^4/(K^2d_i^2)$
+for any active $i$ and real age $x\ge a$ in the bin, using $x_{ij}<a+1$. Apply the variance estimate and integrate, using $d_i\le\lambda_i$. The total is at most
+\[
+ \frac{C_0}{K^2}\sum_i c_i\lambda_i^4d_i^{-2}e^{-M\lambda_i}
+ \lesssim S/K^2 .
+\]
+The last comparison follows from $d_i=\lambda_i/(1+\lambda_i)$ and $M\ge4$. The bridge and LP estimates of Sections 56--57 are unchanged. This proves Theorem~\ref{compact}.\hfill$\square$

@@ -1,0 +1,258 @@
+
+\clearpage
+\sct{69\quad The sharp one-state rate}
+The exponential upper bound of Theorem~\ref{onepole} can be sharpened. The relevant recurrence here advances by one period. Free taps through $B$ mean free design variables at $0,\ldots,B$, subject to the two full affine moments.
+
+\begin{theorem}[One-step geometric continuation]\label{sharpone}
+For a single pole on the integer grid, the unrestricted shifted optimum $R$ is independent of $D\ge0$. It is attained by a rule with strictly positive taps. Among affine-exact rules with a free prefix and
+\[
+ \beta_{B+1+n}=b z^n,\qquad n\ge0,\quad -1<z<1,\quad b\in\mathbb R,
+\]
+we have, as the integer $B\to\infty$,
+\[
+ \boxed{\displaystyle
+ \sup_{\lambda>0,\ D\ge0}\ \inf_{\text{such rules}}(H/R-1)
+       \asymp 9^{-B}/\sqrt B .}
+\]
+The same order holds if $z$ must equal $r=e^{-\lambda}$. Arithmetic is exact. This class differs from a recurrence of stride $B$ with independent starting values on the different residues.
+\end{theorem}
+
+\head{An invariant interval.}
+Keep $p_j=\lambda r^j$, $X_j=Q_j/p_j$ from Section 58. Set
+\[
+ F(t)=\frac{1+(r-1)t-e^{-\lambda t}}{\lambda^2},\quad
+ \delta=\frac r{1+r},\quad \tau=1-\delta,\quad C=\frac{F(\tau)}{\delta}.
+\]
+The rightward cell at $j$ divided by $p_j$ has kernel
+\[
+ K(X_j,X_{j+1};t)=(1-t)X_j+rt X_{j+1}-F(t).
+\]
+Here $F$ is strictly concave, positive inside and zero at the ends. The leftward cell has the sign of $K(X_{j-1},X_j;1-t)$. Write $G(x,y,z)$ for the sum of the two outward signed hat integrals at the central site with triple $(x,y,z)$. This is continuous and nondecreasing in each argument, since each zero set is finite. We use the same definitions at $\lambda=0$ by continuity, with $F(t)=t(1-t)/2$. The zero rate is used only in normalized local equations.
+
+\clearpage
+\sct{70\quad Strict positivity for every noise width}
+Minimize the finite integral norm on the integer record with zero endpoint heights, restricting $0\le X_j\le C$. At an interior knot with $X_j=0$, the rightward kernel is negative on $(0,\tau)$ since $F(t)>rCt$ there by concavity. The leftward one is negative on $(0,\delta)$ since $F(1-t)>Ct$ there. With $X_j=C$ both signs reverse on these intervals. Indeed $F(t)<C(1-t)$ for $0<t<\tau$ and $F(1-t)<rC(1-t)$ for $0<t<\delta$, by monotonicity of $F(v)/(1-v)$ and $F(v)/v$ in opposite directions. Their total hat weight is
+\[
+ \int_0^\tau (1-t)\dd t+\int_0^\delta (1-t)\dd t
+ =1/2+\tau\delta>1/2.
+\]
+Thus the derivative points strictly inward for descent at both bounds. The optimum is interior and solves $G=0$, hence minimizes the unrestricted convex integral norm.
+
+\head{The taps.}
+For $\lambda>0$,
+\[
+ \lambda^2 C=2-(1+r)e^{\lambda\delta}
+ <1-r-\lambda r<\frac{(1-r)^2}{1+r^2}.
+\]
+The first inequality uses $e^x>1+x$ and the second uses $\lambda>\tanh\lambda$. The interior tap divided by $p_j$ equals
+\[
+ \frac{r+r^{-1}-2}{\lambda^2}+2X_j-r^{-1}X_{j-1}-rX_{j+1}>0 .
+\]
+At the terminal knot the one-sided hat mass divided by the preceding $p_j$ is $(1-r-\lambda r)/\lambda^2>C$. The origin tap divided by $p_0$ is $(\lambda-1+r)/\lambda^2-rX_1>0$, again by $\lambda>\tanh\lambda$. Hence every array in the box with zero end heights has positive taps. Our optimizer minimizes the cost at every width.
+
+Take a diagonal limit of these finite optimizers as in Section 39. All interior equations survive, the box gives geometric decay at fixed positive rate and the same strict tap bounds apply. The resulting full rule has both affine moments by integration by parts and attains $R$ by exhaustion and Fatou. Its penalty vanishes. Replacing $X_j$ by zero for $j\ge B$ also stays in the box and gives a geometric continuation. The extra risk is at most
+\[
+ C\sum_{j\ge B}p_j=C S r^{B-1}\le32C R r^{B-1}.
+\]
+Here $C$ is bounded uniformly by continuity at zero and the displayed formula elsewhere.
+
+\clearpage
+\sct{71\quad Why the interior approaches stationarity}
+We need a sharper estimate on $0\le\lambda\le11/5$. For $x\in[0,C]$ let $T(x)$ be the unique $y$ solving $G(x,y,x)=0$. The endpoint signs give existence. At a zero some incident cell must have a negative interval of positive length. Increasing $y$ strictly shrinks such an interval at an interior switch, since $y>0$ at the central endpoint. Thus the root is unique. It depends continuously on $x,\lambda$ by compactness and is nonincreasing in $x$.
+
+The fixed point is $q_\lambda$ from Section 58, with $q_0=3/32$. Indeed its two stationary switches make the hat sum vanish. Monotonicity and the strict signs at the two diagonal endpoints put it in $(0,C)$. From the initial interval $[0,C]$ iterate
+\[
+ [L,U]\longmapsto [T(U),T(L)] .
+\]
+The intervals are nested. The $n$th interval contains every $X_j$ with $j\ge n$, by the equation at $j$ and monotonicity in both neighbors. Their limiting endpoints form a pair $x=T(y),\ y=T(x)$. We prove that such a pair must coincide, including at the two extreme rates.
+
+\head{Two alternating cells.}
+Both $x,y$ are interior, so the negative intervals of $K(x,y)$ and $K(y,x)$ cannot fill their cells. Let their lengths be $m,n$ and their centers $c_m,c_n$, labeling by the cells for now. The two equations give
+\[
+ m(1-c_m)+nc_n=n(1-c_n)+mc_m=1/2 .
+\]
+Consequently $m+n=1$, both lengths are positive and
+\[
+ m(c_m-1/2)=n(c_n-1/2)=\sigma,\qquad
+ |\sigma|\le mn/2 .
+\]
+At zero rate the first kernel has the form $(t-c_m)^2/2-m^2/8$, so $x-y=c_m-1/2=\sigma/m$. The other gives $y-x=\sigma/n$, forcing equality. For positive rates equal lengths give equal centers, hence identical kernels since the two roots determine the affine part. Assume after a possible exchange that $m>n$.
+
+\clearpage
+\sct{72\quad Excluding an alternating pair}
+Set $h=\lambda/2$, $d=m-n>0$, $u=2\sigma/(mn)$, $W=\tanh h$ and
+\[
+ f(v)=v\coth(hv),\qquad L(v)=\log\frac{\sinh(hv)}{hv},\qquad
+ P_m=e^{-hun}\frac{\sinh(hm)}m,\quad A_m=f(m)+un
+\]
+with $P_n,A_n$ obtained by exchange. Write $U=1-\lambda^2 x$ and $V=1-\lambda^2 y$. At the two roots of the first cell the exponential equals the line interpolating $U,rV$. Solving for the mean and half difference of the line's two endpoint values gives
+\[
+ \frac{U+rV}2=e^{-h}P_m A_m,\qquad
+ \frac{U-rV}2=e^{-h}P_m .
+\]
+Indeed the chord slope is $-2e^{-2hc_m}\sinh(hm)/m$ and $2c_m=1+un$. The second cell exchanges $U,V$ and $m,n$. Addition and subtraction yield
+\[
+ \frac{P_m A_m+P_n A_n}{P_m+P_n}=\frac1W,\qquad
+ P_m(A_m-W)=P_n(A_n-W).
+\]
+Since $f$ is strictly increasing and $f(1)=1/W$, the first equality forces $u>0$. Also $u\le1$. Set
+\[
+ Z=\tfrac12(f(m)+f(n))+u/2-W,\quad
+ f_\Delta=\frac{f(m)-f(n)}d,\qquad
+ L_\Delta=\frac{L(m)-L(n)}d .
+\]
+The second equality, divided by $d(P_m+P_n)/2$, now requires
+\[
+ 0=f_\Delta-u+\frac{2Z}{d}\tanh\!\left(\frac d2(hu+L_\Delta)\right).
+ \tag{18}
+\]
+We will use, throughout $0<h\le11/10$, the elementary estimates
+\[
+ f_\Delta\ge .27h,\qquad L_\Delta\ge .15h^2,\qquad
+ Z\ge 1/h+.08h+u/2-W>0 .
+\]
+All terminating decimals in these comparisons are exact rationals. The uniformity near zero is useful since the two lengths may approach one another.
+
+\clearpage
+\sct{73\quad A strict sign in the scalar inequality}
+For $x>0$ one has
+\[
+ (x\coth x)'\ge 2x/3-4x^3/45 .
+\]
+After multiplication by $90\sinh^2x$, the difference is
+$45(\sinh(2x)-2x)-(30x-4x^3)(\cosh(2x)-1)$.
+The cubic coefficient vanishes. For $i\ge2$ the coefficient of $x^{2i+1}$ has sign given by
+$90-30(2i+1)+(2i+1)(2i)(2i-1)\ge0$.
+Integration gives $x\coth x\ge1+x^2/3-x^4/45$. Thus
+\[
+ f_\Delta\ge h/3-2h^3/45,\qquad
+ L_\Delta\ge h^2/6-h^4/90 ,
+\]
+by integrating over $[n,m]$ with $m+n=1$ and $m^2+n^2\le1$. Convexity of $f$ follows from
+$f''(v)=2h(hv\coth(hv)-1)/\sinh^2(hv)>0$.
+Hence its mean at $m,n$ is at least $f(1/2)\ge 1/h+h/12-h^3/720$. These prove the three estimates.
+
+Put $p=1-h^2/8$. Use monotonicity of $\tanh$ and then $\tanh x\ge x-x^3/3$ at $x=d(hu+.15h^2)/2$. Here $x^2/3\le h^2/8$ since $d,u\le1$. The right side of (18), divided by $h$, is at least
+\[
+ \begin{aligned}
+ &.27-u/h+p(1-hW+.08h^2+hu/2)(u/h+.15)\\
+ &\quad\ge .27+p\{.15(1-hW+.08h^2)-W^2/2\}.
+ \end{aligned}
+\]
+Indeed $.155p-1/8\ge0$ and $u^2/2-uW\ge-W^2/2$. For $h\le .9$ use $W<.73$. For $.9\le h\le1.1$ use $W<.81$, $p\le .89875$, and $1-hW+.08h^2\ge .2058$. In either case the last bound is positive. The hyperbolic tangent bounds follow, for example, by summing $e^{2h}$ through degree ten and bounding the remaining series by a geometric sum with ratio $2.2/12$ after its first term.
+
+This contradicts (18). The nested endpoints therefore converge to $q_\lambda$. Convergence is uniform on $[0,11/5]$ by monotonicity in the iteration and continuity on a compact interval.
+
+\clearpage
+\sct{74\quad The stationary linearization}
+Set $s=\sqrt r=e^{-h}$ and write $a,b,c$ for the left, central and right derivatives of $G$ at the stationary triple, local notation in this calculation. For $t=l,l+1/2$ put $\omega_t=2/|\Phi'(t)|$. Differentiating the two sign intervals as in Section 37 gives
+\[
+ a=\sum_t\omega_t t(1-t),\qquad
+ b=\sum_t\omega_t\big((1-t)^2+rt^2\big),\qquad c=ra .
+\]
+All three are strictly positive. The symmetric ratio $\kappa=b/(sa)$ is the weighted mean of
+\[
+ M_1=2+s^{-1}+\frac1{2+s^{-1}},\qquad M_2=2+s+\frac1{2+s}
+\]
+with weights proportional to
+\[
+ W_1=\frac{1+2s}{h-1+s},\qquad W_2=\frac{s(2+s)}{1-s-hs}.
+\]
+Indeed at either root the ratio $(1-t)/(st)$ plus its reciprocal gives the corresponding $M_i$. The weights follow by substituting in $\omega_t t(1-t)$.
+
+\head{A strict minimum at zero.}
+For $h>0$ both denominators are positive, and $\kappa>10/3$ is equivalent to
+\[
+ (5s+3)(1-s-hs)>s^2(3s+5)(h-1+s).
+\]
+Use $1-s-hs>s(h-1+s)$ by $\sinh h>h$ and $5s+3>s(3s+5)$. At zero the derivatives are $3,10,3$. More precisely
+\[
+ \kappa=10/3+(17/27)h^2+O(h^3).
+\]
+Indeed $M_{1,2}=10/3\pm8h/9+13h^2/27+O(h^3)$ and
+$W_1/(W_1+W_2)=1/2+h/12+O(h^2)$.
+
+Choose a fixed $\lambda_*\in(\log9,11/5)$ sufficiently close to $\log9$. On $0\le\lambda\le\lambda_*$ one has $b>a+c$ uniformly. This follows since $s+s^{-1}\le10/3$ up to $\log9$ with strict inequality at zero, and $\kappa>10/3$ at $\log9$. Define $\xi\in(0,1)$ and $\mu$ by
+\[
+ \xi+\xi^{-1}=\kappa,\qquad \mu=\xi/s<1.
+\]
+
+\clearpage
+\sct{75\quad The rate of the actual deviations}
+Let $y_j=X_j-q_\lambda$ for the optimizer from Section 70. By the uniform convergence in Section 73 we may choose a common starting index $J$ with every subsequent triple in a small regular neighborhood for $0\le\lambda\le\lambda_*$. The two roots at stationarity remain interior and uniformly simple on this compact range. Subtract the stationary equation and average the derivatives on the segment between the two triples. Thus for $j>J$,
+\[
+ a_j y_{j-1}+b_j y_j+c_j y_{j+1}=0 .
+\]
+The coefficients are positive and obey $(a_j+c_j)/b_j\le\theta<1$. Taking the supremum over all sites from $j$ onward gives
+\[
+ \sup_{i\ge j}|y_i|\le\theta |y_{j-1}|.
+\]
+Indeed each site is bounded by $\theta$ times the larger of the preceding boundary modulus and that same supremum. Smoothness now gives $(a_j,b_j,c_j)=(a,b,c)+O(\theta^{j-J-1})$.
+
+\head{A nonzero boundary mode.}
+Uniformly, $|y_J|$ is bounded away from zero. Otherwise take convergent subsequences of the rates and of each bounded coordinate, including $X_0=0$. The limit still solves every interior equation by continuity, including at zero rate. Vanishing at $J$ forces the entire subsequent tail to be stationary. Given two successive stationary heights, the equation at the first forces the preceding height to be stationary as well. Indeed the left-neighbor derivative there is strictly positive and $G$ is globally nondecreasing in that neighbor. Backward induction contradicts $X_0=0$. The same argument excludes every later zero.
+
+Set $t_j=-y_j/y_{j-1}$ for $j>J$. Then $|t_j|\le\theta$ and
+\[
+ t_j=\frac{a_j}{b_j-c_jt_{j+1}}>0 .
+\]
+The limiting map has fixed point $\mu$ and derivative on $[-1,1]$ at most $ac/(b-c)^2<1$ since $b>a+c$ and $c\le a$. By compactness this is a uniform contraction there. Hence
+$|t_j-\mu|\le\theta'|t_{j+1}-\mu|+O(\theta^{j-J-1})$ for some $\theta'<1$. Iterating to infinity gives a summable geometric error. Each ratio is uniformly bounded below by positivity of $a_j$ and boundedness of $b_j+c_j$. Summing logarithms yields
+\[
+ |y_j|\asymp\mu^j\quad (j\ge J)
+\]
+uniformly in the rate range, with alternating signs.
+
+\clearpage
+\sct{76\quad From alternating heights to sharp risk}
+For $0<\lambda\le\lambda_*$ consider the cell cost
+$L(x,y)=\int_0^1 |K(x,y;t)|\dd t$.
+Near the stationary pair its Hessian is uniformly positive definite and bounded. At stationarity it is
+\[
+ \sum_t\omega_t\begin{pmatrix}1-t\\rt\end{pmatrix}\begin{pmatrix}1-t&rt\end{pmatrix},
+\]
+with the two root vectors independent. By compactness the same bounds hold throughout a fixed smaller neighborhood. The difference from the tangent plane at an optimal pair in this neighborhood is bounded above and below by constant multiples of squared displacement locally. For a remote trial pair the lower bound continues with the squared distance truncated at a small fixed constant, by convexity along the ray.
+
+Sum these nonnegative remainders with weights $p_j$. The linear terms cancel by the interior equations and the fixed height at zero. Absolute convergence follows from the bounded cell derivatives and summability of the actual and trial heights, the latter by geometric continuation. Thus the sum equals the integral-norm excess. The noise penalty can only increase it.
+
+\head{Upper and lower tests.}
+For large $B$ set $X_j=q_\lambda$ from $B$ on. This preserves positivity by Section 70 and costs at most
+\[
+ C_1\sum_{j\ge B-1}p_j\mu^{2j}\lesssim \lambda\xi^{2B}.
+\]
+The continuation has the exact multiplier $r$. Conversely, for a proposed geometric tail the future polygon at $j=B+i$ is $b z^i/(1-z)^2$. The trial normalized heights are therefore
+\[
+ \widetilde X_{B+i}=\lambda^{-2}
+ -\frac{b}{p_B(1-z)^2}(z/r)^i .
+\]
+For $z\ge0$ the triple $i=0,1,2$ is monotone. The optimal triple alternates about $q_\lambda$ with all three deviations of modulus $\gtrsim\mu^B$, so at least one error has this order or larger. For $z<0$ at least one polygon value is nonpositive, giving a fixed separation since $\lambda^{-2}-q_\lambda=C_\lambda/\lambda^2$ is bounded below on this range. The two cells starting at $B,B+1$ consequently force excess $\gtrsim\lambda\xi^{2B}$.
+
+Finally $S/32\le R\le1/8$ bounds $R$ above and away from zero here. Section 74 gives $\xi=\tfrac13(1-17\lambda^2/288+O(\lambda^3))$ and $\xi<1/3$ off zero. Thus $-\log(3\xi)\asymp\lambda^2$. Maximizing $\lambda\xi^{2B}$ gives order $9^{-B}/\sqrt B$, attained in order at $\lambda=B^{-1/2}$. For $\lambda\ge\lambda_*$ Section 70 gives a smaller order. This proves Theorem~\ref{sharpone}.\hfill$\square$
+
+\clearpage
+\sct{77\quad When the state advances by a block}
+The extra starting values in the class of Section 31 affect the answer even at degree one. Use its definition with $d=1$, so $\beta_{j+B}=z\beta_j$ for every integer $j>B$, allowing the rule to choose $z$.
+
+\begin{theorem}[One pole with stride $B$]\label{strideone}
+On the integer grid for one pole,
+\[
+ \sup_{\lambda>0,\ D\ge0}\ \inf_{\mathcal F_{B,1}}(H/R-1)
+     \asymp 9^{-B}/B .
+\]
+The upper bound already holds with the prescribed block multiplier $r^B$.
+\end{theorem}
+
+\head{Proof.}
+Retain Section 70 for $\lambda\ge\lambda_*$. Otherwise use the full optimal heights through $2B-1$, then repeat the normalized block $X_B,\ldots,X_{2B-1}$ periodically from $B$ onward. The absolute heights scale by $r^B$ there. The hat formula gives the required recurrence from $j>B$, and the box gives positive taps. At $j=B+i+nB$ with $0\le i<B$ and $n\ge1$, the normalized height error is $O(\mu^{B+i})$ by Section 75. Both neighboring cells are regular for large $B$. By Section 76 the total excess, including the first changed seam, is at most a constant times
+\[
+ \sum_{i=0}^{B-1}\sum_{n\ge1}\lambda r^{B+i+nB}\mu^{2(B+i)}
+ \ \lesssim\ \frac{\lambda\,\xi^{2B}}{e^{B\lambda}-1}
+ \ \le\ \frac{9^{-B}}B .
+\]
+Here the adjacent weight ratio is bounded and $R$ is bounded below.
+
+For the lower bound choose $\lambda=1/B$, $D=0$. The future polygon of any trial filter satisfies $A_{j+B}=z A_j$ for $j\ge B$ by absolute summation. Thus, with $v=z/r^B$,
+\[
+ \widetilde X_{j+B}=B^2(1-v)+v\widetilde X_j .
+\]
+If the asserted lower bound failed, a sequence of rules would have excess $o(9^{-B}/B)$. Section 76 then gives errors $o(\mu^B)$ at the four indices $B,B+1,2B,2B+1$, since all four weights are comparable to $1/B$ and $\mu^B\asymp 3^{-B}$ by Section 74. All four trial heights in normalized units are bounded, so $v=1+O(B^{-2})$. The difference of the first pair has magnitude $\gtrsim\mu^B$ by alternation. The difference of the second pair is $o(\mu^B)$ by Section 75. Yet the second difference must equal $v$ times the first. This contradiction proves the claim.\hfill$\square$

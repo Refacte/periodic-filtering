@@ -1,0 +1,29 @@
+\clearpage
+\sct{150\quad The optimal stride at every budget}
+For one pole on the integer grid we can remove the minimum budget in the first conclusion of Theorem~\ref{finite88}. Keep the two conventions and the order of optimization in Sections 106 and 123. The cost counts the last independently specified lag, including the recurrence seeds. In particular a challenger with a free multiplier receives that extra scalar without an additional charge.
+
+\begin{theorem}[All positive lag budgets]\label{all89}
+Let $N\ge2$ be an integer. For every $2\le K\le N$,
+\[
+ \boxed{\displaystyle
+ W^{\rm f}(N-K,K)\ \ge\ \frac{11}{10}\, W^{\rm p}(N-1,1)>0 .}
+\]
+Hence stride one is uniquely optimal for every budget under either multiplier convention. For $N=1$ it is the only stride.
+\end{theorem}
+
+This compares the worst relative excesses after optimizing the rule separately for each rate and noise width. At a prescribed individual rate the conclusion can reverse, as Theorem~\ref{parity89} shows. The guaranteed factor applies to the excess over the unrestricted shifted risk. Its sharp asymptotic counterpart for the best challenger is nine by Theorem~\ref{budget87}.
+
+\head{Reducing the task.}
+Write $n=N-1$ and $B=N-K$. Theorem~\ref{finite88} settles $n\ge60$. For $1\le n\le59$ multiply each price by $1000\cdot9^n$. We will prove the following bounds in these units, using the programs included with this paper.
+\[
+\begin{array}{c|rrrrr}
+ n&1&2\text{--}13&14\text{--}30&31\text{--}45&46\text{--}59\\ \hline
+ \text{stride one, upper }U_n&480&290&186&156&131\\
+ \text{all challengers, lower }L_n&530&320&205&172&145
+\end{array}
+\]
+The bounds were chosen for separation. They need not be close to equality. We have $10 L_n>11 U_n$ in every column. The key to the upper row is to keep a true optimal prefix and certify only the cost of its continuation. The key to the lower row is that differences taken one stride apart obey a common homogeneous constraint.
+
+\input{Zero89}
+\input{Mid89}
+\input{Suffix89}

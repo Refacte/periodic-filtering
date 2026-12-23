@@ -1,0 +1,106 @@
+\clearpage
+\sct{101\quad Infinitely many sign changes at fixed rates}
+The interval test of Theorem~\ref{class86} is in the shooting variable. The gain dependence can be far more complicated.
+
+\begin{theorem}[Infinitely many gain intervals]\label{islands}
+Use the integer grid and fix the two rates at $10$ and $1$, with fast-to-slow gain ratio $G$. For every odd $M\ge9$ let
+\[
+ c=10e^{9M}/G,\qquad P_j=(G e^{-10j}/10+e^{-j})/(1+G).
+\]
+If $|c/1000-1|\le10^{-8}$, all noiseless optimal taps are positive. If $|2c-1|\le10^{-8}$, the only nonpositive tap satisfies $\beta_{M+1}<-.077P_M$.
+Consequently both $\{G:R(D)=R(0)\}$ and $\{G:R(D)>R(0)\}$ have infinitely many connected components for every $D>0$.
+\end{theorem}
+
+\head{Normalization.}
+Put $x_j=Q_j/P_j$, with $x_0=0$. Cell $j=M+k$ divided by $P_j$ has kernel
+\[
+ (1-w_j)K_{10}+w_jK_1,\qquad
+ w_{M+k}=\frac{c e^{9k}}{1+c e^{9k}},\qquad
+ K_b=e^{-bt}-(1-t)(1-x_j)-te^{-b}(1-x_{j+1}).
+\]
+For its negative interval $(l,r)$ write $h=(r-l)(2-l-r)$ and $k'=(r-l)(r+l)$ for twice its negative left and right hat masses. The derivative at $Q_j$ is $1-k'_{j-1}-h_j$. Test opposite corners as in Section 95 using the normalized heights. Use
+\[
+ H=[.999286,.99948],\qquad L=[0,.1],\qquad U=[0,.22].
+\]
+In the prefix use $H$ at odd sites and $L$ at even ones. Use $U$ on the entire tail. At $M+m,\ldots,M+5$ insert the rational table specified below. Each entry is the listed integer divided by $10^{14}$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Table in \texttt{islands86.py} & Center of $c$ & $m$ & Tail starts\\
+\midrule
+\texttt{GOOD} & $1000$ & $-3$ & $M+6$\\
+\texttt{BAD} & $1/2$ & $-7$ & $M+6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last prefix knot is odd and at least one. The first table row is contained in $L$, the last in $U$. Thus the prefix and tail tests cover their joins to the table. Every table row is positive except the one at offset 1 of \texttt{BAD}, which is strictly negative.
+
+\clearpage
+\sct{102\quad Verifying the infinite repetition}
+\head{Finite rational calculation.}
+The triples $(H,L,H),(L,H,L)$ pass for any two cell weights in $[0,10^{-12}]$, and $(U,U,U)$ passes in $[1-10^{-18},1]$. The incident weights satisfy $w_{M+m-1}<10^{-12}$ and $w_{M+5}>1-10^{-18}$, so monotonicity covers all repetitions. At the table knots check the actual two weight enclosures. In total there are $2(2+1+9+13)=50$ strict face inequalities, each with slack above $9\cdot10^{-7}$.
+
+Run \texttt{python -B -S islands86.py}. On $[0,10]$ the Taylor polynomials of degrees 89 and 90 bound $e^{-x}$ by the sign of the remainder. Integer powers of bounds at 9 and monotonicity in $c$ enclose the weights. For each positive endpoint of a kernel cell, certify outside and inside signs at rational points $6\cdot10^{-9}$ apart for both weight extremes. The kernel is affine in the weight. A nonpositive endpoint closes that side of the interval. Use the enclosed negative interval on lower faces and the enclosing one on upper faces. Floating guesses enter only through verified probes.
+
+The separate \texttt{repeat86.py} reads the same two tables. It inverts a positive exponential series through degree 64 with geometric remainder, finds negative interior probes and brackets switches using rational operations. It repeats the 50 inequalities and checks the tap bound independently.
+
+\head{Conclusion.}
+Finite minimization with terminal zero in $U$, then a diagonal limit, gives the unique stationary heights in these boxes by Section 92. Their geometric bounds ensure summability. At offset 1 in the second case use the exact polygon identity
+\[
+ \frac{\beta_{M+1}}{P_M}=1-x_M-2R_1(1-x_{M+1})+R_2(1-x_{M+2}),
+ \qquad R_i=\frac{e^{-10i}+ce^{-i}}{1+c}.
+\]
+The upper bound uses the two neighboring lower endpoints and the central upper endpoint. Both $R_i$ increase with $c$. Rational evaluation gives a result strictly below $-.077$. All other taps are positive by Section 92.
+
+The center gains $e^{9M}/100$ and $20e^{9M}$ interlace since $e^{18}>2000$. Theorem~\ref{class86} gives the claim for every positive width.\hfill$\square$
+
+A fixed Boolean combination of polynomial inequalities in $G$ is eventually constant, so it cannot describe this sign set. Even restricting to integer gains preserves infinitely many alternations since the widths grow in absolute units. The forced negative tap in this family can be extremely small, with $P_M$ of order $e^{-10M}$.
+
+\clearpage
+\sct{103\quad A two-cycle really occurs at fast rates}
+The restriction on the exclusion in Sections 71--73 and 85 matters. Recall $h=\lambda/2$, $s=e^{-h}$, and $T$ from Section 71. Write $h_c$ for the unique positive root of $h=2\tanh h$, which exists by strict concavity on the positive axis and the slopes at zero and infinity.
+
+\begin{theorem}[Instability of the stationary cell]\label{fastcycle}
+For every $h>h_c$ the map $T$ has a genuine two-cycle. At $\lambda=10$ the unique half-line optimal normalized heights $\lambda^2 X_j$ stay in the disjoint intervals $L,H$ of Section 101 at even and odd sites, respectively.
+\end{theorem}
+
+\head{Proof.}
+The box and implicit root construction of $T$ work for every finite rate. At stationarity,
+\[
+ T'(q_\lambda)=-(a+c)/b,\qquad
+ \operatorname{sign}(b-a-c)=\operatorname{sign}(2\tanh h-h).
+\]
+Indeed with the two positive weights of Section 74, direct substitution gives
+\[
+ \sum_{i=1}^2 W_i(M_i-s-s^{-1})
+   =\frac{2(1-s)[2(1-s^2)-h(1+s^2)]}{(h-1+s)(1-s-hs)}.
+\]
+Thus $T^2(x)-x$ has positive derivative at the unique fixed point of $T$ when $h>h_c$. It is positive at zero and negative immediately left of the fixed point. An intermediate root and its distinct image form the cycle.
+
+At rate 10, $\lambda^2 C=2-(1+r)e^{10r/(1+r)}>.99948$ using $r<1/22000$ and $e^x\le1/(1-x)$ for $0\le x<1$. In the pure fast case the normalized height $Q_j/P_j$ is exactly $\lambda^2X_j$. The two prefix triples of Section 102 include zero slow weight. Hence in these units $T$ maps $L$ inside $H$ and $H$ inside $L$. End a finite record at any even knot with height zero, minimize in alternating boxes, and pass to the limit. The strict face signs and uniqueness give the claim.\hfill$\square$
+
+This argument gives existence above the instability threshold. The gap from $11/5$ through criticality is addressed in Sections 116--118. The upper estimates in Theorems 15 and 16 at these fast rates use the crude geometric bound in Section 70.
+
+\clearpage
+\sct{104\quad Where to test and what the signs measure}
+Let $a>\sigma>0$ be any two rates. Put $r_b=e^{-b}$, $d_b=r_b/(1+r_b)$, $\eta_b=r_b d_b/4$, and $z(j)=G a e^{-(a-\sigma)j}/\sigma$. Define
+\[
+ \mathcal I=\{j\ge1:\ z(j-1)>\eta_\sigma,\ z(j)<1/\eta_a\},\qquad
+ N=4+\log_2\log_2(1+8e^{4a}).
+\]
+
+\begin{theorem}[Localization and the first noise derivative]\label{location}
+Every nonpositive tap is at distance less than $N$ from $\mathcal I$. In particular at fixed rates the number of candidate sites is bounded independently of the gains. For any finite positive bank
+\[
+ R'(0+)=\sum_j(-\beta_j)_+
+\]
+with the unique noiseless taps. This sum has only finitely many nonzero terms.
+\end{theorem}
+\head{Proof.}
+Call a site outside its Section 91 box bad. At an index outside $\mathcal I$ both cells are dominated by the same mode, in the ratio used in Section 92. For fast dominance the cuts are in $[1-5d_a/4,1-d_a]$ by the same slope argument from the other side. Use $(5d_a/4)^2+(1-d_a)^2<1$. Thus both faces are strict outside $\mathcal I$.
+
+Every maximal consecutive run of bad sites must meet $\mathcal I$. Otherwise fix its boxed neighbors, minimize on the run inside the boxes, and obtain stationarity by the strict faces. The original stationary solution on that segment has mixed cells, so midpoint equality and shared switches give uniqueness with the endpoints fixed. This contradicts badness.
+
+For a run starting at $k$, put $p=\rho(k-1)$. The height at $k-1$ is at most $p/2$. The maximum argument of Section 92 on this suffix gives $|Q_j|\le3p/2$ for $j\ge k$. If the run has length $n\ge4$, its first negative-to-high cell starts at $j=k$ or $k+1$. There $B_{j+1}\ge p e^{-4a}/4$ by $C_i\ge r_i/4$, and $F_j^\circ(t)\le(1-t)p/2$. Hence the initial complementary switch distance is at least $1/(1+8e^{4a})$. The last such switch is at least $n-4$ cells later. Section 93 gives $2^{n-4}<\log_2(1+8e^{4a})$, proving the localization. The log inequalities defining $\mathcal I$ give a bounded interval translated by $\log(Ga/\sigma)/(a-\sigma)$.
+
+For $0<D<1/8$ take attained summable heights at width $D$ as in Section 39. Their negative mass is at most $(R(D)-R(0))/D$, bounded above by the noiseless negative mass. Every sequence $D\downarrow0$ has a coordinatewise convergent subsequence by bounded integral costs. Fatou and the tangent inequality identify its limit as the unique noiseless heights. Fatou for the negative masses proves the reverse limiting bound.\hfill$\square$

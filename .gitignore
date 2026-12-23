@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.olean
+.lake/
+*.aux
+*.log.bak
+paper/main.log
+paper/main.pdf
+paper/main.out
+paper/main.toc

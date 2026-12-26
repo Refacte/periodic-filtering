@@ -1,0 +1,50 @@
+\clearpage
+\sct{319\quad A one-coordinate test for the remaining rates}
+There is a way to force the quantitative lower bound at all orders from weak signs in a different series. Use only the center of the two switches. With $t$ from Section 308, let $t^{\rm orb}_j=4(C_0-C^{\rm orb}_j)$ where $C_0=(2+\chi)/4$ is the stationary center and $C^{\rm orb}_j$ is the midpoint of the two switches of the actual optimal polygon in cell $j$, allowing the initial zero.
+
+\begin{theorem}[Center test]\label{center97}
+The following hypotheses are equivalent at every fixed positive subcritical rate.
+\begin{enumerate}
+\item Every positive-degree coefficient of $t$ is nonnegative.
+\item All finite Hankel sections of $(t^{\rm orb}_j)_{j\ge0}$ are positive semidefinite.
+\end{enumerate}
+Either implies strict signs for every positive-degree coefficient of $-X$ and the two error estimates of Theorem~\ref{small97} at this rate. In particular even a gap in the center series is allowed.
+\end{theorem}
+
+\head{Proof.}
+Section 293 gives analytic continuation of the switches along the same real segment as the height. Thus $t^{\rm orb}_j=t(z^j w_*)$. The nonnegative-coefficient argument of that section places the Taylor radius past $w_*$ under the first hypothesis, giving positive Hankel forms by the discrete measure. Conversely, a negative coefficient of degree $n$ makes the form negative on $x^m P_n(x)$ for large $m$ by the even-shift test of Section 293. This step only uses convergence at a sufficiently late site.
+
+For all $n\ge1$, $c_n$ in the width equation of Section 308 has a positive lower bound $c_*$ depending only on $\mu$ and $\chi$, since $|z^n|\le\mu<1$. Here $c_n$ denotes the scalar in that equation. As $t_1>0$, induction from $a_n=c_n(t_n+[at]_n)$ gives
+\[
+             a_n\ge a_1(c_* t_1)^{n-1}.
+\]
+The chord formula and $S'(\alpha)>0$ yield
+\[
+ -X_n\ge \frac{1-r}{1+r}\frac{\alpha S'(\alpha)}{S(\alpha)}\,a_n .
+\]
+Apply Sections 304 and 312. This proves the assertion.\hfill$\square$
+
+This is a sufficient condition for the prices. Positivity of the height moments alone has not been shown to imply the center test.
+
+\clearpage
+\sct{320\quad An alternative when signs oscillate}
+\head{A sufficient condition for density.}
+Suppose the late coefficients of Section 303 have the asymptotic
+\[
+ c_n=R^{-n} n^{-\beta}
+ \left(\sum_{j=1}^k A_j e^{2\pi i n\omega_j}+o(1)\right)
+\]
+for some $R>0$ and real $\beta,\omega_j$, with nonzero complex $A_j$. If no two frequencies differ by a rational number, the density condition holds. More generally, rational differences are allowed provided no residue class loses its whole trigonometric polynomial in the construction below. The same test can be used separately on finitely many residue classes with different expansions and scales.
+
+\head{Proof.}
+Choose a rational basis $1,\theta_1,\ldots,\theta_b$ of the span of $1$ and the frequencies. Clearing denominators with $q$ gives $q\omega_j=p_j+v_j\cdot\theta$ with integer data. For $n=q l+a$, the sum equals the Laurent polynomial
+\[
+ F_a(l\theta)=\sum_j A_j e^{2\pi i a\omega_j}e^{2\pi i v_j\cdot l\theta}.
+\]
+It is nonzero as a polynomial if all $v_j$ are distinct. In the general version require this nonidentity after combining equal $v_j$. Its zero set on the torus has volume zero. Indeed in one variable clear the negative powers. In higher dimensions apply induction to one nonzero coefficient in the last variable and integrate over the remaining variables. For $b=0$ use the single value.
+
+Averages along $l\theta$ converge to normalized volume integrals for continuous functions. For a nonconstant Fourier character this is the geometric sum since $v\cdot\theta$ is nonintegral. Uniform approximation by trigonometric polynomials proves the assertion, for instance by convolution with products of the nonnegative unit-mass kernels $m^{-1}|\sum_{j<m}e^{2\pi i jx}|^2$, whose mass outside every neighborhood of zero tends to zero. Apply this to a continuous cutoff equal to one where $|F_a|\le u$ and zero where $|F_a|\ge2u$. Its integral tends to zero as $u\downarrow0$.
+
+For fixed $u$, outside the indicated set and finitely many early indices, $b_n^*\le Cn+C_u$. This proves \eqref{denscond} on summing over residues and taking $u$ down to zero. No bound on how fast the orbit can approach a zero is needed.\hfill$\square$
+
+An expansion of this type for the physical coefficients at every remaining rate is open. An arbitrary analytic series could, for example, lose every other power from two equal contributions with opposite phases.

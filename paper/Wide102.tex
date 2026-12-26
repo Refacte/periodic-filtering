@@ -1,0 +1,134 @@
+\clearpage
+\sct{392\quad An exact discrete coordinate at onset}
+\begin{theorem}[All orders via a deformed inverse]\label{wide102}
+If $0<\lambda_c-\lambda\le4.7\cdot10^{-20}$, then all positive-degree coefficients of $t,a,J,-X$ are strictly positive. The same conclusion holds on the physical branch for $0<h=-\log\mu^2\le10^{-20}$ near onset. Together with Theorem~\ref{lower102}, this leaves the rational interval
+\[
+ [13/10,\ 3.8300160963090749627]
+\]
+for the compact decision in Theorem~\ref{global101}.
+\end{theorem}
+The gain comes from following the generating series itself in a coordinate adapted to the discrete delay. This bypasses two losses in Theorem~\ref{onset101}, the exponential weight on a very short initial segment and a separate projection at very high frequencies. The width remains small. Even the new upper endpoint is very close to onset.
+
+\head{Proof.}
+Here $h$ is the full logarithmic mesh, $S=nh/2$, $H=\pi/h$. By the scalar estimate in Part I of \texttt{Measure-review102.md},
+\[
+ |\alpha-\alpha_c-a_0\epsilon|\le10^6\epsilon^2,\quad
+ -1.3<a_0<-1.2,\qquad 0\le\epsilon\le10^{-6}.
+\]
+For gap $g$ use the intermediate value theorem on $[0,g/4.75]$. Thus $h\le10^{-20}$ and $|\alpha-\alpha_c|\le2h$. For $S\le.001$, Section 322 gives the center signs directly. In the expansion of $J$ in $a,t$ only terms linear in $t$ can cost. With the weights of Section 323 the leading odd and even margins exceed $.944$ and $1.455$ in units of $\sqrt\epsilon P$ and $\epsilon P^2$. Each additional pair of weight units costs at most $8m\epsilon\le.008$. The absolute sum of negative multipliers is below $2(1.12)\cosh(2.4)<13$. This proves both signs there, including the first degree. See \texttt{Startup102.md}.
+
+\head{The large orders.}
+We keep both characters. In Sections 393--395 the scale changes by a positive factor. The limiting transform, input pair and frame are those of Section 370. Full details and reproducible constants for the following proof are in \texttt{Chart102.md} and \texttt{Inversion102.md}.
+
+\clearpage
+\sct{393\quad Continuing the polynomial and the logarithm}
+For $q=\xi^2$ and an unknown $\sigma$ near $\rho$ use
+\[
+ d_0=1+(q+h)D,\qquad X=-\xi/\sqrt{d_0},\qquad
+ D=\frac{\exp\{h(1+\sigma\log d_0)/(1+h\sigma)\}-1}{h}.
+\]
+Here $X$ is the shift substitution. At zero mesh take the analytic limit. The map contracts $|D|\le1.3$ on $|\xi|\le1/4$, with $|X|<.27$. At $q=0$ we have $d_0=e^h$.
+
+Use the constant-subtracted maps of Section 370 at the current rate. Seek a polynomial pair $f_h$ without constants through degree 60, and $\sigma=\rho_h$, such that
+\[
+ R_h=\mathcal C(f_h(\xi))+\mathcal B(f_h(X))
+\]
+vanishes through degree 60. Freeze the center coefficients of degrees 3 and 59 at their critical values. The former is zero. Omit the second row at degree one. It follows on the physical branch by $\det M(-\mu)=0$ and the first row. The free scalar $\rho_h$ is essential to this square system.
+
+\head{Finite inclusion.}
+Use the sum norm with coefficient weights $4^{-j}$. At zero mesh the $119$ by $119$ derivative in the unknowns has inverse norm below 863. The linear response to $(\Delta\alpha,h)$ has norm below $1.55$. On the joint complex ball of radius $.0005$ the residuals are bounded by 500 on $|\xi|\le.25$. Cauchy bounds the nonlinear contribution after preconditioning on the ball of unknown increments $10h$ by $10^{17}h^2$ with Lipschitz bound $.01$. This gives a real solution analytic at zero.
+
+At radius $.2$ the base residual costs $4\cdot10^{-25}$. The high orders of each first variation cost less than $6\cdot10^{-23}+10^{-32}$ before multiplication by the parameter increments. For the nonlinear part retain the factor $.8^{61}/.2$ from the high orders in Cauchy's estimate. This gives
+\[
+ \|R_h\|_\infty\le6.3\cdot10^{-23}(5|\xi|)^{61}.
+\]
+The verifier \texttt{jet102.py} computes the two variation sums through degree 417. Analytic tails, the removal of the omitted row and the exact cancellations are justified in the supplement.
+
+\clearpage
+\sct{394\quad A uniform bound over one full period}
+Let $x=\Re y$, $v=\operatorname{dist}(\Im y,2H\mathbb Z)$ and $\phi(y)=(1-e^{-hy})/h$. Take $x\ge20$ or $v\ge25$ with $x\ge-.1v$ in the latter case. Define
+\[
+ U=\phi(y)+\frac{U^{h\rho_h/(1+h\rho_h)}-1}{h},\qquad
+ u=e^{hy}U,\qquad \xi_\pm=\pm e^{-hy/2}U^{-1/2}.
+\]
+Use the large solution, with principal functions of $U$. For $|\phi(y)|\ge1000$ contract the disk about $\phi(y)$ of radius $3\log(2|\phi(y)|)$. Else contract near the limiting solution after reducing the imaginary part. The disks select the same solution on the join. Since $1+hu=e^{hy}U^{h\rho_h/(1+h\rho_h)}$, taking ratios at $y+1,y$ gives exactly the shift of Section 393, including character exchange. Put
+\[
+ W=20+\phi(x)+.8\phi(v),\qquad d=e^{-hx},\qquad T=d/W.
+\]
+Then $|u|\ge25$, $36\le W\le2.1|U|$, $T\le.04$ and $W(y+1)=W+d\phi(1)$.
+
+In the frame of Section 370 move the constant columns to the two kernel directions at $-\mu$ and $-1/(r\mu)$, keeping the same linear correction matrix. The quotient $Q_h^{-1}V_h$ at zero is diagonal with entries $1/\mu,r\mu$. After subtracting the constant, the change from the critical quotient is bounded by $10^9h|\xi|$ by Schwarz. This is at most $.05h+.1|\xi|^2$, so the new norm is at most $1+.6h+5|\xi|^2$.
+
+For the correction in this frame take $E=10^{-17}d(36/W)^{18}$. The delayed linear factor in these units is bounded by
+\[
+ \frac{(1+10.5T+.6h)e^{-h}}{1+17.9T}\le1-4T-.2h .
+\]
+The nonlinear Lipschitz factor and the normalized free term each cost less than $T$. This proves contraction at fixed mesh. The result has input error at most $3E$. Translation by $2iH$ exchanges characters. The right germ is analytic in $e^{-hy/2}$ and has first center coefficient $\tau_h=l_h h^{(1+h\rho_h)/2}$, where $l_h=[\xi]t_h>0$. Triangular uniqueness identifies the original series at the new scale.
+
+\clearpage
+\sct{395\quad Compare the vertical integrals, keep the moving cut}
+Continue both characters to the compact charts of Sections 371--372. The right seeds there have the original error $2\cdot10^{-16}$ even for the new solution. For each regular step add $10^{-16}$ to the unpreconditioned residual allowance and $10^{-12}$ to the preconditioned derivative allowance. The direct rate bound uses the unscaled compact residual. The complete computation in \texttt{compact102.py} covers 1739 tiles and two delayed collar evaluations. The moving fold is simple, the smaller real root is selected on the right, and the jumps of both observables are positive on the cut from $3/2$.
+
+For $F=t,J$ remove any scalar constant. Use the real part of the vertical integral on $[0,H]$ with phase $e^{ivS}$ and character combination $F_++(-1)^nF_-$. Compare with its limiting version on $[0,\infty)$. On $x=2,3/2$ the observable differences up to height 26 are at most $3\cdot10^{-9},2.1\cdot10^{-8}$ respectively. From 26 to 60 use the polynomials directly. Beyond 60 integrate twice by parts. The upper boundary terms cancel by the period and parity. On disks of radius $.08v$ through height $10^{17}$ the differences are bounded by
+\[
+ 2\cdot10^5h\sqrt v+3\cdot10^{-14}(36/(20+.64v))^{18}.
+\]
+Above this use $5000/\sqrt v$ separately. Cauchy and integration give tail error below $3.4\cdot10^{-7}$ for $S\ge.001$.
+
+For $.001\le S\le3$ the continuum integral at 2 exceeds $10^{-6}$ by Section 369. The error is below $6\cdot10^{-7}$. For $S\ge3$ move to $c=3/2$. After division by $e^{cS}$ the grid cut contributes at least $.375/9$ for $t$ and $1.617/9$ for $J$, by retaining only $[c,29/16]$. The continuum vertical contributions are bounded below by $-.278/9$ and $-.569/9$. The vertical comparison costs less than $2\cdot10^{-6}$. In particular no estimate of a difference at a moving singularity enters these signs.
+
+Reconstruction gives the two other signs. Finally \texttt{global102.py} checks that the distance from the rational endpoint to onset is between $6\cdot10^{-21}$ and $7\cdot10^{-21}$. This proves the theorem.\hfill$\square$
+
+\clearpage
+\sct{396\quad Sharp logarithmic displacement}
+The coefficient left open at the end of Section 390 is determined by the first variation of the logarithmic parameter. We distinguish the fold $\Omega_h$ in the new coordinate from the exponent $\omega_\epsilon$ with the tilt of Section 352.
+
+\begin{theorem}[The single logarithm]\label{log102}
+Put $L=\log(1/\epsilon)$, $A_\epsilon=\rho L+b+\omega$, $l=(2W)^{-1/2}$ with the scalar $W$ of Section 348, and $c=\rho'_0+\rho/2$ along the physical mesh. Then $-.488738<c<-.488736$. There is a real constant $K$ such that
+\[
+\begin{aligned}
+ \omega_\epsilon&=\omega+c\epsilon L-2K\epsilon+O(\epsilon^2L),\\
+ R_\epsilon/(l\sqrt\epsilon)
+ &=1-\epsilon A_\epsilon/2+
+ \epsilon^2(A_\epsilon^2/8-cL/2+K)+O(\epsilon^3 L^3).
+\end{aligned}
+\]
+In particular the coefficient of $\epsilon^2 L$ is in $(.960,.963)$.
+\end{theorem}
+
+\head{Proof.}
+On the right real germ put $v=h^{(1+h\rho_h)/2}e^{-hy/2}$. The exact coordinate satisfies $\xi=v(1+\xi^2/h)^{(1+h\rho_h)/2}$. At fixed positive mesh the actual germ agrees through order 60 with the polynomial substituted in this coordinate, by invertibility of the matrices from degree two on. Since the cubic center coefficient in the chart vanishes,
+\[
+ t_3=\frac{1+h\rho_h}{2h l_h^2},\qquad
+ 2p'(0)=-b-1/2,\quad p(h)=\log(l_h/l),
+\]
+where the second equality uses the $m=1$ coefficient in Section 348.
+
+The finite derivative in Section 393 yields $-1.429208<\rho'_0<-1.429207$. A second calculation uses the raw recurrence of Section 322 through degree five. Inverting the same coordinate through fifth order gives
+\[
+ \rho'_0=[h^2](t_5/t_3^2)+\rho^2-4[\xi^5]t_0(\xi)/l ,
+\]
+where $t_0(\xi)$ now denotes the critical center polynomial. Both enclosures are checked in \texttt{singlelog102.py}. The remaining issue is whether the change of the fold in this coordinate could itself have a logarithmic term.
+
+\clearpage
+\sct{397\quad The derivative of the fold}
+Fix bounded imaginary heights and $x=\Re y$ sufficiently large. Write both solutions as their respective polynomials plus the critical frame at their respective coordinates times $e_h(y)$ and $e_0(y)$. Through $N=\lfloor h^{-1/2}\rfloor+1$ the corrections are $O(x^{-18})$. Let $\Phi_\tau(y,w)$ give the current correction from the delayed correction $w$ by one implicit step with mesh $\tau$.
+
+On $|\tau|\le c_0/x$ this step is analytic for $w$ uniformly small. Indeed the equation for $u/x$ has a unique root near one by comparison with $u/x-1$ when $c_0$ is small and $x$ large. The current implicit derivative is invertible near zero. The order-61 defect and Cauchy estimates give, for $j=1,2$,
+\[
+ |\partial_\tau^j\Phi_\tau(y,w)|
+ \le Cx^j(x^{-61/2}+|w|),\qquad
+ |\partial_\tau\partial_w\Phi_\tau|\le Cx.
+\]
+For the delayed derivative first subtract its constant limit. The difference is $O(x^{-1/2})$ on the parameter disk. The change to real mesh therefore costs $O(h\sqrt x)=o(1/x)$ uniformly through $N$. The critical bound and small correction give gain at most $1+8/x$.
+
+Products over $j$ steps cost at most $((x+j)/x)^8$. Comparison from the moving end gives $e_h-e_0=O(hx^{-16})$. Solve the linearized equation by summing the transported parameter derivatives. This converges absolutely to $g=O(x^{-16})$. The remainder has forcing $O(h^2x^{-15})$ and terminal size $O(N^{-18})$, giving $e_h-e_0-hg=O(h^2x^{-14})$. Details are in \texttt{Shift102.md}.
+
+Transport through the regular disks and differentiate the stationary value of the collar. Its derivative in $y$ is nonzero. Thus $\Omega_h=\omega+h\Omega'_0+O(h^2)$. Substitution in $R_\epsilon=\tau_h e^{-h\Omega_h/2}$ gives
+\[
+ K=(p'(0)+p''(0))/2+5/48+\rho/4-\omega/4-\Omega'_0/2 .
+\]
+Comparison with Section 379 proves the result.\hfill$\square$
+
+\head{What remains.}
+The constant has a convergent representation but no numerical enclosure here. The compact sign classification is still open.

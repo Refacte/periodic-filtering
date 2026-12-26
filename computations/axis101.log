@@ -1,0 +1,6 @@
+PASS simple real fold, lower branch and sign on short cut
+PASS entire cut to 29/16, common-line lower integrals > .376 and 1.618
+PASS character 1 43 disks at 3/2
+PASS character -1 43 disks at 3/2
+PASS compact integrals and boundary signs, 3785 steps, M < 34, K < .38
+PASS common-line margins .09 and 1 under stated high-ray bounds

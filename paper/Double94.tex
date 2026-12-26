@@ -1,0 +1,105 @@
+\clearpage
+\sct{256\quad Independent order two at the onset}
+The power series conjugacy degenerates at $z=-1$. Here a separate calculation still gives a strict change of order. Use $N=B+2$, $h=h_c-\sigma/B$, $\lambda=2h$, $\Delta=h-h_c$ and the constants $\Gamma,\widehat k$ of Section 146. Write
+\[
+ \delta=y_B(h),\quad d_B=\Gamma\delta^2-\widehat k\Delta,\quad
+ R_*=r_c,\quad s_*=\sqrt{R_*},\qquad U=a_c/2.
+\]
+In this section $R_*$ denotes a discount. Use the actual $p_j=\lambda r^j$ also for nonzero detuning. Let $L^{\rm p}$ denote prescribed physical polynomial $x^2-r^2$ and $L^{\rm f}$ any monic real polynomial of degree at most two, in both cases minimizing the excess from Section 240.
+
+\begin{theorem}[Two independently movable roots at onset]\label{double94}
+Uniformly in $D\ge0$ and $\sigma$ in compact real intervals,
+\[
+ \begin{aligned}
+ L^{\rm p}&\sim p_B\delta^2d_B^2
+      \frac{U R_*^2}{(1-R_*)(1+R_*)^2},\\
+ L^{\rm f}&\sim p_B\Gamma^2\delta^6d_B^2
+      \frac{4U R_*^4}{(1-R_*)^3(1+R_*)^4}.
+ \end{aligned}
+\]
+At $h=h_c$ in common last-lag units,
+\[
+ \boxed{\displaystyle
+ \frac{N^5 L^{\rm f}}{p_N}\longrightarrow
+ \frac{4U R_*^2}{\Gamma(1-R_*)^3(1+R_*)^4}.}
+\]
+\end{theorem}
+
+The prescribed case recovers Section 174. A single free multiplier at stride two preserves order $p_N/N^3$. With two independent coefficients the ratio to that free scalar design at onset is asymptotic to $R_*/((1-R_*)^2 N^2)$.
+
+\head{Proof.}
+Section 146 gives $e=|\delta|\asymp B^{-1/2}$, $\Delta=O(e^2)$ and $Bd_B=\widehat k\sigma/(1-e^{-\widehat k\sigma})+o(1)$, using the removable value one. In particular $d_B\asymp e^2$ and is positive. Write $y_i^*=y_{B+i}(h)$. All these errors are $O(e)$ by parity monotonicity and Section 148.
+
+\clearpage
+\sct{257\quad A fifth-order calculation without forward contraction}
+In the centered triple equation $g$ of Section 148 give $x$ weight one and $\Delta$ weight two. Choose a polynomial $P$ through weight five, with $P(0,\Delta)=0$, beginning with $-x$, such that
+\[
+ g(x,P(x),P(P(x)))=O(e^6),\qquad |x|=O(e).
+\]
+Dependence on $\Delta$ is suppressed. Adding $c x^n\Delta^j$ of weight at least two changes the corresponding coefficient by $c[b_c+R_*a_c((-1)^n-1)]$, by the two contributions to the composition. This divisor is at least $a_c(1-R_*)$. All pure parameter terms vanish. The initial terms agree with Section 148 by substituting the central coordinate in its inverse identity. Thus $P\circ P=I+S_0$ with
+\[
+ S_0(x)=\widehat k\Delta x-\Gamma x^3+O(e^4),\quad
+ S_0'(x)=\widehat k\Delta-3\Gamma x^2+O(e^3),\quad S_0''(x)=O(e).
+\]
+Here all three estimates follow from the weights in a polynomial.
+
+Set $E_i=y_{i+1}^*-P(y_i^*)$. Subtract the polynomial equation at $x=y_i^*$ from the actual triple equation. The two coordinate differences are $E_i$ and $E_{i+1}+P'(\zeta)E_i$ for an intermediate point. Thus the coefficient of $E_i$ tends uniformly to $b_c-R_*a_c=a_c$ and the absolute backward ratio to $R_*<1$. Iterating to infinity with $E_i=O(e)$ gives $E_i=O(e^6)$ uniformly.
+
+\head{Two steps.}
+Put $a=-d_B$ and $b=-d_B-2\Gamma\delta^2$ locally. The two-step increment is $S_0(y_i^*)+O(e^6)=O(e^3)$. Since $y_1^*=-\delta+O(e^2)$, we have $y_i^*=(-1)^i\delta+O(e^2+i e^3)$. Taylor expansion gives
+\[
+ y_{i+4}^*-2y_{i+2}^*+y_i^*
+  =S_0'(y_i^*)S_0(y_i^*)+O(e^6)
+  =(-1)^i ab\delta+O((1+i)e^6).
+\]
+Indeed the derivative of the product is $O(e^4)$ throughout and its leading term is odd. Both estimates hold for arbitrarily late indices.
+
+\clearpage
+\sct{258\quad The curvature left after fitting both poles}
+Summing twice on each parity $p=0,1$ yields
+\[
+ y_{2j+p}^*=y_p^*+j(y_{p+2}^*-y_p^*)+
+  \tbinom j2(-1)^p ab\delta+O((1+j)^3e^6).
+\]
+Put $Y_i=A-y_i^*$, $A=\lambda^{-2}-q_\lambda$. Substituting $j=(i-p)/2$ and splitting the two constant and two linear coefficients into their mean and alternating parts gives
+\[
+ \begin{aligned}
+ Y_i={}&C_++(-1)^i C_-+i(D_++(-1)^i D_-)
+       -\tfrac18 ab\delta\, i^2(-1)^i+O((1+i)^3e^6),\\
+ C_+={}&A+O(e^2),\qquad C_-=-\delta+O(e^2),\\
+ D_+={}&O(e^4),\qquad D_-=-a\delta/2+O(e^4).
+ \end{aligned}
+\]
+Indeed the first two-step differences are $(-1)^p a\delta+O(e^4)$ and all lower powers from the binomial are included in $C_\pm,D_\pm$.
+
+For prescribed poles set $\bar t_\pm=\pm1$ and $q_B=\delta d_B$. For free poles use $\bar t_\pm=\pm(1+D_\pm/C_\pm)$ and $q_B=\Gamma\delta^3 d_B$. Write $\bar Y_i=\sum_\pm C_\pm\bar t_\pm^i$. For any fixed $M>1$ and all sufficiently large $B$,
+\[
+ \frac{\bar Y_i-Y_i}{q_B}=
+ \begin{cases}
+ -\tfrac12 i(-1)^i &\text{prescribed},\\
+ (\tfrac14 i^2+\ell_B i)(-1)^i &\text{free}
+ \end{cases}
+ +O((1+i)^3M^i e),\qquad \ell_B=\frac{d_B}{8\Gamma\delta^2}.
+\]
+In the free case the positive binomial coefficient $D_+^2/C_+$ is $O(e^8)$, and $D_-^2/C_-=-a^2\delta/4+O(e^6)$. Subtracting leaves $\delta a(b-a)/8=\Gamma\delta^3d_B/4$ at $i^2(-1)^i$. The linear correction comes from $i(i-1)$. The higher binomial remainder is $O((1+i)^3 M^i e^7)$ by the third derivative of a power and $C_-=O(e)$. The linear nuisance coefficient stays bounded.
+
+\clearpage
+\sct{259\quad A repeated zero in the projection}
+Use $m=1,2$ respectively. Compare at scale $p_Bq_B^2$. The first four trial sites differ from $\bar Y$ by $O(|q_B|)$ at bounded scaled price. Testing the normalized monic quadratic at the first two rows as in Section 246 yields
+\[
+ C_\pm P_0(\bar t_\pm)=O(|q_B|\|P_0\|).
+\]
+The two roots of the reference stay separated and $|q_B|/e\to0$. Interpolation and absorption again force real simple roots, now with $t_\pm-\bar t_\pm=O(|q_B|/|C_\pm|)$ and amplitude errors $O(|q_B|)$. After division by $q_B$, the quadratic error in each pole expansion on a fixed window is $O(|q_B|/e)$. Extract limits as in Section 247, including one for $\ell_B$. The limiting weighted right errors lie in
+\[
+ c_m i^m w^i+\operatorname{span}\{i^j(\pm s_*)^i:0\le j<m\},
+ \qquad w=-s_*,\qquad c_1=-1/2,\quad c_2=1/4 .
+\]
+The limiting Hessian is positive definite. The finite-window lower bound and reflection again give $U\|(I+s_* S^*)g\|_2^2$.
+
+The varying space now has inner factor $\Theta=(b_w b_{s_*})^m$. The operator multiplies the highest power at $w$ by $1+s_* w$. Apply $(u\partial_u)^m$ to the projection $\Theta(u)\Theta k_u$ at $u=w$, holding $\Theta$ fixed. Differentiation in norm follows by a polynomial times geometric majorant. Only $w^m\Theta^{(m)}(w)\Theta k_w$ survives. Thus the cost is
+\[
+ U c_m^2(m!)^2 R_*^m(1-R_*)^{1-2m}
+     \left(\frac{2s_*}{1+R_*}\right)^{2m}.
+\]
+
+For attainment change $C_\pm$ by $q_B$ times the desired constant coefficients and, if free, multiply $\bar t_\pm$ by $1+v_\pm q_B/C_\pm$ for the desired linear coefficients, subtracting $\ell_B$ in $v_-$. Use the reflected displacement factor $(-r)^l$ to the left. The prefix stays uniformly interior off zero by Sections 147--148. The bounds of Section 248 apply with the polynomial majorant of Section 258 and $\sup rM^2<1$. Free roots satisfy $t_+=1+O(e^4)$ and $|t_-|=1-d_B/2+O(e^3)$. For prescribed roots the moduli agree. In both cases the positive term dominates all taps by the amplitude ratio $O(e)$. This proves uniform attainment and the stated limits.\hfill$\square$

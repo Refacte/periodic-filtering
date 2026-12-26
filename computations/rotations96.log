@@ -1,0 +1,8 @@
+PASS 3 prescribed bits 40 51 rotations 5 2048 absolute errors < 1 output step
+PASS 3 free bits 40 51 rotations 5 2048 absolute errors < 1 output step
+PASS 5 prescribed bits 80 91 rotations 9 2048 absolute errors < 1 output step
+PASS 5 free bits 80 91 rotations 9 2048 absolute errors < 1 output step
+PASS 7 prescribed bits 104 116 rotations 13 2048 absolute errors < 1 output step
+PASS 7 free bits 104 116 rotations 13 2048 absolute errors < 1 output step
+PASS 9 prescribed bits 72 84 rotations 17 2048 absolute errors < 1 output step
+PASS 9 free bits 72 84 rotations 17 2048 absolute errors < 1 output step

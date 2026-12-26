@@ -1,0 +1,121 @@
+\clearpage
+\sct{245\quad Sharp prices for independent feedback}
+At a fixed subcritical rate let $0=n_0<n_1=1<n_2<\cdots$ be zero followed by the nonzero Taylor indices of $\phi$. Put
+\[
+ \alpha_j=z^{n_j},\quad h_j=s\alpha_j,\qquad
+ b_u(x)=\frac{x-u}{1-ux}.
+\]
+Fix $d\ge1$. For $J\subseteq\{0,\ldots,d-1\}$ require the physical polynomial to contain the factors $x-r\alpha_j$ for $j\notin J$, $0\le j<d$. All other coefficients of the remaining monic factor are free. Write $L_{B,d,J}$ for the infimum of the excess. This includes prescribed poles ($J$ empty) and completely free feedback ($J$ full).
+
+\begin{theorem}[Price and allocation of free poles]\label{feedback94}
+Let $k=n_d$, $h=h_d$ and $\Theta=\prod_{j<d}b_{h_j}^{m_j}$ where $m_j=1+\mathbf1_{j\in J}$. As $B\to\infty$, uniformly in $D\ge0$,
+\[
+ \boxed{\displaystyle
+ \frac{L_{B,d,J}}{p_B\delta^{2k}}\longrightarrow
+ U\gamma_k^2\frac{(1+\xi h)^2}{1-h^2}\,\Theta(h)^2>0 .}
+\]
+Every newly freed pole multiplies the constant by $b_{h_j}(h)^2\in(0,1)$. For a given number of free poles choose the smallest such factors. Every leading-order optimal sequence eventually has degree $d$ with real simple physical poles tending to $r\alpha_j$. Each free pole has a nonzero leading displacement given in Section 249.
+\end{theorem}
+
+Thus at $\lambda_0$ the powers of $\delta$ are exactly $2,4,6,\ldots$. The same holds simultaneously at all rates except possibly a countable set. For any fixed order it holds throughout some neighborhood of $\lambda_0$. This comparison concerns excess over the unrestricted optimum. At common lag $N=B+d$, each extra fixed order improves its exponential decay by at least the factor $O(\mu^{2N})$. Section 197 and Theorem~\ref{phase90} give the order-one scale even for the best single delayed multiplier.
+
+\clearpage
+\sct{246\quad Recovering all the poles of a competitive rule}
+\head{Proof.}
+Use polygon coordinates $Y_i=\lambda^{-2}-X_{B+i}$. The physical polygon at $j$ is $\sum_{\ell\ge1}\ell\beta_{j+\ell}$. Hence the tap recurrence induces the same recurrence for the polygon from $B$, by absolute convergence. Conversely second differences of the polygon give the taps from $B+1$. Divide the physical roots by $r$ to normalize. Pad a smaller degree with zero roots, preserving its recurrence. Write $P$ here for the normalized monic polynomial of degree $d$ annihilating the trial $\widetilde Y$ from index zero.
+
+Section 241 gives uniformly for $i\ge0$
+\[
+ Y_i=\sum_{j=0}^d C_j\alpha_j^i+O(|v|^{k+1}),
+ \qquad C_0=A,\qquad C_j=-\gamma_{n_j}v^{n_j}\quad(j\ge1).
+\]
+Simply dropping the last mode gives excess $O(p_B|v|^{2k})$ by Section 248 below. Restrict to this price scale. Each fixed site error is $O(|v|^k)$, by tangent subtraction and positive cell curvature as in Sections 76 and 107.
+
+Apply $P(S)$ in the first $d$ rows. Moving the last mode and the errors to the other side gives
+\[
+ \sum_{j<d} C_j\alpha_j^i P(\alpha_j)=O(|v|^k\|P\|),\qquad 0\le i<d,
+\]
+using coefficient one-norm. The fixed Vandermonde matrix is invertible since the moduli are strictly decreasing. Consequently
+\[
+ |P(\alpha_j)|\le C |v|^{k-n_j}\|P\|,\qquad
+ \|P\|\le C'\left(1+\max_{j<d}|P(\alpha_j)|\right).
+\]
+The second estimate interpolates $P-x^d$. Since $k>n_{d-1}$, absorption gives bounded coefficients and $P\to\prod_{j<d}(x-\alpha_j)$. Small disjoint real intervals about the limiting roots catch one sign change each. They exhaust the degree, excluding repeated, zero and nonreal roots for all sufficiently large $B$. Factoring the polynomial at each limiting root gives
+\[
+ t_j-\alpha_j=O(|v|^{k-n_j})
+\]
+for the corresponding normalized trial root $t_j$.
+
+\clearpage
+\sct{247\quad The limiting space of errors}
+Write $\widetilde Y_i=\sum_{j<d}\widetilde C_j t_j^i$. On the first $d$ sites replacing $\alpha_j$ by $t_j$ in the truncated true series costs $O(|v|^k)$ since $C_j=O(|v|^{n_j})$. The perturbed Vandermonde inverse stays bounded. Thus $\widetilde C_j-C_j=O(|v|^k)$. Extract limits
+\[
+ a_j=\lim\frac{\widetilde C_j-C_j}{v^k},\qquad
+ b_j^*=\lim\frac{C_j(t_j-\alpha_j)}{\alpha_j v^k}.
+\]
+The latter vanish at pinned roots. On each fixed window the second-order remainder in the pole perturbation is $O(|v|^{2k-n_j})=o(|v|^k)$ before scaling. Hence the possible weighted errors on the right are
+\[
+ g_i=\lim\frac{s^i(\widetilde Y_i-Y_i)}{v^k}
+   =\gamma_k h^i+\sum_{j<d}(a_j+b_j^* i)h_j^i .
+\]
+
+\head{Quadratic cost.}
+Extract the remaining coordinates on the left by a diagonal subsequence. First retain finitely many nonnegative tangent remainders about the true solution. Pass to their limits in units $p_Bv^{2k}$, then enlarge the windows. The argument of Section 107 gives a square summable weighted error and the whole-line quadratic lower bound there. The change from heights to polygon differences reverses all signs together. Reflection eliminates the left squares while retaining the seam mass. Thus the lower bound is $U\|Tg\|_2^2$ with $T=I+\xi S^*$ in the power series notation of Section 239.
+
+Under that identification the varying space is exactly $\mathcal K_\Theta$. Indeed its basis has simple poles and the allowed double poles, by partial fractions with $h_j\ne0$. The backward shift preserves this space, and so does the Neumann inverse of $T$. As $Tk_h=(1+\xi h)k_h$, the unique minimizing right error satisfies
+\[
+ Tg=\gamma_k(1+\xi h)\Theta(h)\Theta k_h .
+\]
+The norm of $k_h$ squared is $1/(1-h^2)$. This proves the stated lower bound. All projections have real coefficients by conjugation.
+
+\clearpage
+\sct{248\quad Realizing the optimum with positive taps}
+Take the minimizing coefficients from Section 247, or any fixed real coefficients with the required zero displacements. Set
+\[
+ \widetilde C_j=C_j+a_j v^k,\qquad
+ t_j=\alpha_j+b_j^*\alpha_j v^k/C_j,\qquad
+ \widetilde Y_i=\sum_{j<d}\widetilde C_jt_j^i .
+\]
+The physical poles $rt_j$ stay inside the unit circle. For any fixed $M>1$ with $rM^2<1$ they obey $|t_j|<M$ eventually. The difference of powers formula implies
+\[
+ |\widetilde Y_i-Y_i|\le C |v|^k(1+i)M^i
+\]
+uniformly, including the discarded modes. At the true late cells the tangent remainder has a global quadratic upper bound in the displacement. Near zero this follows from uniform smoothness, and outside a fixed ball it follows from Lipschitz growth. The weighted majorant $C(1+i)^2(rM^2)^i$ permits passage to the sum even for trial tails leaving the local box.
+
+\head{Left continuation.}
+At distance $1\le l<B$ change the polygon in normalized units by its seam change times $(rz)^l$. Leave the origin unchanged. In weighted coordinates the factor is $(-\xi)^l$. True positive sites are uniformly interior by convergence and finite compactness. The scaled costs on the left are bounded by $C(rz^2)^{l-1}$, including the cut cell by the right-only Hessian there. This gives exactly the reflected limit.
+
+\head{All noise widths.}
+The taps at $B+i$ for $i\ge1$ are
+\[
+ p_B\sum_{j<d}\widetilde C_j (1-rt_j)^2(rt_j)^{i-1}.
+\]
+The leading base is positive and strictly larger in modulus than all others eventually. After division by $p_B(rt_0)^{i-1}$ the leading coefficient tends to $A(1-r)^2>0$ and all other terms together are $O(|v|)$ uniformly in $i$. Section 70 gives positivity through the seam, since the first right site also stays interior. Decay and the fixed origin give the two affine moments as in Section 109. The noise correction is zero above and nonnegative below. This proves the equivalent uniformly in the width.
+
+\clearpage
+\sct{249\quad No free pole stays put}
+For any sequence attaining the leading price, every extracted right limit must attain the unique minimum of Section 247. Uniqueness of the partial fractions therefore gives actual convergence in both coefficient formulas. At $j\in J$ multiply the rational expression for $Tg$ by $(1-h_j x)^2$ and evaluate after cancellation at $x=1/h_j$. The contribution from $T(i h_j^i)$ is $(1+\xi h_j)i h_j^i+\xi h_j h_j^i$. It follows that
+\[
+ \boxed{\displaystyle
+ b_j^*=\frac{\gamma_k(1+\xi h)\Theta(h)(1/h_j-h_j)^2}
+ {(1+\xi h_j)(1-h/h_j)}
+ \prod_{\substack{\ell<d\\\ell\ne j}} b_{h_\ell}(1/h_j)^{m_\ell}.}
+\]
+The displayed rational evaluation is outside the disk and uses only partial fractions. Every factor is nonzero, since the nodes are distinct, nonzero and strictly inside the disk. When every root is free the sign is that of $\gamma_k$. Hence $|t_j-\alpha_j|\asymp |v|^{k-n_j}$ for each free pole. Finally the identity
+\[
+ 1-b_u(h)^2=\frac{(1-u^2)(1-h^2)}{(1-uh)^2}
+\]
+proves the strict gain and allocation rule.\hfill$\square$
+
+\head{Numerical size at the tie.}
+The leading constants in units $p_B\delta^{2d}$ are shown rounded. The independent switch recurrence in \texttt{modes94.py} bounds each in an interval of width $10^{-12}$ and checks the first twelve modes by interval arithmetic. This uses the degree-$n$ coefficient of the hat identity in Section 241, solving linearly after the lower coefficients have been found.
+\[
+\begin{array}{c|rr}
+ d & \text{prescribed} & \text{all free}\\ \hline
+ 1&2.5033305832&1.3812756539\\
+ 2&2.3487256551&0.0919376296\\
+ 3&11.6276376367&0.0148079515\\
+ 4&5.3216407842&0.0000535986
+\end{array}
+\]
+For order two, allowing just the positive pole to move gives $0.4464178619$, compared with $0.4837088469$ for just the negative pole. The smaller factor belongs to the positive pole. Numerically the advantage of freeing both is much greater.

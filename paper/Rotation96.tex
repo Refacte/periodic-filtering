@@ -1,0 +1,43 @@
+\clearpage
+\sct{300\quad Stable streaming by orthogonal transformations}
+The guard allowance of Section 287 can be reduced considerably. Use $W(x)=\sum w_i x^i$ for the correction on second differences in Section 270. A uniform bound on its impulse response is sufficient even if a direct denominator realization has large internal gains.
+
+\begin{theorem}[Contractive realization]\label{rotate96}
+Let $W=U_0/D_0$ be real with $D_0(0)=1$, $\deg D_0\le N$, $\deg U_0<N$, and
+\[
+ \sum_{i\ge0}\rho^{2i}w_i^2\le M^2,\qquad \rho>1,\quad M\ge1.
+\]
+Given sufficiently accurate realization factors, the bounded part uses $O(N)$ operations per sample, uniform internal range depending only on $M,\rho,G$, and
+\[
+ P=p+\left\lceil\log_2\frac{80N}{1-1/\rho}\right\rceil
+\]
+fractional bits for states and factors. For input magnitude at most $G\ge1$ on grid $h=2^{-p}\le1$ the arithmetic error is $O_{M,\rho}(Gh)$ for all run lengths. The conclusion applies to the construction of Section 286 with constants independent of the split.
+\end{theorem}
+
+\head{Proof.}
+In the indicated weighted Hilbert space take the span of the impulse vector and all its left shifts. Its dimension $n$ is at most $N$ by the coefficient recurrence. Omit the trivial zero case. In a real orthonormal basis write $A$ for the restricted left shift, $b$ for the impulse and $c^T$ for evaluation at zero. Then
+\[
+ w_i=c^TA^i b,\qquad \|b\|\le M,\qquad
+ \|x\|^2=|c^Tx|^2+\rho^2\|Ax\|^2.
+\]
+Thus the matrix stacking $c^T$ above $\rho A$ is an isometry. By orthogonal similarity put $A$ in upper Hessenberg form. This can be done successively, rotating the part below each diagonal entry onto its first coordinate, transforming rows and columns together. The stacked matrix now has at most two subdiagonals. Eliminate them from left to right by at most $2n$ plane rotations, leaving each earlier column fixed. The remaining upper triangular part has orthonormal columns and is diagonal with signs. Hence one applies the isometry by reversing these rotations after adjoining a zero coordinate and applying signs.
+
+\clearpage
+\sct{301\quad Guard bits and range}
+With $\alpha=1/\rho$, initialize $x_0=b g_0$. Apply the isometry to $x_j$ to obtain the output and $v=\rho A x_j$. Then $x_{j+1}=\alpha v+b g_{j+1}$. With zero prehistory the exact state has norm at most $MG/(1-\alpha)$.
+
+Use entrywise errors at most $\delta=2^{-P}$ for the rotation pairs, $\alpha$ and $b$. Accumulate each sum of two products exactly before rounding to step $\delta$. A rotation has operator perturbation at most $2\delta$ and vector rounding error at most $2\delta$. Iteration gives a bound for the transform and all its partial products,
+\[
+ ((1+2\delta)^{2N}-1)(\|x\|+1)\le8N\delta(\|x\|+1).
+\]
+Thus a single state update, compared with the exact update on the same state, has error at most
+\[
+ (\alpha+\delta)8N\delta(\|x\|+1)+\delta\|x\|
+       +\sqrt N\delta(G+1)\le20N\delta(\|x\|+G).
+\]
+The corresponding estimate holds on initialization. Since $\alpha+20N\delta\le1-3(1-\alpha)/4$, induction bounds the rounded states by $2(M+1)G/(1-\alpha)$. Subtract the exact recurrence and sum the contracting geometric series. Both state and output errors are $O_{M,\rho}(N\delta G)$ uniformly in time. The preceding bounds also give bounded intermediate range with $2P$ fractional bits in the product accumulator.
+
+The impulse tail after $K$ terms has absolute sum at most $M\rho^{-K}/\sqrt{1-\rho^{-2}}$. Section 286 has uniformly bounded normalized polygon values, hence the required impulse estimate for fixed $1<\rho<1/r$. The input and initialization terms of Section 270 and the affine interface of Section 271 apply unchanged.\hfill$\square$
+
+\head{Realization test.}
+The supplemental program \texttt{rotations96.py} forms the weighted observability Gramian of the companion shift, changes coordinates by Cholesky factorization and reduces the resulting matrix by rotations. With $\rho=5/4$ it exercises both families at orders $3,5,7,9$ on 16,384 updates in total. For the tested rounded transfer coefficients each bounded output is within one output step of a more precise direct reference, including a bound on that reference's rounding. The offline numerical factorization is a diagnostic. Its conditioning is a separate question.

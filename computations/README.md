@@ -2,7 +2,18 @@
 
 This directory accompanies *Sharp relative bounds for recursive low-pass filtering on periodic grids*. The numbers in program names identify related implementations. They are independent of the theorem and section numbers.
 
-## Getting started
+## Full version 2.0.0 replay
+
+Use Python 3.12 with assertions enabled and the reference environment including python-flint 0.9.0, mpmath, NumPy and SciPy. Run these commands in this directory.
+
+    python -B check_all.py
+    python -B check_all.py identity105 wiener105 shape105 sharp106
+
+The first command checks all 116 named transcripts in [Suite106.log](Suite106.log). The second restricts the replay to four coefficient checks. Allow several minutes for a full replay. It runs up to four jobs. Log comparisons test repeatability and are sensitive to numerical library versions.
+
+For a longer diagnostic run use `python -B StressFold.py` and compare with [StressFold.log](StressFold.log). Signs at order 60 depend on the terminal length. This program discards interval radii. Neither it nor fold105.py certifies a coefficient tail. The proofs describe separately what is certified.
+
+## Earlier standard-library replay
 
 Run these commands in the directory containing this README. The main replay uses only the Python standard library. CPython 3.12.14 was used for the reference run. Keep Python assertions enabled.
 

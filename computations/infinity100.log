@@ -1,0 +1,5 @@
+PASS transformed degree 60 input and frame norms
+PASS inverse norm below 5/2 and scaled first row excess below 5
+PASS defect below 4e-25 times (5 abs(xi))^61
+PASS invariance and polynomial decay inequalities
+PASS single-ray second derivative integrals from height 26, t < .00785, a < .01038, J < .01833

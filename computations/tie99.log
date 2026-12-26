@@ -1,0 +1,7 @@
+PASS shifted radius and inverse defect
+PASS two-sheet radius and inverse defect
+PASS branch selection, unique square root, coefficient bounds for n >= 48
+PASS initial 47 signs
+PASS initial height fraction between .86 and .93 for 1.1375 <= lambda <= 1.1575
+PASS first 34 Jacobian signs on [1.1375,1.1575]
+PASS all higher scaled Jacobian coefficients exceed 7/2

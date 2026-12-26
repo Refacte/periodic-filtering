@@ -1,0 +1,81 @@
+\clearpage
+\sct{292\quad Getting back to the initial site at every rate}
+Let $q=q_\lambda$ and $A=\lambda^{-2}-q$. Use the notation $X(w)=\phi(-Aa_*w)/A$, $a_*=.103$, of Section 260. Write $Y_i^{(0)}=\lambda^{-2}-X_i$ for the normalized optimal polygon from the initial site.
+
+\begin{theorem}[Continuation and a moment test]\label{segment96}
+At every fixed $0<\lambda<2h_c$, there exists $w_*>0$ such that the germ $X$ continues real analytically along $[zw_*,w_*]$ with
+\[
+ X_j=q+A X(z^j w_*)\qquad(j\ge0).
+\]
+If the coefficients of $-X$ are eventually nonnegative, the Taylor radius exceeds $w_*$. Moreover the following three conditions are equivalent.
+\begin{enumerate}
+\item Every positive-degree coefficient of $-X$ is nonnegative.
+\item $Y_i^{(0)}$ are moments of a finite positive measure on $[-\mu,1]$.
+\item Every finite Hankel section $(Y_{i+j}^{(0)})_{0\le i,j\le n}$ is positive semidefinite.
+\end{enumerate}
+When these hold the sections are positive definite. On the entire closed interval $1.1375\le\lambda\le1.1575$ the strict conclusions of Theorem~\ref{sheet95} hold with $.86<\theta<.93$ and $.54<\mu<.55$.
+\end{theorem}
+
+\head{Proof.}
+The boundary map $M$ of Section 147 is strictly decreasing. If $x<x'$ have a common successor $y$, the second successor also agrees. The first interior row is nondecreasing in the initial height and strictly increasing at $x$ from the right. Indeed its upper interior switch $v$ contributes a strictly positive multiple of $v(1-v)$ there. Thus the two zero rows are impossible. This also applies at $x=0$ using the one-sided derivative.
+
+On $[0,M(0)]$ all iterates converge uniformly to $q$ by endpoint convergence and monotonicity. The interval maps into itself. Choose $n$ large enough that every subsequent suffix lies in the analytic neighborhood of Section 241, where uniqueness identifies it with the local branch. Then
+\[
+ w(x)=-\phi^{-1}(M^n(x)-q)/(Aa_* z^n)
+\]
+is independent of larger $n$, continuous and strictly decreasing with $w(q)=0$, $w(M(x))=zw(x)$ and $w(0)=w_*>0$.
+
+\clearpage
+\sct{293\quad A negative atom has a finite witness}
+The inverse $x(w)$ has image the whole interval of initial heights under consideration. The two late coordinates at $n,n+1$ are analytic functions of $w$ by the conjugacy. Solve the rows successively backwards. At each step the partial derivative in the unknown preceding height is strictly positive by the interior switch. All switches are simple. At the initial zero the lower switch continues analytically through zero by its strictly negative slope. Continue the signed integral by that switch on the far side. Its lower-switch contribution to the derivative vanishes at the endpoint by the right hat factor. The upper one stays positive. Local implicit uniqueness identifies each analytic solution with the continuous inverse on the physical segment. This proves the first assertion.
+
+If $-X$ has eventually nonnegative coefficients, remove a finite polynomial. Should the radius be $R\le w_*$, every derivative at $R$ would equal the monotone sum of its differentiated series by continuation from below. Taylor expansion at $R$ at a sufficiently small positive increment would then give a finite sum at $R+\epsilon$ by nonnegative interchange and the binomial theorem. This contradiction proves the radius claim. Consequently condition 1 gives condition 2 with masses
+\[
+ b_0=A,\qquad b_j=-A w_*^j[w^j]X\quad(j\ge1)
+\]
+at the respective nodes $z^j$. Condition 2 implies condition 3 by integrating polynomial squares.
+
+For the converse, suppose $b_n<0$. The same expansion converges absolutely at any sufficiently late even shift $2m$, regardless of the signs. Test the Hankel form on the coefficients of $t^m P_n(t)$, where $P_n$ is the prescribed nodal polynomial. The quadratic value is
+\[
+ \sum_{j\ge n}b_j z^{2mj}P_n(z^j)^2 .
+\]
+After division by $\mu^{2mn}$ this tends to $b_n P_n(z^n)^2<0$ by domination at one fixed late shift. Hence some finite section fails the test. This proves the equivalence. Infinite support by Theorem~\ref{modes94} then implies strict definiteness. In particular this reduction does not require assuming the desired moment measure.
+
+The supplementary calculation \texttt{jets96.py} tests 160 signs at each of 88 individual rates using Arb arithmetic, with rates from $10^{-6}$ through $3.830016$. The 14,080 signs are consistent with condition 1. The next section uses a different verification to treat infinitely many orders and a continuum of rates.
+
+\clearpage
+\sct{294\quad A certified interval of rates}
+Use \texttt{recheck96.py} with $\lambda=1.1475+.01t$, $|t|\le1$ real. Track both $w$ and $t$ in the absolute coefficient norm, keeping degrees $78,10$ respectively with one total error. The eleven interpolation samples only propose polynomials. The proof checks them on the full interval. Use the actual characteristic root $z=-2a/(b+\sqrt{b^2-4ra^2})$ from Section 197. The scalar bounds give $.54<\mu<.55$, $.12<Q-1<.132$, $.65<A<.69$, and box bound greater than $.14$.
+
+In units $10^{-32}$ the product charges the discarded and rounding errors and the input errors of Section 262. Encode $w^it^j$ at $21i+j$. A product has parameter degree at most 20, so there is no collision. For long arrays use signed integer convolution packed in base $10^{80}$ with half-base bias and the checked product of coefficient sums less than half the base. This gives exact digits after restoring the bias. The precision includes spare lanes and inexact operations are trapped. The elementary series stop at 58 and 29 with the first omitted term test of Section 262.
+
+For the shifted solve fix the exact jets through degree eleven and charge their differences from the proposal. Both center norms are below one, both approximate inverse norms below thirty. Use twice the inverse bound times the residual, rounded upwards, for the ball radius. Checks give
+\[
+\begin{array}{c|ccc}
+ &\text{current inverse defect}&\text{residual}&\text{radius at most}\\\hline
+ \text{shifted}&<1/20&<10^{-15}&10^{-12}\\
+ \text{two branches}&<1/6&<10^{-13}&10^{-11}.
+\end{array}
+\]
+With the derivative bounds of Section 262 the contraction factors are at most
+\[
+ 1/20+30(8\cdot .55^{12}+10^9\cdot10^{-12}),\qquad
+ 1/6+30\cdot10^9\cdot10^{-11},
+\]
+both below $1/2$. The first inverse at zero has norm below 32, so the branch identification within $10^{-11}$ is unique by the second derivative bound.
+
+\clearpage
+\sct{295\quad Validating the singularity uniformly}
+At each fixed real $t$, opposite discriminant signs within $10^{-6}$ on either side of the interpolated proposal bracket a real zero $.88<\rho<.93$. Use a constant perturbation of the proposed parameter polynomial, of modulus at most $10^{-6}$, taking its value at this particular $t$ to the chosen root. All subsequent estimates are uniform over those constant perturbations. No coefficient-norm estimate on the unknown function $t\mapsto\rho(t)$ follows from pointwise bracketing or is required.
+
+The backward division for $G$ in Section 263 costs less than 14 at each parameter. For a proposed square root $p$ use $d=2p_0-\|p\|>0$, $e=\|p^2-G\|<d^2$. The binomial expansion gives error at most $ed/(d^2-e)$ by factoring out $p$ and bounding each term using $\|1/p\|\le1/d$. This also verifies the scalar square roots. For $G$ use a proposal of $w$-degree 24. The constant of $h=y\sqrt G$ in both variables exceeds $.24$ and the remaining absolute sum including uncertainty is below $.05$. Its $w$-tail from degree 13 is below $.00002$, and that of $x$ from degree 48 below $10^{-8}$.
+
+For $n\ge48$ the first twelve step products of Section 263 are at most one. Use $4n^2(.93)^{n-1}<320$ for the other terms. Hence
+\[
+ -\rho^n[w^n]X/b_n>.24-.05-320(.00002+10^{-8})>.18
+\]
+with $b_n$ the binomial weights of Section 263. The limit is again $h(\rho)>0$. The first 47 signs are checked directly from the series for $x+h\sqrt{1-w/\rho}$.
+
+The shifted lower switch lies in $(0,1)$ and the shifted upper switch has norm below one. The shifted height perturbation has norm below $.07$. The later heights therefore lie between $.65(.12-.07)>.03$ and $.69(.132+.07)<.14$. The signs of $Q-1+X(w)$ at $.86\rho$ and $.93\rho$ bracket the initial site. Apply the no-collision argument of Section 264. This proves the interval statement and hence Theorem~\ref{segment96}.\hfill$\square$
+
+Theorems~\ref{match95}--\ref{optimum95} consequently apply at every fixed rate on this explicit interval. The special bracket for the one-lag price ratio in Section 280 still refers only to the exact tie.

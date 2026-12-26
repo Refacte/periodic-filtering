@@ -1,0 +1,309 @@
+\clearpage
+\sct{426\quad Which parts survive independent tests?}
+Theorems~\ref{sharp105}--\ref{model105} survive the checks detailed in the three companion reviews. We give a sharper conclusion for each and a test for the physical regular series. The distinction between the physical system and a scalar comparison will be maintained throughout.
+
+\head{Logarithmic coefficients.}
+The calculation in \texttt{sharp106.py} starts afresh from the integer enclosure on the disk of weight $\eta=17689/16384$. It changes the proof of the fourth-row sign to a half-line test with 507 integer polynomial coefficients from $m=254$. It gives
+\[
+ \begin{aligned}
+ .001018902049920&\le -C_2/8\le .001018902049922,\\
+ 1.82672715807400&\le -C_3\le 1.82672715810972 .
+ \end{aligned}
+\]
+Both failures at 11 persist. The earlier expansion is a statement about one function. Sections 427--428 solve a worst-case question about that same expansion on a whole class.
+
+\head{Regular coefficients.}
+The critical pencil must be inverted on the boundary only after removing its interior degeneracy. The reference polynomial can have fixed degree while the terminal degree tends to infinity. The collar solve uses the simultaneous stationary equations. Applying the ordinary implicit function theorem to a single coalescing root there would fail. We obtain an explicit exponential rate from these considerations.
+
+\head{Divergence.}
+The proof in Section 425 correctly separates the analytic degree-zero function from the positive mesh degrees. The leading odd coefficient in the comparison requires a second term. Moreover a nonlinear change of mesh changes the leading contributions from the two poles by different complex phases. Sections 432--433 compute them. The comparison has no bearing on the sign of an individual physical coefficient without further calculation.
+
+\head{Detailed checks.}
+Read \texttt{Sharp-review106.md} on truncation and \texttt{Regular-review106.md} for the parameter disks and transfer. The contour argument and the physical criteria are detailed in \texttt{Model-review106.md} and \texttt{Ray106.md}. The Lean companion verifies selected identities and inequalities with explicit hypotheses. The analytic reductions and the arithmetic of the enclosure programs still require independent review.
+
+\clearpage
+\sct{427\quad The exact norm of a nested remainder}
+Use the notation of Sections 410 and 417. For $\eta>1$, set $\delta=\eta-1$, $N=n-1$, $1\le p\le N$, $d=2p+1$, $k_*=\lfloor d\eta/\delta\rfloor$, and
+\[
+ \mathcal E_{p,n}=\sup_{\sum |b_k|\eta^k\le1}
+ \left| W_n(f)-\sum_{r<p}(-1)^r C_r(f) T_{r,n}\right|,
+ \qquad f(u)=\sum b_k u^k .
+\]
+The depth is chosen before the function. The comparison is between truncations of this formula only.
+
+\begin{theorem}[Optimal depth and sharp worst error]\label{nested106}
+Let $M\ge n$ have cumulative probabilities
+\[
+ \Pr(M\le m)=\prod_{i=1}^p\frac{2(m-n+i)}{2m-2i+1}\quad(m\ge n).
+\]
+With $(k)_d$ the falling factorial and $q_{s,l}=0$ for $l>s$, one has
+\[
+ \mathcal E_{p,n}=T_{p,n}\max_{d\le k\le k_*}
+ (k)_d\eta^{-k}\mathbb E q_{M-p,k-2p}.
+\]
+For fixed $\eta$ as $N$ tends to infinity,
+\[
+ \min_p\mathcal E_{p,n}\sim
+ \sqrt{\frac{\eta N}{2\pi(1+\delta^2)}}(1+\delta^2)^{-N}.
+\]
+A sequence attains this minimum asymptotically in ratio precisely when
+$p-\delta^2N/(1+\delta^2)=o(\sqrt N)$.
+\end{theorem}
+
+\head{Proof.}
+The iterated differences of Section 417 assign to $n\le m_1\le\cdots\le m_p$ weight $\prod_{i=1}^p w_i(m_i)$, where $w_i(t)=1/((2t-2i-1)(2t-2i+1))$. Write $U_j$ for $T_{j,n}$ times the displayed cumulative product stopped at $j$, $U_0=1$. Subtraction gives
+\[
+ U_j(m)-U_j(m-1)=w_j(m)U_{j-1}(m),\qquad U_j(n-1)=0\quad(j\ge1).
+\]
+This proves the law, including normalization at infinity. Acting on $u^k$ gives the displayed monomial factor up to a common sign. Weighted absolute summation is dual to a supremum attained on a scaled monomial. The damping is nonincreasing in $k$, and $(k)_d\eta^{-k}$ stops increasing by $k_*$. This proves the finite maximum.
+
+\clearpage
+\sct{428\quad Where the maximal error occurs}
+Suppose $t=p/N\to a\in(0,1)$. At $m=\lfloor xN^2\rfloor$ the logarithm of the cumulative product is $-p(n-p-1/2)/m+O(1/N)$ uniformly for $x$ in compact subintervals of $(0,\infty)$. Thus $M/N^2$ converges in law to $X$ with $1/X$ exponential of rate $a(1-a)$. If $k/N\to 2a\eta/\delta$, set $s=m-p$ and $l=k-2p$. The successive ratios in Section 410 give
+\[
+ \log q_{s,l}=-(l-1)(l-2)/(4s)+O(l^3/s^2).
+\]
+The damping is bounded by one. Compact truncation and this uniform expansion give
+\[
+ \mathbb E q_{M-p,k-2p}\longrightarrow
+ \mathbb E e^{-a^2/(\delta^2X)}=\frac1{1+a/((1-a)\delta^2)} .
+\]
+
+Put $z=\delta/\eta$. The undamped factor is $d!\delta^{-d}$ times the binomial probability $\binom kd z^d(1-z)^{k-d}$. At $k_*$ this probability is asymptotic to $\sqrt{\eta/(2\pi d)}$ by Stirling. At $k$ separated from $k_*$ by a fixed fraction of $N$ it is exponentially smaller, by comparison with the probability at parameter $d/k$. Hence every maximizing sequence has the required scaling, and the same limiting damping. Using $H_j=(2j)!/(4^j j!)$ and $T_{p,n}d!=dH_pH_{N-p}/H_N$ gives
+\[
+ \mathcal E_{p,n}\sim
+ \frac{\sqrt{\eta d/\pi}\ e^{Ng(t)}}{\delta(1+a/((1-a)\delta^2))},\quad
+ g(t)=t\log(t/\delta^2)+(1-t)\log(1-t).
+\]
+Keep the actual $t$ in the exponent.
+
+To exclude endpoints, evaluate at $k_*$ and set $l=k_*-2p$. For $m\ge n+2l^2$ the sum of the successive losses is at most $1/4$, so the damping is at least $3/4$. Conditional on the preceding index, the last weight $w_p$ gives this range at least a constant times $N^{-2}$ by telescoping. Hence $\log\mathcal E_{p,n}=Ng(t)+O(\log(N+1))$ uniformly by the same factorial formulas. Strict convexity places the minimum at $a_*=\delta^2/(1+\delta^2)$, and $g''(a_*)>0$ gives the depth condition and prefactor.\hfill$\square$
+
+\head{For the physical log coefficients.}
+With the certified norm and $p$ nearest $a_*N$, the error is below $21\sqrt{2p+1}(1+\delta^2)^{-N}$ for $N\ge159$. The finite inequalities are in Part 5 of \texttt{Sharp-review106.md}. No worst-case lower bound is transferred to this one input.
+
+\clearpage
+\sct{429\quad Tangent transport and a physical rate}
+Write $\mathcal H$ for the regular part in Section 420. The proof below is supplemented by Parts II--IV of \texttt{Regular-review106.md}.
+
+\begin{theorem}[Sharp transport and an explicit exponential rate]\label{uniform106}
+At criticality the norm of the product of $j$ backward derivatives from the distant strip in the tangent frame below is
+\[
+ (1+j/x)^{3/2}(1+O(x^{-1/2}))
+\]
+uniformly for $j\ge0$, $x=\Re y\to\infty$ at bounded height. The exponent is sharp. The Borel series $\sum_{n\ge1}B_n t^n/n!$ has radius at least $.156$. For sufficiently small mesh with $|\arg\epsilon|\le\pi/6$, $p=\lfloor.156/|\epsilon|\rfloor$ gives
+\[
+ \mathcal H(\epsilon)-\sum_{1\le n<p} B_n\epsilon^n
+ =O\left(|\epsilon|^{-3/2}e^{-.156/|\epsilon|}\right).
+\]
+There are finite approximants with terminal degree and distance $O(n\log n)$ whose degree-$n$ errors have zero $n$-th root limit. This is a size bound on the chain, independent of the arithmetic cost of its series operations.
+\end{theorem}
+
+\head{Proof.}
+Use a fixed chart $F_L$ of degree $L=10$. Take the first column of the frame to be $F_L'(\xi)/\ell_*$ and the second the fast equilibrium eigenvector. Differentiating the chart defect shows that the first column of the backward derivative in these frames is $e_1/X_h'+O_L(\xi^L)$. Shear the second column by $g_1\xi+g_2\xi^2$ times the first. The two off-diagonal equations are triangular, with nonzero pivots up to sign $\mu^{-1}(-\mu)^j-r\mu$, $j=1,2$. The first row is now $(1/X_h',0)+O_L(|\xi|^3+\|w\|)$ at delayed correction $w$. The other row stays strictly contracting in sum near zero.
+
+Since $X_h'=\dot\xi(y+1)/\dot\xi(y)$, normalize each derivative by $X_h'$. On the strip $|\dot\xi|\asymp d^{1/2}\phi^{-3/2}$, by $\dot\xi=-\xi(1+hu)/(2(u-\sigma))$ in the coordinate $\xi=\pm u^{-1/2}$. Use tube radius $|\dot\xi|d^{1/2}\phi^{-5/2}$. Its normalized gain is at most $1-a/4-T$ far out by the ratio in Section 422. The free term divided by radius times $T$ is $O(\phi^{-1/2})$.
+
+\clearpage
+\sct{430\quad A larger chart disk}
+On full disks with $x|h|\le1$ use radius $4|\dot\xi|x^{-5/2}$. The normalized gain has a gap of order $1/x$ and the free term fits as above. Each normalized derivative has norm at most $1+O(x^{-3/2})$ and sends $e_1$ to $e_1+O(x^{-3/2})$. Summation of the errors in the product proves matching bounds $1+O(x^{-1/2})$. Undoing the normalization gives the critical assertion since $|\dot\xi|\sim x^{-3/2}/2$ with relative error $O(\log(x)/x)$ there. On sectorial tails the cost is at most $C e^{aj/2}(1+j/x)^{3/2}$. Half a power of the ratio in Section 422 absorbs the exponential.
+
+\head{The bootstrap.}
+In the equilibrium eigenbasis take $a_j$ to be the norm of $f_j$ on $|h|\le\min(\delta_0,2/j)$ divided by $\sqrt{j!}$, and $b_j$ the analogous quantity for the shifted chart. The removability of Section 420 applies since the slow gap has no other zero on these disks and the fast root stays beyond 10 for small $\delta_0$. On the large-index circles the norm of the inverse pencil times the delayed block, scaled by $|z|^j$, is at most $1.75$. Indeed the slow entry has modulus $|1+(-1)^j e^{(j-1)h/2}|^{-1}$. On $|v|=1$ both $|e^v\pm1|$ exceed $4/7$ by the power series for $\sinh(v/2)$ and $\cosh(v/2)$.
+
+For $t\le.9$ the shifted partial sums of $b_jt^j$ are controlled by those of $a_jt^j$ using Cauchy at $3/\sqrt j$ as in Section 421. For the linear shift from $i$ to $i+2p$, the normalized cost has limsup at most $1.75/(2^p p!)$ by $X_h/(z\xi)=1+(-1/2+O(h))\xi^2+O(\xi^4)$. The Cauchy bound $C(\sqrt{\mathrm e}/3)^{2p}$ permits column summation. This costs at most $1.75(e^{t^2/2}-1)<1$ in the limit.
+
+Assume convergence of the two sums at $t/\sqrt2$. In a nonlinear term designate a largest index $k\ge K$. Adjoining any other index $i\le k$ gains a factor at most $\max(2,1+K/i)^{-i/2}$ from the inverse square root multinomial. Its sum against $(a_i+b_i)t^i$ tends to zero by domination. Analytic coefficient bounds then make these terms arbitrarily small multiples of the partial sums. Terms with every index below $K$ are summable by the remaining $\sqrt{j!}$ denominator. Absorb the small multiple and iterate from Section 421 to $t=.9$.
+
+\clearpage
+\sct{431\quad Explicit constants and a shorter extraction}
+By Stirling, the majorants on $|\xi|\le1.4/\sqrt m$ for $|h|\le2/m$ are summable through degree $m$, also at the shifted argument of modulus at most $1.41/\sqrt m$. The geometric factor is at most $1.41/(.9\sqrt{\mathrm e})<1$ after reserving $(k/m)^{k/2}$ at index $k$. Thus the defect bound of Section 421 holds with $a_*=1.4$.
+
+Choose $N_m=4m$, $|h|\le.249/m$. On the finite chain $x|h|\le1$ eventually. In the coordinate of Section 421, $u/x=(e^v-1)/v+O((1+\log x)/x)$ with $v=h x$. The quotient has modulus above $.58$ on $|v|\le1$ by the reciprocal maximum principle and the hyperbolic sine bound on the circle. Thus $|\xi|^2\le2/x$ far out. On the infinite tail for $|\arg h|\le\pi/4$, $|p_0|\ge(1-o(1))\phi/\sqrt2$, hence $|\xi|^2\le2T$. At the terminal block the defect ratio is eventually below $.51$ since $\sqrt{2/4}/1.4<.51$. The transfer losses are polynomial after summation. As $-\log(.51)>.65$, the errors are $O(e^{-.65m})$.
+
+Telescope from a sufficiently late fixed chain for transport to the stationary solve, as in Section 423. This preserves the asymptotic disk size. The two bounds there hold with $c=.24$ in $\epsilon$ and $\lambda=.65$ on the stated sector, since $|h|\le.249/m$ eventually when $|\epsilon|\le.24/m$.
+
+\head{Summing the increments.}
+The degree-$p$ Cauchy bounds sum to at most $C p!(\lambda c)^{-p}$ by integrating $e^{-\lambda x}x^p$ over successive unit intervals with a fixed shift. The Borel radius follows. Take $M=\lfloor cp/((p+1)|\epsilon|)\rfloor$ in Section 423. The retained Taylor errors gain a factor $p+1$, and for missing increments $\sum_{j<p}v^j\le e(p+1)v^p$ when $v>p/(p+1)$. The discrepancy obeys the same factorial bound after using $(1+1/p)^p\le e$. Stirling gives the stated error.
+
+Finally the missing degree-$n$ bounds from $M$ onward have ratio at most $\exp(-\lambda+n/(M+1))$. Taking $\lambda M/n=\log n+\log\log n+d_n+o(1)$ with $d_n\to\infty$ slowly gives zero root limit. For fixed $d_n=d_0$ the bound has root limit $e^{-d_0}/(\lambda c)$. Increments $e^{-\lambda m}(\epsilon/c)/(1+m\epsilon/c)$ attain this limit under the abstract disk estimates.\hfill$\square$
+
+\clearpage
+\sct{432\quad Exact divergence in the comparison}
+Return only in this section and the next to the model of Section 424. Write $Y_n=[h^n]\widehat Y$, $d=G'_0(Y_0)<0$, $e=G''_0(Y_0)>0$, $c_1=-1/(2(1-r))$, $A=2\pi a$, $\lambda_\pm=\pm i A$ and $T_n=\lambda_+^{-n}+\lambda_-^{-n}$.
+
+\begin{theorem}[Two factorial scales in the comparison]\label{poles106}
+For fixed $a>0$,
+\[
+ Y_n=\frac{e^{aY_0}}d(n-1)!\,T_n-
+ \frac{c_1 e^{aY_0}}{d^2}\left(a-\frac e d\right)(n-2)!\,T_{n-1}
+ + O(A^{-n}(n-3)!).
+\]
+The regular logarithm $\mathcal L(\epsilon)=\tfrac12\log(h/\epsilon)-h\widehat Y(h)/2$ satisfies
+\[
+ [\epsilon^{n+1}]\mathcal L=
+ -\frac{e^{aY_0}}{2d}(n-1)!\sum_{\lambda=\lambda_\pm}\lambda^{-n}e^{\lambda/2}
+ +O(A^{-n}(n-2)!).
+\]
+Both Borel radii are exactly $A$. The expansion of $Y$ in $h$ is Borel summable along the positive ray to the comparison root.
+\end{theorem}
+
+\head{Proof.}
+Write $F=G_0-1$ and $f_k(y)=g_k\sum_{j\ge0}r^j(j+y)^{k-1}$ as in Section 425. The two pole subtractions give, on a small disk about $Y_0$ and for some $\delta>0$,
+\[
+ f_k(y)=-e^{ay}(k-1)!\,T_k+O((k-1)!(A+\delta)^{-k}).
+\]
+For a circle enclosing only the simple zero, apply the argument principle to the equation truncated at $n$ and integrate by parts on the logarithmic perturbation. Then
+\[
+ Y_n=\sum_{p=1}^n\frac{(-1)^p}p\frac1{2\pi i}\oint
+ F^{-p}\!\!\sum_{\substack{k_1+\cdots+k_p=n\\ k_i\ge1}}\prod_i f_{k_i}(y)\,dy .
+\]
+The $p=1$ residue gives the first term. The two endpoint products for $p=2$ give the residue of $c_1 f_{n-1}/F^2$, namely $c_1(f'_{n-1}-e f_{n-1}/d)/d^2$ at $Y_0$. The inner pairs cost $O(A^{-n}(n-3)!)$ by summing reciprocal binomials with the endpoints deleted. For $p\ge3$ the factorial convolution costs at most $4^{p-1}(n-p)!$ by induction. The remaining exponential in $p$ is summable against $(n-p)!/(n-3)!\le1/(p-3)!$.
+
+\clearpage
+\sct{433\quad The phase change and the positive ray}
+The phase from $h=-\log(1-\epsilon)$ cannot be dropped. Write $\phi=h/\epsilon$ and
+\[
+ Q_{n,j}=\frac{(n-j-1)!}{(n-1)!}[\epsilon^j]\phi^{n-j+1}\qquad(0\le j<n).
+\]
+Among the $\binom nj$ weak compositions of $j$ into $n-j+1$ slots, those having only zeros and ones contribute weight $2^{-j}$ each. The fraction containing adjacent stars is at most $j(j-1)/n$ by a union bound. Thus
+\[
+ 0\le Q_{n,j}\le (j+1)/j!,\qquad
+ |Q_{n,j}-2^{-j}/j!|\le (j+1)(j^2+j)/(n j!).
+\]
+The latter holds as well after extension by zero. Summation against $\lambda^j$ gives $e^{\lambda/2}+O_A(1/n)$. For the lower order term use $1/(n-j-1)\le (j+2)/n$ when $j\le n-2$ and separate the last index. This proves the mesh formula. The sine and cosine of the phase cannot both vanish. Stirling gives the two exact radii by root limsup.
+
+\head{An explicit Borel integral.}
+For $\sum_{k\ge1}f_k h^k$ use the derivative Borel transform $\sum_{k\ge1}f_k t^{k-1}/(k-1)!$. The partial fractions of the hyperbolic cotangent give
+\[
+ K_y(t)=-\frac{1}{2(1-r)}+
+ \sum_{m\ge1}\sum_{j\ge0}\frac{r^j}{\pi m}
+ \sin\!\left(\frac{(y+j)t}{2\pi m}\right).
+\]
+Indeed $\int_0^\infty e^{-t/h}K_y(t)\,dt=G_h(y)-G_0(y)$ by the elementary sine integral and the partial fractions. For $|\Im t|\le A-\delta$ the sine is bounded by its argument modulus times the exponential of the absolute imaginary part of the argument. The $j$ series has a geometric margin, the $m$ series a summable $m^{-2}$ bound, and the growth is at most exponential in $|t|$, uniformly on the spatial circle.
+
+In the contour formula replace products by convolutions on the segment from zero to $t$. The $p$-fold convolutions cost at most $C^p e^{C|t|}|t|^{p-1}/(p-1)!$. The sum is holomorphic on the open strip and of exponential growth on smaller closed strips. Laplace integration therefore recovers the convergent logarithmic perturbation on the circle for small positive $h$ and hence the actual root.\hfill$\square$
+
+\clearpage
+\sct{434\quad A test before the physical fold moves}
+Return to the filter. All coefficients here are in $\epsilon$. Write $D(\epsilon,y)$ for the exact-gauge delayed pair at $y+1$, $F(\epsilon,y,T)$ for the scalar residual after eliminating the current width, and $z_0=(\omega,T_c)$ for the critical stationary point. Let $f_y=(F_0)_y(z_0)\ne0$. Norms are suprema over a fixed sufficiently small closed disk for $D$ or bidisk for $F$. Write $X_j$ for coefficients of $X=D$ or $F$ and use the corresponding row
+\[
+ L_F U=U(z_0)/(2 f_y),\qquad
+ L_D U=\Lambda U(\omega),\qquad
+ \Lambda=\frac{1}{2 f_y}\left(-\frac{C_{21}}{C_{11}},\,1\right)E ,
+\]
+with $C,E$ the current and delayed Jacobians at the fold. In particular $\Lambda D'_0(\omega)=1/2$, since only the delayed input depends on $y$.
+
+\begin{theorem}[Record tests for the physical series]\label{static106}
+Let $s>0$, $\tau$ real, $W_j=((j-1)!)^s j^\tau$. If $\|X_j\|\le K R^j W_j$ for $1\le j\le n$, $R\ge R_*>0$, then for $n\ge2$
+\[
+ B_{n+1}=L_X X_n+O(R^n W_{n-1})
+\]
+uniformly in $n,R$. Without choosing a factorial scale put
+$Q_n=\max(1,\max_{1\le j\le n}(j^2\|X_j\|)^{1/j})$.
+If $Q_n$ stays bounded the regular series converges. Otherwise at large records $Q_n^n=n^2\|X_n\|$,
+\[
+ B_{n+1}=L_X X_n+O(\|X_n\|/Q_n).
+\]
+Thus convergence forces the projected fraction to be $O(1/Q_n)$ at such records.
+\end{theorem}
+
+\head{Proof.}
+The simultaneous zero of $(F,F_T)$ is analytic as a functional of the residual on the bidisk, by Cauchy on a smaller disk and the invertible stationary Jacobian. Its first position derivative in direction $U$ is $-U(z_0)/f_y$. Apply this to $\mathcal H/\epsilon$ in Section 420, where $h/\epsilon$ equals one at zero. For the delayed pair differentiate the width elimination, giving the displayed row. Include the mesh itself as an extra scalar input. Its linear contribution vanishes at $n\ge2$. The degree-$p$ multilinear norms are bounded by $C_0 C_1^p$ by polarization or Cauchy in $p$ variables.
+
+\clearpage
+\sct{435\quad What is required for cancellation?}
+For $j\le N/2$, $\binom{N-2}{j-1}\ge 2^{j-1}$. Hence
+\[
+ \sum_{j=1}^{N-1}W_j W_{N-j}\le C_*W_{N-1}
+\]
+by symmetry and summation of $j^{\max(\tau,0)}2^{-s(j-1)}$. Iteration bounds the $p$-fold convolution by $C_*^{p-1}W_{n-p+1}$. For $2\le p\le n$,
+\[
+ \frac{W_{n-p+1}}{W_{n-1}}
+ \le\frac{(p-1)^{\max(-\tau,0)}}{((p-2)!)^s}.
+\]
+Summing all nonlinear terms proves the first bound.
+
+For the second bound include the scalar mesh in $a_j=Q_n^{-j}\|X_j\|$ by taking the maximum with $Q_n^{-1}$ at $j=1$. The fixed-disk version of Section 423 before the stationary solve gives
+\[
+ a_j\le\min(j^{-2},C^j j! Q_n^{-j}),\qquad
+ \sum_{j\le n}a_j=O(1/Q_n).
+\]
+Use the factorial majorant up to $\lfloor Q_n/(2C)\rfloor$ and sum $j^{-2}$ afterwards. In each composition into $p$ parts a largest part is at least $n/p$. Bounding this slot by $p^2/n^2$ and summing all others freely costs at most $p^3 n^{-2}(\sum a_j)^{p-1}$. Summation for $p\ge2$ gives the claim. Bounded $Q_n$ gives a convergent series in disk norm to which the analytic functional applies.\hfill$\square$
+
+\head{Two consequences.}
+An upper bound at a single factorial scale with $s=1$, $R=1/A$ and $\limsup |L_X X_n|/(R^n W_n)>0$ proves exact physical Borel radius $A$. The bound on a smaller rate of growth of the output cannot be inferred from the norm of $X_n$ alone. A term proportional to $D'_0(\omega)$ is always visible, whereas one transverse line is invisible at first order.
+
+The finite chains of Section 431 satisfy the same increment bounds on smaller fixed spatial disks. Their degree-$n$ error has zero root limit for the stated growing lengths. Part IV of \texttt{Model-review106.md} gives the corresponding finite record test. Estimating a disk norm from a few real samples would leave a gap.
+
+\clearpage
+\sct{436\quad A test on a short physical orbit}
+There is another way to test the potentially invisible direction. Write $\Omega(\epsilon)=\omega+\sum_{i\ge1}\Omega_i\epsilon^i$ for the formal exact-gauge fold. Let $D^{[k]}$ be delayed data at $y+1+k$ with the corresponding character, $D^{[0]}=D$, and put
+\[
+ t_k=\partial_y D^{[k]}(0,\omega),\qquad
+ V_{j,k}=[\epsilon^j]D^{[k]}\left(\epsilon,\omega+\sum_{i<n,\ i\ge1}\Omega_i\epsilon^i\right),
+ \qquad v=V_{n,0}.
+\]
+The input uses only preceding displacements. Take $n\ge2$, $Q\ge1$, $L\ge1$, $r=e^{-4\alpha_0}$ at criticality, and
+\[
+ A=\max(1,\max_{1\le j\le n,\,0\le k\le L}j^2 Q^{-j}\|V_{j,k}\|),\qquad
+ b=Q^{-1}+\max_{0\le k\le L}\sum_{1\le j<n}Q^{-j}\|V_{j,k}\| .
+\]
+\begin{theorem}[Testing both directions]\label{ray106}
+Uniformly for $b$ small enough,
+\[
+ \|v+t_0\Omega_n\|\le C Q^n n^{-2} A(b+r^L).
+\]
+If $Q=(n^2\|v\|)^{1/n}\to\infty$ on a subsequence, take $L=\lceil\log Q/|\log r|\rceil$. Ordinary convergence of the regular series then requires $A\ge c\sqrt Q$ eventually on that subsequence.
+\end{theorem}
+
+\head{Proof.}
+Use the current and delayed Jacobians $C_k,E_k$ at the same regular point $k$, starting after the fold. The backward derivative is $P_k=-C_k^{-1}E_{k+1}$, so
+\[
+ t_k=P_k t_{k+1},\qquad V_{n,k}=P_k V_{n,k+1}+e_k,\qquad
+ \det P_k=r\,\det C_{k+1}/\det C_k .
+\]
+The determinant identity for the two blocks is proved in \texttt{Cycle104.md}. The regular steps have common analytic neighborhoods by convergence to equilibrium and the finite remaining path. At the fold eliminate width and then center by $F_T=0$. Since $F_{TT}\ne0$, the residual is analytic in mesh and delayed pair. Restoring the missing displacement gives
+\[
+ 2f_y\Lambda(v+t_0\Omega_n)+e_*=0 .
+\]
+Each $e_k,e_*$ involves at least two positive degrees. The largest-slot proof in Section 435 bounds each by $C A b Q^n/n^2$.
+
+\clearpage
+\sct{437\quad A necessary growth condition}
+Write $u_k=\det C_k\det(t_k,V_{n,k})$. Bilinearity gives
+\[
+ u_k=r u_{k+1}+\det C_k\det(t_k,e_k).
+\]
+The $t_k$ are bounded. Sum the geometric series up to $L$ and use $|u_L|\le C A Q^n/n^2$. Thus $\det(t_0,v+t_0\Omega_n)$ satisfies the desired bound, and so does the row $\Lambda$ by the stationary equation. These two rows are independent by $\Lambda t_0=1/2$. This proves the first claim.
+
+Suppose $\Omega$ converges, equivalently the regular series converges. Then for $j<n$,
+\[
+ \|V_{j,k}\|\le [C_2(j+k+1)]^j.
+\]
+Indeed the analytic argument $\Omega$ gives the same coefficients below $n$. Start the seed in Section 423 another $k$ steps to the right. On disks of radius $c_2/(m+k+1)$ the terminal defect and adjacent increments are still exponentially small in $m$, uniformly in $k$. The extra distance decreases the upper bound on the coordinate, and transfer costs at most the same polynomial in $m$. Only finitely many positions require regular continuation. Cauchy and summation of $e^{-\lambda_2 m}(m+k+2)^j$ give the estimate. Details are in \texttt{Ray106.md}.
+
+For $L=O(\log Q)$, sum $[C_2(j+L+1)/Q]^j$ up to a small fixed multiple of $Q$ by successive ratios at most $1/2$. Above that cutoff use $A/j^2$. Hence $b\le C(1+L+A)/Q$. If $A/\sqrt Q\to0$ on a further subsequence, then $A(b+r^L)\to0$, so $\|v+t_0\Omega_n\|=o(\|v\|)$. This contradicts convergence since $t_0\ne0$ and $\|v\|^{1/n}\to\infty$.\hfill$\square$
+
+\head{A numerical stress test.}
+With jet degree 171 and 1,300 bits, \texttt{StressFold.py} gives alternating signs from 3 through 50 at lengths 122, 220, 335 and 510. At 60 the first two values are positive while the last two are about $-3.715\cdot10^{37}$. After substitution $\epsilon=4Rz/(1-z)^2$ the last two degree-60 values even differ in sign. The diagnostic discards radii. It does not verify any infinite sequence of records. Convergence of the physical series remains open.
+
+\clearpage
+\sct{438\quad Relations to earlier results}
+\head{The parameter from the cycle.}
+In the scalar theory of resonant unfoldings, \href{https://numdam.org/item/10.5802/aif.2260.pdf}{Rousseau and Christopher (2007), Proposition 2.1, equations (2.6)--(2.7)}, introduce a formal parameter by summing reciprocal logarithms of return multipliers. At period two the slow multipliers used here give precisely
+\[
+ \frac1{\log(e^{-h})}+\frac2{\log M(h)}
+ =-\frac1h+\frac{2}{\log M(h)}
+ =\frac{2b(h)-1}{h}=\sigma(h).
+\]
+Thus the combination of multipliers has a classical antecedent. Theorem~\ref{cycle104} identifies it in the coupled filter, through the finite compatibility equations, with the logarithmic drift of the physical radius. The proof uses the slow eigenvalue and does not assume an analytic scalar center manifold. The positivity of all the transformed prefixes requires a separate global disk calculation.
+
+\head{Gevrey estimates.}
+The spatial order $1/2$ for a suitable cubic parabolic problem is consistent with \href{https://arxiv.org/abs/1702.05961}{Baldom\'a, Fontich and Mart\'in, Theorems 3.1 and 3.3}. Parameter-dependent summability of one-dimensional unfoldings has an extensive theory, including \href{https://arxiv.org/abs/1009.3518}{Rib\'on}. Our argument needs shrinking parameter disks at growing degree, two coupled coordinates and continuation to a specific stationary fold. For comparison, the Borel-summable implicit-function result of \href{https://arxiv.org/abs/2112.08792}{Nikolaev, Theorem 1.1}, uses uniform control on a closed arc of opening $\pi$. Separate bounds on each proper subsector in Section 420 do not supply that hypothesis.
+
+\head{The comparison and coefficient analysis.}
+For positive $h$ the comparison sum equals $h\sum_{m\ge1}e^{-ymh}/(1-re^{-mh})$. For related Borel analysis of Euler--Maclaurin sums see \href{https://arxiv.org/abs/math/0703641}{Costin and Garoufalidis}. For implicit resurgent operations see \href{https://arxiv.org/abs/1212.4477}{Sauzin}. For factorial composition rules see \href{https://arxiv.org/abs/1603.01236}{Borinsky, Theorem 35}. The calculation here tracks both imaginary contributions explicitly. The singularity analysis of \href{https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf}{Flajolet and Odlyzko} is background for the square-root transfer. Section 427 optimizes the depth of one specified nested expansion over a weighted coefficient ball.
+
+\head{Scope of the preprint.}
+The sign and convergence statements for the logarithmic coefficients, the physical regular remainder and the divergent scalar example have different hypotheses. Nothing in the comparison establishes physical divergence. The computational companion provides reproducible tests and the longer estimates, including the numerical limits of the diagnostics.

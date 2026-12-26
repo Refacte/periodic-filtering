@@ -1,0 +1,3 @@
+PASS original 80 strict inequalities with explicit strict comparator
+PASS six exact convolution comparisons through full packed lengths
+PASS excessive lane range rejected

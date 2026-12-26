@@ -1,0 +1,78 @@
+\clearpage
+\sct{281\quad Pricing an arbitrary residual profile}
+We return to \emph{every} fixed $0<\lambda<2h_c$. The rate stays fixed in all limits below. Constants may deteriorate at either end. Keep the one-pole problem of Sections 240 and 250 and $N=B+d$. The two issues in extending Section 280 are possible cancellations in the first residual and the nonstationary curvature at the initial sites.
+
+Use unit delay $L$ on the bilateral line, adjoint $*$ and projection $P_+$ onto indices at least zero. Define
+\[
+ \begin{aligned}
+ Y_i&=\lambda^{-2}-X_{B+i},\qquad e_i=P_d(S)Y_i,\quad
+ f_i=s^i e_i\quad(i\ge0),\qquad f_i=0\quad(i<0),\\
+ A_d&=\prod_{j=0}^{d-1}(1-sz^j L),\qquad
+ T=1+\xi L,\qquad C_d=A_dT^{-1},\qquad
+ \Psi=P_+(C_d^*)^{-1}f .
+ \end{aligned}
+\]
+Here $P_d(x)=\prod_{j<d}(x-z^j)$, $s=\sqrt r$, $z=-\mu$, $\xi=s\mu$ and $U=a/(2\mu)$.
+
+\begin{theorem}[Prescribed feedback at every subcritical rate]\label{moving96}
+Uniformly over $B\ge0$, $d\ge1$ and noise widths $D\ge0$ as $N\to\infty$,
+\[
+ \boxed{\mathcal P_{B,d}=U p_N\|\Psi\|_2^2
+             (1+O_\lambda(\mu^N)).}
+\]
+The formula remains valid if $e_0=0$. It requires neither a sign condition nor a limiting shape of the residual.
+\end{theorem}
+
+\head{Proof.}
+Write $\epsilon=\|f\|_2$ and $\eta=\sum_{i\ge0}|e_i|$. Sections 251--252 give $0<\epsilon\le\eta=O_\lambda(\mu^N)$. In the late estimate subtract $B+d$ from $\binom d2+d\max(B-J,0)$ to obtain at least $\binom d2-d-J$. The fixed exponential prefactors and early-site losses for $B<J$ are absorbed by this quadratic. All four filters $A_d,C_d,A_d^{-1},C_d^{-1}$ have uniformly bounded absolute coefficient sums. In addition,
+\[
+ \sum_{k\ge0}\mu^{-k}|[L^k]C_d|
+ \le \frac{\prod_{j\ge0}(1+s\mu^{j-1})}{1-s}.
+\]
+Anticausal operators preserve strictly negative support, so $f=P_+ C_d^*\Psi$ and $\|\Psi\|_2\asymp\epsilon$.
+
+\clearpage
+\sct{282\quad Projection with a fixed origin}
+At physical site $N+i$ put $g_i=s^i(\widetilde Y_{d+i}-Y_{d+i})$, using earlier polygon sites when necessary and zero at or before the origin. The constraint is exactly $P_+A_dg=-f$. First ignore the fixed origin. The minimizer of $U\|Tg\|_2^2$ under this constraint is
+\[
+ g_*=-A_d^{-1}C_d^*\Psi,\qquad
+ \|Tg_*\|_2=\|\Psi\|_2 .
+\]
+Indeed $C_d^{-1}C_d^*$ is unitary by commutation of the bilateral convolutions. For a homogeneous variation $v$, the inner product of $Tg_*$ with $Tv$ equals $-\langle\Psi,(C_d^*)^{-1} A_dv\rangle=0$ by support.
+
+The additional coefficient estimate of Section 281 gives
+\[
+ \|g_*\|_2+\Big(\sum_{i<0}\mu^{2i}|g_{*,i}|^2\Big)^{1/2}
+ \le C\epsilon .
+\]
+In $C_d^*\Psi$ each contributing future shift $k$ at $i<0$ has $k\ge-i$, so $\mu^i\le\mu^{-k}$. Each subsequent causal shift $k$ in the inverse costs a factor $\mu^k$ in this weighted bound.
+
+For $w=P_{\{i\le-N\}}g_*$ put
+\[
+ g_\#=g_*-w+A_d^{-1}P_+A_dw .
+\]
+Then $P_+ A_dg_\#=-f$, $g_\#=0$ on $i\le-N$, and $\|g_\#-g_*\|_2\le C\mu^N\epsilon$. Its negative part retains the weighted estimate.
+
+\head{Uniform unweighted control.}
+By Theorem~\ref{growing94} we need consider only competitors of excess at most $C p_N\epsilon^2$ for a sufficiently large constant. Section 252 first gives unweighted smallness through $N$, then $\sum_{i\le0}|g_i|^2\le C'\epsilon^2$. Solving the constraint on $i\ge0$ by causal inversion gives $\|g\|_2=O(\epsilon)$. This also holds for $g_\#$. In unweighted units the negative entries have absolute sum $O(\epsilon)$ by Cauchy--Schwarz against $s^{-i}$. Their contribution to the right forcing has the same bound by the unweighted product estimate. Its inverse has bounded coefficients by Section 252. Thus $\sup_i s^{-i}|g_i|\le C\eta$ for either sequence. In particular the constructed trial stays in the box with positive taps and the required moments.
+
+\clearpage
+\sct{283\quad Why the initial cells do not change the price}
+Let $\mathcal Q_N$ be the actual quadratic term in the tangent remainders divided by $p_N$, with its associated symmetric bilinear form denoted by the same letter. It is positive semidefinite on vectors vanishing on $i\le-N$. On physical cell $j=N+i$ use half the cell Hessian on $(g_i,s^{-1}g_{i+1})$. The limiting stationary form on the line is $\mathcal Q_\infty(g)=U\|Tg\|_2^2$ by Section 107.
+
+The difference of the local coefficient matrices is $O_\lambda(\mu^j)$ by Section 197 and analyticity at the mixed stationary cell. The finitely many earlier cells are included by increasing the constant. Indeed at positive sites the two endpoints are positive, and a cell nonnegative throughout would contribute a half hat mass that its neighbor with a shared positive endpoint cannot cancel. Strict convexity then gives two simple interior roots. At the first cell only the right height varies. The zero at the left is fixed and simple since there is a negative interior value, and the other zero is simple as well. This gives a uniform local Taylor estimate, with the first cell restricted to its varying coordinate.
+
+Thus the total scaled remainder beyond the quadratic term costs $O(\eta\epsilon^2)$ by Section 282. Physical summability justifies tangent cancellation. For the particular trial and any $v$ with fixed origin,
+\[
+ |(\mathcal Q_N-\mathcal Q_\infty)(g_\#,v)|
+ \le C\mu^N\epsilon\|v\|_2 .
+\]
+Use $\mu^{N+i}=\mu^N\mu^i$ and the negative weight bound on the left, paying at most another $\mu^{-1}$ for a neighboring entry. On the right the coefficient differences are already $O(\mu^N)$. With $v=g_\#$ this gives the upper estimate by the norm distance to $g_*$. The noise surcharge is zero.
+
+For the lower estimate set $v=g-g_\#$. Then $\|v\|_2=O(\epsilon)$ and $P_+A_dv=0$. Orthogonality gives $\mathcal Q_\infty(g_*,v)=0$. Hence
+\[
+ \mathcal Q_N(g_\#,v)=O(\mu^N\epsilon^2).
+\]
+Expand at $g_\#$ and discard only $\mathcal Q_N(v)\ge0$ and the nonnegative noise charge. The desired relative bound follows from $\|\Psi\|_2\asymp\epsilon$ and $\eta=O(\mu^N)$.\hfill$\square$
+
+In particular any profile $f/e_0\to\delta_0$ in square sum recovers the constant of Section 278. The full projection formula avoids dividing by this entry when it is small or zero.

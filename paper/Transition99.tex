@@ -1,0 +1,198 @@
+\clearpage
+\sct{352\quad A limit at the inverse-gap scale}
+Return to the unscaled coefficients of $t,a,J$ in Sections 308 and 331, with $t_1=1$. Write $l=(2W)^{-1/2}$ and use $\rho,b$ from Sections 348 and 351. For $n>0$ define
+\[
+ s=\epsilon n/2,\qquad
+ \widehat f_n=\epsilon^{-1}(\epsilon/(2W))^{n/2}
+ \exp\{-s(\rho\log(1/\epsilon)+b)\}\,[w^n]f .
+\]
+The same exponential tilt works for both parities.
+
+\begin{theorem}[Transition profiles]\label{profiles99}
+As $\lambda\uparrow\lambda_c$, each of $\widehat t,\widehat a,\widehat J$ converges to a continuous pair of profiles indexed by parity, locally uniformly for $0<s<\infty$ on its respective grids. Sections 353--355 specify them uniquely. Both profiles of $t$ and both of $J$ are strictly positive for $0<s\le2$. For all sufficiently close subcritical rates the original $t,a,J,-X$ have strictly positive coefficients at every integer $1\le n\le 4/\epsilon$.
+\end{theorem}
+
+The sign conclusion uses interval arithmetic. The neighborhood of onset here is qualitative. Section 322 still gives an explicit rate test. Convergence on arbitrary compact subintervals away from zero does not assert the sign for $s>2$ or estimate a joint limit with $s\to\infty$.
+
+\head{Proof.}
+Index even by $0$, odd by $1$. Adjoin a scalar unit and multiply the nonconstant parts by convolution
+\[
+ (f*g)_i(s)=\sum_{j=0,1}\int_0^s f_j(y)g_{i\oplus j}(s-y)\dd y .
+\]
+The grid version is exactly the scaled product, with $\epsilon$ times the sum over each parity of positive indices strictly below $n$. The argument shift acts by $\mathcal X$, multiplication by $x=(-1)^i e^{-s}$ on profiles, by $(-1)^i(1-\epsilon)^{s/\epsilon}$ on the grid and by one on the unit. These are algebra maps.
+
+\clearpage
+\sct{353\quad Two causal equations}
+Use the critical $\alpha=\alpha_c$, $\chi=\tanh\alpha$, $r=e^{-4\alpha}$. Set $h=1+a$, $B=\alpha h$, $S(B)=\sinh(B)/B$, with the removable value understood. Define
+\begin{align*}
+ U&=e^{\alpha t}\{\cosh B+\alpha(2+\chi-t)S(B)\},&
+ V&=4\alpha e^{\alpha t}S(B),\\
+ R_0&=(2+\chi)a-ht+\mathcal X((2-\chi)a+ht),\\
+ R_1&=(U-V-r\mathcal X U)/\alpha^2,\\
+ J&=(h^2+(\chi-t)^2-4)S(B)+2(\chi-t)(\cosh B-S(B))/\alpha .
+\end{align*}
+Here $U,V$ are local auxiliary expressions. The equations are $R_0=R_1=0$ in positive degrees, ignoring constants. On each grid these follow from Section 308 using the actual rate. The linear part in $(a,t)$ is, with $S,S'$ evaluated at $\alpha$,
+\[
+ M(x)=\begin{pmatrix}
+ 2(1+x)+\chi(1-x)&x-1\\
+ (1-rx)(S-kS')&(1-rx)(S'-kS)
+ \end{pmatrix},\qquad k=4/(1-rx)-2-\chi .
+\]
+Expansion using $\tanh(2\alpha)=\alpha$ gives
+$\det M(x)=-d(1+x)(1+rx)$, $d=-\det M(0)>2$.
+Thus the even inverse is bounded and the odd inverse costs $O(1/s)$ at zero. Away from zero both are bounded on compact intervals.
+
+\head{Boundary condition.}
+For $p>0$ put
+\[
+ E_p(s)=\frac{p\,s^{p-1+\rho s}}{\Gamma(1+p+\rho s)} .
+\]
+Let $A_1,B_1,K_1$ denote the slopes of the affine functions $\mathcal A,\mathcal B,\mathcal K$ in Section 349. In the order $(a,t)$ we prescribe
+\begin{align*}
+ (a,t)_1&=l(A_*,1)E_{1/2}+l(A_1/2,0)E_{3/2}+O(s^{3/2}),\\
+ (a,t)_0&=l^2(0,\kappa)E_1+l^2(B_1,K_1)E_2+O(s^2).
+\end{align*}
+
+\clearpage
+\sct{354\quad Removing the logarithmic drift}
+Send $\xi^n$ to $E_{n/2}$ in parity $n\bmod 2$ and preserve constants. This carries multiplication to convolution by
+\[
+ E_p*E_q=E_{p+q},\qquad sE_p=p\sum_{j\ge0}\rho^j E_{p+1+j},
+\]
+where the first formula uses scalar convolution. The second telescopes by the gamma recurrence. To prove the first, Taylor expand in $\rho$ at zero. The Laplace transform in $s$ at $y>0$ of this formal expansion is $u^{-p}$, where $u=y+\rho\log u$ and $u|_{\rho=0}=y$. Indeed $\partial_\rho E_p=s(\partial_p-1/p)E_p$ gives the recursion
+$\partial_\rho F=-\partial_y(\partial_p-1/p)F$, $F|_0=y^{-p}$. The stated transform solves it since $u_\rho=u_y\log u$. Coefficient by coefficient the transforms are of powers times polynomials in $\log s$, with convergent integrals and injective transform. This proves the identity formally. At each $s>0$ both sides are entire in $\rho$ by integrable endpoint domination on bounded parameter sets.
+
+Multiplication by $-s$ corresponds to the derivation
+\[
+ -\frac{\xi^3}{2(1-\rho\xi^2)}\partial_\xi .
+\]
+Its time-one flow followed by parity gives the shift $\mathcal X$ as substitution
+\[
+ \xi\mapsto-\xi\sqrt{v},\qquad
+ 1/v+\rho\xi^2\log v=1+\xi^2,\qquad v(0)=1 .
+\]
+Indeed replace the last $\xi^2$ on the right by time times $\xi^2$ and differentiate. The implicit solution is analytic for bounded complex times on a sufficiently small disk in $\xi$. Exponential coefficient bounds and the gamma denominator give absolute locally uniform convergence after transformation, with at most an integrable $s^{-1/2}$ singularity. Thus the time Taylor series, products and termwise transformation are justified for analytic germs. The construction below only needs this fact for finite polynomials and their analytic images.
+
+\clearpage
+\sct{355\quad Compatibility at the resonant degree}
+Seek polynomial inputs $a^0,t^0$ in $\xi$ through degree 210. Write $T_n=[\xi^n]t^0$. At odd $n$ choose $T_n$, solve the first row for the width, then both rows at $n+1$ by $M(1)$. At $n+2$ impose the second row minus $M_{21}(-1)/M_{11}(-1)$ times the first, indexing the matrix from one.
+
+At degree one there is a kernel. The degree-three condition is $D_- T_1/2=D_- W T_1^3$, giving $T_1=l$ on the positive branch. Set $T_3=0$. The resulting coefficients in degrees one through four are exactly the vectors multiplying the $E_p$ in Section 353. To check this, use $a=c(x)(t+at)$ coefficientwise, with $x=\pm e^{-s}$ in the profile representation. The first change in $x$ is $\mp s$, and $sE_p$ starts with $pE_{p+1}$. Thus the odd width correction is $l(-A_*^2/2+A_*^2\kappa l^2)$, and the even width correction is $l^2(\kappa+A_*)/4$. The even center correction divided by $l^2$ is
+\[
+ \{ -Q_{2,x}+Q_{2,A}A_1/2+Q_{4,+}/(2W)+G_x\kappa\}_+/G_+=K_1.
+\]
+
+At degree five use $G(x)t=\sum F_{j\ell}(x)a^jt^\ell$ from Section 322. With $Q=Q_3$ and derivatives evaluated at the minus point, division by $3l^3/2$ gives
+\[
+ \tfrac23 D_- W\rho+W(G_{xx,-}-D_-)/2
+ =Q_x+Q_A A_1/3+2(Q_B B_1+Q_K K_1)/3+Q_{5,-}/(3W).
+\]
+On the left the two terms use $sE_{1/2}$ and $s^2 E_{1/2}$ respectively. On the right the even slots carry two units of weight. This identity is exactly the slope in the last formula of Section 349 since $\rho=3\gamma/2$. It proves compatibility at the zero divisor.
+\clearpage
+\sct{356\quad A finite approximation with a small defect}
+For odd $n\ge5$ changing $T_n$ by $\Delta$ changes the projected residual at $n+2$ by
+\[
+ -M_{21}(-1)D_-(n-3)\Delta/2 .
+\]
+Indeed eliminate the first row as above. The change on the left is $D_- n\Delta/2$ by the shift. Only cubic weight can contribute to the change on the right. The leading odd width varies by $A_*\Delta$, and the induced even pair at $n+1$ by $(0,2\kappa l\Delta)$. Thus the variation is the derivative of $D_- W T_1^3$, giving $3D_- W l^2\Delta$. Multiplication by $-M_{21}(-1)$ restores the projected row. Higher powers and further shifts have excess degree. This determines every remaining odd choice and cancels all residual coefficients through 210 exactly.
+
+\head{Interval proof.}
+The program \texttt{profiles99.py} uses these linear solves with outward balls, and evaluates the analytic images of the resulting polynomials through degree 470. Its zero inclusions are consistency checks. Exact vanishing follows from the preceding identities. For the analytic tails take $|\xi|\le1/4$. The equation $w=1+\xi^2(1+\rho\log w)$ for $w=1/v$ contracts $|w-1|\le1/8$ into itself, since $1<\rho<2$. Hence $|\xi\sqrt v|<.27$. The sums of the absolute coefficients of either input weighted by $.27^j$ are below $.60$. For $U,V,J$ and the residuals the bound $10^5$ suffices even with additive input perturbations of modulus at most $1/4$ each. This follows directly from $|\alpha|<1$, $\alpha>.95$, $r<.03$ and $S(B)=\int_0^1\cosh(yB)\dd y$.
+
+With $D_j=2^{j/2}/\Gamma(j/2)$, the sum of $D_j$ times both residual moduli for $211\le j\le470$ is below $10^{-18}$. For each analytic tail beyond 470 the sum is below $10^{-35}$ by Cauchy with $10^5 4^j$ and the two-step ratio $64/j$.
+
+\clearpage
+\sct{357\quad The weighted correction}
+For $0<s\le2$ put $q_i=1-i/2$ for $i=0,1$ and set
+\[
+ L_i(s)=s^{q_i-1+\rho s}(s/2)^{104},\qquad
+ (\omega_{0,a},\omega_{0,t},\omega_{1,a},\omega_{1,t})=(.25,.65,.59,1).
+\]
+Use the maximum sup norm after dividing each component by $\omega_{i,j}L_i$. Work with continuous functions in this complete weighted space. Correct the transformed polynomial pair by a ball of radius $10^{-14}$. Subtract $M(x)^{-1}R$ from the current pair. We have $\|s^iM(x)^{-1}\|_\infty<10$ by the cell bounds below. Since $\Gamma$ is increasing from $3/2$ onward ($\psi(3/2)=2-\gamma_E-2\log 2>0$, with $\gamma_E$ Euler's constant), the norm of the initial displacement is below $5\cdot10^{-17}$. Indeed for $j\ge211$ of parity $i$, $E_{j/2}/(s^i L_i)\le D_j$ by direct comparison of powers.
+
+For the derivative of the nonlinear terms at the polynomial pair, let $j\ge1$, $k=i\oplus(j\bmod 2)$. For input coordinate $c=a,t$ put $u_c=t^0,a^0$ respectively. Form the column
+\[
+ s^i M(x)^{-1}
+ \binom{(x-1)[\xi^j]u_c}
+ {[\xi^j]\big((1-rx)U_c-V_c\big)/\alpha^2}.
+\]
+The subscripts on $U,V$ mean partial derivatives at $(a^0,t^0)$ before any argument shift. The factor $x$ acts on the whole output at $s$. Multiply the absolute entry in row $d$ by
+\[
+ \frac{\omega_{k,c}}{\omega_{i,d}}\,
+ s^{q_k+j/2-q_i-i}
+ \frac{\Gamma(104+q_k)}{\Gamma(104+q_k+j/2)} .
+\]
+This bounds the normalized convolution by the beta integral, since a product of $y^{\rho y}$ over positive summands of $s$ is at most $s^{\rho s}$.
+
+\clearpage
+\sct{358\quad Bounding the infinite remainder}
+For $1\le j\le60$ the row sums over $j,c$ are below $.86$ by 80 closed cells of width $1/40$. The odd inverse uses monotonicity of $s/(1-e^{-s})$ and every displayed power of $s$ has nonnegative exponent. For $j\ge61$ use Cauchy in the perturbation and in $\xi$. The gamma ratio is at most $104^{-j/2}$ by log convexity, which gives $\Gamma(y+1/2)/\Gamma(y)\ge\sqrt{y-1/2}$. Including the columns, inverse and weights, this costs at most
+\[
+ 10^9\sum_{j\ge61}(4\sqrt{2/104})^j<.01 .
+\]
+
+For $d\ge2$ correction factors with parities $i_\nu$, let $B_\nu=104+q_{i_\nu}$ and $Q=\sum B_\nu$. For analytic degree $j\ge0$ the normalized integral including $s^{-i}$ costs at most
+\[
+ 2^{d+j/2}\prod_\nu\Gamma(B_\nu)/\Gamma(Q+j/2).
+\]
+Indeed the power left is $Q+j/2-104-q_i-i\ge0$ and the weights supply $2^{-104(d-1)}$. The case $j=0$ uses the scalar unit. Combining successive beta integrals costs at most $4^{-103.5(d-1)}$ since $v(1-v)\le1/4$. The remaining gamma ratio is bounded as before. Thus the higher derivative contribution on the ball is below $.01$ by summing
+\[
+ 40\cdot10^5\sum_{d\ge2}\sum_{j\ge0}
+ 4^{d+j}4^d\, 2^{d+j/2}\,4^{-103.5(d-1)}104^{-j/2}\,
+ d(10^{-14})^{d-1}.
+\]
+Here $4^d$ allows both coordinates and parities. The factor $40$ covers inversion and the output weight, with the elementary analytic bound of Section 356 also valid for the unshifted expressions with the shift replaced by a scalar of modulus at most one. The map contracts by less than $.9$ and preserves the ball. The fixed point satisfies both equations and the boundary condition.
+
+\clearpage
+\sct{359\quad Signs and the small-scale matching data}
+The same estimates without inversion bound the change in $J$ by $10^{-5}L_i$. For the linear term one may use $10^{-14}\cdot10^7\sum_{j\ge0}(4\sqrt{2/104})^j$, allowing the constant derivative as well. For $t^0$ and its image $J^0$, denote the $\xi$ coefficients by $z_j$. Divide each profile by $s^{q_i-1+\rho s}/\Gamma(1+q_i+\rho s)$. Through degree 470 the quotient is
+\[
+ \sum_{\substack{p=q_i,q_i+1,\ldots\\2p\le470}}
+ \frac{p z_{2p}s^{p-q_i}}{\prod_{k=1}^{p-q_i}(q_i+k+\rho s)} .
+\]
+Horner evaluation on 128 closed cells of width $1/64$ gives a lower bound $.005$ for all four quotients. The gamma factor is at most 120. Section 356 bounds the omitted tail even after this normalization. Thus the actual profiles are positive.
+
+\head{Discrete matching.}
+For the grid solution write $P,A$ for the scaled odd center and width and $K,B$ for their even counterparts in this paragraph and the next two sections. At fixed small $s>0$ take the upper limit as $\epsilon\downarrow0$ along any grid points tending to $s$. By Theorem~\ref{drift99} and Stirling's formula, the absolute discrepancies from the two boundary expressions of Section 353 have upper limits $O(s^{3/2})$ and $O(s^2)$ respectively, uniformly as $s\downarrow0$.
+
+In detail, the odd scale before the log correction is $l C_m/\sqrt{\epsilon}\to l/\sqrt{\pi s}$. The centered log is
+$\rho s(\log s-\psi(3/2))+O(s^2)$ in this limit. In even degree the scale is $\kappa l^2$ and the centered log is
+$\rho s(\log s-\psi(2))+sK_1/\kappa+O(s^2)$, with $\psi(2)=1-\gamma_E$. These are precisely the expansions using $E_{1/2}$ and $E_1,E_2$. Section 349 gives the width shifts, using the even ratio to eliminate the pair product. Uniformly down to the first grid points the odd entries are $O(s^{-1/2})$ and even entries $O(1)$ by the same estimates and the initial values.
+\clearpage
+\sct{360\quad Comparing the grid with the integral equation}
+For a grid expression and its continuum counterpart use the error envelope
+\[
+ e_f(s)=\limsup_{\epsilon\downarrow0,\ \epsilon n/2\to s}
+   |f_n^{\rm grid}-f^{\rm cont}(\epsilon n/2)|
+\]
+on the specified parity, at each $s>0$. This order of limits avoids assuming a uniform Stirling approximation at bounded indices. Write $\pi_1=l/\sqrt{\pi s}$, $\pi_0=l^2$ and take $p=3/2$. On $0<s\le\delta$ let $N$ be the largest supremum of $e_f/(\pi_i s^p)$ for
+\[
+ P,\qquad A-A_*P,\qquad B,\qquad K-\kappa P*P .
+\]
+Form the signed differences on each side before taking absolute values.
+
+For the convolution rule, telescope the differences of products, using a Riemann sum for the pure continuum term. On any interior portion the upper limit is bounded by integrating the corresponding error envelopes against the other absolute upper bounds. This follows by embedding each summand as a constant on a cell of length $\epsilon$ and applying reverse Fatou for bounded functions. At fixed $s>0$ a discarded end of length $h<s/3$ costs $O_s(\sqrt h+\sqrt\epsilon)$ by Section 359. In particular
+$\epsilon\sum_{j=1}^{n-1}(s_j s_{n-j})^{-1/2}\le C$, $s_j=\epsilon j/2$, by splitting at the midpoint. Repeated products are uniformly bounded by a geometric factor in their length times $s^{q/2-1}$ for total weight $q$, counting odd slots once and even slots twice. Indeed pair the odd kernels, then convolve bounded factors, using $\epsilon n=2s$ and the integrable odd kernel if one remains. Analytic sums here have factorial tails by the exponential and integral for $S$. Thus the rule extends to them by absolute domination.
+
+Section 359 first gives finiteness for $P,A,B,K$ separately, so this rule gives $N<\infty$. With one error slot the bound gains $Ns^p$ up to a geometric factor, also for $K$ by its signed decomposition. Scalar coefficient differences disappear at fixed $s$.
+
+\clearpage
+\sct{361\quad Why the leading error contracts}
+The first row reads $a=c(x)(t+at)$. On odd outputs $c=A_*+O(s)$, on even outputs $c=O(s)$. Thus the normalized envelopes of $A-A_*P$ and $B$ are at most $C\delta N$. In the even equation of Section 322 the quadratic weight with $A=A_*P$ is $Q_{2,+}P*P$ up to $O(s)$ changes in multipliers. Since $G_+\ne0$, the normalized envelope of $K-\kappa P*P$ is likewise at most $C\delta N$. Terms of weight four and higher gain at least $s$. In both the continuum values and grid upper limits the three remainders themselves are $O(s\pi_i)$, by the boundary data, the width bounds and Section 349.
+
+In the odd equation $G=D_-s+O(s^2)$. Substitution of the three leading terms leaves $D_- W P*P*P$ on the right. Indeed the weight-three polynomial is exactly $Q_{3,-}$ after replacing the even pair. Every remaining product contains one of the signed remainders, a multiplier change $O(s)$, or has weight at least five. By Section 360 their combined error after division by $G$ is bounded by $C\delta N\pi_1 s^p$. For the leading cubic use $P\le(1+o(1))\pi_1$ in absolute upper limit on either side as $\delta\downarrow0$ by Section 359. The identity $\pi_1*\pi_1=l^2$ for scalar convolution gives the leading gain
+\[
+ \frac{3W(\pi_1*\pi_1*(\pi_1 s^p))(s)}
+ {s\pi_1(s)s^p}
+ =\frac{3Wl^2}{p+1/2}=\frac3{2p+1}<1 .
+\]
+Therefore $N\le(3/4+o(1))N$ and $N=0$ for small enough $\delta$. The proof equally compares two continuous solutions with the boundary condition. Vanishing of the envelopes implies locally uniform convergence by compactness. In particular the profile selected in Section 358 is unique even outside the small correction ball. The same convolution rule applies to $J$.
+
+\clearpage
+\sct{362\quad Continuation and the return to integer orders}
+On $(a,2a]$ for any already constructed interval $(0,a]$, at most one slot in a nonlinear term can lie beyond $a$. Thus after inversion by $M$ the equation on the new interval is linear with known inhomogeneous part. Its integral kernel is bounded by $C_a(1+y^{-1/2})$ in the remaining distance $y$. This follows by the product bounds of Section 360 on the known interval, including the choice of the one unknown slot in the factorial sum. Successive strips of length $h$ give contraction by $C'_a(\sqrt h+h)$, proving continuation and uniqueness on every bounded interval. The integral with only known slots is continuous by truncation at the integrable endpoints.
+
+For the grid, split at the same threshold $a$. The inverse matrices converge uniformly there and the new part has sup norm multiplier at most $C''_a(\sqrt h+h+\sqrt\epsilon)$ by the same sums. The residual from inserting the continuous solution on the new strip tends uniformly to zero. To see this, take any converging sequence of output points. Truncate the analytic series uniformly and each singular end as in Section 360. On the rest the known entries converge uniformly and the split indicators converge except at finitely many boundary positions in each convolution. Bounded convergence gives the result, including points approaching a split. The strip contraction proves grid convergence in turn. Iterate finitely many times to reach any fixed $s$. This proves the convergence assertion.
+
+\head{Returning to positive coefficients.}
+On compact subintervals of $(0,2]$ use Section 359. Along points tending to zero, Theorem~\ref{onset98} gives the center signs. For $J$ return to Section 322 scaling. In odd degree divide by $\sqrt\epsilon P_n$, in even degree by $\epsilon[P^2]_n$ after the argument substitution. The leading ratios tend respectively to $[\xi]J^0/l$ and $[\xi^2]J^0/l^2$, positive by Section 359 at zero. Indeed $A/P\to A_*$ coefficientwise in these ratios, $B/[P^2]\to0$, $K/[P^2]\to\kappa$ uniformly by Section 349. Additional pairs cost $O(\epsilon(m+1))$ by Sections 323 and 349, also at bounded indices. Finally $c>0$ and the chord formula of Section 308 propagate the center signs to the width and height. This proves the theorem.\hfill$\square$

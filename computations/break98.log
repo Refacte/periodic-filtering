@@ -1,0 +1,3 @@
+PASS 5397 orders with strict signs for center, width, height and nonconstant Jacobian terms
+PASS all parity inequalities to 257 at both near-critical rates by direct unscaled recurrence
+PASS negative linear term of -J times center derivative at .25, 2, 3.83 and width derivative at 2

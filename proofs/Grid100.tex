@@ -1,0 +1,104 @@
+\clearpage
+\sct{363\quad What remains of the sign problem}
+We obtain signs on the whole continuum scale and, by a separate Fourier argument, at every discrete order sufficiently near onset. A possible failure is confined to intermediate rates. The proof supplements supply the detailed estimates and computer certificates.
+
+\head{Two refinements of Sections 342--347c.}
+In Section 343 require $R>0$ explicitly along with $H>0$, $\mu R<d$. Use closed rational squares with strict clearance and certify closed parameter cells before taking their interiors for a finite cover. To simplify the stopping calculation of Section 344 put
+\[
+ \beta_0=\max\{\delta,20\delta/(7(2+\delta))\},
+ \qquad C=(48M/b)^2/\beta_0^3.
+\]
+Choose the least $L\ge12$ with $2^L>C$, put $k=\lceil\log_2(L+1)\rceil$ and take
+\[
+ N=\left\lceil (L+3k)/(2\beta_0)\right\rceil.
+\]
+Concavity and $\log(1+\delta)\ge2\delta/(2+\delta)$ give $\log_2(1+\delta)\ge\beta_0$ since $\log 2<.7$. We have $3k\le L$ by dyadic blocks, $N\delta\ge7L/20>3$ and $N\beta_0\le L+1$. Thus
+\[
+ (1+\delta)^{2N}\ge 2^{L+3k}> C(L+1)^3
+ \ge (48M/b)^2 N^3 .
+\]
+This suffices directly in the $n^{-3/2}$ estimate of Section 344, and persists by the same ratio bound. Computing $N$ avoids forming powers with exponent $N$.
+
+The all-order conclusion of Theorem~\ref{triple99} extends through $\lambda=291/250$. The program \texttt{edges100.py} verifies four further closed cells of width .001 with the unchanged four rows. Their minimum signed margins exceed $.05510,.00679,.00174,.01241$ respectively. At $1.165$, however, $.46994<b_4<.46995$. The auxiliary lower slope $.47$ fails even though the coefficient is positive. See \texttt{Cut-review100.md} for the audit and negative controls.
+
+\clearpage
+\sct{364\quad A quantitative grid limit}
+\begin{theorem}[Mesh error on compact scaled intervals]\label{grid100}
+In Theorem~\ref{profiles99}, for each $0<c<S<\infty$ and $f=a,t,J$,
+\[
+ \sup_{c\le s_n\le S}
+ |\widehat f_n-f_{n\bmod2}(s_n)|
+       =O_{c,S}\big(\epsilon\log(e/\epsilon)\big),\qquad s_n=\epsilon n/2 .
+\]
+The initial block has the stronger normalized estimate of Section 367.
+\end{theorem}
+
+\head{Proof.}
+For parity $i$ put $h=n/2=m+q_i$ with $q_i=1-i/2$ and $m\ge0$. In even degree $m$ is one less than the index in Section 348. Write $L(s)=s^{\rho s}$ and divide the grid and continuum values respectively by
+\[
+ l^{2q_i}\epsilon^{q_i-1}\frac{(q_i)_m}{m!} L(s),
+ \qquad \frac{l^{2q_i}s^{q_i-1}}{\Gamma(q_i)} L(s),
+\]
+with rising factorial. Call the normalized vector $V=(P,A,K,B)$ for odd center and width, even center and width. The ratio of the two odd weights at $n=1$ is $\sqrt{\pi/2}$ for every mesh.
+
+For $k$ slots with weights $u_j\in\{1/2,1\}$ let $Q=\sum u_j=q_i+d$. The normalized product is
+\[
+ {\cal P}_\epsilon(V_1,\ldots,V_k)=
+ \frac{l^{2d}\Gamma(q_i)}{\Gamma(Q)}
+ \prod_{j=0}^{d-1}(s-\epsilon(q_i+j))\,
+ {\mathbb E}\left[e^{\rho s\sum Y_j\log Y_j}\prod_j V_j(sY_j)\right].
+\]
+For $m<d$ it vanishes. Otherwise draw $U$ with Dirichlet parameters $u_j$, then given $U$ draw $N$ multinomial with $m-d$ trials and probabilities $U$. Put $Y_j=(N_j+u_j)/h$. This follows by expanding the binomial series and integrating the multinomial probabilities by the beta integral. The continuum rule replaces $Y$ by $U$ and the finite product by $s^d$. For two odd unit inputs the prefactor is one, while the full product lies between $2^{-\rho s}$ and one.
+
+\clearpage
+\sct{365\quad Regularity and quadrature}
+The limiting normalized vector is analytic at zero. Use the eliminated equations of Section 322 in signed coordinates
+\[
+ P,\qquad C=A-A_*P,\qquad B,\qquad R=K-\kappa{\cal P}(P,P).
+\]
+Reconstruct $A,K$ from the inputs. Compute $P',K'$ by the center equations, then the widths using these new centers only in the linear terms. Form $C'$ with $P'$ and $R'$ by subtracting $\kappa{\cal P}(P,P)$ with the input $P$. All odd nonlinear terms have $d\ge1$, canceling the simple factor $s$ in the odd divisor. The entropy exponential is entire in $s$ with bound $k^{\rho|s|}$.
+
+Hold the first jets of Section 353 fixed after normalization. On a small complex disk use the norm of differences divided by $|s|^2$ and weights $1,\eta^2,\eta^2,\eta$ in the displayed order. The leading pure cubic gain is $3\mathbb E U_1^2=3/5$ for three half-parameters. Remaining changes in the first row cost $O(\eta)+O_\eta(|s|)$ by the signed substitutions. Both width rows gain $s$. In the last row the leading quadratic cancels and a change in $C$ costs $O(\eta)$. The linear jet maps to itself through order one by the real solution. Choose $\eta$ small, a fixed ball covering the real remainder and ten times the jet displacement in this norm, then shrink the disk for contraction. Analyticity away from zero follows from Section 362 with the dilation $s\mapsto zs$ for complex $z$ close to one, keeping real simplex fractions. Uniform iteration on short strips preserves analyticity.
+
+Inserting these profiles in Section 364, the expectation differs from its limiting value by $O(C^k/h)$ on a small complex disk and on fixed real intervals. For the integrand on the simplex the first derivatives cost $C^k(1+|\log y_j|)$ and second directional derivatives cost $C^k\sum v_j^2/y_j$. Conditionally on $U$, expand about $z=\mathbb E(Y\mid U)$. The variance is at most $z_j/h$ and along the segment to $Y$ the Hessian loss is absorbed by the Taylor weight. The shift from $U$ to $z$ costs $O(C^k/h)$ since $\mathbb E|\log U_j|=O(1+\log k)$.
+
+\clearpage
+\sct{366\quad Removing the first mesh bias}
+The prefactors have relative error at most $d(d+1)/h$, also absorbing a missing term. For odd $m\ge1$ first cancel $s-\epsilon/2$ against the linear divisor. The divided multiplier is analytic uniformly on a small disk at $\epsilon=s/h$ by the divided difference of $G$ and
+\[
+ \frac{\sqrt{1-\epsilon}\{1-(1-\epsilon)^m\}}{m\epsilon}
+ =\sqrt{1-\epsilon}\int_0^1(1-t\epsilon)^{m-1}\dd t.
+\]
+This differs from $\int_0^1 e^{-ts}\dd t$ by $O(1/h)$ there. All other scalar factors have the same uniform comparison. Factorial bounds absorb the dependence on slot count.
+
+For fixed $n$ let $d_n=\partial_\epsilon(V_n^\epsilon-V(\epsilon h))|_0$. The fixed-index grids are analytic at zero after the cancellation and normalization. The logarithms of $\epsilon$ disappear exactly. With slopes and intercepts from Section 349 the odd corrections are
+\begin{align*}
+ d^P_n&=\rho h(2H_{2m+1}-H_m-2-\log h+\psi(3/2))-b/2,\\
+ d^A_n&=A_* d^P_n+A_0-A_1/2.
+\end{align*}
+The even corrections are
+\[
+ d^K_n=\kappa\{\rho h(H_h-1-\log h+\psi(2))-b\}+K_0,
+ \qquad d^B_n=0.
+\]
+These follow by differentiating the normalized expansions in Sections 348--349. They are bounded by the harmonic number estimate, including the initial odd value by direct substitution.
+
+Insert $V^\star_n=V(s_n)+\epsilon d_n$ in the divided equations at fixed $h$. The residual on a common complex disk in $s$ is $O(1/h)$ by Section 365 and the bounded corrections. Its first two coefficients vanish, since every input matches the exact grid to that order, with the same mesh at each subindex. Cauchy on a smaller disk bounds the residual by $O(s^2/h)=O(\epsilon s)$. The initial center error is $O(\epsilon^2)$.
+
+\clearpage
+\sct{367\quad The critical discrete marginal}
+Let $D_n$ be the maximum discrepancy from the corrected samples through $n$ and $p_m$ the odd center error at $2m+1$. On a small initial block both vectors differ from their leading constants by $O(s)$ by Sections 348--349. The signed remainders $C,B$ have errors at most $Cs_n(D_n+\epsilon)$ by the width equations, and $R$ has error at most $Cs_n(D_{n-1}+\epsilon)$ by quadratic cancellation. Here $C$ in bounds denotes a free constant. These estimates telescope the normalized products, with their full entropy factors. Hence
+\[
+ D_{2m}\le C\max_{i<m}p_i+Cs_{2m}(D_{2m}+\epsilon).
+\]
+Absorb the last unknown on a small block. In the odd equation the pure cubic remains with multiplier $2Wl^2=1$ at zero. The three-slot weights are proportional to $C_i C_j C_k$ with $i+j+k=m-1$. All other errors gain $s$, including the variation of the entropy factor. Thus
+\[
+ p_m\le\frac3{2mC_m}\sum_{i<m}C_i p_i
+       +C\epsilon m(\max_{i<m}p_i+\epsilon).
+\]
+Call the last term $r_m$. Iterating for $Z_m=\sum_{i\le m} C_i p_i$ uses the factor $1+3/(2m)$ and forcing $C_m r_m$. Since $C_m\asymp(m+1)^{-1/2}$ this yields $p_m/(m+1)\le C p_0+C\sum_{j=1}^m r_j/j^2$. Discrete Gronwall for $\max_{i\le m}p_i/(i+1)$ now gives
+\[
+ |V^\epsilon_n-V(s_n)-\epsilon d_n|
+ \le C\epsilon s_n(1+\log(n+1)),\qquad 0<s_n\le\delta .
+\]
+On each fixed annulus the uncorrected residual is $O(\epsilon)$ by Section 365. Short strips as in Section 362 give stability because a single new slot has gain $O(\sqrt{\text{width}}+\sqrt\epsilon)$. Apply the same product bounds to $J$ and Stirling on the annulus. This proves the theorem. The full estimates are in \texttt{Grid-review100.md}.\hfill$\square$

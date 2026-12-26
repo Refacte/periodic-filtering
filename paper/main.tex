@@ -16,7 +16,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{ink}OPTIMAL RECOVERY\quad / \quad PERIODIC FILTERS}
 \fancyhead[R]{\footnotesize\sffamily\color{ink}H. SHIN}
-\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research preprint\quad / \quad Version 1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research preprint\quad / \quad Version 2.0.0}
 \fancyfoot[R]{\footnotesize\sffamily\thepage}
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{2em}
@@ -27,10 +27,10 @@
 \begin{document}
 \noindent{\sffamily\bfseries\LARGE\color{ink}Sharp relative bounds for recursive\\[3pt]low-pass filtering on periodic grids}
 \par\vspace{7pt}
-\noindent Henry Shin\quad{\small\color{teal}Preprint 1.0.0\quad / \quad 23 December 2026}
+\noindent Henry Shin\quad{\small\color{teal}Preprint 2.0.0\quad / \quad 26 December 2026}
 
-\head{Summary.}
-A positive bank of analog first-order filters is to be emulated at a fixed sampling phase. Past observations can be irregular within a period. Each can have arbitrary bounded error. We give a finite design whose excess over the unavoidable noise level is at most $1+39/B$ times the smallest possible excess, for a window length $B\ge12$. The factor is independent of the rate ratios, number and spacing of phases and noise width. The order $1/B$ is necessary for this independent-window design. A matched construction with overlapping targets achieves a uniform $1+O(B^{-2})$ ratio and uses one recursive state per pole (Theorem~\ref{quad}). Rational approximation preserves both affine moments. The certificate uses $O(nk^2)$ age bins for the integer design. For one pole on the integer grid stride one is optimal at every lag budget in the worst case (Theorems~\ref{all89} and \ref{boost90}). At fixed rates the large-budget winner changes from stride one to two (Theorem~\ref{phase90}). At the threshold the winner alternates with the parity of the budget (Theorem~\ref{tie91}).
+{\small\head{Summary.}
+A positive bank of analog first-order filters is to be emulated at a fixed sampling phase. Past observations can be irregular within a period. Each can have arbitrary bounded error. We give a finite design whose excess over the unavoidable noise level is at most $1+39/B$ times the smallest possible excess, for a window length $B\ge12$. The factor is independent of the rate ratios, number and spacing of phases and noise width. The order $1/B$ is necessary for this independent-window design. A matched construction with overlapping targets achieves a uniform $1+O(B^{-2})$ ratio and uses one recursive state per pole (Theorem~\ref{quad}). Rational approximation preserves both affine moments. The certificate uses $O(nk^2)$ age bins for the integer design. For one pole on the integer grid stride one is optimal at every lag budget in the worst case (Theorems~\ref{all89} and \ref{boost90}). At fixed rates the large-budget winner changes from stride one to two (Theorem~\ref{phase90}). At the threshold the winner alternates with the parity of the budget (Theorem~\ref{tie91}). We find the full second displacement, certify four finite crossings and price independent feedback (Theorems~\ref{quart93}--\ref{double94}). We characterize the quadratic exponents by a density condition, calibrate the free cost by a singular value and certify 64 modes at all subcritical rates. We give a short input estimate, sharp costs on certified intervals, an effective joint sign test and positive transition profiles. We bound the second-order constant, prove alternation and sharp growth of the log terms and give uniform Gevrey bounds (Theorems~\ref{sheet95}--\ref{ray106}).\par}
 
 \head{Units and model.}
 Take the period as time unit. Divide signal amplitudes by the physical derivative Lipschitz bound times the squared period. In lag coordinates at the query, let $\operatorname{Lip}(f')\le1$ on $[0,\infty)$. Observe $f(j+a)+e_{j,a}$ for all integers $j\ge0$ and
@@ -444,4 +444,49 @@ This research preprint has not been peer reviewed. OpenAI Codex assisted with ma
 \input{Phase90}
 \input{Boost90}
 \input{Tie91}
+\input{Crossing92}
+\input{Quartic93}
+\input{Finite93}
+\input{Powers94}
+\input{Feedback94}
+\input{Growing94}
+\input{OrderTests94}
+\input{Double94}
+\input{Sheet95}
+\input{Match95}
+\input{Precision95}
+\input{Split95}
+\input{Optimum95}
+\input{Moving96}
+\input{Realize96}
+\input{Generic96}
+\input{Segment96}
+\input{Sharp96}
+\input{Rotation96}
+\input{Rows97}
+\input{Density97}
+\input{Cone97}
+\input{Jets97}
+\input{Calibration97}
+\input{Tests97}
+\input{Onset98}
+\input{Extend98}
+\input{Fold98}
+\input{Short98}
+\input{Front98}
+\input{Joint98}
+\input{Cut99}
+\input{Drift99}
+\input{Transition99}
+\input{Grid101}
+\input{Axis100}
+\input{Discrete100}
+\input{Effective101}
+\input{Lower102}
+\input{Wide102}
+\input{Lower103}
+\input{Expansion103}
+\input{Alternation104}
+\input{Regular105}
+\input{Rates106}
 \end{document}

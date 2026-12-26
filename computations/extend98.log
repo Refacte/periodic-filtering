@@ -1,0 +1,2 @@
+PASS 30 closed parameter cells on [1/10,1/4]
+PASS base through 12 and all higher degrees, minimum tested margin [0.00371756306500125725053750260187707960326427045849021210992170081901381228917102816918 +/- 2.30e-87]

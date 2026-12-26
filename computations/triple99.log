@@ -1,0 +1,2 @@
+PASS 55 closed cells of width 1/100 on [1/4,4/5]
+PASS through 16 and the two symmetric triple margins, minimum lower bound [0.0243042880125425451529337704104700729071314361191482143359784771408087975030753336402 +/- 3.74e-86]

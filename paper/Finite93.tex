@@ -1,0 +1,154 @@
+\clearpage
+\sct{233\quad An effective finite-budget certificate}
+Can the predicted decisions be proved at specific budgets without any asymptotic cutoff? We give a certificate that includes all competing strides, all admissible tails and all noise widths. It uses the original cell prices.
+
+\begin{theorem}[Two budgets, four finite boundaries]\label{finite93}
+At the exact threshold $\lambda_0$ the unique winning stride is one for $N=24$ and two for $N=25$, in both conventions. At the following exact decimal rates the two winners differ:
+\[
+\begin{array}{c|c|cc}
+ N&\lambda &\text{prescribed}&\text{free}\\ \hline
+ 24&1.147480389338577334714376309349389898&1&2\\
+ 25&1.147479469252663123396266877572245773&2&1
+\end{array}
+\]
+For each row of the next table there is exactly one crossing of the winning stride in $[l-w,l+w]$, $w=10^{-35}$, with $l$ as shown.
+\[
+\begin{array}{c|c|c}
+ N&\text{multiplier}&l\\ \hline
+24&\text{prescribed}&1.147480582303981775309966302748744583\\
+24&\text{free}&1.147480240094461954017219219541375982\\
+25&\text{prescribed}&1.147479363590966375882967625779946981\\
+25&\text{free}&1.147479550979231175399080042687545897
+\end{array}
+\]
+Within each bracket, stride one wins strictly on the left, stride two on the right, and exactly these two tie at the crossing. All assertions hold for every $D\ge0$.
+\end{theorem}
+
+The four uniqueness statements are confined to their respective brackets. The two budgets do not establish a common cutoff for all larger budgets.
+
+\head{Proof.}
+We first omit the noise penalty and the common factor $\lambda$, minimizing
+\[
+ F(X)=\sum_{i\ge0}r^i L_\lambda(X_i,X_{i+1}),\qquad X_0=0 .
+\]
+Here $X$ denotes any trial. Write $c=\lambda^{-2}$. In these coordinates
+$X_{i+K}=c+(X_i-c)v$ for $i\ge B=N-K$, by Section 109, with $v=1$ prescribed. The actual tap ratio is $r^K v$. We restore the penalty after proving localization.
+
+\clearpage
+\sct{234\quad A lower bound for every competing trajectory}
+Each row is checked at a point or by interval arithmetic, covering $[l-2w,l+2w]$ for a crossing. Let $Y$ be the supplied reference with $Y_0=0$, continued constantly from site 184. Let $U<1$ be an upper bound from the four feasible trials for strides one and two in both conventions, using the largest of their upper bounds. Consider only $F(X)\le U$. The norm of the derivative of the reference need not be small in every unweighted summation. Use the row residual
+\[
+ g_i=\partial_1 L(Y_i,Y_{i+1})+r^{-1}\partial_2 L(Y_{i-1},Y_i).
+\]
+Row 185 represents all subsequent rows. Absolute convergence and the following estimate give
+\[
+ \sum r^i|X_i-Y_i|\le 20.
+\]
+Indeed the test $4-6t$ extracts the left endpoint upon integration against an affine function. The kernel is $(1-t)(X_i-c)+rt(X_{i+1}-c)+c e^{-\lambda t}$. Thus $\sum r^i |X_i-c|\le4(F(X)+c/(1-r))$, and $|Y_i-c|<1$. We use $.317<r<.318$, $.75<c<.77$.
+
+\head{A common localization.}
+Put $F_0=\sum_{i=0}^{185} r^i L(Y_i,Y_{i+1})-20\sup|g_i|$ and $d=U-F_0$. The sum of weighted tangent remainders at $Y$ is at most $d$. Each is nonnegative. On the box of radius $\rho=1/50000$ about each pair $1\le i\le N+1$ the checker verifies
+\[
+ D^2 L\ \succeq\ {\rm diag}(12/5,0)+I/50,\qquad
+ d<r^{N+1}\rho^2/100 .
+\]
+Leaving any pair box would violate the latter inequality by convexity along the segment to that pair. Summing the left-coordinate lower bounds and writing $D_0=5d/6$ gives
+\[
+ \sum_{i=1}^{N+1}r^i(X_i-Y_i)^2\le D_0
+       <r^{N+1}(5\cdot10^{-7})^2 .
+\]
+The last comparison is checked separately. This includes all competitors regardless of the sign of their taps.
+
+\clearpage
+\sct{235\quad Excluding distant strides and distant poles}
+For $K\ge3$ the four coordinates $B,B+1,N,N+1$ are distinct. With $Z_i=Y_i-c$, the determinant
+\[
+ \Delta(Y)=Z_N Z_{B+1}-Z_{N+1}Z_B
+\]
+must vanish at $X$ for every such recurrence, including a vanishing tail. Let $j(i)$ be the other index in the same product. Along the segment the modulus of the derivative in each of those coordinates is at most $|Z_{j(i)}|+5\cdot10^{-7}$. The checker verifies
+\[
+ D_0\sum_{i\ne0}\frac{(|Z_{j(i)}|+5\cdot10^{-7})^2}{r^i}<\Delta(Y)^2
+\]
+for every $0\le B\le N-3$, summing over the four indicated sites except the fixed origin. This contradicts weighted Cauchy--Schwarz applied to the integrated derivative. The test covers the low-rank case $B=0$ as well.
+
+\head{The surviving designs.}
+For $K=1,2$ the bound in Section 234 applied to the quotient
+\[
+ v=\frac{X_N-c}{X_B-c}
+\]
+gives $|v-1|<10^{-4}$. There is no denominator ambiguity. The checked reference coordinates $1,\ldots,N$ lie between $.06$ and $.12$ and those at $N-2,N-1,N$ lie between $.086$ and $.087$. By the recurrence all the corresponding competitive trials have $0<X_i<.13$ through $N+1$. Section 70's explicit origin and interior tap formulas give strict positivity through $N$. It propagates by $0<r^Kv<1$. The geometrically decaying physical polygon has the required absolute moments, and the affine moments hold by Section 109. Thus every competitive trial for the surviving strides pays zero noise penalty.
+
+In each surviving class a minimizer exists. A minimizing sequence with values below the bound has the preceding compact coordinate and multiplier bounds. The continuation converges uniformly in the discounted sum there, so a limit realizes the infimum. Each supplied trial is strictly below $U$ by the tail slack in Section 236. Thus each excluded stride has infimum at least $U$, even if unattained. The analysis consequently applies to exact minima for arbitrary noise widths.
+
+\clearpage
+\sct{236\quad A global enclosure despite a free multiplier}
+Let $h$ denote a supplied trial with multiplier ratio $v_0$, and use $M=160$. Its first $M$ cells have price $F_M(h)$. All its heights from 1 through $M+K-1$ lie in $(.05,.15)$, and $|v_0-1|<.001$. Since $|h_{M+j}-c|\le1.001^j$, the omitted tail in units $r^M$ is at most $(.77+1+.318\cdot1.001)/(1-.318\cdot1.001)<3.064$. We use the strict upper bound $F_M(h)+10r^M$. The checker verifies the independent tap signs explicitly. These are the upper bounds used in Section 234.
+
+Write $x_i=X_i-h_i$, $S_0=\sum_{i=1}^N r^i x_i^2$ and $u=v-v_0$. The quotient in Section 235 gives $|u|\le4\sqrt{S_0/r^N}$ since $|X_B-c|>.62$. On all cells $1,\ldots,N$ both endpoints of the segment of pairs are within the box of Section 234. Tangent subtraction at $h$ gives at least $(6/5)S_0$ in addition to the linear price change. Drop the other nonnegative remainders and the tail beyond $M$.
+
+For $i\ge N$ write $i=j+nK$, $B\le j<N$. Substitution into the linear change uses
+\[
+ x_i=v_0^n x_j+n v_0^{n-1}(h_j-c)u+R_i,\qquad
+ |R_i|\le\big(4nV^{n-1}+8n(n-1)V^{n-2}\big)S_0/r^N
+\]
+with $V=1.001$, by Taylor's theorem on the segment. Omit the second term of the bound for $n=1$. For a prescribed ratio the remainder vanishes. Weight by the actual partials of $F_M$ at $h$, using the one-sided terminal derivative. The checker bounds the sum of the absolute remainder costs by $S_0/5$.
+
+The remaining linear functional is $\sum_{i<N}a_i x_i+b u$ on the independent coordinates, with $b=0$ if prescribed. By weighted Cauchy--Schwarz and square completion,
+\[
+ \boxed{ F(X)\ge F_M(h)-
+ \tfrac12\left(\sum_{i=1}^{N-1}a_i^2/r^i+16b^2/r^N\right). }
+\]
+Indeed if the parenthesis is $B_0$, the linear loss is at most $\sqrt{2B_0 S_0}$. Stationarity of the numerical proposal is never assumed.
+
+\clearpage
+\sct{237\quad From price signs to uniqueness in the bracket}
+For a crossing write $(a,b,c_1,d)=l+w(-2,-1,1,2)$ and denote by $F_K$ the optimized value for stride $K$. Use a minimizing branch at any rate of this interval and continue it by keeping all $\lambda^2 X_i$ and $v$ fixed. This preserves the recurrence. The change of scale is below $10^{-30}$ in relative value. Strict tap positivity persists by the same bounds as in Section 235. Thus these branches touch and dominate their envelope, the optimized value.
+
+\head{A smooth part.}
+For the first 100 cells, every such branch has second derivative bounded above by $M_0=10^5$. Here are explicit margins. Up to cell $N-1$ the reference midpoints are below $-.003$ by a direct test. The localization and change of scale leave them below $-.002$. From the last seeds through site 100 the recurrence and $|v-1|<10^{-4}$ give $.078<X_i<.095$ by summing the geometric increments. The midpoint bound follows again from the kernel formula. All nonzero-index endpoint values are positive. Convexity then forces slope modulus at every interior switch above $.002$. The fixed first zero does not move.
+
+With $W_i=\lambda^2X_i$, write the discounted integrand as
+\[
+ r^i c\,|(1-t)(W_i-1)+rt(W_{i+1}-1)+e^{-\lambda t}|.
+\]
+The expression inside the absolute value and its first two rate derivatives have modulus at most two. Its switch slopes exceed $.002$ in modulus. Differentiating the integral twice gives an extra sum of at most two terms bounded by $2\cdot2^2/.002$ each. The first two prefactor derivatives are bounded by $(i+2)r^i$ and $(i+3)^2r^i$. Summation with $r<.318$ proves the stated bound.
+
+\head{The remote part.}
+For $i\ge100$, $|W_i-1|\le1.001^i$ by the recurrence. The remaining sum has Lipschitz constant at most
+$\sum_{i\ge100} 50(i+2)(.322)^i<10^{-40}=E_0$
+by the absolute-value inequality. The first derivatives of the smooth part are uniformly bounded as well. Freezing at each endpoint in turn thus gives a common Lipschitz bound on the envelopes, without simple switches on remote cells.
+
+\clearpage
+\sct{238\quad Four secants and directed arithmetic}
+Write $s_K(x,y)=(F_K(y)-F_K(x))/(y-x)$ for $x<y$. For the envelope less $M_0\lambda^2/2$, a right secant at any point exceeds a left secant there by at most $2E_0$. Freeze a touching branch at the common point. Its smooth part after subtraction is concave and its remaining part is $E_0$-Lipschitz. The right secant of the envelope is bounded above by that of the branch and the left secant is bounded below.
+
+For any $b\le x<y\le c_1$ compare with the left outer secant of $F_2$ and the right outer secant of $F_1$. Across a gap use its own secant as a bridge, costing at most $4E_0$ for each envelope. Restoring the quadratic terms gives
+\[
+ s_2(x,y)-s_1(x,y)\le
+ s_2(a,b)-s_1(c_1,d)+3M_0 w+8E_0.
+\]
+The last expression is checked below $-10^{-28}$ at each crossing. The exact values at $b,c_1$ have opposite gap signs, positive then negative. This proves existence and uniqueness. The same price enclosures at the threshold and the two displaced rationals give the remaining assertions.\hfill$\square$
+
+\head{Arithmetic protocol.}
+Run \texttt{finite93.py} with the supplied \texttt{proposals93.json}. Each input ordinate is rational in units $10^{-90}$. The central rate is enclosed to radius $10^{-85}$ with sign checks of Section 198. The other centers use the exact 36-place decimals in Section 233. For an entire crossing interval Section 234 is checked once, then Section 236 is applied at the four points. No accuracy premise on the proposed sites or on Newton iterations is needed.
+
+Interval endpoints are signed integers in units $10^{-108}$, rounded out at products and reciprocals. For $0\le x\le2$ evaluate the degree-100 Taylor polynomial for $e^{-x}$ by nested multiplication. The discarded term is below one unit since $2^{101}10^{108}<101!$. The floor errors total at most $\sum_{j\ge0}2^j/j!<8$ units. Pad by ten and use monotonicity. For each switch verify opposite signs directly at the proposed bracket endpoints. Strict convexity fixes the order. The first zero in cell zero is imposed exactly. Integrate by the elementary exponential primitive. These same elementary operators underlie Sections 231--232.
+
+\clearpage
+\sct{239\quad Which leading constants follow by projection?}
+A useful alternate derivation separates a classical projection from the nonlinear estimates. In the quadratic problem of Sections 107--109 identify square summable right tails with their power series in $H^2$. Put $s=\sqrt r$, $\xi=s\mu$, and $T=I+\xi S^*$, where $S^*$ removes the first coefficient. For $g=Y-k_{-\xi}$, $k_a(x)=1/(1-ax)$ for real $a$, and $Y_i=s^i W_i$ as in Section 204, left minimization gives the cost
+\[
+ U\left((1-\xi^2)|g_0|^2+
+   \sum_{i\ge0}|g_{i+1}+\xi g_i|^2\right)=U\|Tg\|_2^2.
+\]
+Use $U$ of Section 106. For prescribed multiplier the space of $Y$ is
+\[
+ \frac{\{\deg P<K\}}{1-(sx)^K}=\mathcal K_{\Theta_K},\qquad
+ \Theta_K(x)=\frac{x^K-s^K}{1-s^K x^K},
+ \quad\mathcal K_\Theta=H^2\ominus\Theta H^2 .
+\]
+A free drift adds $(sx)^K/[(1-(sx)^K)(1-sx)]$, repeating the positive pole. The larger space is $\mathcal K_{\Theta_K b_s}$ with $b_s(x)=(x-s)/(1-sx)$, by clearing denominators and evaluating at $1/s$. Both spaces are invariant under $S^*$ and $T$ maps each onto itself by the Neumann inverse. All projections here have real coefficients by conjugation.
+
+Since $Tk_{-\xi}=(1-\xi^2)k_{-\xi}$ and the projection of $k_a$ onto $\Theta H^2$ is $\overline{\Theta(a)}\Theta k_a$, the cost is $\Omega|\Theta(-\xi)|^2$. This recovers both $\Omega\pi_K^2$ and $\Omega\pi_K^2\pi_1^2$.
+
+See \href{https://arxiv.org/pdf/2512.21096}{Li, Lu, Mo and Chen, Theorem 16, equation (45)} for the distinct simple poles and \href{https://arxiv.org/pdf/1312.5018}{Garcia and Ross, Proposition 3.15 and Section 5} for the model spaces and kernel projection, including repeated zeros. The fixed-space projection does not supply the joint uniform reduction to that problem. At the leading tie, deciding which stride actually wins requires information beyond this quadratic cost.

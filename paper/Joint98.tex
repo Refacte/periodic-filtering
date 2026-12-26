@@ -1,0 +1,24 @@
+
+\clearpage
+\sct{341\quad Excluding the first 64 possible obstructions}
+\begin{theorem}[Joint initial signs]\label{joint98}
+At every positive subcritical rate the two sign lists of Section 337 are strictly positive through degree 64. Thus any first obstruction there must occur at a finite degree of at least 65.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+Sections 313--314 give the center signs, and Section 331 gives the determinant signs through rate $1/4$. For the remaining closed cells up to the rational outer bound $3.830017$, use \texttt{joint98.py}. It uses the switch arrays of \texttt{jets97.py} with only the successful return value changed. As before the conclusion applies to the strictly subcritical inputs.
+
+Let $h=2(V-U)$, $v=\chi-t$ as in Section 330 and put $b=\alpha h$. In positive degree $j$ keep the Section 313 scaling $\epsilon^{\lfloor(j-1)/2\rfloor}$ for every series, with the ordinary constant coefficient. Products are ordinary convolutions with a factor $\omega_{j,i}$ in the term indexed by $i,j-i$. This factor is $\epsilon$ for $0<i<j$ when $j$ is odd or $i$ is even, and one otherwise. The endpoints always have factor one.
+
+Compute $C=\cosh b$ and $H=\sinh b$ from their initial values by
+\[
+ C_j=\frac{\alpha}{j}\sum_{i=1}^j i h_i H_{j-i}\omega_{j,i},\qquad
+ H_j=\frac{\alpha}{j}\sum_{i=1}^j i h_i C_{j-i}\omega_{j,i}.
+\]
+These equations follow by differentiation. As $h_0=1$, solve $hS=H/\alpha$ in ascending degree, then set $K=(C-S)/\alpha=hS'(b)$. Finally enclose
+\[
+ J=(h^2+v^2-4)S+2vK .
+\]
+All divisions by $\alpha$ occur away from zero. The same Taylor rules and sign tests as Section 314 check the complete interval cover in the accompanying transcript. Apply Theorem~\ref{front98}.\hfill$\square$
+
+The 51-cell test does not supply the unknown cutoff of Section 340. In particular, a finite lower bound on the degree of a possible obstruction does not exclude one.

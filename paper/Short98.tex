@@ -1,0 +1,99 @@
+\clearpage
+\sct{333\quad How many exact input moments suffice?}
+The first correction in Theorem~\ref{cal97} involves a determinant ratio at a very small scale. On the known geometric grid one can recover it from fewer moments than the two full sections would need.
+
+\begin{theorem}[Continuation from a short input]\label{short98}
+Assume Section 296 and let the multiplier $z$ be known exactly. For large $d$, take
+\[
+ k=\lceil\sqrt{2d}\rceil,\qquad m=d+k.
+\]
+Continue the first $m$ normalized suffix moments by the recurrence with characteristic polynomial $P_m(t)=\prod_{i<m}(t-a_i)$. Compute $h_d,\alpha_d,V_d$ on this continuation. Using those quantities in the first two formulas of Theorem~\ref{cal97} gives the squared infinite singular value and free price with relative errors $O_\lambda(\mu^{2d})$ uniformly in $B\ge J$ and noise width. Under maximum absolute input error $\eta|h_d|$ with $\eta$ sufficiently small, the implementation in Section 336 gives $O_\lambda(\eta+\mu^{2d})$ relative errors, assuming exact subsequent arithmetic.
+\end{theorem}
+
+\head{Proof.}
+Use more generally $k\to\infty$, $k\le d-1$. Write $\widehat{\mathcal L}$ for the continued functional. Its masses on the first $m$ nodes match the input by Vandermonde inversion. Hence $\widehat{\mathcal L}p=\mathcal L(I_m p)$ for interpolation $I_m$ there. Put $E=\widehat{\mathcal L}-\mathcal L$ and vary $\mathcal L^\tau=\mathcal L+\tau E$ for $0\le\tau\le1$. Fix $|q|<u<1$. At $n\ge m$ the cardinal polynomials satisfy $|L_{j,m}(a_n)|\le C\mu^{T_{m-j}}$ by Section 304. Thus
+\[
+ b_j^\tau/b_j=1+O(u^{m-j}\mu^{T_{m-j}})\quad(j<m),\qquad
+ b_j^\tau=(1-\tau)b_j\quad(j\ge m).
+\]
+For $i\le d+1$ we have $|b_i^\tau|\asymp|b_i|$, $|b_{i+h}^\tau/b_i^\tau|\le C u^h$ for every $h\ge0$. Only these initial masses need lower bounds.
+
+\clearpage
+\sct{334\quad A contour between the early and late nodes}
+Apply Section 297 to sizes $d-1$ through $d+2$. The majorant uses only the preceding ratio bounds. In any fixed partition only indices at bounded distance from $d$ move. The corresponding mass ratios differ from $q_B^h$ by $o(1)$ uniformly in $\tau,B$, even if $q=0$. The normalized determinants therefore have the same asymptotics as in Section 296. In particular there is no singular section among these four anywhere along the segment.
+
+For $\ell=d-1,d,d+1$ we obtain $|h_\ell^\tau|\asymp |b_\ell|\mu^{2T_\ell}$, the inverse bound of Section 297 and
+\[
+ |Q_\ell^\tau(t)|\le C\prod_{i<\ell}(\mu^i+|t|).
+\]
+Indeed the subset formula starts with indices at least $i$ at position $i$, counted from zero, and the normalized absolute subset sum is bounded. At $a_n$ for $n\ge\ell$ the right side is $O(\mu^{T_\ell})$. The same bound on $Q_\ell^\tau$ holds at earlier nodes by testing orthogonality against the corresponding cardinal polynomial,
+\[
+ b_j^\tau Q_\ell^\tau(a_j)=-\sum_{n\ge\ell}b_n^\tau Q_\ell^\tau(a_n)L_{j,\ell}(a_n).
+\]
+
+Put $c=d-k$. The circle $|t|=\mu^{c-1/2}$ surrounds exactly the last $2k$ interpolation nodes. For $n\ge m$, on this circle,
+\[
+ \begin{aligned}
+ |P_m(a_n)|&\le C\mu^{T_m},\qquad
+ |P_m(t)|\ge C^{-1}\mu^{T_m-2k^2},\\
+ |Q_\ell^\tau(t)|&\le C\mu^{T_\ell-(\ell-c)^2/2}.
+ \end{aligned}
+\]
+Indeed the sum of $\min(i,c-1/2)$ over $i<\ell$ is $T_\ell-(\ell-c)^2/2$, and the residual products use $\prod_{j\ge0}(1\pm\mu^{j+1/2})^2$.
+
+For $j=-1,0,1$ set $R=Q_d^\tau Q_{d+j}^\tau$. By residues,
+\[
+ \frac1{2\pi i}\int_{|t|=\mu^{c-1/2}}\frac{R(t)P_m(a_n)}{P_m(t)(t-a_n)}\,dt
+ =R(a_n)-\sum_{v=c}^{m-1}R(a_v)L_{v,m}(a_n).
+\]
+
+\clearpage
+\sct{335\quad Variation of the monic system}
+The contour radius divided by the distance from $a_n$ is bounded. The omitted interpolation terms with $v<c$ together cost $O(\mu^{T_d+T_{d+j}+T_{2k+1}})$ by the all-node bound and the cardinal estimates. Since $2k^2-(k^2+(k+j)^2)/2=k^2-jk-j^2/2$, summing over $n\ge m$ gives
+\[
+ |E(R)|\le C|b_d|u^k \mu^{T_d+T_{d+j}+k^2-jk-j^2/2}.
+\]
+Differentiation yields
+\[
+ \partial_\tau h_d^\tau=E((Q_d^\tau)^2),\qquad
+ \partial_\tau (V_\ell^\tau)'(0)
+ =-\frac{E(Q_\ell^\tau Q_{\ell-1}^\tau)}{h_{\ell-1}^\tau}
+ \quad(\ell=d,d+1).
+\]
+Indeed $\partial_\tau Q_\ell^\tau$ has degree below $\ell$. Its coefficient at $\ell-1$ is the derivative of the reversed slope, obtained by differentiating orthogonality against $Q_{\ell-1}^\tau$.
+
+Divide the first estimate by $|h_d|$. For the two slope derivatives the exponents after division are $k^2+d+k-3/2$ and $k^2+d-k-1/2$, using $|b_d/b_{d-1}|\le C$. Integration gives
+\[
+ |\widehat h_d/h_d-1|+|\widehat\alpha_d-\alpha_d|
+    =O(u^k\mu^{k^2}).
+\]
+In particular this is $O(\mu^{2d})$ at the stated count.
+
+In coefficient one-norm the subset formula gives
+\[
+ V_d^\tau(x)=V(x)\big(1+((V_d^\tau)'(0)-V'(0))x\big)+O(\mu^{2d}).
+\]
+Indeed a subset moving $l$ entries retains the first $d-l$ factors of $V$. In each of the two remaining products, terms beyond linear cost $O(\mu^{2(d-l)})$ by the elementary symmetric sum bound. Replacing the common product by $V$ in the slope correction costs the same order. Sum using the partition majorant times $\mu^{-2l}$. The slope estimate now gives $\|\widehat V_d-V_d\|_1=O(\mu^{2d})$ at the stated count. This proves the exact-data assertion.
+
+\clearpage
+\sct{336\quad Input accuracy for the monic solve}
+The continuation has bounded maximum-norm gain. Factor
+\[
+ x^mP_m(1/x)=(1-x)W_m(x),\qquad W_m(x)=\prod_{1\le j<m}(1-a_jx).
+\]
+Both $W_m$ and $W_m^{-1}$ have bounded coefficient one-norm. If $E_0$ is the polynomial of the $m$ initial errors, write $b=[W_m E_0]_{<m}$. The continued error series is
+\[
+ W_m^{-1}\left(b+\frac{x^m[x^{m-1}]b}{1-x}\right)
+\]
+by multiplying by the reversed recurrence and truncating below degree $m$. The coefficients are bounded by a constant times the initial maximum.
+
+Use bars for perturbed continued quantities. Solve only the monic system of size $d$, then compute
+\[
+ \bar h=\bar{\mathcal L}(\bar Q_d^2),\qquad
+ \bar\alpha=\bar{\mathcal L}(t\bar Q_d^2)/\bar h .
+\]
+This uses continued moments through degree $2d+1$. The corresponding exact identities follow from orthogonality and Section 315. The matrix perturbation maps coefficient one-norm to maximum norm at cost $O(\eta|h_d|)$. By Section 297 the inverse in the other direction costs $O(1/|h_{d-1}|)$. Their product is $O(\eta\mu^{2d})$. Absorption gives nonsingularity and $\|e\|_1=O(\eta\mu^{2d})$ for $e=\bar Q_d-\widehat Q_d$.
+
+By perturbed orthogonality $\widehat{\mathcal L}(t^je)=O(\eta|h_d|)$ for $j<d$. The same holds at $d$ by subtracting $\widehat Q_d$ from $t^d$. Thus the two quadratic errors from $e^2,te^2$ cost $O(\eta^2\mu^{2d}|h_d|)$, and $\widehat{\mathcal L}(t\widehat Q_de)=\widehat h_d[t^{d-1}]e$. Direct perturbation of the functional on $\bar Q_d^2,t\bar Q_d^2$ costs $O(\eta|h_d|)$. Hence $\bar h/\widehat h_d=1+O(\eta)$ and $\bar\alpha-\widehat\alpha_d=O(\eta)$, proving the claim.\hfill$\square$
+
+The scale $|h_d|$ can be extremely small. This is a sufficient input accuracy estimate. It leaves open how to budget arithmetic precision in the solve and how to handle error in the geometric grid.

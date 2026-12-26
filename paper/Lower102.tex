@@ -1,0 +1,26 @@
+\clearpage
+\sct{391\quad Closing the convolution estimate directly}
+\begin{theorem}[A fifth cyclic inequality]\label{lower102}
+The strict joint signs and the conclusions of Section 337 hold through $\lambda=13/10$. The lower endpoint in Section 390 can therefore be replaced by $13/10$.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+Continue from $291/250$ using Sections 347b--347c. Take
+\[
+ L=.50,\quad U=.98,\quad M=2.75,\quad E_-=-.128,\quad E_+=.34 .
+\]
+Keep the slopes at indices $1$ through $4$ separately. Verify $0<b_i<1$ through $16$, with $L<b_i<U$ from $5$ on, and $D_i<M a_i$ except $D_2<5a_2$. In the contraction of Section 347b use $5$ in place of $4.4$, since $5-M<M$. The derivative tail uses $2/(2^{38}38!)$ as $\alpha<1/2$.
+
+For $n\ge17$ retain the four rows, adjoining one with $\sigma=f=1$ and
+\[
+ P(x,y)=d_{2,n}(x,y)+\eta(x+y)/2-(Q\eta-1)/M .
+\]
+The fifth sum is $(Q\eta-1)(a_n-D_n/M)$ by $Q a_n=t_n+A_n$ and $\eta t_n=a_n+G_n$. This closes the contraction bound directly. Only $A_n>0$ is needed for the remainder rows, which follows from the earlier coefficients.
+
+In each row use weights $r_j$ for $j=2,3,4$ and $2-r_i$ for $i=2,3,4$, keeping the rule at one. The cases are disjoint. Use six multiplier slots for $1,2,3,4$ and the two endpoints for indices at least five. The integers in \texttt{lower102.py} give the three weights and the two lists of six multipliers in thousandths. The vertex argument of Section 347c applies unchanged with the new classes. All five lower bounds exceed $.0008$ on $68$ closed cells of width $.002$.
+
+Finally $\alpha\le.325$ and $S(1.95)-1\le1.95^2/(6(1-1.95^2/20))<.8$ give $S-S_0\preceq .16 S_0 a$ since $a^2\preceq5a$. Using $th^2\preceq t+7at$ as in Section 347c gives
+\[
+ J-J_0\succeq S(.65a+a^2+t^2-1.52at).
+\]
+The quadratic kernel $1+xy-.76(x+y)$ is at least $.24$ on the unit square. See \texttt{Global-review102.md} for the full checks.\hfill$\square$

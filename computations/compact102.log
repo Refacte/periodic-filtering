@@ -1,0 +1,5 @@
+PASS 1739 tiles, all errors below 5.1e-11, right tiles on x=2 below 7e-12
+PASS entire cut to 29/16, common-line lower integrals > .376 and 1.618
+PASS delayed collar input below 4.4e-13
+PASS simple real fold, lower branch and sign on short cut
+PASS 1783 steps with preconditioner norm below 34

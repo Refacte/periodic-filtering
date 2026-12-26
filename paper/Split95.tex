@@ -1,0 +1,133 @@
+\clearpage
+\sct{273\quad Every split of the lag budget}
+The moment representation also solves the shifted problem, including odd shifts with signed masses. Write $\mathcal F_{B,d}$ for free feedback from tap $B+1$ with degree at most $d$, and $\mathcal P_{B,d}$ as in Section 250. Set $N=B+d$.
+
+\begin{theorem}[Uniform prefix and order bounds]\label{signed95}
+At every fixed rate in a neighborhood of $\lambda_0$, uniformly in $D\ge0$, $B\ge0$, $d\ge1$ for sufficiently large $N$,
+\[
+ \boxed{\displaystyle
+ \begin{aligned}
+ \mathcal P_{B,d}&\asymp_\lambda p_N c_d^2\mu^{2Bd+d(d-1)},\\
+ \mathcal F_{B,d}&\asymp_\lambda p_N r^d c_d^2\mu^{2d(N-1)}.
+ \end{aligned}}
+\]
+Consequently among free designs retaining any positive prefix costs a factor at least $C_\lambda^{-1}\mu^{-2(N-1)}$ relative to full order. A minimizing prescribed split must have bounded prefix.
+\end{theorem}
+
+\head{Proof.}
+Shrink the interval to $.54<\mu<.55$. For $B=0$ use Theorem~\ref{match95}. For each fixed $d$, Theorems~\ref{sheet95} and \ref{feedback94} give both estimates as $B\to\infty$ since $|X_B-q_\lambda|\sim c_1\mu^B$. It therefore suffices to prove uniform comparisons for $B\ge1$ as $d\to\infty$. Use $a_n=z^n$, $b_n=c_n z^{Bn}$, $Y_i=\sum b_n a_n^i$ for the shifted polygon and $T_d=d(d-1)/2$. In particular
+\[
+ |b_n/b_j|\le C\mu^{n-j}\quad(n\ge j)
+\]
+by the mass asymptotic. For the prescribed residual at zero the terms $b_n P_d(a_n)$ for $n\ge d$ have successive modulus ratios at most
+\[
+ \mu(c_{n+1}/c_n)(1+\mu^{n+1})/(1-\mu^2)
+\]
+by cancellation in the product. This is uniformly below one for large $d$. The signs agree or alternate. The first term controls the sum up to constants in either case, and bounds every later residual up to constants. Section 252 gives the prescribed comparison.
+
+\clearpage
+\sct{274\quad A signed perturbation smaller than one}
+Use the Lagrange basis $L_{j,k}$ at $a_0,\ldots,a_k$. The key estimate for all large $k$, uniformly in $B\ge1$, is
+\[
+ \mathcal E_k=\sum_{n>k}\sum_{j=0}^k
+   |b_n/b_j|\,|L_{j,k}(a_n)|^2 < .9 .
+\]
+Put $j=k-a$, $n=k+l$ and $D_i=\prod_{t=1}^i(1-z^t)$, $D_0=1$. Factoring the differences as in Section 266 gives exactly
+\[
+ |L_{k-a,k}(a_{k+l})|=
+ \frac{\mu^{a(a+1)/2} D_{k+l}}
+ {(1-z^{l+a})D_{l-1}D_{k-a}D_a}.
+\]
+The positive products are uniformly bounded above and away from zero. The summands, extended by zero for $a>k$, are bounded by $C\mu^{a(a+2)+l}$. The largest ratio over $B\ge1$ occurs at $B=1$. For fixed $a,l$ the mass ratio $c_{k+l}/c_{k-a}$ tends to $\theta^{a+l}\le1$. Thus by dominated convergence
+\[
+ \limsup_{k\to\infty}\sup_{B\ge1}\mathcal E_k
+ \le\sum_{a\ge0,l\ge1}
+ \frac{\mu^{a(a+2)+l}}{((1-z^{l+a})D_{l-1}D_a)^2}<.88.
+\]
+
+\head{Exact arithmetic for the margin.}
+The short script \texttt{signed95.py} uses $m=.55$ for numerator powers and replaces each $1-z^t$ in the denominator by $1+.54^t$ for odd $t$ and $1-m^t$ for even $t$. The 140 terms $a\le6$, $l\le20$ sum to less than $.87$. Every $D_i$ is at least $p=1-m^2/(1-m^2)$ by discarding the odd factors. The remaining sum is bounded by
+\[
+ \frac{m^{21}+m^{64}}{(1-m)^2(1-m^2)^2p^4}<.01.
+\]
+This estimate leaves room for the limiting argument. It uses the actual alternating geometry. Ignoring the alternating signs inside the interpolation products could eliminate the margin.
+
+\clearpage
+\sct{275\quad The lower bound and the fitted polynomial}
+Let $V$ have columns $((s a_j)^i)_{0\le i\le d}$, $0\le j\le d$. For $W=\operatorname{diag}(|b_j|^{-1/2})V^{-1}$ and $M_{il}=s^{i+l}Y_{i+l}$ the matrix $WMW^T$ is a diagonal sign matrix plus a signed sum of rank-one matrices. The latter has operator norm at most $\mathcal E_d$, since the interpolated column at $s a_n$ has entries $L_{j,d}(a_n)$ before diagonal scaling. Thus its smallest singular value after addition to the sign matrix is at least $.1$. By Section 266 and $|b_j|\gtrsim|b_d|$ for $j\le d$,
+\[
+ \sum_{ij}|W_{ij}|\le C |b_d|^{-1/2}s^{-d}\mu^{-T_d}.
+\]
+The transformed trial matrix stays singular. Bounding the transformed error norm by the square of this sum times the maximum untransformed entry error gives
+\[
+ \max_{0\le i\le2d}s^i|Y_i-\widetilde Y_i|
+ \gtrsim |b_d|s^{2d}\mu^{2T_d}.
+\]
+Section 252 as in Section 266 now gives the free lower bound.
+
+\head{Choosing the denominator.}
+Take $L_j=L_{j,d-1}$ and $Q=P_d+\sum_{j<d}u_jL_j$. Impose $\sum_n b_n a_n^i Q(a_n)=0$ for $0\le i<d$. Equivalently,
+\[
+ b_j u_j=-\sum_{n\ge d} b_n L_j(a_n)
+   \Big(P_d(a_n)+\sum_{l<d}u_l L_l(a_n)\Big).
+\]
+Divide row $j$ by $\sqrt{|b_j|}$ and use variables $v_j=\sqrt{|b_j|}u_j$. As above the coefficient matrix is a sign matrix plus a perturbation of norm below $.9$. The right side at zero has norm at most
+\[
+ \mathcal E_{d-1}^{1/2}
+  \Big(\sum_{n\ge d}|b_n| P_d(a_n)^2\Big)^{1/2}
+ \le C\sqrt{|b_d|}\mu^{T_d}
+\]
+by Cauchy--Schwarz. Thus a unique real solution exists with $\max|u_j|\le C\mu^{T_d}$. The product formula of Section 274 gives $\sum_j |L_j(a_n)|\le C$ for $n\ge d$. Hence $|Q(a_n)|\le C\mu^{T_d}$ there.
+
+\clearpage
+\sct{276\quad Recovering twice the order}
+For a polynomial $Q$ of degree $d$ write $Q^*(x)=x^dQ(1/x)$. On fixing $1<\rho<1/\mu$ we have
+\[
+ \|Q^*-P_d^*\|_\rho\le C\mu^{T_d-T_{d-1}}=C\mu^{d-1}.
+\]
+Indeed $x^d L_j(1/x)$ has numerator $x\prod_{l<d,l\ne j}(1-a_l x)$ of uniformly bounded coefficient norm at $\rho$. The sum of reciprocal denominators is $O(\mu^{-T_{d-1}})$ by the argument in Section 266 with scale one.
+
+Put $e_i=Q(S)Y_i$. The first $d$ residuals vanish. Eliminate the first $d$ masses using Section 275 to get
+\[
+ e_i=\sum_{n\ge d}b_nQ(a_n)
+   \left(a_n^i-\sum_{j<d}L_j(a_n)a_j^i\right).
+\]
+The generating function of the parenthesis is
+\[
+ \frac{x^d P_d(a_n)}{(1-a_nx)P_d^*(x)}.
+\]
+Indeed the numerator has degree at most $d$ and interpolation gives zero through degree $d-1$, then the monic nodal polynomial. The reciprocal product has coefficients bounded by $\prod_{j\ge1}(1-\mu^j)^{-1}$ since the node one occurs just once. Hence $\sup_i|e_i|\le C|b_d|\mu^{2T_d}$.
+
+Preserve all earlier sites and seed the recurrence $Q$ with the first $d$ true suffix values. It matches through suffix index $2d-1$. Its error series is $-x^d\sum e_i x^i/Q^*(x)$. On $|x|=s$ the denominator is bounded away from zero by the perturbation estimate and $\prod_{j\ge0}(1-s\mu^j)>0$. Parseval and the vanishing residuals give
+\[
+ \sum_{i\ge0}r^i|\widetilde Y_i-Y_i|^2\le
+ C r^{2d}|b_d|^2\mu^{4T_d}.
+\]
+The global upper tangent estimate of Section 248 costs a further factor $C p_B$. Since $2Bd+4T_d=2d(N-1)$, this is the claimed scale. Weighted control alone does not guarantee that every remote tap is positive.
+
+\clearpage
+\sct{277\quad The leading physical pole stays positive}
+On $|x|=\rho$ we have
+\[
+ |P_d^*(x)|\ge(\rho-1)\prod_{j\ge1}(1-\rho\mu^j)>0 .
+\]
+By Section 276 and Rouch\'e, $Q^*$ has just one zero inside for large $d$. It is simple and real by conjugation, and equals $1/t_*$ with $t_*=1+O(\mu^{d-1})$, since the product after removing the unit factor stays bounded away from zero throughout the disk. In particular $0<rt_*<1$. All other physical modes decay geometrically as well.
+
+Write $Y(x)=A/(1-x)+Y_1(x)$ with $\|Y_1\|_\rho\le\sum_{n\ge1}|b_n|/(1-\rho\mu)$. The trial series
+\[
+ \widetilde Y(x)=\frac{[Q^*(x)Y(x)]_{<d}}{Q^*(x)}
+\]
+has uniformly bounded numerator on that circle. For the pole part, $P_d^* A/(1-x)$ has bounded coefficient norm there. Each coefficient from $(Q^*-P_d^*) A/(1-x)$ is $O(\mu^{d-1})$, so truncation costs $O(\mu^{d-1}\rho^d)$, also bounded. The analytic part follows by multiplication.
+
+Moving the coefficient contour out to $\rho$ yields
+\[
+ \widetilde Y_i=C_* t_*^i+O(\rho^{-i})
+\]
+uniformly. Matching at $d-1$ gives $C_*\to A>0$ since $t_*^{d-1}\to1$. Thus the inner pole is genuine. For $i\ge d$ the tap at $B+i$ is
+\[
+ p_B (rt_*)^{i-1}
+ \left[C_*(1-rt_*)^2+O((\rho t_*)^{1-i})\right]>0 .
+\]
+All earlier taps agree with the true ones. Decay gives the required moments and positivity removes the excess noise charge.
+
+Finally $c_d/c_N\gtrsim\theta^{-B}$ for $d\le N$ by Section 260. Dividing by the prices at $B=0$ gives lower factors of constant multiples of $\theta^{-2B}\mu^{-B(B-1)}$ for prescribed and $(r\theta^2)^{-B}\mu^{-2B(N-1)}$ for free feedback. This proves the allocation assertions.\hfill$\square$

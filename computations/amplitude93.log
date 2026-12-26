@@ -1,0 +1,4 @@
+PASS threshold and mixed cells, including fixed origin
+PASS uniform height error < 1e-48 and sensitivity error < 1e-43
+PASS site 100 and stationary tail rectangle
+PASS -317546388307686 < 10^15 A'/A < -317546388307683

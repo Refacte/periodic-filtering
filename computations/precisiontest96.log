@@ -1,0 +1,4 @@
+PASS 72 signed and positive Cauchy determinants
+PASS 48 modified determinant identities, signed measures with missing powers
+PASS 13634 nearest-integer rounding checks
+PASS 98304 stream updates against certified FIR reference, each within two grid steps

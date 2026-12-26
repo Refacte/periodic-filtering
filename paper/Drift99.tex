@@ -1,0 +1,93 @@
+\clearpage
+\sct{348\quad The logarithmic transition}
+Use the normalization of Section 322. Write $A_*=a_*$, $\kappa=K_*$, $W=W_*$, $C_m=4^{-m}\binom{2m}m$ as in Sections 325--326 and $H_j=\sum_{i=1}^j1/i$.
+
+\begin{theorem}[Sharp range of the uncorrected profiles]\label{drift99}
+Under Theorem~\ref{onset98}, uniformly for $1\le m\le M$,
+\begin{align*}
+ \log\frac{P_{2m+1}}{C_m(2W)^m}
+  &=\epsilon(\gamma T^o_m+\gamma_0m)+O((\epsilon m)^2),\\
+ \log\frac{K_{2m}}{\kappa(2W)^{m-1}}
+  &=\epsilon\left(\gamma T^e_m+\gamma_0(m-1)+\frac{\mathcal K(m)}\kappa\right)
+  +O((\epsilon m)^2),\\
+ T^o_m&=-m/2+\tfrac34(2m+1)(2H_{2m+1}-H_m-2),\\
+ T^e_m&=-(m-1)/2+\tfrac32 m(H_m-1).
+\end{align*}
+Here $\mathcal K$ is affine, $.32979<\gamma_0<.32980$ and
+$1.88094<\rho:=3\gamma/2<1.88095$. In particular along $m\to\infty$ the two ratios tend to $\exp(\rho\tau)$ if $\epsilon m\log m\to\tau<\infty$. They diverge if this product tends to infinity within the block.
+\end{theorem}
+
+\head{Proof.}
+Put $G=\eta-c$, $D=G_x$ and define
+\[
+ Q_d(\alpha,x;A,B,K)=[y^d]\sum_{j+\ell\ge2}
+ F_{j\ell}(x)(Ay+By^2)^j(y+Ky^2)^\ell .
+\]
+Subscripts $\pm$ mean $\alpha=\alpha_c=\lambda_c/4$, $x=\pm1$ and $(A,B,K)=(A_*,0,\kappa)$. Thus $Q_{2,+}=G_+\kappa$ and $Q_{3,-}=D_- W$. Since $G(\alpha,z)=0$ and $G_{\alpha,-}>0$, use $\alpha(u)=\alpha_c+a_0u$, $a_0=-D_-/(2G_{\alpha,-})$ for first variations in $\epsilon$. The scalar bounds here and on the next page use \texttt{drift99.py}.
+
+\clearpage
+\sct{349\quad The first extra pair}
+For $(p,n)=(2,2m),(3,2m+1)$,
+\[
+ \frac{[P^{p+2}]_n}{[P^p]_n}=\frac{m-1}{pW}+O(\epsilon m^2).
+\]
+Indeed replace one odd factor by $P^3$. Its relative multiplier at $2i+1$ is $i/W+O(\epsilon i^2)$ by Section 325. The $p$ exchangeable indices sum to $m-1$ in these units. By Section 323 the remaining weights $p+4,p+6,\ldots$ cost $O((\epsilon m)^2)$, retaining $8m\epsilon$ in the geometric bound. At weight $p+2$ freezing the inputs costs the same by Section 325.
+
+In $A_{2m+1}/P_{2m+1}, B_{2m}/[P^2]_{2m}, K_{2m}/[P^2]_{2m}$ the first variations about $A_*,0,\kappa$ are $\mathcal A,\mathcal B,\mathcal K$ with errors $O(\epsilon^2(m+1)^2)$ after the linear term. The width equation $a_n=c(t+at)_n$, $c_{x,-}=-A_*^2$, $c_{x,+}=-1/4$ give
+\begin{align*}
+ \mathcal A(m)&=a_0c_{\alpha,-}+c_{x,-}/2+A_*^2(\kappa/W-1)m,\\
+ \mathcal B(m)&=(\kappa+A_*)m/4 .
+\end{align*}
+Here the odd product contributes $A_*^2\kappa m/W$ and $c_+=0$. In the even equation average the two odd slots, obtaining
+\[
+ \mathcal K(m)=[u]\frac{Q_2(\alpha(u),1-mu;A_*+u\mathcal A((m-1)/2),0,\kappa)
+       +uQ_{4,+}(m-1)/(2W)}{G(\alpha(u),1-mu)}.
+\]
+Write $o=(m-1)/3$, $e=2o+1$ and
+\[
+ R_m=Q_3(\alpha(u),-1+(m+1/2)u;
+ A_*+u\mathcal A(o),u\mathcal B(e),\kappa+u\mathcal K(e)).
+\]
+The analogous odd gain is determined by
+\[
+ \gamma m+\gamma_0=\frac1W[u]\frac{R_m+u Q_{5,-}(m-1)/(3W)}
+ {D(\alpha(u),-1+(m+1)u/2)(1-mu/2)}.
+\]
+
+\clearpage
+\sct{350\quad The centered tree}
+Indeed, to first order, shifts add with their multiplicities. Three exchangeable odd slots have mean $o$ and any pair used as an even slot has mean $e$. For the denominator average $G_x$ between $z$ and $z^{2m+1}$ by the midpoint rule. Their difference divided by $\epsilon m$ is $1-\epsilon m/2+O((\epsilon m)^2)$. Thus the local log gain $\log(mP_{2m+1}/(W[P^3]_{2m+1}))$ equals $\epsilon(\gamma m+\gamma_0)+O((\epsilon m)^2)$, including the small sizes. All constants are uniform by the positive margins of Section 324.
+
+In the tree of Section 325 let $T,S$ sum the sizes and squared sizes of the subtrees rooted at internal vertices. There are $m$ such vertices. Put $M_m=\mathbb E T$. The marginal law in Section 326 gives
+\[
+ mC_m M_m=m^2 C_m+\tfrac32\sum_{i<m} C_i M_i .
+\]
+Consequently for $C=(1-x)^{-1/2}$, $F=\sum_m C_m M_m x^m$,
+\[
+ F'=C'+xC''+\frac{3F}{2(1-x)},\qquad
+ F=\left(-x/4-\tfrac34\log(1-x)\right)(1-x)^{-3/2}.
+\]
+Differentiating the binomial expansion in its exponent gives $M_m=T_m^o$ and $[x^{m-1}]2FC=T_m^e$ for the even outer pair.
+
+For child sizes $i,j,k$ put $Y=(m+M_i+M_j+M_k-M_m)/m$,
+$Z=1-(i^2+j^2+k^2)/m^2$. Then $\mathbb E Y=0$ and $|Y|\le H$ for an absolute $H$ by $M_m=(3/2)m\log m+O(m)$ and boundedness of $v\log v$ on $[0,1]$. Also $0<Z\le1$ and $\Pr(Z<u)\le C'u$ for $0<u<1/2$ by Section 326, since a child must exceed $(1-u)m$. Hence $\mathbb E Z\ge c>0$, and induction gives $\mathbb E S\le m^2/c$.
+
+\clearpage
+\sct{351\quad Exponentiation and the centering constant}
+For $R$ bounding the local quadratic log error there is a finite $L$ such that
+\[
+ \mathbb E\exp\{\pm\gamma\epsilon(T-M_m)+R\epsilon^2 S\}
+ \le\exp(L\epsilon^2m^2).
+\]
+By conditioning on the root and using independence, it suffices at $x=\epsilon m\le x_0=.001$ to have
+$\mathbb E\exp(\pm\gamma xY-Lx^2 Z)\le e^{-Rx^2}$.
+Centering and Taylor's inequality bound the expectation without $Z$ by $1+C''x^2$. The decrease from $Z$ is at least
+\[
+ e^{-|\gamma|H x_0}c(1-e^{-Lx^2})
+\]
+by concavity in $Z$. Take $x_1>0$ so small that $(C''+R)x_1^2$ is below half the prefactor, then take $Lx_1^2\ge\log 2$. Concavity in $x^2$ suffices on $[0,x_1]$. On $[x_1,x_0]$ the expectation is at most $e^{|\gamma|H x_0}(C'u+e^{-Lx_1^2u})$. Choose $u$ small and increase $L$.
+
+The odd ratio is the expected exponential of the sum of the local gains. The last bound gives the upper estimate and Jensen's inequality with the bound on $\mathbb E S$ gives the lower. For the even pair $i+j=m-1$ with probabilities $C_i C_j$, apply both odd estimates. The centered split variable $(M_i+M_j-T_m^e)/m$ is bounded and has mean zero. Its log moment generating function costs $O(x^2)$ by Taylor and Jensen. Multiply by the local even correction of Section 349. This proves the theorem by the harmonic number estimate.\hfill$\square$
+
+\head{Why the next scale needs a normalization.}
+At $x=\epsilon m$ fixed the leading log is $\rho x\log(1/\epsilon)$ plus a bounded term. The quadratic remainder above need not vanish there. We will fix the remaining exponential freedom by taking $b=\gamma_0-\gamma/2$ and killing the third coefficient in a transformed variable.

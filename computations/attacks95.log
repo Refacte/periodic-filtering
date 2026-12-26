@@ -1,0 +1,8 @@
+PASS rejected inverted characteristic sign
+PASS rejected reversed delayed hat
+PASS rejected wrong pair Jacobian
+PASS rejected wrong branch seed
+PASS rejected wrong discriminant bracket
+PASS rejected wrong initial site bracket
+PASS rejected inflated signed interpolation factor
+PASS rejected false sharper margin

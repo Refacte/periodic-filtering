@@ -1,0 +1,227 @@
+\clearpage
+\sct{225\quad The entire second displacement}
+We find the finite part of the second displacement in Theorem~\ref{cross92}. This requires two distinct corrections to the quartic price and the logarithmic sensitivity of the infinite orbit.
+
+\begin{theorem}[Full second-order boundary]\label{quart93}
+Under the hypotheses of Theorem~\ref{cross92} let $e=y_N(h_0)$ be signed. Uniformly in $D\ge0$, for either multiplier convention,
+\[
+ \boxed{\lambda_N=\lambda_0+\sigma_* e+
+       (N\eta\sigma_*^2+\tau_*)e^2+O(N^2|e|^3).}
+\]
+The constants satisfy
+\[
+ \begin{aligned}
+ 97.5760515050&<\tau_*^{\rm p}<97.5760515051,\\
+ 105.3969805311&<\tau_*^{\rm f}<105.3969805312 .
+ \end{aligned}
+\]
+The same constant occurs on both parity subsequences for a given convention.
+\end{theorem}
+
+\head{Proof.}
+Retain the notation of Sections 202--208. Write $D_i$ for the difference of the order-$i$ coefficients, stride two less stride one, in the final-site variable $\epsilon$. We will prove the expansion
+\[
+ \frac{P_{N,2}-P_{N,1}}{\epsilon^2}
+   =D_2+D_3\epsilon+D_4\epsilon^2+O(|\epsilon|^3)
+\]
+uniformly on a small fixed rate interval. Thus $D_2=L_2-L_1$, $D_3=M_2-M_1$. Distinguish the positive amplitude $\mathcal A$ of Section 106 from the stationary offset $A=\lambda^{-2}-q_\lambda$. With all coefficients evaluated at $\lambda_0$ and all derivatives in the full rate, the formula will be
+\[
+ \boxed{\displaystyle
+ \tau_*=\frac{\mathcal A'}{\mathcal A}\sigma_*^2
+       -\frac{D_2''\sigma_*^2/2+D_3'\sigma_*+D_4}{J}.}
+\]
+In particular one cannot calculate this term solely from the two improved prefix values of Section 220.
+
+\clearpage
+\sct{226\quad The fourth-order cell and the third-order orbit}
+Use $\ell,j,k,E$ at each switch as in Section 203. The degree-four homogeneous term of the cell integral is
+\[
+ W(x,y)=\sum_u\frac1{|k|}
+ \left\{\ell^2\left(\frac{j}{k}-\frac{E\ell}{2k^2}\right)^2
+        +\frac{\lambda E\ell^4}{12k^3}\right\}.
+\]
+Indeed, along the displacement, the switch velocity is $d=-\ell/k$ and its acceleration is $h=-(2jd+Ed^2)/k$. The first two total derivatives of the kernel slope are $j+Ed$ and $Eh-\lambda Ed^2$. Differentiate $\ell^2/|k|$ twice using $\ell'=jd$, $\ell''=jh$ and divide by twelve. In particular the cube in the last denominator is signed.
+
+\head{Third-order orbit.}
+Use $P$ from Section 220 and set
+\[
+ P_3(x,y,w)=W_2(x,y)/r+W_1(y,w),\qquad \alpha_j=(z^{-j},1,z^j),
+ \qquad
+ \gamma=-\frac{P_3(\alpha_1)+\beta DP(\alpha_1)[\alpha_2]}
+                   {a/z^3+b+ra z^3}.
+\]
+The denominator cannot vanish since $z^3$ has smaller modulus than either characteristic root. With $h(v)=v+\beta v^2+\gamma v^3$ the triple $h(v/z),h(v),h(zv)$ solves the centered row through degree three. For boundary height $q+h(v)$, substitution of the whole suffix $h(z^i v)$ gives a $c_0$ residual $O(|v|^4)$. Integrating the derivative between that trial and the true local branch gives an operator close in norm to the invertible stationary derivative in Section 212, so the solution error is $O(|v|^4)$ as well.
+
+Inverting $h$ at the seam gives, uniformly for $i\ge0$,
+\[
+ \begin{aligned}
+  x_i&=z^i,\qquad b_i=\beta(x_i^2-x_i),\qquad
+  c_i=\gamma(x_i^3-x_i)-2\beta b_i,\\
+  y_{B+i}&=\delta x_i+\delta^2 b_i+\delta^3 c_i+O(|\delta|^4).
+ \end{aligned}
+\]
+The same coefficients apply at fixed negative indices by local inversion. The term $-2\beta b_i$ is required even for a prescribed multiplier.
+
+\clearpage
+\sct{227\quad A formula for the unoptimized quartic}
+Use $[v]_i=(v_i,v_{i+1})$ and let $X_1=[x]_i$, $X_2=[b]_i$ denote the first two coefficients of the true centered pair. Write $H,J_1,Z$ for the first three coefficients of the displacement from that pair to the reference trial. In this section only, $J_1$ labels a pair. Define for a homogeneous polynomial $P$
+\[
+ \mathcal T_P(X,V)=P(X+V)-P(X)-DP(X)[V].
+\]
+Then the quartic contribution per cell is the following finite expression, using formal coefficient extraction in $s$:
+\[
+ \begin{aligned}
+ d_i={}&DQ(H)[Z]+Q(J_1)\\
+ &+[s]\,\mathcal T_T(X_1+sX_2,H+sJ_1)
+       +\mathcal T_W(X_1,H).
+ \end{aligned}
+\]
+This follows by homogeneity after subtracting the tangent. A third-order base correction is unnecessary in this expression since the quadratic tangent remainder is independent of the base.
+
+\head{Left and right data.}
+On cell $i=-l<0$, take
+\[
+ H=(u-1)(rz)^{l-1}(rz,1),\qquad J_1=Z=0.
+\]
+To the right, for $i=j+nK$, $0\le j<K$, put
+\[
+ \begin{aligned}
+ t_i&=w_j+nd,\\
+ v_i&=-(ndw_j+\tbinom n2 d^2)/A,\\
+ s_i&=(\tbinom n2 d^2 w_j+\tbinom n3 d^3)/A^2 .
+ \end{aligned}
+\]
+Expanding the exact powers of $1-\delta d/A$ gives
+$H=[t-x]_i$, $J_1=[v-b]_i$ and $Z=[s-c]_i$. The period index increments at the last-to-first residue transition. Define
+\[
+ D_{\rm raw}(\theta)=\sum_{i\in\mathbb Z} r^i d_i
+\]
+for the vector of seeds and allowed drift $\theta$. Section 228 justifies extending the formal left data past the cut origin.
+
+\clearpage
+\sct{228\quad Summing with a fifth-order remainder}
+Put $d_0=|\delta|$ and $\eta_l=d_0\mu^{-l}$. Work uniformly on the compact parameter box of Section 217. On the late physical sites $v_j=h^{-1}(y_j)$ satisfies $v_{j+1}=zv_j+O(\mu^{4j})$ by Section 226. Hence
+\[
+ |v_{B-l}-z^{-l}v_B|
+ \le C\sum_{j=B-l}^{B-1}\mu^{-(j-B+l+1)}\mu^{4j}
+ \le C'\mu^{4(B-l)} .
+\]
+This gives $y_{B-l}=\delta z^{-l}+\delta^2 b_{-l}+O(\eta_l^3)$ there.
+
+\head{Left error.}
+A Taylor expansion of the integrated Hessian leaves a cell error bounded by $C(|X|+|V|)^3|V|^2$ for small centered base $X$ and displacement $V$. On cell $-l$ the error and the cost of the preceding base replacement are bounded after weighting by
+\[
+ C r^{-l} \eta_l^3 d_0^2 |rz|^{2l}
+   = C d_0^5 (r/\mu)^l.
+\]
+This sums uniformly since $\sup r/\mu<1$. The actual contribution of the fixed number of initial cells, with the origin frozen, is $O(d_0^2(r\mu^2)^B)$ by the local quadratic bound. The omitted polynomial series from those cells and beyond costs
+\[
+ O\big(d_0^2(r\mu^2)^B+d_0^3(r\mu)^B+d_0^4r^B\big)=O(d_0^5)
+\]
+by $d_0\asymp\mu^B$ and $r<\mu$.
+
+\head{Right error.}
+Choose $M>1$ with $\sup rM^5<1$. The geometric power formula gives a remainder in the trial height at most $C d_0^4(1+i)^4M^i$. The true base stays small. The integrated Hessian error bound above continues to all displacements by linear growth of the absolute integral and polynomial growth of the retained terms outside a fixed ball. Inserting the truncated series costs at most $C d_0^5(1+i)^{20}M^{5i}$ before discount, by factoring the difference of each polynomial and using the height bounds. This is summable after discount. In both sums, rate derivatives of the coefficients of each fixed order add at most polynomial factors in the index.
+
+\clearpage
+\sct{229\quad Two corrections from optimization}
+In units of $p_B$, after tangent cancellation, optimizing the prefix alone gives
+\[
+ \delta^2 Q_K(\theta)+\delta^3 C_K(\theta)
+   +\delta^4\big[D_{\rm raw}(\theta)-\mathcal G(u-1)\big]
+   +O(|\delta|^5)
+\]
+by Theorem~\ref{gain92}. Write $\theta_0$ for the minimizer of $Q_K$ and evaluate
+\[
+ H_Q=\partial_\theta^2 Q_K,\qquad g_C=\nabla_\theta C_K
+\]
+at $\theta_0$. Every active vector has $\theta=\theta_0+\delta h$ with $h$ bounded by Section 217. Substitution shows that the additional term at degree four is
+\[
+ \tfrac12 h^T H_Q h+g_C^T h.
+\]
+The uniform remainder needs no derivative. Smooth coefficients have bounded derivatives on the box, and we may enlarge it to include all bounded comparison perturbations for sufficiently large budgets. Hence the lower bound by completing the square is attained to this order by choosing $h=-H_Q^{-1}g_C$. The final seam-scale quartic is
+\[
+ D_K^{\rm seam}
+  =D_{\rm raw}(\theta_0)-\mathcal G(u-1)
+    -\tfrac12 g_C^T H_Q^{-1}g_C .
+\]
+The last correction includes the free drift when that parameter is allowed. All comparisons retain zero noise penalty at the conditional optimum by Section 214.
+
+\head{Final-site units.}
+Use Section 226 with boundary at $N$ and index $-K$, which is fixed. Put $x=x_{-K}$, $y=b_{-K}$ and $c=c_{-K}$. Then $\delta=x\epsilon+y\epsilon^2+c\epsilon^3+O(|\epsilon|^4)$. The quartic in $P_{N,K}$ is
+\[
+ A_{4,K}=\frac{x^4D_K^{\rm seam}+3x^2y C_K+
+                (y^2+2xc)Q_K}{r^K}.
+\]
+In particular $D_4=A_{4,2}-A_{4,1}$. The second- and third-order terms reproduce Section 208. This proves the normalized expansion of Section 225, with a remainder uniform for the two fixed strides and the two conventions.
+
+\clearpage
+\sct{230\quad Differentiating the amplitude}
+Let $R_j=y_j'/y_j$ and $\eta(\lambda)=\mu'/\mu$. Section 213 gives
+\[
+ R_{j+1}-R_j-\eta(\lambda)=O((j+1)\mu^j).
+\]
+Thus the derivatives of $\log(|y_j|/\mu^j)$ converge uniformly on the compact band. The values converge by Section 106. Integrating the derivatives on a finite rate interval shows that the limiting derivative is $\alpha=(\log\mathcal A)'$, and
+\[
+ R_N=N\eta(\lambda)+\alpha(\lambda)+O((N+1)\mu^N).
+\]
+Differentiating the recurrence in Section 213 once more, using smooth $f$ separated from zero and $|R_j|\le C(j+1)$, gives
+\[
+ |R'_{j+1}|\le(1+C|y_j|)|R'_j|+C+C(j+1)^2\mu^j .
+\]
+The initial derivative is bounded by Section 212. Iteration yields $R'_N=O(N+1)$.
+
+For $\Delta=\lambda_N-\lambda_0=O(|e|)$, integrate the logarithmic derivative and exponentiate. Writing unmarked coefficients at the central rate, this gives
+\[
+ \epsilon(\lambda_N)=e+e(N\eta+\alpha)\Delta+O(N^2|e|^3).
+\]
+At the zero the normalized expansion now reads
+\[
+ \begin{aligned}
+ 0={}&J\Delta+D_3 e+\tfrac12 D_2''\Delta^2
+       +D_3'e\Delta+D_3 e(N\eta+\alpha)\Delta\\
+    &+D_4 e^2+O(N^2|e|^3).
+ \end{aligned}
+\]
+In the three terms involving products of $\Delta$ and $e$ or $\Delta^2$, use $\Delta=\sigma_*e+O(Ne^2)$ from Theorem~\ref{cross92}. Since $D_3=-J\sigma_*$, solving for $\Delta$ gives the asserted expansion. The numerical part is established in Sections 231--232.\hfill$\square$
+
+The nonzero logarithmic derivative contributes with the factor $\sigma_*^2$, and its sign matters in both conventions. A fit of the finite roots alone would not establish this contribution.
+
+\clearpage
+\sct{231\quad Certified derivative of the infinite orbit}
+The arithmetic in Section 238 is used throughout. The companion \texttt{amplitude93.py} evaluates the original equations and their derivatives. Use the first 183 proposed heights from the first row of \texttt{proposals93.json}, then the exact stationary height $q$ forever. Fix the origin. On the closed supremum ball of radius $10^{-48}$ about this proposal, in sequences converging to $q$, the checker verifies $b_i<16$, $b_i-a_i-c_i>3$ on every row of $DG$ with nonnegative off-diagonals $a_i,c_i$ and $a_1=0$. Row 185 covers every later triple. The central residual is below $10^{-48}$. Thus $X\mapsto X-G(X)/16$ maps the ball into itself with contraction constant at most $13/16$. Its fixed point is the true minimum by convexity and uniqueness. The proposed rate derivative, continued by $q'$, has residual below $3\cdot10^{-43}$ in the differentiated equations on this entire ball. The same row margin bounds its error by $10^{-43}$.
+
+At $J_0=100$ the bounds give $3.9\cdot10^{-28}<-y_{J_0}<4\cdot10^{-28}$, $|y'_{J_0}|<2\cdot10^{-26}$, and all subsequent absolute deviations are below $4\cdot10^{-28}$. On the stationary cube of radius $10^{-12}$ the row entries $p=(a_i,b_i,c_i)$ lie in
+\[
+ (5.4,5.6)\times(10.9,11)\times(1.7,1.8).
+\]
+For each entry one has $|Dp|\le2\cdot10^4$, $|\dot p|\le10^5$, $|D\dot p|\le5\cdot10^7$, with $D$ any unit supremum direction and the dot fixing centered heights. Indeed slopes exceed $0.1$ in modulus. For each switch $u$ and slope $k$, the bounds on $D$, dot and mixed derivatives are respectively $(10,80,11000)$ for $u$ and $(12,88,13000)$ for $k$, by implicit differentiation. Apply the product rule to the at most four terms of each entry in Section 74. The full inequalities and first-cell convention are detailed in \texttt{Amplitude93.md}.
+
+The supremum comparison in Section 75 and its differentiated version yield
+\[
+ |y_{J_0+l}|\le 4\cdot10^{-28}(0.7)^l,\qquad
+ |y'_{J_0+l}|\le 2\cdot10^{-22}(0.9)^l.
+\]
+For the second estimate the proposed majorant is a supersolution since
+$(10.9\cdot0.9-5.6-1.8\cdot0.9^2)2\cdot10^{-22}>3\cdot10^5\cdot4\cdot10^{-28}$.
+
+\clearpage
+\sct{232\quad Closing the tail and summing the moments}
+For $i=J_0+1+l$, let $t_i=-y_i/y_{i-1}$. Section 75 expresses $t_i$ as $H(a,b,c,t_{i+1})=a/(b-ct_{i+1})$ using the averaged row. Here $0.45<t_i<0.7$, $0\le H_t<0.2$, and every first and second partial of $H$ is bounded by one on the rectangle of Section 231 with $0\le t\le1$. Each coefficient differs from its stationary value by at most $8\cdot10^{-24}(0.7)^l$. Iteration gives $|t_i-\mu|\le3\cdot10^{-23}(0.7)^l$. For each total coefficient derivative the analogous bound is $4.02\cdot10^{-18}(0.9)^l$ by the mixed and spatial bounds. Subtract the differentiated fixed point formula. The sum of absolute stationary argument derivatives is at most $3\cdot10^5+1$, giving
+\[
+ |t_i'-\mu'|\le0.2|t_{i+1}'-\mu'|+3\cdot10^{-17}(0.9)^l
+           \le 4\cdot10^{-17}(0.9)^l .
+\]
+In the last bound iterate to infinity using Section 213. Summing the logarithmic differences costs at most
+$10(4\cdot10^{-17}/0.45+3\cdot10^{-23}/(0.45\cdot0.5))<10^{-15}$.
+With this pad the program gives
+\[
+ -0.317546388307686<\alpha<-0.317546388307683.
+\]
+
+\head{Price arithmetic.}
+The checker \texttt{jet93.py} propagates the coefficients of $1,s,s^2$ for rate $\lambda_0+s$ by truncated polynomial arithmetic, with directed intervals. On the left use the bases $z^{-n},(rz)^n$, $n=l-1$. Every weighted monomial sums geometrically with a checked ratio of modulus below one. On the right use Section 219 through degree four, including
+\[
+ \sum_{n\ge0}n^4 v^n=\frac{v(1+11v+11v^2+v^3)}{(1-v)^5}.
+\]
+The checker sums the gradient and quadratic Hessian too, solves by positive pivots and evaluates Section 229. It uses only the value of the quartic, the first derivative of the cubic and the second derivative of the leading term. Inserting these enclosures and the preceding bound in Section 225 gives the two asserted intervals without using finite crossing observations.

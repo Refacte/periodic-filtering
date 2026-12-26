@@ -1,0 +1,215 @@
+\clearpage
+\sct{380\quad An explicit onset interval}
+The challenge in Sections 363--379 is the order of quantifiers. To certify one interval of rates, we must control orders that may run arbitrarily far past the scale $1/\epsilon$. The following result gives a numerical endpoint. Its width is extremely conservative. Its role is to reduce the remaining problem to one specified compact interval.
+
+\begin{theorem}[All orders with an explicit gap]\label{onset101}
+For every $0<\lambda_c-\lambda\le10^{-100001}$ and every integer $n\ge1$,
+\[
+ [w^n]t>0,\qquad [w^n]a>0,\qquad
+ [w^n]J>0,\qquad [w^n](-X)>0.
+\]
+In particular the single square root, sharp price and calibration in Section 337 hold throughout this interval.
+\end{theorem}
+
+\head{Proof and conventions.}
+Use Section 352, including $t_1=1$, and write
+\[
+ \eta=-\log(1-\epsilon),\quad d=\eta/\epsilon,\quad
+ S_n=n\eta/2=d s_n,\quad H=\pi/\eta .
+\]
+The delay on a physical coefficient is $(-1)^n e^{-S_n}$. Thus the transformed argument shifts by exactly one and the character changes sign. We will compare the two transforms at the same arguments and evaluate the continuum profile at $S_n$.
+
+The companion proof in \texttt{Effective101.md} uses three supplements. The first interval is proved in \texttt{Grid-review101.md}. Regular continuation and perturbation of the collision are treated in \texttt{Axis-review101.md} and \texttt{Fold-review101.md}, respectively. The current proof of Section 367 retains the forcing at the last step of its recurrence. The accompanying grid review also proves that rate by a separate weighted comparison.
+
+\clearpage
+\sct{381\quad A numerical starting range}
+In the local branch $(\lambda_c-\lambda)/10<\epsilon<\lambda_c-\lambda$ and $|\alpha-\alpha_c|<3\epsilon$. To see this, solve $G(\alpha,-\sqrt{1-\epsilon})=0$ as in Section 348. On $|\epsilon|\le10^{-25}$ the root stays within $10^{-16}$ of $\alpha_c$ by comparing the linear part on the boundary. Its initial slope lies in $(-1.3,-1.2)$. Cauchy's inequality bounds the remainder by $2\cdot10^{34}|\epsilon|^2$ on $|\epsilon|\le10^{-35}$.
+
+Put $\delta=10^{-100}$ and $L=\log(e/\epsilon)$. The signed normalized equations in Sections 364--367 give
+\[
+ |V^\epsilon_n-V_i(s_n)|\le10^{300}\epsilon L,\qquad
+ 0<s_n\le\delta,\qquad i=n\bmod2 .
+\]
+Here $V$ denotes the appropriate normalized width and center. Its continuum entries are analytic and bounded by three on $|s|\le10^{-96}$. Both grids have strict signs for all four quantities in this initial range.
+
+\head{The critical marginal.}
+For the three-slot split let $Y$ be the fraction in the first slot. Then $3\mathbb E Y=1$ and $3\mathbb E Y^2\le3/5$, by the conditional multinomial variance in Section 364. At half-index $h=n/2$ use the comparison weight
+\[
+ E_h=s^2(1+\log(2h))e^{10^{80}s}/h,\qquad
+ q_h=(1+\log(2h))^{-1}+10^{80}s .
+\]
+At a child the ratio $E_{hY}/E_h$ is $Y(1+\log Y/(1+\log(2h)))e^{-10^{80}s(1-Y)}$. Its expectation times three is at most $1-q_h/10$. The signed residual after matching the finite-index jets is bounded by $10^{227}s^2/h$. The differentiated remainders and the weighted induction are given in the grid review, Parts 3--5.
+
+\clearpage
+\sct{382\quad Two transforms and their initial data}
+Write $u_n=\epsilon(\widehat a_n,\widehat t_n)$, let $U_i$ be the continuum pair, and set
+\[
+ F^\epsilon_\pm(y)=\sum_{n\ge1}(\pm1)^n u_n e^{-yS_n},
+ \qquad F_\pm(y)=\int_0^\infty e^{-ys}(U_0(s)\pm U_1(s))\,\dd s.
+\]
+In this proof set $B=10^{260}$, $\beta=B/2$, $V=10^{10000}$ and $R=10^{-300}$. These are comparison constants. We will never enumerate $B$ individual translations.
+
+For $S_n,s\ge\delta$ the inverse linear matrix has norm below $10^{108}$ by Section 353 and the small rate perturbation. At weight $\beta$ the initial segment has sum norm at most $100/\sqrt\beta$. The nonlinear derivative on the ball of radius $10^{-123}$ costs at most $10^9\,10^{-123}$ before inversion. The tail map contracts. Distributing the square root of the argument over the slots gives
+\[
+ \sqrt{S_n} e^{-\beta S_n}|u_n|\le100\eta,\qquad
+ \sqrt s e^{-\beta s}|U_i(s)|\le100 .
+\]
+On $B\le x\le B+30$ both transforms have fourth-power integrals below $10^{12}$ over one period and the real line respectively. Indeed apply Parseval to each square. The convolution square has bounded density on the continuum and coefficients bounded by $10^6\eta$ on the grid.
+
+On these starting lines the discrepancy is below $10^{-48000}$ for $|v|\le2V$, $y=x+iv$. After the initial segment the cost is exponentially small. On it, Section 381 and the Wallis bounds give absolute sample replacement error below $10^{400}\sqrt\eta$. Offset quadrature costs at most $10^{280}(\sqrt\eta+|v|\eta)$. For $V/2\le|v|\le H+1$, summation by parts after splitting at $1/|v|$ bounds each transform by $10^{-4900}$. The continuum estimate persists to infinity.
+
+\clearpage
+\sct{383\quad Transport and the regular branches}
+Use the frame $P$ from Section 370 throughout $\Re y\ge20$ or $|\Im y|\ge25$, restricted to $1\le\Re y\le B+1$ and $|\Im y|\le2V$. Put $W_y=\Re y+.8|\Im y|+20$. Subtract the two analytic equations at their respective rates in this frame. For the larger of the two character errors in frame coordinates,
+\[
+ E_y\le (1+12/W_y)E_{y+1}+10^{14}\epsilon.
+\]
+Indeed, at the polynomial approximation the one-step gain is bounded by $1+10.5/W_y$. The combined additional derivative cost is below $.01/W_y$ on a current trial ball of radius $10^{-38000}$ for incoming error at most $10^{-39000}$. Use the decaying continuum correction and the small parameter error as in Part 3 of the supplement. For any $j\le B+1$,
+\[
+ \prod_{i=0}^{j-1}\left(1+\frac{12}{W_y+i}\right)
+ \le(1+j/W_y)^{12}<10^{3140}.
+\]
+Thus the induction closes and the physical errors are below $10^{-43000}$. The polynomial loss depends on the cancellation of the linear frame variation.
+
+On the bounded rectangle use the regular disks of Section 371. The new \texttt{axis101.py} verifies 3,785 steps at 405-bit working precision with preconditioner norms below 34 and derivative variation below .38. Starting errors and parameter changes at most $D=10^{-250}$ give errors at most $10^{6j}D$ after $j\le23$ shifts. The limiting and perturbed lifts agree with their respective right branches by uniqueness on the overlaps. On the shifted disk of the collar the vector error is below $10^{-100}$. This comparison is made before eliminating the current unknowns.
+
+\clearpage
+\sct{384\quad Tracking the collision}
+Use $y_0=233/128$ and $T=.88+.05\zeta$ as in Section 372. The shifted data have errors below $10^{-100}$ on $|y-y_0|\le .025$. On the smaller disk of radius $3/256$, $|\zeta|\le1$, the changes in the scalar equation $F$, its first derivatives and $D_\zeta$ for the observable $D=J$ are below $10^{-84}$ by Cauchy's inequality.
+
+Rouch\'e gives two roots of each scalar equation within $|\zeta|<.69$ and one stationary point $\zeta_c(y)$ within $.04$. On $|\zeta|\le.7$ we have
+\[
+ .003<\Re F_{\zeta\zeta}\le|F_{\zeta\zeta}|<.022,\qquad
+ \Re F_y<-.098,\qquad \Re D_\zeta>.158 .
+\]
+The stationary value $m(y)$ has $m'=F_y$ there at its moving stationary point. Its real part derivative along a horizontal segment is negative. The mean derivative on any complex segment in the disk is nonzero, so there is at most one zero. The opposite real signs at $y_0,y_0+.002$ give a simple collision there. Comparing minima on the same real interval in $\zeta$ gives
+\[
+ |\widetilde\omega_\epsilon-\omega|\le10^{-84}/.098<10^{-82}.
+\]
+Dividing by $F_\zeta$ at the collision would be invalid.
+
+At $117/64$ the real anchor is the smaller root. Continue it separately onto the upper and lower lips. At the upper lip the center has negative imaginary part, as does $J$ by vertical integration. Since $m(y_0)>.000107$, Taylor expansion from the real part of the root shows $|\Im\zeta|>.098$ on $[29/16,y_0]$. Thus the upper jump $B_\epsilon=-\Im F^\epsilon_{+,f}$ for $f=t,J$ exceeds $.004$ there. It is nonnegative over the entire cut from $3/2$ to $\widetilde\omega_\epsilon$.
+
+\clearpage
+\sct{385\quad The expanding Fourier interval}
+On the high band $V/2\le |v|\le H+1$, start from the strip in Section 382. Write the implicit solution near zero as a function of the delayed pair. In fixed coordinates $P_0$ of Section 370 the linearization is $-\operatorname{diag}(1,r_c)$ at the critical rate. The image of a small input $q$ has norm bounded by
+\[
+ |q|+10^{20}(|\alpha-\alpha_c|+|q|)|q|
+\]
+by contraction after subtracting that linear part. Thus for initial physical inputs of norm below $R$, even with complex parameter error at most $R$, all $B$ iterates stay within $20R$ in fixed coordinates since
+$B\,10^{20}(21R)(20R)<R$. These small branches agree on overlaps with the earlier continuations and the translated endpoints.
+
+For $x=21$ or $3/2$ each scalar observable at $x+iv$ is therefore a fixed analytic function $G_\alpha$ of the corresponding seed at $x+B+iv$ on this band. The character is unchanged because $B$ is even. Remove the scalar constant of $J$. The analytic function is bounded by one on the joint polydisk of radius $R$.
+
+\head{Projection.}
+Subtract its Taylor polynomial of degrees one through four in the two seed coordinates on the entire Fourier range. At heights above $V$ its remainder has integral smaller than
+\[
+      10R^{-5}\,10^{-4900}\,10^{12}<10^{-3380}
+\]
+by the fourth-power bound. Below $V$ compare the two polynomials using their coefficient bounds $R^{-j}$, parameter variations $6\epsilon R^{-j-1}$, and Section 382. This gives pointwise difference below $10^{-46000}$. The subtraction is valid at low heights as an algebraic operation even where the representation by $G_\alpha$ is not used.
+
+\clearpage
+\sct{386\quad Restoring the projected modes}
+Put $S=S_n$, $p=(-1)^n$, and define
+\[
+ I^\epsilon_x=\int_{-H}^H e^{ivS}
+  \{F^\epsilon_{+,f}(x+iv)+pF^\epsilon_{-,f}(x+iv)\}\,\dd v .
+\]
+Use $I_x$ for the analogous continuum integral on the whole line. At $x=3/2$ take the two lips at zero. For $S\ge\delta$ the integrals of the subtracted polynomials themselves have modulus below $10^{-10000}$. On the grid translation by $2iH$ exchanges characters, so the two halves recover a full period. Extract the physical coefficient with factor $4\pi/\eta$. For a monomial of up to four seed slots the coefficient is bounded by
+\[
+ 10^4 \eta e^{-(B-\beta)S}/\sqrt S
+\]
+by Section 382, distributing the square root over the slots. The continuum estimate is the same with density in place of coefficient and no $\eta$. Exponential damping absorbs all fourteen coefficient bounds. Thus the nonintegrable absolute tail of a single linear term causes no loss.
+
+Now combine Section 385 with direct integration through height $V$. The error is below $10^{-43000}$ except for the segment of height at most 26 on the left line, where $10^{-90}$ suffices by the regular charts. We have
+\[
+ |I^\epsilon_{21}-I_{21}|<10^{-3000},
+ \qquad |I^\epsilon_{3/2}-I_{3/2}|<10^{-80}.
+\]
+For $\delta\le S\le200$ the first inequality gives
+\[
+ |\widehat f_n/d-f_{n\bmod2}(S)|<
+             e^{21S}10^{-3000}/(4\pi)<10^{-1100}.
+\]
+Here $4H\epsilon=4\pi/d$. The continuum lower bounds of Sections 368--369 exceed $10^{-7}$ on this range by the gamma bound and the explicit positive tail. This proves strict signs there.
+
+\clearpage
+\sct{387\quad All remaining orders}
+On $S\ge200$ move both characters to $c=3/2$. No roots have been crossed except for the identified plus cut. The endpoint identity cancels the horizontal segments exactly. Therefore
+\[
+ \frac{2\pi}{d}\widehat f_n=
+ \int_c^{\widetilde\omega_\epsilon}e^{xS}B_\epsilon(x)\,\dd x
+             +\frac12 e^{cS}I^\epsilon_c .
+\]
+The vertical term in units of $e^{cS}$ has modulus below $10^{10}$. Use Section 386 and bound the continuum integral directly up to height 26, then integrate twice by parts with the estimates at infinity. By Section 384 the cut in the same units contributes more than
+\[
+ (.004/128)\exp(5S/16)>10^{20}.
+\]
+This proves both signs. Section 381 covers $S<\delta$, and Section 308 recovers width and height. Theorem~\ref{front98} supplies the remaining conclusions.\hfill$\square$
+
+\head{An effective error for Section 375.}
+The relative error in the equivalent there is bounded by $10^{10}/S$ for every $S=d s_n\ge200$ on the interval just proved. Factor the scalar residual as
+\[
+ F=m(y)+(\zeta-\zeta_c(y))^2 L(y,\zeta).
+\]
+On the disk of Section 384, $|\zeta|\le.7$, one has $\Re L>.0015$. For $y=\widetilde\omega_\epsilon+u^2$, $|u|\le.02$, Rouch\'e on $|\zeta-\zeta_c|=.5$ selects the smaller branch in the square-root coordinate. The scalar bound $10^3$ gives a jump remainder at distance $v\le10^{-4}$ bounded by $2.5\cdot10^8 v^{3/2}$. The leading amplitude in this coordinate exceeds $.149$. Part IV of the fold review integrates the remainder to give the displayed relative estimate. At moderate $S$ use the direct sign proof above.
+
+\clearpage
+\sct{388\quad A rate for the motion of the fold}
+\begin{theorem}[Displacement and the squared logarithm]\label{shift101}
+Under Theorem~\ref{onset101}, in the variable of Section 375,
+\[
+ |\omega_\epsilon-\omega|\le10^{4000}\epsilon\log(e/\epsilon).
+\]
+Put $A_\epsilon=\rho\log(1/\epsilon)+b+\omega$ with $b$ as in Section 351. The common radius in Section 379 satisfies
+\[
+ \frac{R_\epsilon}{\sqrt{\epsilon/(2W)}}=
+ 1-\frac{\epsilon A_\epsilon}{2}
+ +\frac{\epsilon^2 A_\epsilon^2}{8}
+ +O(\epsilon^2\log(e/\epsilon)).
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the measures of the two parity profiles weighted by $e^{-Bs}$ and the corresponding masses $e^{-BS_n}u_n$ on the grid. Denote them by $\nu,\nu^\epsilon$ on the half-line times the two-element group. For each scalar measure take the supremum norm of integration against tests bounded by one and Lipschitz in $s$ with constant at most $\delta^{-2}$ on each parity. Denote this norm by $\|\cdot\|_*$ and take the maximum over coordinates. Taking translates proves
+\[
+ \|\sigma*\tau\|_*\le\|\sigma\|_*\|\tau\|_{\rm TV}.
+\]
+A scalar multiplier $p$ costs at most $\|p\|_\infty+\delta^2\operatorname{Lip}(p)$.
+
+Let $\psi$ be one through $\delta/2$, linear to zero at $\delta$, zero thereafter. On the odd grid the cumulative discrepancy of $\sqrt\eta C_m$ at $\eta(m+1/2)$ from the density $1/\sqrt{\pi s}$ is bounded by $20\eta/\sqrt{s+\eta}$. Indeed $\sum_{j<m} C_j=2m C_m$ by telescoping, then apply Wallis. The even cumulative discrepancy is at most $\eta$.
+
+\clearpage
+\sct{389\quad Absorption in the measure norm}
+On the initial interval use the normalized sample estimate of Section 381. Integrate the remaining quadrature error by parts using Section 388. The derivative of the product of the test, cutoff, weight and normalized data including $s^{\rho s}$ is bounded by $10^{270}(1+|\log s|)$ almost everywhere. The endpoint terms vanish. Since $s^{-1/2}(1+|\log s|)$ is integrable,
+\[
+ \|\psi(\nu^\epsilon-\nu)\|_*\le10^{450}\epsilon L,\qquad
+ L=\log(e/\epsilon).
+\]
+
+For the complementary part use the same nonlinear equation in both models. The multiplier is $-(1-\psi)M_\alpha(x)^{-1}$ with $x=(-1)^i e^{-s}$, extended by zero on the initial half block. Its operator cost is below $10^{110}$ since the inverse is bounded by $10^{109}$ and its derivative by $10^{226}$. The sup difference of the two multipliers is below $10^{230}\epsilon$. Telescope each nonlinear product, measuring one difference in the test norm and all other factors in total variation. The latter factors each cost at most $10^{-123}$. Thus with $D_*=\|\nu^\epsilon-\nu\|_*$,
+\[
+ D_*\le10^{450}\epsilon L+10^{231}\epsilon+10^{-3}D_*.
+\]
+The full calculation appears in \texttt{Weak101.md}.
+
+The starting character tests on the strip of Section 382 through height 30 are admissible after removing $e^{-Bs}$. Apply Section 383 with initial error below $10^{451}\epsilon L$, obtaining compact seed error below $10^{3700}\epsilon L$. The comparison of stationary minima costs at most another $10^{151}$ including regular propagation. Return to the original exponent by multiplying by $d$. This gives the claimed rate and the radius expansion follows from Section 379.\hfill$\square$
+
+\clearpage
+\sct{390\quad One decision on the full subcritical interval}
+\begin{theorem}[Global finite reduction]\label{global101}
+There is a terminating algorithm to compute one finite degree cutoff for both the strict and weak joint coefficient tests of Section 337 throughout $0<\lambda<\lambda_c$. Both sign sets have only finitely many boundary points in this interval. The algorithm can isolate them with arbitrarily refinable rational bounds and decide membership at each boundary.
+\end{theorem}
+
+\head{Proof.}
+Theorem~\ref{triple99} with Section 363 certifies the strict tests through $291/250$. For the other end choose a rational lower bound $l$ on $\lambda_c$ within $10^{-100002}$, and put $b_*=l-10^{-100002}$. The interval from $b_*$ to onset lies in Theorem~\ref{onset101}. Apply Theorem~\ref{cut99} on the single rational compact interval
+\[
+                  [291/250,\ b_*].
+\]
+Its cutoff decides both tests on the full interval, since every coefficient passes outside the compact interval. The same argument and Section 345 give all the boundary conclusions.\hfill$\square$
+
+\head{An exact input.}
+The program \texttt{endpoint101.py} verifies a saved integer $p$ giving $b_*=p/10^{100003}$. Its signs at $(p+10)/10^{100003}$ and $(p+14)/10^{100003}$ bracket the nonzero critical root. Newton iteration only proposes the integer. The final comparisons use outward arithmetic.
+
+\head{What remains.}
+This proves that a finite calculation suffices globally. The compact search has not been run to completion. Its cost could be very large. Neither the absence of intermediate sign failures nor a numerical value of the global degree cutoff follows from this reduction alone. For the rate of the moving singularity, the squared logarithm is determined, while the next single logarithm remains open.

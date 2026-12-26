@@ -1,0 +1,5 @@
+PASS kernel-only scalar comparisons
+PASS 50 faces independently, margin > 9.3631e-7 and loss > .05199
+PASS rate radius .00001002 and relative gain-coordinate radius .010002
+PASS three overstated parameter or tap claims rejected by these boxes
+PASS 88 single-sided box contractions rejected

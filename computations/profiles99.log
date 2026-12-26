@@ -1,0 +1,3 @@
+PASS analytic radius, residual enclosures through 210 and high defect below 1e-18
+PASS high derivative through degree 60 on 80 real cells
+PASS center and determinant polynomials on 128 cells

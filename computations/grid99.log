@@ -1,0 +1,6 @@
+PASS analytic radius, residual enclosures through 210 and high defect below 1e-18
+PASS high derivative through degree 60 on 80 real cells
+PASS center and determinant polynomials on 128 cells
+PASS 3.66 110 center signs and grid / profile ratios [1.027466, 1.245651, 0.993325, 1.214527, 0.934558, 0.986004]
+PASS 3.75 240 center signs and grid / profile ratios [1.006966, 1.126635, 0.98701, 1.085381, 0.950697, 0.974947]
+PASS 3.79 486 center signs and grid / profile ratios [1.001706, 1.060453, 0.989846, 1.039433, 0.96776, 0.980029]

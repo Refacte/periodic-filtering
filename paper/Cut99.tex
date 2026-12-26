@@ -1,0 +1,168 @@
+\clearpage
+\sct{342\quad Computing the finite obstruction}
+\begin{theorem}[Effective joint decision on compact intervals]\label{cut99}
+Given a closed interval with rational endpoints strictly inside $(0,\lambda_c)$, there is a terminating algorithm returning a degree bound for both the weak and strict joint tests of Section 337 on that interval. It can also isolate all boundaries of these sign sets, with arbitrarily refinable rational brackets and equality decisions there.
+\end{theorem}
+
+\head{Proof.}
+Search in parallel for two types of open rational rate cells. A negative coefficient of $t$ or $J$ verified on a cell suffices for rejection. At every remaining rate we show that a certificate of positive tails exists on a neighborhood. In both cases all verification tests use strict inequalities. The second construction uses Theorem~\ref{front98} to guarantee success at a weak rate, without needing a prior decision that the rate is weak.
+
+Normalize $t_1=1$. Use Section 330 and put
+$E(h,u)=e^{-u}(\cosh(\alpha h)+uS(\alpha h))$. With a subscript $z$ for evaluation at $zw$, solve
+\[
+ hu-\lambda+h_z(\lambda-u_z)=0,\qquad F(h,u)-rE(h_z,u_z)=0.
+\]
+At a weak rate choose rational $\mu R<d<R$. On the closed disk of radius $d$ center a sup ball at the true Taylor polynomial of degree $N$ from the recurrence. Restrict to analytic pairs continuous up to the circle and matching these jets. Subtract a polynomial matrix $M$ times the residual. For derivatives $A,B$ in the current and shifted values test
+\[
+ \sup\|I-MA\|+\mu^{N+1}\sup\|MB\|<q<1
+\]
+throughout the ball, and center displacement below $(1-q)$ times its radius. The map preserves the jets and Schwarz's lemma gives the displayed factor. The fixed point solves the equations and is the correct germ by triangular uniqueness. These strict bounds are attainable. The inverse of $A$ on the solution is analytic on a larger disk by Section 337. Approximate it by a polynomial, choose the ball small, then increase $N$. The certified sup bound and Taylor recurrence now evaluate shifted derivatives to arbitrary accuracy strictly inside this disk.
+
+\clearpage
+\sct{343\quad A regular problem across the fold}
+Put $G=\lambda-h_z(\lambda-u_z)$ and $K=rE(h_z,u_z)$. Isolate a triple $(H,U,R)$ by interval contraction for
+\[
+ HU=G(R),\qquad F(H,U)=K(R),\qquad J(H,U)=0,\qquad H>0,\quad \mu R<d .
+\]
+Elimination of $U$ gives $\Phi=\Phi_h=0$ with $\Phi_w\Phi_{hh}\ne0$ at the desired fold. Hence its derivative is nonsingular. The branch is checked below.
+
+Put $w=R(1-p^2)$, $h=H+pA$, $u=U+pB$, $\nu=F_u(H,U)/H$ and $f_1=hu-G(w)$, $f_2=F(h,u)-K(w)$. Use the equations
+\[
+ f_1/p=0,\qquad (f_2-\nu f_1)/p^2=0 .
+\]
+They are analytic at zero for independent $A,B$ since the second numerator also has zero gradient in $(h,u)$ at the endpoint. Use integral Taylor remainders for evaluation. The first row becomes
+$HB+UA+pAB+pR\int_0^1G'(R-yRp^2)\dd y$.
+The second uses the Hessian of $F-\nu hu$ applied twice to $(A,B)$ on the segment, integrated with weight $1-y$, plus $R\int_0^1(K'-\nu G')(R-yRp^2)\dd y$.
+
+The new determinant is the old one divided by $p$ up to row convention. It never vanishes on $L=\{\Re p\ge0,\ |1-p^2|\le1\}$, including zero by the simple square root of $J$. The solution and inverse are analytic on a neighborhood. On a small closed thickening, keeping $\mu |w|<d$, verify a pointwise contraction as in Section 342 with no delayed unknowns. Rational approximants to solution and inverse exist by Cauchy quadrature on the oriented boundary of an enclosing polygonal region inside that neighborhood. Use conjugate symmetry, rational poles off the thickening and interval bounds on covering squares. Require the known stationary values at $p=1$ strictly inside the pointwise ball. Uniqueness there identifies the branch with the ordinary germ. Uniform iteration gives analyticity in the interior.
+
+\clearpage
+\sct{344\quad A rational stopping rule}
+For either observable $f=t,J$ in the variable $p$, verify $|f|\le M$ on a closed $\sigma$-thickening of $L$ and $f'(0)\le-b<0$. Cauchy bounds on interior disks allow arbitrarily precise derivative evaluation. Both tests are feasible by Section 337. Choose rational
+\[
+ 0<\delta<\min(\sigma^2/2,b\sigma^3/(4M),1).
+\]
+For $|x|\le1+\delta$ slit from $1$ to the right, $p=\sqrt{1-x}$ stays in the thickening. For $|x|>1$ compare with the root at $x/|x|$. The roots are in the same closed quadrant on compatible lips, so their squared distance is at most $|x-x/|x||$.
+
+The jump at $1+v$ is $f(-i\sqrt v)-f(i\sqrt v)$. Its imaginary part is at least $b\sqrt v$ since the linear term contributes at least $2b\sqrt v$ and the remaining odd terms cost at most $4Mv^{3/2}/\sigma^3$ by Cauchy. Deforming the coefficient circle for $n\ge1/\delta$ gives
+\begin{align*}
+ [x^n] f(\sqrt{1-x})
+ &\ge\frac b{2\pi}\int_0^{1/n}\frac{\sqrt v}{(1+v)^{n+1}}\dd v-M(1+\delta)^{-n}\\
+ &\ge \frac b{12\pi n^{3/2}}-M(1+\delta)^{-n}.
+\end{align*}
+Here the inner circle vanishes by boundedness and $(1+1/n)^{n+1}\le4$. Since $R>0$, the original signs agree. It suffices to take an integer
+\[
+ N\ge3/\delta,\qquad 48MN^2<b(1+\delta)^N.
+\]
+The inequality persists since $(1+1/n)^2\le1+\delta$ thereafter.
+
+Enumerate rational choices, subdivisions and precisions by dovetailing. Compactness and the strict margins guarantee a finite cover by the two cell types. Take the maximum of the negative witness indices and both tail cutoffs. On a rejection cell no tail claim is needed.
+
+\clearpage
+\sct{345\quad Exact treatment of ties}
+For the finite test use $X=\lambda$, $Y=e^{X/4}$. Stationary data are rational in $X,Y$ apart from the multiplier radical. Write $\beta^2-4r=C/Q^2$ with polynomial $C,Q>0$ along the interval. Use the unscaled recurrence of Section 314 and Section 341. The argument scale may change by a positive factor. The divisors for $n\ge2$ include $(1-z^{n-1})(1-rz^{n+1})>0$. Store expressions as $(A+B\sqrt C)/(D+E\sqrt C)$ with rational polynomial entries. Invert by swapping numerator and denominator, avoiding possible zeros of a conjugate. The signs of $A,B,A^2-CB^2$ decide each numerator, and likewise for the denominator.
+
+Factor the nonzero polynomials over $\mathbb Q$, retaining multiplicities and removing positive powers of $Y$. Each irreducible nonconstant factor $P$ is coprime to
+$\mathcal DP=P_X+YP_Y/4$. Otherwise $\mathcal DP=cP$ by degree, and every nonzero coefficient $p_j(X)$ of $Y^j$ satisfies $p_j'=(c-j/4)p_j$. This forces a single monomial in $Y$. Coprime polynomials have only algebraic common points by elimination. Hermite--Lindemann excludes such points on this curve for $X>0$.\footnote{See M. Waldschmidt, \href{https://webusers.imj-prg.fr/\string~michel.waldschmidt/articles/pdf/IntroductionDiophantineMethods.pdf\#page=45}{\emph{Introduction to Diophantine methods, irrationality and transcendence}}, Theorem 2.1.} Thus each factor has simple zeros and distinct factors have no simultaneous zeros.
+
+At a positive rational endpoint $a$ a factor vanishes exactly when $P(a,Y)$ is identically zero. Otherwise increasing precision decides the sign. Subdivide until each cell excludes all zeros or isolates a single possible factor whose derivative stays away from zero, with the others nonvanishing. Such a subdivision exists by compactness. Endpoint signs isolate the roots, including shared endpoints counted once. Restore multiplicities and radical comparisons at and between roots. This also detects tangencies.\hfill$\square$
+
+This is a termination theorem. We give no complexity bound or single cutoff valid up to onset. The general cover search has not been run over the remaining range.
+\clearpage
+\sct{346\quad Paying for a bad split with its cyclic partners}
+\begin{theorem}[Strict signs through the tie]\label{triple99}
+The joint strict signs, single square root and sharp price and calibration of Section 337 hold on $(0,29/25]$.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+It remains to check both signs from $1/4$ through $4/5$ and from there through $29/25$. We include a separate check around the tie. Use Sections 327--329 with $L=.5$, $U=.96$, $M=3.5$, $D_i=[a^2]_i$. The file \texttt{triple99.py} verifies 55 closed rate cells of width $.01$. Check the base through 16 with $L<b_1<1$, $0<b_2<L$, $L<b_i<U$ thereafter and $D_i\le M a_i$. For $n\ge17$ use the pairing in Section 327 with $\overline Q_{16}$ to get $A_n\ge L D_n$. Test $Q_n>U$, $(Q_n-L)/L<M$, $Q_n\eta_n>1$, $g_n,k_n>0$ with $|z^n|\le\mu^{17}$.
+
+Write $d_{m,i}$ for Section 328 at index $i$. For $i\ge17$ the terms of orders at least $h=3,4$ in $G_i$ divided by $A_i$ have sum $E_{h,i}$ in
+\[
+ \sum_{m=h}^8\frac{M^{m-2}}L\operatorname{hull}(0,I_m)
+ +[-1,1]\frac{(\alpha M)^7 2^9 e^\alpha(10+\alpha k)}
+ {9!\,g L(1-.22\alpha M)} .
+\]
+Indeed $i>2m$ for $m\le8$ so a slot lies in $[L,U]$. The tail ratio is bounded by $2\alpha M(11/10)/10$. Truncating the $S$ derivative sums before exponent 38 costs at most $2/(4^{38}38!)$ since $\alpha\le1/5$. At $4\le i\le16$ compute $E_{3,i}$ by subtracting the quadratic sum from $a_i(\eta_i b_i-1)$ and dividing by $A_i>0$.
+
+\clearpage
+\sct{347\quad Splitting the entire quadratic term}
+For $p+q=i\ge4$ set $W=(b_p+b_q)/2$, $C=d_{2,i}(b_p,b_q)+E_{3,i}W$,
+\[
+ (H_{pq},T_{pq})=\frac{(\eta_i W+C,W+Q_i C)}{Q_i\eta_i-1}.
+\]
+For $i=2,3$ take $(a_i,t_i)/D_i$. After summing against $a_pa_q$ this gives $(a_i,t_i)$ exactly by the two equations in Section 329. Individual $H_{pq}$ need no sign.
+
+For $B=L,U$ and $Q=Q_n$, $\eta=\eta_n$, write
+\[
+ c_0+c_1(x+y)+c_2xy
+ =(Q-B)\{d_{2,n}(x,y)+E_{4,n}(x+y)/2\}+(1-B\eta)(x+y)/2.
+\]
+Thus $(Q\eta-1)(t_n-Ba_n)$ is the quadratic sum with this kernel plus the cubic sum with kernel $(Q-B)d_{3,n}$. Delete the quadratic terms $i=1$ and double their reflections $j=1$. Split $i=p+q$ by the preceding identity, obtaining the triple multiplier
+\[
+ V(p,q;j)=(1+{\bf1}_{j=1})
+ \{H_{pq}(c_0+c_1b_j)+T_{pq}(c_1+c_2b_j)\}.
+\]
+Average $V$ over all three placements of the outer part and add the cubic kernel. This preserves the ordered sum even with repeated parts.
+
+For fixed sizes the result is separately affine in the three slope slots and the individual remainder slots. Use the known slopes at 1 and 2 and the endpoints at larger sizes. At least one size is at least 3. For the inner sum use its exact value when both parts are small. Otherwise allow every sum from the class minima through 16 and the whole class above 16, enforcing $i\ge17-j$ for $j=1,2$. Independent lower bounds per placement after choosing vertices only enlarge the range. With signs $+,-$ respectively the lower bounds exceed $.02430$. Hence $La_n<t_n<Ua_n$ gives positivity and $D_n\le A_n/L<M a_n$.
+
+\clearpage
+\sct{347a\quad Two determinant checks}
+For $\lambda\in[1/4,4/5]$ we have $t\preceq a$. Use $h=1+a$, $S=S(\alpha h)$ and $S_0=S(\alpha)$. The coefficient ratios of $S'(b)$ to $bS(b)$ in odd degree $2j+1$ equal $1/(2j+3)$. Thus $S'(\alpha h)\preceq\alpha hS/3$. In Section 331 use
+\[
+ \alpha+\sum_{j\ge2}(\alpha M)^{j-1}/j!
+ \le .2+.7/(2(1-.7/3))<1
+\]
+to get $S-S_0\preceq\alpha S_0a$. Since $ah^2\preceq a+(2+M)a^2$,
+\[
+ J-J_0\succeq S\{(2-3\alpha)a+a^2-2a(\chi+\alpha h^2/3)\}
+ \succeq S(.86a+.26a^2).
+\]
+
+Around the tie use Section 321 and \texttt{tie99.py}. Write the determinant as $x-u\sqrt{1-w/\rho}$ using the pair arithmetic of Section 295, here with the local radius $\rho<.93$. With $D=G(1-w/\rho)$ the pair product reduces the square of the second generator to $D$, whose norm is at most one. The pair norm of $(\alpha h)^2$ is below 16. Through power 42 of this argument both entire series for $\cosh$ and $S$ cost at most $2\cdot16^{43}/86!<10^{-32}$ in omitted norm. The square-root multiplier uses the verified root of $G$.
+
+Test the first 34 coefficients directly. For $n\ge35$ divide $\rho^n J_n$ by $b_n=|[w^n]\sqrt{1-w}|$. Retain a lower bound on $u_0$ and only the negative parts of lower bounds on $u_j$, $1\le j<35$, multiplying by $.93^j b_{35-j}/b_{35}$ since $b_{n-j}/b_n$ decreases. Charge both remaining tails in norm times $4\cdot35^2\cdot.93^{35}$. Indeed $1/b_n\le4n^2$, $b_{n-j}/b_n\le b_1/b_{j+1}\le4j^2$ for $j\ge35$ by the binomial recurrence, and $j^2 .93^j$ decreases there. The resulting lower bound exceeds $7/2$.
+
+\clearpage
+\sct{347b\quad Four simultaneous tests through the tie}
+We now fill the whole interval from $4/5$ to $29/25$. In \texttt{tiecone99.py} take $L=.47$, $U=.98$, $M=3.9$, again checking the base through 16, the compensation at lag two and the large-index scalar bounds of Section 346. Allow $D_2\le4.4a_2$ instead of $D_2\le M a_2$. Also induct for $i\ge17$ on
+\[
+ E_-=-.115<E_{3,i}<E_+=.36 .
+\]
+The exception is essential to this test. It leaves the bound $[a^m]_n\le M[a^{m-1}]_n$ valid for $m\ge3$. Indeed $a_{i-1}\le D_i\le4.4a_i$ for $i\ge2$, so shifting the first part gives $[a^k]_{s-1}\le4.4[a^k]_s$ for $k\ge1$ at earlier indices. Multiply $a^2-Ma$ by $a^{m-2}$. Its lag-one coefficient $-M$ absorbs the possible excess at two since $(1-M/4.4)4.4=.5<M$.
+
+Normalize the terms of order four and above by $[a^3]_n$ this time. Their quotient $e$ lies in
+\[
+ \sum_{m=4}^{14} M^{m-3}\operatorname{hull}(0,I_m)
+ +[-1,1]\frac{(\alpha M)^{12}2^{15}e^\alpha(16+\alpha k)}
+ {g\,15!(1-.22\alpha M)}.
+\]
+Use the full cube of slopes from $b_2$ to $\max(b_1,U)$ with outward endpoints. The majorant at 15 drops a factor $\alpha<1$, its ratio thereafter is at most $2\alpha M(17/16)/16$, and the derivative tail in Section 346 now costs at most $2/(3^{38}38!)$.
+
+For $B=L,U$ take $f=Q-B$, $P(x,y)=f d_{2,n}(x,y)+(1-B\eta)(x+y)/2$. For $B=E_-,E_+$ take $f=1$, $P(x,y)=-B(x+y)/2$. Write $P=c_0+c_1(x+y)+c_2xy$ in each row.
+
+\clearpage
+\sct{347c\quad A certificate with rational multipliers}
+With signs $\sigma=+,-,+,-$, test the sum of the quadratic with kernel $\sigma P$ and cubic with kernel $\sigma f(d_{3,n}+e)$. This is $\sigma(Q\eta-1)(t_n-Ba_n)$ in the first two rows and $\sigma A_n(E_{3,n}-B)$ in the others. Only earlier indices enter.
+
+Give the terms with $i=1,j=1,j=2,i=2$ weights $0,2,r_2,2-r_2$ respectively, all others weight one. These cases are disjoint and reflected weights sum to two. For $i=p+q$ with weight $w_{ij}$, use the signed placement
+\begin{align*}
+ &\sigma w_{ij}\{H_{pq}(c_0+c_1 b_j)+T_{pq}(c_1+c_2 b_j)\}\\
+ &\qquad +{\bf1}_{i\ge17}\{\theta_j(LH_{pq}-T_{pq})+\nu_j(T_{pq}-UH_{pq})\}.
+\end{align*}
+Entries after the first column are in thousandths, with slots $j=1,2$ then the two endpoints $L,U$ for $j\ge3$, interpolated affinely in $b_j$.
+\[
+\begin{array}{c|r|rrrr|rrrr}
+ B&r_2&\multicolumn{4}{c|}{\theta}&\multicolumn{4}{c}{\nu}\\\hline
+ L&845&0&175&0&0&1040&0&0&0\\
+ U&1510&700&0&0&354&0&0&0&0\\
+ E_-&0&0&0&0&50&0&0&0&0\\
+ E_+&1170&0&0&0&0&0&7&93&181
+\end{array}
+\]
+The added terms sum against $a_pa_q$ to $\theta_j(La_i-t_i)+\nu_j(t_i-Ua_i)\le0$ for $i\ge17$. Average the three placements before adding the signed cubic. Separate affinity still holds. The vertex test of Section 347 using both endpoints of $E_{3,i}$ for $i\ge17$ gives all four lower bounds above $.00142$ on 90 closed cells of width $.004$. This proves the simultaneous induction.
+
+For $J$, $S-S_0\preceq .14S_0 a$ by summing the Taylor series with $D_i\le4.4a_i$, since $(S(5.4\alpha)-S_0)/4.4<.14$ for $\alpha\le.29$. In Section 347a keep $t^2$. This gives
+$J-J_0\succeq S(.80a+a^2+t^2-1.28at)$.
+The quadratic kernel $1+xy-.64(x+y)$ exceeds $1/3$ at all four vertices of $[0,1]^2$. This proves the remaining signs.\hfill$\square$

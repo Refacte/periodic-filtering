@@ -1,0 +1,5 @@
+PASS analytic input radii and arithmetic precision
+PASS defect through 600, Cauchy tail and gamma gain below 5.2e-11 after inversion
+PASS 120 cells, inverse below 5 and weighted derivative through 168 below .87
+PASS analytic derivative tail and nonlinear contribution below .01 each, invariant ball
+PASS 192 cells, normalized polynomials above .025, total loss below .011 on (0,3]

@@ -1,0 +1,12 @@
+PASS terminal supersolutions and decreasing scalar envelopes
+PASS simple real fold, lower branch and sign on short cut
+PASS length 640 half-width [1.00e-48 +/- 3e-55] gain product [6.7713e+4 +/- 0.467]
+PASS slope [-0.2762384299754190273682812951260497235568 +/- 4.41e-41] K [0.3014955088388839006382101497033363862694 +/- 2.33e-41]
+PASS adjoint K [0.30149550883888390063821014970333638627 +/- 1.19e-39]
+PASS all six targets separately at length 640 in both orders
+PASS length 850 half-width [1.00e-50 +/- 3e-57] gain product [1.2534e+5 +/- 2.24]
+PASS slope [-0.27623842997541902736828129512604972355679 +/- 5.11e-42] K [0.301495508838883900638210149703336386269409 +/- 7.18e-43]
+PASS adjoint K [0.3014955088388839006382101497033363862694 +/- 2.14e-41]
+PASS all six targets separately at length 850 in both orders
+PASS scaled series, balanced products, odd length 1001
+PASS slope [-0.2762384299754190273682812951260497235568 +/- 5.96e-41] K [0.3014955088388839006382101497033363862694 +/- 3.11e-41]

@@ -1,0 +1,6 @@
+PASS 152 ordered class placements and 36 unordered triples
+PASS lag and determinant constants for 13/10 to 34/25
+PASS 136 closed 0.001 cells from 1164 to 1300 in thousandths
+Lower bounds by row [0.0227514348 +/- 3.78e-11] [0.00340165816 +/- 9.75e-13] [0.000975534654 +/- 1.94e-13] [0.00742919455 +/- 1.13e-12] [0.118633497 +/- 2.29e-10]
+PASS 60 closed 0.001 cells from 1300 to 1360 in thousandths
+Lower bounds by row [0.0145889956 +/- 1.81e-11] [0.00139571804 +/- 4.68e-12] [0.000796286123 +/- 2.22e-13] [0.00558058748 +/- 3.77e-12] [0.0142706984 +/- 4.72e-11]

@@ -1,0 +1,15 @@
+PASS 324 inverse composition equations from physical data and cycle beta
+PASS all 24 inverse pivots over exact rationals
+rate [3.069e-61 +/- 4.82e-65] free [7.357e-62 +/- 9.45e-67] inv [4.171 +/- 6.35e-5]
+PASS rate contraction [4.9539e-42 +/- 4.84e-47]
+cycle [3.542e-45 +/- 2.76e-49] [2.835e-45 +/- 1.79e-49] inv [5.339 +/- 1.05e-4]
+PASS cycle contraction [1.2778e-27 +/- 3.96e-32] [1.2819e-27 +/- 2.51e-32]
+log mult [1.228e-27 +/- 4.92e-31] inv [0.4192 +/- 2.33e-5]
+PASS multiplier contraction [4.6765e-23 +/- 3.03e-28]
+PASS 244 inclusions across the two cycle computations
+PASS 455 prefixes and infinite continuation at scale 251/250
+PASS repeated limit [0.247649466963747584002 +/- 6.82e-22]
+PASS first differences alternate 2..9, positive thereafter
+PASS tail [1.8614e-6 +/- 1.60e-11] limit D [0.0245113824273900 +/- 5.91e-17]
+PASS strict log convexity except at 3 and 5
+PASS optimal endpoints [0.0804781959254697525486 +/- 4.17e-23] [0.38163380163798697078692 +/- 5.12e-24]

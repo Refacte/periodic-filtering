@@ -1,0 +1,70 @@
+\clearpage
+\sct{278\quad The one lag worth keeping}
+The two-sided estimates do not distinguish bounded prescribed prefixes. The leading constant does.
+
+\begin{theorem}[Optimal split at large budgets]\label{optimum95}
+In the interval of Theorem~\ref{signed95}, for every fixed $B\ge0$ and $d=N-B\to\infty$ put
+\[
+ e_i=P_d(S)Y_i,\qquad Y_i=\lambda^{-2}-X_{B+i}.
+\]
+Then uniformly in observation width,
+\[
+ \mathcal P_{B,d}\sim U p_N e_0^2,\qquad
+ \frac{\mathcal P_{B+1,d-1}}{\mathcal P_{B,d}}
+ \longrightarrow\left(\frac{1-\theta z^B}{\theta z^B}\right)^2,
+ \quad U=\frac{a}{2\mu}.
+\]
+At each fixed rate, for every sufficiently large common budget the unique minimizing prefix length is $B=1$ for prescribed feedback and $B=0$ for free feedback. At $\lambda_0$ the limiting ratio of prescribed prices for one lag versus zero lies between $.01427$ and $.01429$.
+\end{theorem}
+
+\head{Proof.}
+At this fixed prefix, $c_{d+l}/c_d\to\theta^l$ with majorant $C\theta^l$. Using $D_k$ from Section 274 and $D_\infty=\lim D_k>0$,
+\[
+ \frac{e_0}{(-1)^d z^{T_d+Bd} c_d}\longrightarrow
+ D_\infty f(\theta z^B),\qquad
+ f(x)=\sum_{l\ge0}\frac{x^l}{D_l}
+     =\prod_{j\ge0}(1-x z^j)^{-1}.
+\]
+Indeed the product left after extracting the powers at $a_{d+l}$ is $D_{d+l}/D_l$. The series satisfies $(1-x)f(x)=f(zx)$, which proves the product for $|x|<1$ by iteration. In particular the limit is positive and $|e_i/e_0|\le C\mu^{di}$ for $i\ge0$ and large $d$. This calculation alone gives the ratio of the squared residuals. An order-independent comparison from Section 252 would not suffice to transfer that limit to the prices.
+
+\clearpage
+\sct{279\quad The limiting two-sided constraint}
+Use $L$ for unit delay on the whole line, $(Lg)_i=g_{i-1}$. Extend the site errors by zero before the physical origin and put
+\[
+ g_i^{(d)}=s^i(\widetilde Y_{d+i}-Y_{d+i})/e_0,\qquad
+ A_d(L)=\prod_{j<d}(1-s z^j L),\qquad A=\lim A_d .
+\]
+Here $Y$ extends to suffix indices $-B,\ldots,-1$ by the earlier physical sites, and $A$ denotes a filter locally. The exact constraint is
+\[
+ (A_d g^{(d)})_i=-s^i e_i/e_0\quad(i\ge0).
+\]
+The products and their causal inverses converge in absolute coefficient sum since $s<1$ and $\sum s\mu^j<\infty$.
+
+Take trials with bounded cost divided by $p_N e_0^2$. By Section 252 every error through $N$ is uniformly small, since $p_j\ge p_N$ there and $e_0\to0$. The quadratic bound now controls the sum of squared $g_i^{(d)}$ for all $i\le0$. On any fixed further window one has the same control for large $d$. Extract coordinate limits. For any fixed constraint row, the remote negative indices contribute uniformly little by the product convergence and this left bound. Thus the limit satisfies
+\[
+ P_+ A g=-\delta_0 ,
+\]
+where $P_+$ retains indices at least zero. Section 107 at the moving site $N$ gives $g\in\ell^2(\mathbb Z)$ and the lower bound $U\|(1+\xi L)g\|_2^2$ in these units.
+
+\head{Exact minimization.}
+Write $y=(1+\xi L)g$ and $C=A/(1+\xi L)$. Both $C,C^{-1}$ are causal absolutely summable filters with constant one. A feasible unit vector is
+\[
+ y_*=-C^{-1} C^*\delta_0,
+\]
+where the star denotes the bilateral adjoint. Its Fourier multiplier has modulus one and $P_+ C^*\delta_0=\delta_0$. For any homogeneous variation $v$, $Cv$ is supported on negative indices. Hence $(C^*)^{-1}Cv$ is too, which implies $\langle y_*,v\rangle=0$ by commuting the convolution operators. The exact minimum is therefore one before multiplication by $U$.
+
+\clearpage
+\sct{280\quad Recovery and the discrete choice}
+Set $g_*=(1+\xi L)^{-1}y_*$. Prescribe its negative entries from $-K$ to $-1$, zero farther left, for fixed $K<d$, and denote this negative part by $b_K$. For $i\ge0$ use
+\[
+ g^{(d)}_+=A_d^{-1}\left(- (s^i e_i/e_0)_{i\ge0}
+                         - P_+ A_d b_K\right)
+\]
+with zero extension for the argument of the causal inverse. This enforces the exact recurrence. By operator convergence and the residual estimate in Section 278, these sequences converge strongly in $\ell^2$ as $d\to\infty$ at fixed $K$. The limiting sequence with its prescribed negative part tends to $g_*$ as $K\to\infty$, by the same bounded inverse formula for $A$.
+
+For feasibility one also needs an unweighted estimate. On undoing the factors $s^i$, the $K$ given negative entries are bounded and the right forcing has bounded absolute sum. The unweighted product has coefficient sum in modulus bounded by $\prod_{j\ge0}(1+\mu^j)$, so the negative entries contribute a bounded absolute sum to the forcing for fixed $K$. The inverse has bounded coefficients by Section 252. Thus all unweighted site errors are $O_K(|e_0|)$, starting at $N-K$. They stay in the box, preserve the origin and give positive taps and the affine moments by physical decay. The uniform quadratic upper estimate and strong convergence allow passage to the limiting energy by truncating to a finite window first. Sending $K$ to infinity gives the upper bound $U$. This proves the equivalent, with no dependence on noise width.
+
+\head{Selecting the prefix.}
+Taking the ratio from Section 278 gives the formula in Theorem~\ref{optimum95}. We have $\theta>1/2$. Indeed the first 47 terms of $X$ at $.455$ sum to more than $-.10$ by the additional integer test in \texttt{Sheet95.py}. The remainder is less than $.01$ in modulus by Section 263 and $.455/\rho<.51$. Since $q_\lambda/A>.12$, the crossing $w_*$ exceeds $.455>\rho/2$. The first price ratio is therefore below one. Every odd $B$ gives a ratio above one, and every even $B\ge2$ does too since $\theta\mu^B<1/2$. Only finitely many prefixes need comparison by Theorem~\ref{signed95}. That theorem already gives the strict free optimum.
+
+At the tie the final integer test evaluates $Q-1+x(w)+y(w)\sqrt{D_*(w)}$ at $w=t\rho$, using the algebra enclosures of Sections 262--263 and the positive real square root. The signs at $.8932563218503203$ and $.8932563218503204$ are positive and negative, respectively. Hence these values bracket $\theta$, proving the stated ratio at $B=0$.\hfill$\square$

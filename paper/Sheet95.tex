@@ -1,0 +1,121 @@
+\clearpage
+\sct{260\quad A positive measure from the first site}
+Theorem~\ref{growing94} gives a quadratic exponent for prescribed feedback. What happens if we optimize the full denominator? The answer depends on quantitative information about \emph{all} the high modes. Nonvanishing alone would allow coefficients as small as $\exp(-n^3)$. We obtain more, including a representation from the first site. In Sections 260--268 the rate is in some open interval about the exact tie $\lambda_0$. Keep $z=-\mu$, $s=\sqrt r$, $A=\lambda^{-2}-q_\lambda$, and write $Y_i=\lambda^{-2}-X_i$ for the optimal polygon in normalized units.
+
+\begin{theorem}[Positive masses at alternating nodes]\label{sheet95}
+There are $\theta\in(0,1)$ and $K>0$ depending on the rate such that
+\[
+ Y_i=\int t^i\,\mathrm d\nu(t),\qquad
+ \nu=\sum_{n\ge0}c_n\delta_{z^n},\qquad
+ c_0=A,\quad c_n>0,\quad c_n\sim K\theta^n n^{-3/2}.
+\]
+Every coefficient of the germ in Theorem~\ref{modes94} has sign $(-1)^{n+1}$ for $n\ge1$. The conclusions hold simultaneously at every order on the same interval.
+\end{theorem}
+
+\head{Proof with a finite integer certificate.}
+Put $L=\lambda$, $a_*=.103$, $Q=L^{-2}/A$ and $X(w)=\phi(-Aa_*w)/A$. Distinguish this function from site heights $X_i$. Denote the two absolute switch locations by $U,V$, with $u=U(0)$ and $v=V(0)$ as in Section 241. Put
+\[
+ Z=X(zw),\qquad J=(1-V(zw))^2+U(zw)(2-U(zw)).
+\]
+The equations of Section 241 reduce to
+\[
+ Qe^{-LT}-1+(1-r-X+rZ)T+X=0\quad(T=U,V),\qquad
+ V^2-U^2=J .
+\]
+Indeed $Q=(1-u+ru)e^{Lu}$ by stationarity. We shall construct the germ past the point where the first height is zero. We use the algebra of absolutely summable series on the unit disk with coefficient one-norm, maximum component norm and induced matrix row norm. We give the details because even a very long list of verified Taylor signs would leave the theorem open.
+
+\clearpage
+\sct{261\quad Resolving the two branches together}
+\head{First system.}
+Solve the three equations of Section 260 for the shifted triple $U(zw),V(zw),X(zw)$ as functions of $w$. Its own delayed inputs are shifted once more. Prescribe the exact first 48 coefficients of this triple. For the unshifted jets use $X'(0)=-a_*$ and
+\[
+ E_n=-\frac L n\sum_{i=1}^n i T_i E_{n-i},\qquad
+ E=Qe^{-LT},\quad E_0=1-(1-r)T_0 .
+\]
+Each switch coefficient is affine in $[w^n]X$. Solve for that coefficient when $n>1$ using
+\[
+ (1-z^n)[w^n](V^2-U^2)+2z^n(V_n-U_n)=0 .
+\]
+Degree one holds exactly by the characteristic identity. The divisors are nonzero by Section 243. The integer checker \texttt{Sheet95.py} also bounds them away from zero through degree 47 and checks $[w^n]X<0$ for $1\le n<48$. In this computation it brackets the tie by opposite signs in Section 198 and uses its radical for $z$.
+
+\head{Second system.}
+With $Z,J$ now fixed, adjoin $W^2=D_*$ and seek
+\[
+ U=m+W,\qquad V=l+kW,\qquad X=x+yW .
+\]
+Here $D_*$ has no relation to the observation width. Determine six ordinary series $m,l,k,x,y,D_*$. Write $B=1-r-x+rZ$. For $(a,b)=(m,1),(l,k)$ put
+\[
+ T=L^2 b^2 D_*,\qquad E=Qe^{-La},\qquad
+ P=E\cosh\sqrt T,\qquad R=-LbE\,\frac{\sinh\sqrt T}{\sqrt T},
+\]
+using entire series in $T$. Equating even and odd parts gives
+\[
+ P-1+Ba+x-byD_*=0,\qquad R+Bb+(1-a)y=0,
+\]
+\[
+ l^2-m^2+(k^2-1)D_*=J,\qquad lk=m .
+\]
+These equations involve no division by $W$. For example $P_b=-LD_*R$ and $R_b=-LP$. This system can remain regular where the two branches meet.
+
+\clearpage
+\sct{262\quad Validation in the coefficient norm}
+Write $F$ for either system, $a$ for the proposed center, $H$ for its current Jacobian there, $Y$ for a proposed inverse. In the first system replace the first 48 proposed coefficients by the exact jets. In the second include the uncertainty of the entire first solution. The integer checks give $\|a\|<1$, $\|Y\|<30$ and
+\[
+\begin{array}{c|ccc}
+ & \|I-YH\| & \|F(a)\| &\text{ball radius}\\\hline
+ \text{shifted}&<10^{-38}&<10^{-39}&10^{-34}\\
+ \text{two branches}&<10^{-29}&<10^{-33}&10^{-24}.
+\end{array}
+\]
+For the shifted system the omitted delayed derivative on the fixed-jet subspace has norm at most $8\mu^{48}<8\cdot10^{-8}$ by the formulas for $Z,J$. In either ball $\|F''\|\le10^9$. Indeed two further directional complex perturbations of radius $.1$ each leave every component below $1.3$. Since $L,Q<2$, both entire hyperbolic factors are bounded by $e^{2(1.3)^{3/2}}$ in norm, and the exponential by $e^{2.6}$. The displayed equations then give $\|F\|<10^6$ and Cauchy costs a factor 100.
+
+Hence $a'\mapsto a'-YF(a')$ has Lipschitz constant below $1/2$ and center motion below half the indicated radius. In the first system the residual jets vanish exactly, so the map preserves the affine subspace. Since $Y(0)H(0)$ is within one of the identity, multiplication by $Y$ is injective. The fixed points solve the equations and are real by conjugation. The first one has the required germ by successive coefficient uniqueness.
+
+\head{Arithmetic.}
+Run \texttt{python -B -S Sheet95.py} with \texttt{finite93.py} and \texttt{proposals93.json}. Centers and inverses need only be proposals. After the initial scalar enclosures, the code keeps degree at most 172 in units $10^{-70}$ plus one absolute norm error. For nominal factors $p,q$ with errors $e,f$, charge $(\|p\|+e)f+e\|q\|$, all discarded coefficients in absolute sum, and a rounding unit per retained coefficient. For exponential arguments of norm below four use degree 96, and for the two entire hyperbolic series and the derivative of the second use degree 48. Twice the first omitted absolute term suffices by the successive ratios. The code checks each such tail costs less than one unit.
+
+\clearpage
+\sct{263\quad One square root controls every high coefficient}
+Choose $W(0)=\sqrt{D_*(0)}$ positive, with $D_*(0)>.19$. The reconstructed constants are within $10^{-17}$ of $(u,v,0)$. At fixed delayed input the first Jacobian there has inverse norm below 31 by Section 262. The second derivative bound excludes any other solution within $10^{-17}$ by tangent subtraction. Thus the constants are exact, and the implicit function theorem identifies the germ.
+
+The program verifies opposite signs of $D_*$ at the ends of
+\[
+ .908351084186289487<\rho<.908351084186289488 .
+\]
+Choose a zero $\rho$ there. For $G=D_* /(1-w/\rho)$ use $G_i=-\sum_{j>i}D_{*,j}\rho^{j-i}$ by telescoping. This costs at most $\rho/(1-\rho)<11$ in norm. A checked polynomial $p$ of degree at most 30 satisfies $2p_0-\|p\|>1/3$ and $\|G-p^2\|<10^{-8}$. Thus $\|1/p\|\le3$ and the binomial series gives $\|\sqrt G-p\|\le 3\cdot10^{-8}/(1-9\cdot10^{-8})<10^{-7}$. This square root is invertible. Write
+\[
+ X=x+h\sqrt{1-w/\rho},\qquad h=y\sqrt G .
+\]
+The remaining coefficient tests yield
+\[
+ .248<h_0<.249,\quad
+ \sum_{j>0}|h_j|<.044,\quad \sum_{j\ge13}|h_j|<.00002,\quad
+ \sum_{j\ge48}|x_j|<10^{-8}.
+\]
+
+For $n\ge1$ let $b_n=-[w^n]\sqrt{1-w}=\binom{2n}{n}/(4^n(2n-1))\ge1/(4n^2)$. When $n\ge48$, $\rho^j b_{n-j}/b_n\le1$ for $j\le12$ since each step multiplies by $\rho m/(m-3/2)$ with $m\ge37$. The step ratios increase with $j$, so the maximum through $j=n-1$ is at an endpoint. Both endpoints and $\rho^n/b_n$ are bounded by 120 since $4n^2(.91)^{n-1}<120$ decreases from $n=48$. Therefore
+\[
+ \left|-\rho^n[w^n]X/b_n-h_0\right|
+ <.044+120(.00002+10^{-8})<.048 .
+\]
+This includes the constant term of the square root. The ratio on the left before subtraction tends to $h(\rho)>0$ by dominated convergence. Together with the initial 47 checks this proves all the signs.
+
+\clearpage
+\sct{264\quad From the germ to the actual optimum}
+Sign control of the germ alone would not identify the initial data. The remaining checks give
+\[
+ x_0+\sum_{j>0}|x_j|<-.15,\quad
+ \|Z\|<.07,\qquad 0<U(zw)<1,\quad |V(zw)|<1
+\]
+for real $|w|\le1$ in the shifted system. For the lower switch use twice its constant term greater than its norm. The box bound of Section 70 exceeds $.14$, $.12<Q-1=q_\lambda/A<.13$ and $.66<A<.68$.
+
+Since $X$ starts at zero and decreases strictly to $x(\rho)<-.15$, there is a unique $w_*\in(0,\rho)$ with $X(w_*)=-q_\lambda/A$. On the segment $[z w_*,w_*]$ the shifted functions agree with the shifted branches by analytic identity. Current heights $q_\lambda+A X(w)$ lie in the box, positive except at $w_*$. For negative arguments write $w=zt$ with $0<t\le w_*$ and use the bound on $Z$. The next heights lie strictly between $.03$ and $.14$.
+
+\head{No switch can disappear.}
+On this segment $J>0$ by the shifted lower switch. Thus $V^2-U^2=J$ prevents collision. Starting at $u,v$, neither zero can cross an endpoint with positive kernel value. At $w_*$ the left endpoint is zero, so strict convexity and two distinct zeros force $U=0<V<1$. The signed hat equations now hold along $w=z^i w_*$, including the initial cell by continuity. Feasibility in the box, convexity and uniqueness (Sections 70 and 147) identify these heights with the unrestricted optimum.
+
+Finally $Y_i=A-A X(z^i w_*)$. Hence $c_n=-A w_*^n [w^n]X$ for $n\ge1$ and, by Stirling's formula,
+\[
+ \theta=w_*/\rho,\qquad K=A h(\rho)/(2\sqrt\pi).
+\]
+All checks used to validate the polynomials and the signs are strict. For nearby rates use the actual analytic characteristic root, the perturbed exact initial jets, and the same remaining proposed coefficients and inverse polynomials. Continuity preserves the contractions, the brackets and all relevant norm inequalities after shrinking the interval. This proves the simultaneous assertion without assigning an explicit width to that interval.\hfill$\square$

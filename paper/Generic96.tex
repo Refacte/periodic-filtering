@@ -1,0 +1,87 @@
+\clearpage
+\sct{288\quad A dimension-zero exceptional set}
+We can extract explicit exponents almost throughout the subcritical interval. This uses neither a global continuation of the second branch nor a sign conjecture. Let $T_j=\binom j2$.
+
+\begin{theorem}[Quadratic exponents away from a small set]\label{generic96}
+There is a set $E\subset(0,2h_c)$ of Hausdorff dimension zero such that at each fixed rate outside $E$, uniformly in $B\ge0$, $d\ge1$, $D\ge0$ for large $N=B+d$,
+\[
+ \begin{aligned}
+ \log(\mathcal P_{B,d}/p_N)&=2(Bd+T_d)\log\mu+O_\lambda(R),\\
+ \log(\mathcal F_{B,d}/p_N)&=2(Bd+2T_d)\log\mu+O_\lambda(R),\\
+ R&=d^{3/2}\sqrt{\log(d+2)}+\sqrt{dN}.
+ \end{aligned}
+\]
+In particular at $B=0$ the two leading terms are $N^2\log\mu$ and $2N^2\log\mu$. The errors are $o(dN)$ uniformly in the split.
+\end{theorem}
+
+\head{Proof. Quantitative control of the Taylor coefficients.}
+Fix a compact rate interval inside the subcritical range containing the tie and the rates under study in its interior. On a complex neighborhood of that interval the coefficients $\gamma_n(\lambda)$ are holomorphic and bounded by $\exp(C n)$. To see this, use the complex parameter in the implicit construction of Section 241. The mixed switches are simple. At each center the derivative on the unknown coordinates in $c_0$ remains invertible on a small neighborhood. Center the rows at the analytic stationary height for the parameter under consideration. The Koenigs construction holds uniformly on smaller neighborhoods by choosing its auxiliary contraction factor strictly between the modulus of the multiplier and its square root, with strict margins under variation. Holomorphic inversion and Cauchy's estimate give the bound on a finite cover. The germs agree on overlaps by uniqueness.
+
+At the tie, Section 263 and the 47 low-degree checks give $|\gamma_n(\lambda_0)|\ge e^{-C n}$ after increasing $C$. This \emph{one} quantitative anchor is all we need from the two-sheet calculation. The other rates need no access to the proposed second branch.
+
+\clearpage
+\sct{289\quad Avoiding very small values}
+Take a simply connected bounded neighborhood with closure inside the preceding domain. Use a conformal map from the unit disk sending zero to the tie. The compact interval lies inside the image of $|w|\le r_1<1$. Normalize the composed coefficients by $e^{-C n}$ to get functions $g_n$ bounded by one with $|g_n(0)|\ge e^{-C'n}$. Choose $r_1<r_2<1$.
+
+Remove all zeros in $|w|\le r_2$, with multiplicities, by division by the corresponding disk Blaschke factors. The quotient is bounded by one by the maximum principle. If there are $k$ zeros, $e^{-C'n}\le r_2^k$, hence $k=O(n)$. On $|w|<r_2$ the negative logarithm of the modulus of the quotient is nonnegative harmonic with value at zero at most $C'n$. Harnack's inequality bounds it by $C''n$ on the smaller disk.
+
+For each integer $p>2$, use disks of radius $(n+2)^{-p}$ about those zeros. Outside the disks each removed factor has modulus at least half this radius. The limsup set has dimension at most $2/p$ since $\sum_n n(n+2)^{-pt}$ converges for $t>2/p$. The map has bounded derivative on a slightly larger compact disk. Take the \emph{intersection} of the limsups over $p$. Outside it some finite $p$ works for all sufficiently large $n$. After including the countable union of actual zero sets among the exceptions we have at each remaining real rate
+\[
+ \boxed{\quad |\gamma_n|\ge\exp(-C_\lambda n\log(n+2))\quad(n\ge1).\quad}
+\]
+Absorb the finitely many early indices into the constant. Exhaust the open range by countably many compact intervals. The resulting exceptional set has dimension zero. This argument does not require any failures to occur.
+
+\head{Late moments.}
+Fix a sufficiently late index $J$ and write $b=\max(B,J)$, $l=b-J$. The normalized polygon beginning at $b$ is
+\[
+ Y_i^{[b]}=\sum_{n\ge0} b_n a_n^i,\qquad
+ a_n=z^n,\quad b_n=c_n z^{ln},\quad c_0=A,\quad c_n=-\gamma_n v_J^n\ (n\ge1).
+\]
+Here $v_J$ is the nonzero linearizing coordinate of Section 241. Increase $J$ so $|c_n|\le C u^n$ for some $0<u<1$. The boxed lower bound holds also for $|c_n|$, $n\ge1$, after adjustment of constants. This expansion is used only on the late suffix.
+
+\clearpage
+\sct{290\quad Isolating a mode across a short gap}
+Choose $m=\lceil C_0\sqrt{d\log(d+2)}\rceil$, $k=d+m$. Work first with large $d$, so $m<d$, and take $C_0$ large depending on the rate. For Lagrange interpolation at $a_0,\ldots,a_k$ write $L_{j,k}$ for the basis polynomials. Sections 266 and 274, with fixed $\mu<1$ and unscaled nodes, give
+\[
+ \sum_{j\le k}\|L_{j,k}\|_1\le C\mu^{-T_k},\qquad
+ |L_{j,k}(a_n)|\le C\mu^{(k-j)(k-j+1)/2}\quad(n>k).
+\]
+The coefficient norm here is the absolute sum. Only product bounds are used.
+
+Let $q$ be any polynomial of degree at most $d$ and Euclidean coefficient norm one. Put $M=\max_{j\le d}|q(a_j)|$ and choose an attaining index $j$. Interpolating at the first $d+1$ nodes gives
+\[
+ M\ge C^{-1}\mu^{T_d},\qquad |q(a_n)|\le C M\quad(n>d).
+\]
+Apply $L_{j,k}(S)$ to $w=q(S)Y^{[b]}$ at zero. The result is $b_j q(a_j)$ plus a tail of modulus at most
+\[
+ C M\mu^{ld+m(m+1)/2}\sum_{n>k}|c_n|\le |b_j| M/2
+\]
+by Section 289 and the choice of $C_0$. On the other hand the result has modulus at most $C\mu^{-T_k}s^{-k}\|(s^i w_i)\|_2$. Therefore
+\[
+ \delta_{b,d}\ge\mu^{ld+2T_d}\exp(-O_\lambda(dm)).
+\]
+
+For the prescribed residual use just the basis polynomial at $a_d$ on $a_d,\ldots,a_{d+m}$. Its coefficient norm is at most $C\mu^{-dm-T_m}$ by rescaling, and on later nodes its modulus is at most $C\mu^{m(m+1)/2}$. The preceding modes vanish under $P_d$, and $|P_d(a_n)|\asymp\mu^{T_d}$ for $n\ge d$. The same isolation gives a lower bound $\mu^{ld+T_d}\exp(-O_\lambda(dm))$ for the weighted residual norm. Passing from $b$ back to $B$ costs at most $s^{b-B}$ in these lower estimates. The prescribed upper estimate follows directly from Section 251.
+
+\clearpage
+\sct{291\quad Designing a polynomial without dividing by tiny modes}
+On the late suffix choose a real polynomial $q$ of degree at most $d$, of Euclidean coefficient norm one, annihilating the first $d$ rows of $Y^{[b]}$. This homogeneous system always has a solution. No monicity or pivot assumption is necessary. Set $M'=\sup_{n\ge d}|q(a_n)|$.
+
+Testing with $L_{j,d-1}$ gives
+\[
+ b_j q(a_j)=-\sum_{n\ge d}b_n q(a_n)L_{j,d-1}(a_n).
+\]
+Thus for $j<d-m$ the values have modulus at most
+\[
+ C\exp(C_\lambda d\log(d+2))\mu^{m(m+1)/2} M' .
+\]
+Take $C_0$ so large that their interpolant at the first $d-m$ nodes has modulus at most $M'/2$ at every later node. This uses the bounded sum of absolute Lagrange values from Section 290. The error of this interpolant at $a_n$, $n\ge d$, has modulus at most $e^{O(d)}\mu^{T_{d-m}}$. Indeed in each monomial of degree $j\ge d-m$ it is $P_{d-m}(a_n)$ times the complete homogeneous polynomial of degree $j-d+m$ on the interpolation nodes and $a_n$, by Section 276. Its absolute value after removing the nodal factor is bounded uniformly by the reciprocal product there. Summing gives
+\[
+ M'\le e^{O(d)}\mu^{T_{d-m}}.
+\]
+
+Eliminate the first $d$ masses as in Section 276. For $i\ge d$ the interpolation error in $t^i$ contributes a second factor at most $C\mu^{T_d}$. Since $\sum_{n\ge d}|b_n|\le C\mu^{ld}$,
+\[
+ \delta_{b,d}\le\mu^{ld+2T_d}\exp(O_\lambda(dm)).
+\]
+If $B<J$, perform this construction in degree $d-(J-B)$ at $J$ and multiply by $x^{J-B}$. The loss in the exponent is $O_\lambda(d)$. In all cases replacing $l$ by $B$ costs $O_\lambda(d)$. The remaining finitely many bounded orders satisfy the asserted estimates by Theorem~\ref{feedback94} and nonvanishing. Now apply Theorems~\ref{growing94} and \ref{realize96}, with $H_{B,d}=O_\lambda(dN)$ for the growing orders. This proves Theorem~\ref{generic96}.\hfill$\square$

@@ -1,0 +1,7 @@
+PASS inverse, data, response upper bounds [862.2788 +/- 1.83e-5] [0.7970806 +/- 6.25e-9] [1.548698 +/- 3.75e-7]
+negative rho derivatives ['[-1.161434 +/- 4.87e-7]', '[0.002693940 +/- 4.85e-10]']
+PASS variation 0 0 420 [2.6076e-23 +/- 4.05e-28]
+PASS variation 1 0 420 [1.2241e-24 +/- 2.17e-29]
+PASS variation 0 1 420 [5.5337e-23 +/- 1.96e-28]
+PASS variation 1 1 420 [3.7559e-24 +/- 2.97e-29]
+PASS Cauchy tails, finite correction and weighted defect bounds

@@ -1,0 +1,12 @@
+PASS scalar lower 24
+PASS 24 2 ratio below 121/100000000000000
+PASS 24 3 ratio below 367/100000000000
+PASS 24 4 ratio below 203/2500000000
+PASS 24 5 ratio below 41/250000
+PASS 24 6 ratio below 97/1000
+PASS scalar lower 25
+PASS 25 2 ratio below 361/1000000000000000
+PASS 25 3 ratio below 11/10000000000
+PASS 25 4 ratio below 61/2500000000
+PASS 25 5 ratio below 49/1000000
+PASS 25 6 ratio below 29/1000

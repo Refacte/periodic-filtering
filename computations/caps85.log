@@ -1,0 +1,7 @@
+B relative_upper
+4 251414133073038449644e-30
+8 37631805871319910e-30
+12 5734113279884e-30
+16 873968809e-30
+20 133207e-30
+PASS all positive finite taps and geometric tails, cap bounds for any width

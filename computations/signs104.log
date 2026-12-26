@@ -1,0 +1,18 @@
+rate [1.340e-58 +/- 2.82e-62] free [3.190e-59 +/- 2.21e-63] inv [4.201 +/- 2.18e-4]
+PASS rate contraction [4.0753e-42 +/- 4.03e-47]
+cycle [3.658e-45 +/- 3.90e-49] [2.930e-45 +/- 3.96e-49] inv [5.377 +/- 3.05e-4]
+PASS cycle contraction [1.3314e-27 +/- 4.22e-32] [1.3358e-27 +/- 4.75e-32]
+log mult [1.279e-27 +/- 2.54e-31] inv [0.4209 +/- 2.82e-6]
+PASS multiplier contraction [4.7629e-23 +/- 1.65e-28]
+PASS prefix 1 [0.3816338016379869708 +/- 1.31e-20]
+PASS prefix 2 [0.08047819592546975255 +/- 1.37e-21]
+PASS prefix 3 [0.4612442051509684446 +/- 1.55e-21]
+PASS prefix 4 [0.01799574165074290912 +/- 3.39e-21]
+PASS prefix 5 [0.4784074729846547509 +/- 3.44e-20]
+PASS prefix 439 [0.2476494669637475840 +/- 1.71e-21]
+PASS prefix error [3.1309e-22 +/- 3.07e-27] limit [0.247649466963747584 +/- 2.03e-21]
+PASS leading amplitude [0.0698606248160502890 +/- 1.21e-20]
+PASS first differences alternate 2..9, positive thereafter
+PASS tail [1.8614e-6 +/- 8.16e-12] limit D [0.0245113824273900 +/- 4.13e-17]
+PASS strict log convexity except at 3 and 5
+PASS optimal endpoints [0.0804781959254697525486 +/- 4.18e-23] [0.38163380163798697078692 +/- 5.14e-24]

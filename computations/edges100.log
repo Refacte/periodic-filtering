@@ -1,0 +1,3 @@
+PASS rational cutoff 2698 and 504-digit index
+PASS four closed cells extend strict signs through 291/250
+PASS negative control at 1.165, b4 between .46994 and .46995

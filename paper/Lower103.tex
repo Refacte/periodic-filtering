@@ -1,0 +1,27 @@
+\clearpage
+\sct{398\quad Two pairs of exceptional lags}
+\head{Corollary to Theorem~\ref{lower102}.}
+The strict signs and conclusions of Section 337 hold throughout $0<\lambda\le34/25$. The rational interval in Theorem~\ref{wide102} can start at $34/25$.
+
+\head{Proof.}
+On $[1.3,1.36]$ retain the five rows of Section 391, now with
+\[
+ (L,U,M,E_-,E_+)=(.50,.99,2.35,-.15,.34).
+\]
+Take $a_1=1$, $D_i=[a^2]_i$, and allow $D_2<5.1a_2$, $D_4<2.9a_4$ in the induction $D_i<Ma_i$. For $i\ge3$ the two distinct end terms give $2a_{i-1}\le D_i$, so $a_{i-1}\le1.45a_i$ at all earlier such indices.
+
+Fix $n\ge17$, $3\le m\le14$, $k=m-2$. Each composition of $n-2$ or $n-4$ into $k$ positive parts has a part at least two since $n-4\ge13>k$. Increment the first such part. The image identifies that part by the same rule, hence the map is injective. The index after increment is at most $n-1$. Thus
+\[
+ [a^k]_{n-j}\le1.45[a^k]_{n-j+1}\qquad(j=2,4).
+\]
+The base calculation verifies
+\[
+ 1.45(D_j-Ma_j)<Ma_{j-1}-D_{j-1}\qquad(j=2,4).
+\]
+Both right sides are positive. In $[(a^2-Ma)a^k]_n$ the two possible excesses are therefore absorbed separately at lags one and three. This proves $[a^m]_n\le M^{m-3}[a^3]_n$ through order 14. For the entire tail use $2.9$ in place of $M$ by the older one-pair argument, since $5.1-2.9<2.9$.
+
+The verifier \texttt{fifth103.py} computes the base directly from Section 308 and enumerates the ordered sizes after clipping each at 17. All five margins exceed $.0007$ on 60 closed cells of width $.001$. The fifth row closes the induction as before. Finally $a^2\preceq5.1a$ and $6.1\alpha<2.1$ give $S-S_0\preceq .19 S_0a$ by the Taylor bound of Section 391. Hence
+\[
+ J-J_0\succeq S(.52a+a^2+t^2-1.62at).
+\]
+The kernel is at least $.19$ on the unit square. See \texttt{Fifth-review103.md}.\hfill$\square$

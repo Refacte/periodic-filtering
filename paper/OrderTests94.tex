@@ -1,0 +1,73 @@
+\clearpage
+\sct{253\quad Certified order comparisons at fixed last lag}
+For each $N$ let $F_d$ be the best excess for any monic real recurrence of degree at most $d$ from $j>N-d$, and $P_d^*$ the prescribed price $\mathcal P_{N-d,d}$ of Section 250. Use infima throughout. Let $S_N$ be the best excess of any single delayed multiplier, free to choose both multiplier and stride $1\le K\le N$ as in Section 106 with $B=N-K$.
+
+\begin{theorem}[A finite hierarchy]\label{order94}
+At the exact $\lambda_0$, for both $N=24,25$ and every $D\ge0$,
+\[
+ 0<F_6\le P_6^*<F_5\le P_5^*<F_4\le P_4^*<F_3\le P_3^*
+ <F_2\le P_2^*<S_N .
+\]
+More precisely the following are strict upper bounds:
+\[
+ \begin{array}{c|ccccc}
+  &P_2^*/S_N&P_3^*/F_2&P_4^*/F_3&P_5^*/F_4&P_6^*/F_5\\ \hline
+  24,\ 25& 2\,10^{-10}&1.2\,10^{-8}&3\,10^{-7}&8\,10^{-4}&0.52
+ \end{array}
+\]
+Here $S_N>10^{-29}$, $P_2^*<7.1\,10^{-39}$ and $P_6^*<2.6\,10^{-81}$.
+\end{theorem}
+
+These ratios compare very small excesses. The total risk includes both the unrestricted optimum and the unavoidable noise. No comparable improvement of total risk follows.
+
+\head{Proof.}
+Run \texttt{orders94.py}. It first checks the infinite orbit by Sections 231--232. Use the exact $X_i$ with that enclosure, $Z_i=\lambda^{-2}-X_i$ and errors $u_i=\widetilde X_i-X_i$. As in Section 234 the curvature test covers cells $1$ through $31$, in boxes of radius $\rho=1/50000$ about the actual pairs. Thus for $m\le31$ an excess below $p_m\rho^2/100$ implies
+\[
+ H-R\ \ge\ \tfrac65\sum_{i=1}^m p_i u_i^2 .
+\]
+There is no approximate gradient loss because we subtract the exact tangent. A competitor outside one of the boxes already pays the threshold by convexity.
+
+\clearpage
+\sct{254\quad Lower bounds from scaled Hankel matrices}
+For each scalar stride put $B=N-K$. The determinant of Section 235 vanishes at the trial also for $K=1$, with one repeated index. The checker proves
+\[
+ |Z_N Z_{B+1}-Z_{N+1}Z_B|>4\varepsilon,\qquad
+ \varepsilon=9\cdot10^{-9}
+\]
+for every $B$ in the range. If the excess is below $(6/5)p_{N+1}\varepsilon^2$, all relevant site errors have magnitude at most $\varepsilon$. Each product changes by at most $2\varepsilon$ since the factors stay below one in modulus. This proves the scalar lower bound.
+
+\head{Arbitrary feedback.}
+Set $B=N-d$, $n=d+1$, $t=563/1000<\sqrt r$. The trial matrix
+\[
+ \widetilde M_{ij}=t^{i+j}\widetilde Z_{B+i+j},\qquad 0\le i,j\le d,
+\]
+is singular. A null vector is given by the coefficients of its normalized annihilator divided by $t^j$, padding to degree $d$. This includes degenerate and nonreal pole configurations. Let $M$ use the rational midpoints of the true $Z$ intervals, of error below $a_0=2\cdot10^{-48}$ before scaling. Compute $V=\|M^{-1}\|_F^2$ by rational elimination and put
+\[
+ L=\frac{9}{10}\frac{6\underline p_B}{5nV},
+\]
+using lower interval endpoints. The checker verifies $L<p_{N+d}\rho^2/100$. If $H-R\le L$, then
+\[
+ \|\widetilde M-M\|_F^2
+ \le \frac{11}{10}n\frac{5L}{6\underline p_B}+11n^2a_0^2 < 1/V .
+\]
+Indeed each site occurs at most $n$ times, $t^{2j}\le r^j$, and $(x+y)^2\le1.1x^2+11y^2$. The last comparison is checked directly. Acting on a unit null vector contradicts $\|M^{-1}\|_F\|\widetilde M-M\|_F<1$. This proves $F_d\ge L$ without locating a minimizer.
+
+\clearpage
+\sct{255\quad Feasible competitors and their infinite tails}
+For the upper bounds use the first $N-1$ rational ordinates of the first record in \texttt{proposals93.json} and keep the origin fixed. Continue from $B=N-d$ by the monic normalized polynomial of Section 250. Since one normalized root is one, the same recurrence holds for $\widetilde X$ as for $\widetilde Z$. The characteristic roots are exact at $\lambda_0$. All arithmetic enclosures use Section 238.
+
+\head{Tail signs.}
+Compute through site 184. At 160 isolate each mode of $\widetilde X-q_\lambda$ by applying
+\[
+ \prod_{0\le j<d,\ j\ne l}\frac{S-z^j}{z^l-z^j}
+\]
+and taking the initial value there. The sum of the moduli is below $10^{-3}$. Since $|z^j|\le1$, this bounds the entire future deviation. All positive sites of the trial are in $(.05,.13)$, by the checked initial segment and $.086<q_\lambda<.087$. Section 235 gives positive taps, and bounded normalized heights ensure absolute moments and affine exactness by the polygon construction.
+
+\head{Upper price.}
+Through site 184 every $|u_i|$ is below $10^{-12}$. On cells zero through 183 verify switch brackets on the corresponding padded boxes, leaving the origin fixed. For $l=1-t$, $v=rt$ at a switch, use
+\[
+ (l u_i+v u_{i+1})^2\le(l+v)(l u_i^2+v u_{i+1}^2).
+\]
+After multiplication by $2/|K_t|$ and the cell weight, both incident contributions to each diagonal, divided by the site weight and by two, sum to less than 12. At the fixed zero the varied right term is zero. Thus the integrated Taylor remainder costs at most $12\sum_{i=1}^{184}p_i u_i^2$. On every later cell starting with cell 184 the tangent remainder in cell units is at most four by the absolute-value inequality and bounded heights. Add $4p_{184}/(1-r)$.
+
+Comparing these upper bounds with Section 254's lower bounds by integer products gives the theorem, including the closest test between orders five and six. No extrapolation of Section 245 or numerical minimization is used.\hfill$\square$

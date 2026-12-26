@@ -1,0 +1,10 @@
+PASS rejected orbit inverse
+PASS rejected quartic sign
+PASS rejected omitted drift motion
+PASS rejected omitted gain
+PASS rejected half rate
+PASS rejected missing amplitude slope
+PASS rejected left mixed discount
+PASS rejected damaged p1
+PASS rejected damaged ref
+PASS rejected damaged f2

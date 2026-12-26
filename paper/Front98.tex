@@ -1,0 +1,85 @@
+\clearpage
+\sct{337\quad What can fail first?}
+The determinant of Section 331 supplies a second sign sequence. Let $\mathcal P$ be the subcritical rates at which every positive-degree coefficient of both $t$ and $J$ is strictly positive, with $J$ as in Section 331. This asks more than the center test. Theorem~\ref{extend98} and Section 331 give $(0,1/4]\subset\mathcal P$.
+
+\begin{theorem}[Finite obstruction to continuation]\label{front98}
+At any positive subcritical rate with weak signs for both series, the single square root and coefficient conclusions of Theorem~\ref{fold98} hold for $a,t,-X$ and also for $J$. In particular the sharp price and calibration hold for every prefix there. All four asymptotics hold locally uniformly in the rate with continuous positive amplitudes and a locally analytic radius.
+
+Consequently $\mathcal P$ is open. If its component starting at zero ends at $\lambda_0<\lambda_c$, some positive-degree coefficient of $t$ or $J$ vanishes at $\lambda_0$. The sharp price and calibration hold there and throughout a neighborhood of that rate. On every compact subinterval below onset, finitely many coefficients suffice to decide the joint signs, with a cutoff that may depend on the subinterval.
+\end{theorem}
+
+\head{Proof.}
+Use Section 330. Theorem~\ref{center97} gives $a_n\ge c_*t_n$ and strict width signs with the geometric lower bound. These are all the width estimates needed for the common lower bound on the radii, for finiteness of $R$, and for continuity on the closed disk. We check $[J]_1>0$ independently in Section 340. As in Section 331, $J(R)=0$, the zero is unique on that circle by $[J]_1>0$, and $J(w)\le-[J]_1(R-w)$ on the positive radius. Write $H=h(R)$, $\delta=R-w$ and $q=h(w)-H$. In the notation of Section 332,
+\[
+ \Phi(H,R)=\Phi_h(H,R)=0,\qquad
+ \Phi_h(h(w),w)\le-c\delta
+\]
+for a fixed $c>0$ and small positive $\delta$.
+
+First $h'(w)\to+\infty$. Otherwise monotonicity gives a finite limit and $q/\delta$ converges. Taylor expansion forces $\Phi_w(H,R)=0$. The function $\Phi(H+\delta y,R-\delta)/\delta^2$ then extends analytically in $(y,\delta)$. At $y=q/\delta$ its $y$-derivative is $\Phi_h/\delta\le-c$, so also at the limit. The implicit function theorem would extend $h$ through $R$.
+
+\clearpage
+\sct{338\quad The real endpoint cannot be degenerate}
+Thus $|q|/\delta\to\infty$. Since $u=G/h$ and $u'=-\alpha t'<0$, differentiation excludes $u(R)<0$. If $u(R)=0$, then $u(R-\delta)\ge\alpha t_1\delta$ forces $G(R-\delta)=g\delta+O(\delta^2)$ with $g>0$. Consequently
+\[
+ u(R-\delta)=g\delta/H+(g/H^2)\delta|q|+o(\delta|q|).
+\]
+This exceeds the endpoint tangent, impossible for a concave function. Hence $v(R)>-2$.
+
+At fixed $G$ write $D=J/S=h^2+v^2-4+2vh\ell$, with $\ell=\coth b-1/b$ from Section 332. We use
+\[
+ b\ell'<\ell,\qquad \ell'\le1/3,\qquad
+ 2\ell'+b\ell''=2(b\coth b-1)/\sinh^2 b>0.
+\]
+The first follows from $b\sinh(2b)/2+b^2>\cosh(2b)-1$ by series. For the second use $\ell'=1/b^2-1/\sinh^2 b$ and, for $b^2<3$, $\sinh^2 b\le b^2/(1-b^2/3)$ by successive coefficient ratios.
+
+For $v=-s$, $0<s<2$, at $D=0$ we have $h<2+s$ since $\ell<1$. By Section 332,
+\[
+ \tfrac12 h D_h>h^2+s(2-s)-(2+s)h\ell
+   =\frac{2-s}{2s}\big((2+s)^2+2s^2-h^2\big)>0 .
+\]
+For $v=0$, $h=2$ and $D_h>0$ directly.
+
+For $v>0$ we have $h\le2$ and $\alpha<1$. At fixed $G$ differentiate again to get
+\[
+ D_{hh}=2+\frac{2(2+v)(2+3v)}{h^2}
+          -8\alpha\ell'+2v h\alpha^2\ell''
+ \ \ge\ 2+\frac{(2+v)(2+3v)}2-\frac{8+4v}{3}>0 .
+\]
+Here the inequality uses $b\ell''\ge-2\ell'$. Thus any vanishing of $\Phi_{hh}$ at this endpoint would force $\Phi_{hhh}>0$ by the identity $h\Phi_h=e^{-u}\alpha^2 S D$.
+
+\clearpage
+\sct{339\quad Turning a local fold into a uniform sign test}
+Suppose $\Phi_{hh}=0$ at the endpoint. Taylor expansion along the real radius gives
+\[
+ \Phi_h=A q^2+B\delta+o(q^2+\delta),\qquad A=\Phi_{hhh}/2>0 .
+\]
+Negativity implies $q^2=O(\delta)$. In $\Phi=0$ this forces $\Phi_w=0$ at the endpoint, since the pure $q$ terms start at order three. Divide that equation by $q$ and use $\delta^2/|q|=o(\delta)$. Then
+\[
+ 0=(A/3)q^2+B\delta+o(\delta),\qquad
+ \Phi_h=(2A/3)q^2+o(\delta),
+\]
+contradicting $\Phi_h\le-c\delta$.
+
+The normal form in Section 332 now gives a simple zero of the stationary value. The same derivatives there transfer the nonzero square root to $t$ and $Y$, since $2+v>0$. The derivative $\Phi_h$ has a simple factor in the square-root coordinate, so $J$ does too, with negative leading square-root coefficient by its increase to zero. This gives all the pointwise equivalents.
+
+\head{Uniformity.}
+Fix a positive analytic argument normalization, for example $t_1=1$. The germ depends analytically on rate by Section 288. To continue this dependence, inside the original disk $J$ has no zeros by the strict triangle bound against $-J_0$. Start on a smaller closed disk within the germ, then enlarge in finitely many steps with each shifted closed disk strictly inside the preceding one. On compact sets the implicit solutions match by local uniqueness and continuity at the original parameter. This gives joint analyticity up to any fixed smaller disk. Choose one large enough to include the shifted boundary with room to spare.
+
+On the boundary away from a neighborhood of $R$ the same uniform implicit argument applies on finitely many patches. Near $R$ the stationary value has a simple zero, so the zero $R(\lambda)$ varies analytically and remains positive real. The change of variable in Section 332 is jointly analytic. Choose the branch by matching at a fixed point just to the left of $R$. These extensions agree on the overlaps by uniqueness, or by matching in the interior and the identity theorem. The patches can be chosen with connected overlaps meeting the interior on each side of the radial cut.
+
+\clearpage
+\sct{340\quad A finite test on compact rate intervals}
+After scaling the argument by $R(\lambda)$, subtract the leading square root at one from each function. The second angular derivatives in Section 332 are now bounded uniformly by $C(1+|\theta|^{-1/2})$ for $|\theta|\le\pi$ by the convergent local expansions and the compact collar. Thus the remainders cost $O(n^{-2})$ uniformly in the scaled variable. The leading amplitudes remain bounded away from zero. This proves the local uniformity including for nearby rates where the initial sign hypotheses were not assumed.
+
+In particular all sufficiently high coefficients have strict signs throughout that neighborhood. At its center the height coefficients are all strictly positive by Theorem~\ref{center97}. They remain so after shrinking the neighborhood by continuity of the finitely many remaining coefficients. Section 293 puts the physical point inside the radius at each such rate. Hence Theorems~\ref{gauss96} and \ref{cal97} hold there at each fixed rate, even if an early center or determinant sign changes.
+
+At a rate where both sign lists are strict the same argument gives openness. At a first endpoint below onset all signs are weak by continuity. If all were strict it could not be an endpoint. On a compact interval, weak joint signs imply that only a finite initial block needs testing locally. At every other point a single negative coefficient witnesses failure on a neighborhood. A finite subcover proves the cutoff assertion for both strict and weak tests. This argument gives no numerical value for the cutoff.
+
+\head{The first determinant coefficient.}
+Put $k=1/c_1$, so $t_1=k a_1$. Direct differentiation of Section 331 gives
+\[
+ [J]_1/a_1=(2-2\chi k)S+\big((\chi^2-3)\alpha+2(\chi-k)\big)S'
+                 +2\chi\alpha S''
+\]
+at $\alpha$. The verifier \texttt{first98.py} encloses this expression above $.7$ on 512 equal closed cells covering $0\le\alpha\le1$ using Section 309 for $\beta$ and Section 313 for $z$. Only the subcritical inputs are needed. For $S^{(j)}(x)$ at $0\le x\le2$ retain degrees below 48 as in Section 328 and bound the rest by $2\cdot2^{48}/48!$ by the geometric tail. This completes the proof.\hfill$\square$

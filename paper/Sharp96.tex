@@ -1,0 +1,89 @@
+\clearpage
+\sct{296\quad The exact free leading constant}
+For the moment assume that from some fixed site $J$,
+\[
+ Y_i^{[J]}=\sum_{n\ge0} c_n z^{ni},\qquad
+ c_0=A>0,\qquad c_n\ne0,\qquad c_{n+1}/c_n\to q,\quad |q|<1 .
+\]
+The masses may have either sign. Keep $a_n=z^n$, $D_\infty=\prod_{j\ge1}(1-z^j)$, $b_n=c_n z^{(B-J)n}$ and $T_d=\binom d2$.
+
+\begin{theorem}[Sharp free feedback]\label{gauss96}
+Under this hypothesis at a fixed subcritical rate, uniformly in $B\ge J$ and $D\ge0$ as $d\to\infty$,
+\[
+ \boxed{\displaystyle \mathcal F_{B,d}\sim
+ U p_{B+2d}\, b_d^2\,\mu^{4T_d}D_\infty^4 .}
+\]
+In particular throughout the interval of Theorem~\ref{segment96} this holds from $J=0$ without additional assumptions. The leading constant multiplying $\theta^{2d}d^{-3}r^{2d}\mu^{2d(d-1)}$ at $B=0$ is $\lambda U K^2 D_\infty^4$ with $K$ as in Section 264.
+\end{theorem}
+
+\head{Proof.}
+Let $\mathcal L p=\sum_n b_n p(a_n)$, $H_d=(\mathcal L(t^{i+j}))_{i,j<d}$ and $\Delta_d=\det H_d$. For $|S|=d$ put
+\[
+ W(S)=\prod_{j\in S} b_j\prod_{i<j,\ i,j\in S}(a_j-a_i)^2,\qquad
+ W_d=W(\{0,\ldots,d-1\}).
+\]
+Cauchy--Binet on finite truncations and absolute convergence give $\Delta_d=\sum W(S)$. The key is to control signed cancellation. We claim
+\[
+ \frac{\Delta_d}{W_d}=
+ \prod_{i,j\ge0}(1-q_B z^{i+j})^{-1}+o(1),\qquad q_B=q z^{B-J}.
+\]
+The limit expression is positive and bounded away from zero uniformly in $B$. This avoids a smallness test on the signed tail, even when $\mu$ is close to one.
+
+\clearpage
+\sct{297\quad Controlling cancellation by partitions}
+Write the selected indices in increasing order as $i+\delta_i$, $0\le i<d$. The displacements are nonnegative and nondecreasing. Reverse their positive part to a partition $\kappa$ of length $\ell$. Fix $|q|<u<1$. The ratio assumption gives $|b_{i+h}/b_i|\le C u^h$ uniformly. Factoring out the larger modulus in each node difference gives
+\[
+ |W(S)/W_d|\le C_1^\ell u^{|\kappa|}
+       \mu^{2\sum_{j=1}^\ell (j-1)\kappa_j}.
+\]
+Indeed only pairs with displaced later index need comparison. For each such index the remaining factors have distinct positive differences, so the cost is bounded by the squared ratio of the products $\prod_{j\ge1}(1\pm\mu^j)$. The displayed majorant is summable even after multiplication by any fixed exponential in $\ell$. Summing over all ordered lists of positive parts at fixed length costs at most $(C_1 u/(1-u))^\ell\mu^{\ell(\ell-1)}$.
+
+Compare with geometric masses $q_B^i$. For each fixed partition the displacements involve only the last $\ell$ indices, so the normalized terms differ by $o(1)$ uniformly in $B$. The difference factors agree exactly, and convergence of the mass ratios is uniform after multiplying by $z^{(B-J)h}$. In the geometric model the moment matrix is $((1-q_B z^{i+j})^{-1})$. Its Cauchy determinant divided by the first-subset weight is precisely $\prod_{i,j<d}(1-q_B z^{i+j})^{-1}$. At ratio zero interpret normalized terms by continuity. The summable bound proves the claim.
+
+For large $d$ let $Q_d$ be monic of degree $d$ with $\mathcal L(t^j Q_d)=0$ for $j<d$. The Schur complement gives
+\[
+ h_d=\mathcal L(Q_d^2)=\Delta_{d+1}/\Delta_d
+ \sim b_d\mu^{2T_d}D_\infty^2 .
+\]
+Also $|h_d/h_{d-1}|=O(\mu^{2d-2})$ and
+\[
+ \sum_{i,j}|(H_d^{-1})_{ij}|\le C/|h_{d-1}|.
+\]
+Indeed the adjugate is the sum over $|S|=d-1$ of $W(S)v_Sv_S^T$, by expanding the cofactors with $v_S$ the ascending coefficients of $\prod_{j\in S}(t-a_j)$. Their absolute sums are uniformly bounded. Apply the majorant and divide by $|\Delta_d|$.
+
+\clearpage
+\sct{298\quad The impulse at twice the order}
+Put $V_d(x)=x^dQ_d(1/x)$, $V(x)=\prod_{n\ge0}(1-a_nx)$. A bordered determinant for the orthogonal polynomial gives
+\[
+ V_d=\Delta_d^{-1}\sum_{|S|=d}W(S)\prod_{n\in S}(1-a_nx),\qquad
+ \|V_d-V\|_\rho=O_\rho(\mu^d)
+\]
+at each fixed finite coefficient radius $\rho\ge1$. To verify the formula append the evaluation row $1,t,\ldots,t^d$ to the moment rows of degrees below $d$ and expand, then reverse. A subset with $\ell$ moved indices retains every index below $d-\ell$. Telescoping the products costs $O_\rho(\mu^{d-\ell})$, summable with the preceding majorant.
+
+For any monic polynomial $\widetilde Q_d$ of degree $d$ with reversal $\widetilde V_d$ we have
+\[
+ \sum_{i\ge0}\mathcal L(t^iQ_d\widetilde Q_d)x^i
+   =h_d\widetilde V_d(x)
+    \frac{\Delta_{d+1}[\mathcal L/(1-xt)]}{\Delta_{d+1}} .
+\]
+Under $\mathcal L(Q_d\,\cdot\,/(1-xt))$ one can replace $\widetilde Q_d(t)$ by $\widetilde Q_d(1/x)$ since the divided difference has degree below $d$. For the remaining factor, the determinant with final row $\mathcal L(t^j/(1-xt))$ equals $\Delta_d\mathcal L(Q_d/(1-xt))$. Expand the last row through degree $d-1$ in $x$ to leave $x^d$ times the modified determinant, using successive row subtractions in that determinant. This proves the identity. For $0<\sigma<1$ the quotient tends to $1/V$ in coefficient norm at $\sigma$ by the same subset argument with the reciprocal products, now uniformly bounded.
+
+Consider trial excess $O(p_{B+2d}h_d^2)$. The errors $u_j=\widetilde Y_j-Y_j$ in normalized suffix coordinates obey $\max_{j\le2d}|u_j|=O(|h_d|)$ and $\sum_{j\le2d}s^{2(j-2d)}u_j^2=O(h_d^2)$ by Section 252. Solve the first $d$ recurrence rows on the perturbed moments for $\widetilde Q_d$. A maximum entry perturbation $O(|h_d|)$ maps coefficient one-norm to maximum norm with that bound. Section 297 and absorption give invertibility and
+\[
+ \|\widetilde Q_d-Q_d\|_1=O(|h_d/h_{d-1}|)=O(\mu^{2d-2}).
+\]
+This holds for arbitrary such perturbations of the first $2d$ data.
+
+\clearpage
+\sct{299\quad Recovering an order-$d$ design}
+At physical site $B+2d$ set $g_i=s^iu_{2d+i}/h_d$ for $i\ge-2d$ and zero farther left for this calculation. Multiplication of the trial recurrence by $Q_d$ gives exactly
+\[
+ P_+ V_d(sL)\widetilde V_d(sL)g=
+ -\left(s^i\mathcal L(t^i Q_d\widetilde Q_d)/h_d\right)_{i\ge0}.
+\]
+The right side tends to $-\delta_0$ in absolute sum by Section 298 at $\sigma=s$. The filters converge to $V(sL)^2$ in that norm, with convergent causal inverses by the product bound. The left half is bounded in square sum. Each fixed right window is bounded by the same curvature estimate, so the limit passage of Section 279 applies. All earlier cells are discarded only after tangent subtraction. The limiting energy is at least $U$ by the bilateral minimization with $C=V(sL)^2/(1+\xi L)$.
+
+\head{Refitting the denominator.}
+The product constraint alone could require twice the permitted order. Take the limiting minimizing $g_*$ from Section 279 with this $C$, keep its entries from $-K$ through $-1$ for fixed $K<d$ and set earlier errors to zero. Prescribe these changes in the first $2d$ normalized data with the indicated weights and factor $h_d$. Fit $\widetilde Q_d$ by the first $d$ perturbed rows. It satisfies Section 298 and reproduces those $2d$ data by monicity when started with the first $d$. Propagate with this single polynomial. Its product constraint holds exactly. Causal inversion gives strong convergence on the right for fixed $K$. Sending $K$ to infinity then gives $g_*$, as in Section 280.
+
+For $1<\rho<1/\mu$ the reversal error costs $O(\rho^d\mu^{2d-2})=O(\mu^d)$, hence $\|\widetilde V_d-V\|_\rho=O(\mu^d)$. The numerator uses the first $d$ unchanged data. Its pole part is bounded since $V/(1-x)$ has bounded norm and truncation of $(\widetilde V_d-V)/(1-x)$ costs $O((\rho\mu)^d)$. The other modes are absolutely summable at $\rho$. The contour and leading-pole argument of Section 277 gives positive taps, physical decay and the two moments. Global upper tangent control and strong convergence yield energy $U$. Combining with Section 297 proves Theorem~\ref{gauss96}.\hfill$\square$

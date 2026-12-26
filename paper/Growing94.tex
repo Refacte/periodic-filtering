@@ -1,0 +1,86 @@
+\clearpage
+\sct{250\quad A different limit when the order grows}
+The fixed-order proof in Section 246 uses a Vandermonde inverse that need not stay bounded as $d$ grows. A direct application of the annihilating polynomial avoids this inversion. We now always use consecutive powers, even at an exceptional rate. Define
+\[
+ P_d(x)=\prod_{j=0}^{d-1}(x-z^j),\quad
+ Y_i=\lambda^{-2}-X_{B+i},\quad e_i=P_d(S)Y_i,\qquad N=B+d.
+\]
+Write $\mathcal P_{B,d}$ for the infimum of $H-R$ with physical polynomial $r^dP_d(x/r)$. All rates in this section are fixed and subcritical.
+
+\begin{theorem}[Growing order and a residual estimate]\label{growing94}
+Uniformly in $B\ge0$, $d\ge1$ and $D\ge0$, for sufficiently large $N$,
+\[
+ \boxed{\displaystyle
+ \mathcal P_{B,d}\asymp_\lambda p_N\sum_{i\ge0}r^i |e_i|^2.}
+\]
+Keeping the unrestricted heights through site $N-1$ and continuing by $P_d$ achieves this comparison with positive taps. In particular at $B=0$ the rule gives
+\[
+ 0<\mathcal P_{0,N}\le p_N\exp\bigl(-|\log\mu|N^2+O_\lambda(N)\bigr).
+\]
+\end{theorem}
+
+Thus a recurrence from the first tap suffices. For an excess tolerance $\varepsilon$ one may take $N=O_\lambda(\sqrt{\log(1/\varepsilon)})$. This is an upper complexity bound in last lag with $N$ feedback coefficients. It assumes exact arithmetic and access to the optimal heights. It gives no corresponding lower bound for freely chosen polynomials.
+
+\head{Proof.}
+Fix a sufficiently late index $J$ and start Section 241 there. By absolute convergence, at every $l\ge J$,
+\[
+ \lambda^{-2}-X_l=A-\sum_{n\ge1}c_n z^{n(l-J)},
+ \qquad |c_n|\le C\theta^n,\quad 0<\theta<1.
+\]
+We first show that $\sum_i|e_i|$ tends to zero uniformly and quantify it at $B=0$.
+
+\clearpage
+\sct{251\quad Bounds on the entire forcing sequence}
+If $B+i\ge J$, all powers of degree less than $d$ disappear. For $n\ge d$,
+\[
+ |P_d(z^n)|\le\mu^{d(d-1)/2}\prod_{m\ge1}(1+\mu^m).
+\]
+Thus the late terms have sum bounded by
+\[
+ C\theta^d\mu^{d(d-1)/2+d\max(B-J,0)}.
+\]
+Here the summation over $i$ costs at most $1/(1-\mu)$ and the displayed infinite product converges.
+
+\head{Early rows.}
+For $B+i<J$ put $l=J-B-i\le J$. It suffices to take $d>J$ here. Write $p_k=[x^k]P_d(x)$. Products of any $d-k$ distinct powers give
+\[
+ |p_k|\le 2^d\mu^{(d-k)(d-k-1)/2}.
+\]
+In particular the part with $k<l$ has size at most $C2^d\mu^{d(d-1)/2-Jd}$. For the other terms insert the late expansion. The constant is included as mode $n=0$. For $n<d$ use cancellation first:
+\[
+ \sum_{k=l}^d p_k z^{n(k-l)}=-\sum_{k<l}p_k z^{n(k-l)} .
+\]
+This costs at most $C2^d\mu^{d(d-1)/2-2Jd}$ per mode. For $n\ge d$, each exponent satisfies
+\[
+ (d-k)(d-k-1)/2+n(k-l)
+ \ge d(d-1)/2-dl .
+\]
+Summing with the absolutely summable coefficients proves that all early terms together cost at most $\mu^{d(d-1)/2}\exp(O_\lambda(d))$. The bound tends to zero since in this case $d>N-J$. Together the two regions prove uniform decay as $N\to\infty$. At $B=0$ they give
+\[
+ \sum_i|e_i|\le\mu^{N(N-1)/2}\exp(O_\lambda(N)).
+\]
+The early rows matter because the linearizing series need only converge at late sites.
+
+\clearpage
+\sct{252\quad Inversion and a converse without tail localization}
+Let $u_i=\widetilde Y_i-Y_i$ denote the interpolating rule's errors from $B$. They vanish through $d-1$ and $P_d(S)u=-e$. In ordinary power series
+\[
+ \sum_{i\ge0}u_i x^i=
+ -x^d\prod_{j<d}(1-z^j x)^{-1}\sum_{i\ge0} e_i x^i .
+\]
+The factor $(1-x)^{-1}$ maps summable inputs to bounded outputs. All other factors together cost at most $\prod_{j\ge1}(1-\mu^j)^{-1}<\infty$ in absolute coefficient sum. Thus $\sup|u_i|\to0$. In the square norm with weights $r^i$, substitute $sx$ in the series. Every inverse factor is now summable and convolution gives
+\[
+ \sum r^i u_i^2\le r^d\prod_{j\ge0}(1-s\mu^j)^{-2}\sum r^i e_i^2 .
+\]
+The original heights are uniformly interior off the fixed origin. Hence the perturbed heights stay boxed, giving positive taps by Section 70 and the two moments by decay. Uniform quadratic upper bounds on the tangent remainders prove the upper comparison, including the cell just before the first changed height.
+
+\head{A global lower bound.}
+Use $\psi(t)=\sqrt{1+t^2}-1$, convex, even and comparable to $\min(t^2,|t|)$. Uniform local positive curvature and convexity along rays give, for every trial,
+\[
+ H-R\ge c_\lambda p_B\sum r^i\psi(u_i).
+\]
+Indeed on cells with left index at least one use the local positive definite Hessian, uniform by stationary convergence and the finitely many initial pairs. Outside the ball the remainder grows at least linearly by convexity. The fixed origin has zero error. For every admissible recurrence $P_d(S)u=-e$ and $\sum|p_k|\le C_\lambda$ by the product bound. Jensen with weights $|p_k|/C_\lambda$ and any remaining mass at zero gives
+\[
+ \psi(e_i/C_\lambda)\le\sum_{k=0}^d |p_k|\psi(u_{i+k})/C_\lambda .
+\]
+Multiply by $r^{i+d}$ and sum, using $r^{d-k}\le1$. The left controls $r^d\sum r^i e_i^2$ up to a fixed factor by Section 251. The residual cannot vanish identically, since the first surviving mode with $n\ge d$ dominates at infinity by Theorem~\ref{modes94}. This proves both claims.\hfill$\square$

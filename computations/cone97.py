@@ -1,0 +1,45 @@
+'''Exact rational endpoint checks in Sections 309 to 312. Python standard library.'''
+from fractions import Fraction as F
+count=0
+def check(ok):
+    global count
+    if not ok:raise ArithmeticError(count+1)
+    count+=1
+def C(x,t):return (1-x)/(2*(1+x)+t*(1-x))
+def ratio(c,h,d):return (1+c*(d+h))/(c+h)
+def pair(a,b):return (a*b-1)/(a+b)
+def series(x,shift=0):
+    # upper cosh or sinhc by the first omitted term test for x <= 1/20
+    return 1+x**2/(6 if shift else 2)+2*x**4/(120 if shift else 24)
+a=F(1,40);m=F('.36');T=F('1.07')
+check(series(a)<F('1.000313') and series(a,1)<F('1.000105'))
+check(series(2*a,1)<F('1.00042'))
+check(F('9.5')/F('3.00084')>F('3.165') and F('3.165')*m-m*m>1)
+check(C(-m,0)<F('1.063') and C(m**2,a)>F('.381'))
+check(C(m**4,a)>F('.477') and C(-m**3,0)<F('.549'))
+check(C(-F(1,27),a)>F('.53') and C(m**6,a)>F('.491'))
+check(1-F('2.5')*a*F('.334')>F('.979'))
+check(4/(1+m**3)-2-a>F('1.79') and 4/(1-m**4)-2<F('2.07'))
+check(1-F('2.07')*a*F('.334')>F('.982'))
+check(F('2.5')+a*(F('5.25')*F('.334')/F('.979')-F('.999'))<F('2.521'))
+check(a*(2+16*m**4/(1-m**4)**2)<F('.058'))
+check(16*m**3+3*F('.334')/F('.982')<F('1.998'))
+check(F('.381')*(F('2.521')-F('.02675'))/(F('.381')-F('.02675'))<F('2.7'))
+check(F('.48')*F('1.063')/F('2.019')<F('.26'))
+check((F('.644')-F('1.41')*T)*a>-F('.022'))
+check(F('.00011')*F('2.7')+(F('.682')-F('1.17')/F('2.7'))*a<F('.0066'))
+u=F('.085');g=F('.982')
+check(u/g*(F('.648')/2-F('2.054')*T**2/6)>-F('.006'))
+check(u/g*(F('.026')*F('2.7')/6+F('.668')/2+F('.026')*T/2)<F('.032'))
+check(u**2/g*(F('.026')*T**2/6+F('3.054')*T**3/24)<F('.0012'))
+check(u**2/g*(F('2.7')*F('1.001')/24+F('.026')/6+F('.335')*T/4+F('.026')*T**2/6)<F('.0016'))
+check(u*F('2.07')*F('7.1')/F('6.1')/6<F('.035'))
+check(F('2.7')*F('1.026')/g*u**3*F('2.07')**5*F('6.1')/120/F('.965')<F('.0035'))
+check(pair(F('1.063'),F('2.7'))<F('.50') and pair(F('1.063'),F('2.45'))<F('.457'))
+check(pair(F('2.7'),F('2.7'))<F('1.165'))
+hlo=pair(F('.937'),F('.937'))-F('.035')
+hhi=pair(F('2.7'),F('2.45'))+F('.048')
+check(ratio(F('.491'),hhi,-F('.058'))>F('.939'))
+check(ratio(F('.491'),hlo,0)<F('2.434'))
+check(F('2.7')*(F('2.10')-F('.477'))/(F('.477')*(F('2.10')-F('.65')+F('2.7')/2))<F('3.4'))
+print('PASS',count,'rational endpoint checks for the small-rate cone')

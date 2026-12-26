@@ -1,0 +1,11 @@
+critical residual/radius and contraction, upper bounds in trillionths 1 1
+stationary residual/radius and contraction, upper bounds in trillionths 496115130 1
+stationary neighborhood residual/radius and contraction, upper bounds in trillionths 1 27959113
+PASS critical values and strict negative curvature
+log1 residual/radius and contraction, upper bounds in trillionths 826502 1
+rate residual/radius and contraction, upper bounds in trillionths 1283 1
+cycle residual/radius and contraction, upper bounds in trillionths 1979079 1
+logM residual/radius and contraction, upper bounds in trillionths 2552467878 1
+PASS weighted norm below 2.201 at eta=17689/16384
+PASS all 515 finite prefixes and infinite continuation
+PASS S within 1e-18, prefix error bound in units of 1e-24 5845

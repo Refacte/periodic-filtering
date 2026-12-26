@@ -1,0 +1,102 @@
+\clearpage
+\sct{284\quad Free feedback without a sign hypothesis}
+An explicit asymptotic for every Taylor coefficient would be useful, but a different quantity prices the free problem at \emph{every} subcritical rate. It involves only the unrestricted polygon and a linear least squares problem. Define
+\[
+ \delta_{B,d}=\min_{\sum_{j=0}^d q_j^2=1}
+ \left(\sum_{i\ge0} s^{2i}
+       \left|\sum_{j=0}^d q_jY_{i+j}\right|^2\right)^{1/2},
+ \qquad H_{B,d}=\log(1/\delta_{B,d}) .
+\]
+This is the least singular value of a row-weighted Hankel array with $d+1$ columns. Coefficients may be real. No leading coefficient is fixed.
+
+\begin{theorem}[Logarithmic price from the unrestricted data]\label{realize96}
+At each fixed $0<\lambda<2h_c$, uniformly in all splits and noise widths as $N=B+d\to\infty$,
+\[
+ 0<\delta_{B,d},\qquad H_{B,d}\gtrsim_\lambda dN,\qquad
+ \boxed{\displaystyle
+ \log\frac{p_N}{\mathcal F_{B,d}}=2H_{B,d}+O_\lambda(\sqrt{H_{B,d}}).}
+\]
+In particular the relative error in the predicted logarithm tends to zero. Only $O_\lambda(\sqrt{H_{B,d}})$ initial rows are needed for this logarithmic accuracy. The upper construction gives positive taps. This result allows arbitrarily small or absent Taylor modes.
+\end{theorem}
+
+\head{Proof.}
+Compactness gives a minimizing polynomial $q$. A zero would annihilate the late analytic series, impossible by Theorem~\ref{modes94} on dividing by the first surviving modal power. Testing with $P_d$ and using Sections 251--252 gives
+\[
+ \delta_{B,d}\le \exp(O_\lambda(d))\mu^{Bd+\binom d2}.
+\]
+This proves the growth claim. Abbreviate $\delta=\delta_{B,d}$ and $H=H_{B,d}$. For any competitor normalize its annihilator to Euclidean coefficient norm one. Its absolute coefficient sum is at most $\sqrt{d+1}$. Apply the convex even function of Section 252 to the residual divided by $\sqrt{d+1}$. This argument is uniformly bounded since $Y_i$ is bounded. Jensen and the same shift weights give
+\[
+ \mathcal F_{B,d}\ge c_\lambda p_N\delta^2/(d+1).
+\]
+
+\clearpage
+\sct{285\quad Extrapolating a small residual}
+Let $w_i=q(S)Y_i$ for any unit coefficient vector. For every integer $m$ sufficiently large, the unweighted forcing $P_m(S)w$ has absolute sum at most
+\[
+ E_m=\sqrt{d+1}\,\exp(C_\lambda m)\mu^{\binom m2}.
+\]
+Indeed the shifts commute, and applying Sections 251--252 to $P_m(S)Y$ gives this estimate before the additional factor $\sqrt{d+1}$. Dropping any initial entries of the residual only decreases its absolute sum. Once $i\ge J$ for a fixed late site, its terms after applying $q(S)$ satisfy the sharper bound
+\[
+ |(P_m(S)w)_i|\le E_m\mu^{m(i-J)} .
+\]
+This follows from the convergent late expansion since only powers indexed at least $m$ survive. Increase $C_\lambda$ once to cover the finite initial segment.
+
+Let $v=(\sum_{i<m}s^{2i}|w_i|^2)^{1/2}$, $W(x)=\sum_{i\ge0}w_ix^i$ and $V_m(x)=\prod_{j<m}(1-z^jx)$. Then
+\[
+ V_m W=[V_m W]_{<m}+x^m\sum_{i\ge0}(P_m(S)w)_i x^i .
+\]
+At coefficient radius $s$ the inverse norm is uniformly bounded. Thus $\|(s^i w_i)\|_2\le C(v+E_m)$. In particular if $\delta_m$ is the least singular value using the first $m$ rows, then
+\[
+ \delta_m\le\delta\le C(\delta_m+E_m).
+\]
+Take $m=\lceil K_\lambda\sqrt H\rceil$ with a sufficiently large fixed constant. Then $E_m\le\delta^2$ since $d=O_\lambda(\sqrt H)$. Thus $\delta_m\asymp\delta$. Alternatively increase $m$ until $E_m\le\delta_m$, with a valid bound on the forcing. This controls row count on exact moments, without a guarantee on their acquisition cost.
+
+For the minimizing $q$, fix $\mu<R_0<R_1<1$. The numerator on the right of the generating identity has coefficient norm at radius $1/R_0$ at most $\delta\exp(O_\lambda(m))$. For the polynomial use $|w_i|\le\delta s^{-i}$ and for the tail use the preceding geometric bound with $m$ large.
+
+\clearpage
+\sct{286\quad From a singular vector to an admissible recurrence}
+Remove $1-x$ from $V_m$. The remaining product has uniformly bounded inverse norm at $1/R_0$. Thus $(1-x)W$ has norm at most $\delta\exp(O_\lambda(m))$ there. Summing the first differences and using $Y_i=A+O_\lambda(\mu^i)$ gives
+\[
+ |Aq(1)|\le\delta e^{C m},\qquad |w_i-Aq(1)|\le\delta e^{C m}R_0^i .
+\]
+Here $A=\lambda^{-2}-q_\lambda>0$. Subtract $q(1)$ from the constant coefficient. The resulting polynomial $Q$ has a root at one, coefficient norm at least $1/2$ and
+\[
+ |Q(S)Y_i|\le\delta e^{C' m}R_0^i .
+\]
+It need not be monic and some roots could lie outside the physical stability disk.
+
+\head{Inverting on a chosen circle.}
+Write $Q(x)=b\prod_{j=1}^k(x-\alpha_j)$ with $1\le k\le d$. Then $|b|\prod(1+|\alpha_j|)\ge1/2$. There exists $R\in[R_0,R_1]$ with
+\[
+ |b|\prod_j\big|R-|\alpha_j|\big|\ge\tfrac12 e^{-C d}.
+\]
+Indeed the average of $\log((1+a)/|R-a|)$ on the interval is bounded uniformly over $a\ge0$, by integrability of the logarithm on bounded ranges and the elementary bound for $a\ge2$. Sum and choose a point at most the average.
+
+On bilateral bounded sequences $(RS-\alpha)^{-1}$ has norm at most $1/|R-|\alpha||$ by a geometric series in the appropriate direction. Extend $-R^{-i}Q(S)Y_i$ by zero on negative indices. Apply $Q(RS)^{-1}$ and multiply the result by $R^i$ for $i\ge0$. This yields a real correction $u$ with
+\[
+ Q(S)(Y+u)=0,\qquad |u_i|\le\delta e^{C''m}R^i .
+\]
+If $B=0$, subtract $u_0$ everywhere to restore the origin. This is allowed because $Q(1)=0$. Preserve the earlier sites if $B>0$. The uniformly small corrections give positive taps and physical decay. Section 248 including the preceding cell bounds the excess by $C p_B\delta^2 e^{O(m)}$. Since $p_B/p_N=r^{-d}$ and $d=O(m)$, this proves the claim.\hfill$\square$
+
+\clearpage
+\sct{287\quad Finite precision at exceptional rates}
+\head{A realization with bounded physical poles.}
+The trial in Section 286 is a constant plus $O(R^i)$ on the normalized suffix. Its generating series is rational since $Q$ annihilates it. After the constant is removed it is analytic on $|x|<1/R$. Thus every uncanceled nonconstant root has modulus at most $R$ in normalized units. A polynomial part is allowed and corresponds to zero roots. Cancel unused factors before implementing the recurrence.
+
+There are at most $d$ physical roots and their moduli are at most $r$. For fixed $1<\rho<1/r$ the physical denominator and its inverse have coefficient norms at $\rho$ bounded respectively by $(1+r\rho)^d$ and $(1-r\rho)^{-d}$. The physical polygon itself has uniformly bounded coefficient norm there by the construction. The numerator for the second differences consequently has norm at most $\exp(O_\lambda(d))$. As in Section 270 its degree is below $N$ with the initial prefix included.
+
+\head{Precision scale.}
+Sections 270--271 apply with $M=\exp(O_\lambda(d))$ in place of an order-independent constant. The same calculations bound the pointwise implementation error by
+\[
+ (3+2D)\exp(O_\lambda(d))\,(2^{-p}+\rho^{-K}).
+\]
+Here $K$ counts available differences. Thus to keep the arithmetic contribution below $p_N\delta^2$ it suffices to take
+\[
+ \begin{aligned}
+ p&=\left\lceil\log_2\frac{3+2D}{p_N\delta^2}\right\rceil+O_\lambda(d+1),\\
+ K&=\left\lceil\log_\rho\frac{3+2D}{p_N\delta^2}\right\rceil+O_\lambda(d+1)
+ \end{aligned}
+\]
+with sufficiently large positive allowances. The necessary output precision for excess of order $p_N\delta^2$ follows directly from the midpoint argument of Section 269.
+
+These estimates assume that the reduced transfer coefficients have been supplied to the specified accuracy. The argument on the bilateral line is an offline existence construction. Applying an unstable raw polynomial to a stream would not implement it. The arithmetic conclusion covers the reduced causal transfer with the separate affine readout of Section 271.

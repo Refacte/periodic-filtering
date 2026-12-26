@@ -1,0 +1,295 @@
+\clearpage
+\sct{406\quad The end of the orbit and the last retained degree}
+Two details of Theorems~\ref{K103} and \ref{orders103} will matter below. The first concerns the quantitative calculation. The second explains why the logarithms admit a separate analytic treatment.
+
+\head{A smaller terminal allowance.}
+In Section 400 one can use
+\[
+ \|\partial Z-\partial s\|\le 7\cdot10^{-22}x^3 b_x \qquad (x\ge100).
+\]
+Indeed put $G(x)=1+6/x$. For $p=29,27$ Bernoulli's inequality twice gives
+\[
+ x(1-G(x)(1+1/x)^{-p})\ge
+ \frac{p-6}{1+(p-6)/x}.
+\]
+At $p=29$ this exceeds 12, so the framed comparison function $10^{-25}x b_x$ absorbs the value source. For the derivative the total framed source divided by $b_x$ is at most
+\[
+ 3\{1.81\cdot10^{-22}+305\cdot4\cdot10^{-25}\sqrt x+
+   6\cdot10^{-22}x(20\sqrt{x+1}+2)\}<4\cdot10^{-21}x^2 .
+\]
+After division by $x^2$ the left side decreases. At $p=27$ the comparison factor exceeds $120/7$, so $(7/3)10^{-22}x^3 b_x$ suffices. The sixth-power transfer kills the remote terms as in Section 400. Returning from the frame costs at most three.
+
+For precision about Section 401, \texttt{constant103.py} checks $K$ in both orders at both lengths, compares the slopes by overlap and tests the expanded coefficients on the final forward calculation. The extra test \texttt{tail104.py} checks all targets in all four cases. At length 1001 it also differentiates the scaled equations by series, composes affine maps in balanced pairs and recomputes the eliminated residual. It retains the larger original terminal errors. See \texttt{Tail-review104.md}.
+
+\head{The finite extraction.}
+The bounds of Section 404 suffice already for $m\ge\max(30,J+9)$. The terminal cost is then $O(h^{J+1})$, the worst summed Taylor exponent is $-3/2$ and the coefficient tails cost $O(h^{J+3/2})$. In Section 405 the odd substitution preserves parity. Its cubic coefficient always cancels. The pivot on row $n+1$ determines the coefficient of order $n$ before the unknown right side can enter. The review in \texttt{Finite-review104.md} tracks the omitted equation, shrinking disks and loss of one series degree per odd step.
+
+\clearpage
+\sct{407\quad A convergent series for the logarithmic coefficients}
+Section 405 left an alternating pattern open. We first turn the problem into the study of an ordinary analytic function. Write $Z=-\epsilon$ and $h=-\log(1+Z)$. Use the two local vector functions of Section 370, with the second row multiplied by $\alpha^2$. Define the forward step $P_h$ near zero by
+\[
+ \mathcal B_h(P_h(p))=-\mathcal C_h(p).
+\]
+Both derivatives are invertible there. A forward step multiplies the first linear mode by $-\mu$. We will use the forward step twice.
+
+\begin{theorem}[The two-cycle formula]\label{cycle104}
+There is a unique small nonconstant cycle of period two, up to exchange, on the local complex branch for $h\ne0$. Let $M(h)$ be the eigenvalue tending to one of the derivative of $P_h^2$ at either point. The following is an identity of convergent germs, with the quotient continued at zero.
+\[
+ \beta(Z)=\frac{h}{\log M(h)}
+   =\frac12-\sum_{n\ge1}(-1)^n A_n Z^n .
+\]
+\end{theorem}
+
+\head{Proof.}
+For degree $2m$ as in Section 402, local inversion gives the joint identity
+\[
+ P_h(f_{m,h}(\xi))=f_{m,h}(X_h(\xi))+O_m(\xi^{2m+1}).
+\]
+Here $X_h$ uses $\sigma_m$. The remainder is analytic and divisible by the indicated power. Set $h=-\theta^2$. The substitution of Section 393 has $d_0=1$ at $\xi=\pm\theta$, hence it exchanges these points. Thus $p_\pm=f_{m,h}(\pm\theta)$ give an approximate cycle with residual $O_m(\theta^{2m+1})$.
+
+Write the trial points as $u\pm v$ and the two residuals as
+$\mathcal C_h(u\pm v)+\mathcal B_h(u\mp v)$. Take their half-sum and half-difference. In terms of the center component $s$ of $v$, solve the even equations and the first odd equation for $u$ and the width component of $v$. The invertible diagonal blocks at zero are the pencil at $1$ and the first entry $2\chi$ at $-1$. The remaining odd residual has the form $sH(h,s^2)$. For $s=0$, $H(h,0)$ is the determinant at $-1$ divided by the first entry there, by elimination. The root $-\mu$ crosses $-1$ simply. Hence $H_h(0,0)\ne0$.
+
+\clearpage
+\sct{408\quad The loss in correcting the two points}
+For $s_m$ from the trial cycle one has $s_m=l\theta+O_m(\theta^3)$. Correcting the first three equations at fixed $s_m$ costs $O_m(\theta^{2m+1})$. Division by $s_m$ gives
+\[
+ H(-\theta^2,s_m^2)=O_m(\theta^{2m}).
+\]
+Consequently $l^2 H_2(0,0)=H_h(0,0)$, where the subscript 2 means the second argument. This proves that the unique small nontrivial branch satisfies $s^2=g(h)=-l^2h+O(h^2)$. Choose $s_*=l\theta+O(\theta^3)$, analytic in $\theta$. Its negative gives the exchanged pair. Comparing squares and dividing by $s_*+s_m$ gives
+\[
+ s_*-s_m=O_m(\theta^{2m-1}),\qquad
+ p_\pm^*-p_\pm=O_m(\theta^{2m-1})
+\]
+for the exact points. This accounts for both powers lost.
+
+\head{Differentiating the substitution.}
+At $q=\xi^2=-h$, $(d_0)_q=D$ and $1+hD=\exp(h/(1+h\sigma_m))$. Thus
+\[
+ X_h'(\pm\theta)=-1-hD=-\exp\big(h/(1+h\sigma_m)\big).
+\]
+Differentiate the joint identity in $\xi$ before evaluating it. The differentiated remainders cost $O_m(\theta^{2m})$. Using both identities and then the exact points gives
+\[
+ D(P_h^2)(p_+^*)f'_{m,h}(\theta)
+ = e^{2h/(1+h\sigma_m)}f'_{m,h}(\theta)+O_m(\theta^{2m-1}).
+\]
+At criticality the two eigenvalues are $1,r^{-2}$. A left eigenvector for the first pairs nontrivially with the limiting right vector $f'_{m,0}(0)$. Continue this pairing locally. The simple eigenvalue is even in $\theta$ since interchanging the points gives similar products. The scalar error therefore gains one power, yielding
+\[
+ M(h)=e^{2h/(1+h\sigma_m)}+O_m(h^m),\qquad
+ \frac{h}{\log M(h)}=\frac{1+h\sigma_m}2+O_m(h^{m-1}).
+\]
+The quotient is analytic since the denominator starts with $2h$. Taking $m$ arbitrarily large and using Section 405 proves the theorem.\hfill$\square$
+
+Only the single-log coefficients are summed here. The constants $B_n$ also depend on transport to the moving fold.
+
+\clearpage
+\sct{409\quad Strict alternation with an exact growth rate}
+At unit width and zero center let $C,B$ be the current and delayed derivatives. Write $r=e^{-4\alpha}$ and set
+\[
+ p=1+r-\det(C-B)/\det C,\qquad
+ \zeta(\alpha)=4/(p+\sqrt{p^2-4r})^2-1 .
+\]
+The smaller positive solution of $\det(C-\mu B)=0$ has $\mu^2-1=\zeta(\alpha)$, since $\det B=r\det C$. Let $\alpha_*$ be the stationary point enclosed below near $1.524478276$ and put $R=\zeta(\alpha_*)$. This $R$ is a radius for the logarithmic coefficients, distinct from $R_\epsilon$.
+
+\begin{theorem}[Alternation and growth]\label{signs104}
+For every $n\ge1$ one has $(-1)^n A_n>0$. Put
+\[
+ c_n=[x^n](1-\sqrt{1-x})=\frac{\binom{2n}n}{4^n(2n-1)},
+ \qquad V_n=\frac{R^n(-1)^n A_n}{c_n}.
+\]
+There is a positive constant $S$ with $V_n\to S$. In particular
+\[
+ (-1)^n A_n\sim\frac{S}{2\sqrt{\pi}}R^{-n}n^{-3/2},\qquad
+ R=0.202895118378\ldots,\quad
+ S=0.247649466963\ldots .
+\]
+The series in Theorem~\ref{cycle104} has radius $R$ and just one singularity on the circle, a square-root singularity at $Z=R$.
+\end{theorem}
+
+\head{Proof.}
+Set $Z=R u(2-u)$, $\mathcal D(u)=\beta(Z)=\sum b_k u^k$ and $S_m=-\sum_{k=1}^m k b_k$. The key computer-assisted step, proved in Sections 411--413, gives
+\[
+ \sum_{k\ge0}|b_k|\eta^k<\infty,\qquad
+ .01799<S_m<.479\quad(m\ge1),\qquad \eta=(201/200)^2 .
+\]
+This change of variable removes the turning point from the calculation. We certify the whole disk by equations for analytic functions, without assuming which singularity comes first. The separate formal calculation in \texttt{cycle104.py} reproduces the first 24 physical coefficients and extends them to 60. That finite comparison alone would leave the sign problem open.
+
+\clearpage
+\sct{410\quad Why prefix bounds suffice}
+For $x=Z/R$ take $u=1-\sqrt{1-x}$. Since $u=x/(2-u)$, Lagrange inversion gives
+\[
+ c_{n,k}=\frac{[x^n]u^k}{k}
+ =\frac1n\binom{2n-k-1}{n-k}2^{k-2n}\quad(1\le k\le n).
+\]
+Write $q_{n,k}=c_{n,k}/c_n$ here, with $q_{n,k}=0$ for $k>n$. Then $q_{n,1}=1$, and
+\[
+ \frac{q_{n,k+1}}{q_{n,k}}=\frac{2(n-k)}{2n-k-1}\le1\qquad(k<n).
+\]
+In particular the first two weights agree for $n\ge2$. Summation by parts gives the exact convex combination
+\[
+ V_n=-\sum_{k=1}^n k b_k q_{n,k}
+     =\sum_{k=1}^n(q_{n,k}-q_{n,k+1})S_k .
+\]
+It covers $n=1$ as well. This proves the signs from the prefix bounds. For fixed $k$, $q_{n,k}\to1$. Absolute summability gives
+\[
+ S=\lim V_n=-\mathcal D'(1).
+\]
+Stirling's formula now gives the asserted asymptotic. On $|x|\le1$ one has $|u|\le1$ by the positive binomial coefficients, so the composition continues near every boundary point except possibly $1$. At $1$ the expansion begins with
+\[
+ \mathcal D(1)+S\sqrt{1-x}+O(1-x).
+\]
+The nonzero coefficient proves the singularity claim.
+
+\head{What must be certified.}
+The first few prefixes vary substantially. Here are the first five
+\[
+ \begin{array}{c|rrrrr}
+ m&1&2&3&4&5\\\hline
+ S_m&.381634&.080478&.461244&.017996&.478407
+ \end{array}
+\]
+to six places. We need only a single uniform error bound on their common generating function. This will also allow a sharper description of the individual coefficients in Section 414.
+
+\clearpage
+\sct{411\quad A certificate in the algebra of absolute series}
+Put $s=\lambda t$, $\lambda=201/200$, $u=s^2$. Here $\lambda$ is only a scale for series. Work with absolutely summable coefficients in $t$, using the sum norm and the maximum for pairs. The even subalgebra has precisely the weight $\eta^k$ in $u$. The verifier \texttt{signs104.py} uses 1100-bit ball arithmetic and keeps powers below 880. A pair $(p,e)$ contains a polynomial $p$ with interval coefficients and a remainder of norm at most $e$, which may affect every coefficient.
+
+\head{Basic operations.}
+All products charge the entire discarded polynomial and both input errors by submultiplicativity. A proposed inverse $a$ is checked by $\delta=\|1-fa\|<1$, with error $\|a\|\delta/(1-\delta)$. For $e^p$, test a polynomial $a$ by
+\[
+ \|e^p-a\|\le e^{\|p-p(0)\|}
+   (|e^{p(0)}-a(0)|+\|a'-p'a\|).
+\]
+Indeed variation of constants integrates on the radial segment with factor $\exp(p(t)-p(vt))$, $0\le v\le1$. Each nonconstant coefficient of the exponent has multiplier $1-v^j\le1$. An input error $e$ costs another $e\exp(\|p\|+e)$. For $\log(1+Z)$ use $\|Z\|<1$ and integrate the residual after multiplying by $1+Z$, then divide the error budget by $1-\|Z\|$.
+
+\head{Two divisions.}
+Dropping $d$ coefficients and dividing by $\lambda^d$ implements division by $s^d$ at a known zero. For an even series vanishing at $u=1$, the inverse of multiplication by $u-1$ is computed backwards. If coefficients in $t$ are $c_i$, the quotient has
+\[
+ a_i=\sum_{j\ge1}c_{i+2j}\eta^{-j},\qquad
+ \|a\|\le\|c\|/(\eta-1).
+\]
+The constant equation follows from the zero. This bounded projection can also be used to make a proposal with no divisibility assertion.
+
+\head{Verification.}
+For each equation $F=0$ below take $L=F'(\text{proposal})^{-1}$. Bound $\|LF(\text{proposal})\|$ by less than half the trial radius and $\|I-LF'\|$ by less than $.01$ on that ball. Then $x\mapsto x-LF(x)$ is a contraction into the ball. Interval products allow the fixed inverse and the varying derivative to be chosen independently.
+
+\clearpage
+\sct{412\quad Removing the degeneracies in the rate and cycle}
+Write $c=\alpha_c$, $p=\alpha_*$ and use $F(\alpha,\mu)=\det(C-\mu B)$ at the base point. The scalar root test brackets $c$ using $\tanh(2c)=c$. It brackets $p$ by opposite signs of $\zeta'$ and checks $\zeta''<-.78$ there. The value $R$ is within $10^{-60}$ of
+\[
+ 0.202895118378028313227956117889631423226642102991373220785019 .
+\]
+Set $\mu=\exp(\log(1+Z)/2)$ and solve for an even $b$ in
+\[
+ \alpha=c+(p-c)u+u(u-1)b,\qquad \frac{F(\alpha,\mu)}{u(u-1)^2}=0 .
+\]
+At $u=0$ the scalar identity is exact. At $1$ we have $F=F_\alpha=0$ by stationarity and $\mu'=0$ in $u$. The divided derivative is $F_\alpha/(u-1)$. The solution thus agrees with the physical germ by local simplicity at $c$.
+
+\head{Cycle equations.}
+The first rows force widths $1\pm a$ and centers $\chi-k\pm ka$ where $\chi=\tanh\alpha$. For $w=1+a$, set
+\[
+ f_\pm(a,k)=e^{\alpha ka}
+  \left\{\cosh(\alpha w)+(k(1-a)\pm2)\frac{\sinh(\alpha w)}w\right\},
+ \qquad H=f_-(a,k)-r f_+(-a,k).
+\]
+The common exponential cancels. Put $a=sA$, $k=\tanh c+uK$ with $A,K$ even. This $K$ is local to the cycle calculation. For even and odd projections in $s$, solve
+\[
+ \begin{pmatrix}H_e/u\\H_o/s^3\end{pmatrix}=0,\qquad
+ J=\begin{pmatrix}(H_a)_o/s &(H_k)_e\\
+                   (H_a)_e/u &(H_k)_o/s\end{pmatrix}.
+\]
+The constant row is the original equilibrium. The linear odd row vanishes since the tangent $(1,\tanh c)$ lies in the kernel at $-1$. These identities hold for every trial $A,K$. In $H_a$ the reflected term has a plus sign. The program checks $[t]a>1$ so this is the nonconstant cycle. All identifications with the physical equations are local at zero.
+
+\clearpage
+\sct{413\quad Enclosing the multiplier and all prefixes}
+At each cycle point write $C_\pm,B_\pm$ for the two derivative matrices. Their determinants satisfy $\det B_\pm=r\det C_\pm$. A single forward derivative is $-B_\mp^{-1}C_\pm$. Cyclic permutation under the trace gives the product of $-C_\pm B_\pm^{-1}$ for computing the trace, and the double determinant is $r^{-2}$. Write
+\[
+ -C_\pm B_\pm^{-1}\sim N_\pm/(r D_\pm),\qquad
+ T=\operatorname{tr}(N_+N_-).
+\]
+Here the similarity uses the same row scaling on both points. The explicit entries are in \texttt{Signs104.md}. With $M=e^{uy}$ the equation and its derivative in $y$ are
+\[
+ \frac{D_+ D_-(1+r^2 M^2)-MT}{u}=0,\qquad
+ M(2D_+D_- r^2 M-T).
+\]
+The constant cancels for every trial since the critical eigenvalue is one. Near zero the other eigenvalue differs from one, so the resulting $y$ selects the required logarithm. The equation continues after clearing denominators. We need no assumption about global invertibility of the original step.
+
+\head{Numerical bounds.}
+The full ball tests of Section 411 give the following upper bounds, rounded up. The middle column measures the preconditioned residual at the trial point.
+\[
+ \begin{array}{lrrr}
+ &\text{radius}&\text{residual}&\text{contraction}\\\hline
+ b&10^{-51}&2\cdot10^{-58}&5\cdot10^{-42}\\
+ (A,K)&10^{-35}&4\cdot10^{-45}&2\cdot10^{-27}\\
+ y&10^{-24}&2\cdot10^{-27}&5\cdot10^{-23}
+ \end{array}
+\]
+The last inverse is checked in forming $\mathcal D=-\{\log(1+Z)/u\}/y$. Its polynomial has degree at most 439 in $u$ and the error in every prefix is below $3.14\cdot10^{-22}$ since $k(\eta-1)\le\eta^k$. The 439 inequalities in \texttt{signs104.py} use this full allowance. Past 439 the polynomial prefix is constant and the same allowance still applies. In particular
+\[
+ |S-0.247649466963747584|<10^{-18}.
+\]
+This proves the bounds used in Section 410 and completes the proof of Theorem~\ref{signs104}.\hfill$\square$
+
+\clearpage
+\sct{414\quad Sharp envelopes and the last reversal}
+\begin{theorem}[Shape of the coefficients]\label{shape104}
+For every $n\ge1$, $V_2\le V_n\le V_1$. Equality occurs only at the indicated indices, with $V_2=0.08047819592546\ldots$ and $V_1=0.38163380163798\ldots$. The sign of $V_{n+1}-V_n$ is $(-1)^n$ through $n=9$ and is positive for $n\ge10$. For $n\ge2$,
+\[
+ |A_n|^2<|A_{n-1}A_{n+1}|
+\]
+except at $3$ and $5$, where the inequality reverses strictly. For $n\ge12$, putting $D=-\mathcal D'''(1)\simeq0.02451138242739$, one has
+\[
+ \left|S-V_n-\frac{D}{2(2n-3)}\right|
+ \le\frac{.011}{2n(2n-3)} .
+\]
+\end{theorem}
+
+\head{Proof.}
+For $n\ge2$ the first difference has the exact form
+\[
+ \begin{aligned}
+ (2n-3)(2n-1)(V_{n+1}-V_n)&=D_n,\\
+ D_n&=\sum_{j=1}^{n-1}d_j q_{n-1,j},\qquad
+ d_j=-j(j+1)(j+2)b_{j+2}.
+ \end{aligned}
+\]
+Indeed $q_{n+1,k}-q_{n,k}$ vanishes at $1,2$. At $3\le k\le n+1$ substitution from Section 410 gives
+\[
+ q_{n+1,k}-q_{n,k}=
+ \frac{(k-1)(k-2)}{(2n-3)(2n-1)}q_{n-1,k-2}.
+\]
+At $k=n+1$ this uses the single surviving coefficient, avoiding division by a zero weight. Absolute convergence gives $D=\sum d_j$. We shall verify
+\[
+ .021<D_n<.034\ (n\ge10),\qquad
+ n|D_n-D|<.011\ (n\ge12).
+\]
+The finite checks through 137 use the first-difference sum directly. They give the alternating differences for $2\le n\le9$ and test $V_1,\ldots,V_{11}$ separately.
+
+\clearpage
+\sct{415\quad A finite comparison on the entire remaining half-line}
+Write $L_0=136$, $m=n-1=L_0+x$ with $x\ge0$. For $j\le L_0$, form the common denominator and numerator
+\[
+ Q(x)=\prod_{i=1}^{L_0-1}(2m-i-1),\qquad
+ P(x)=Q(x)\sum_{j=1}^{L_0}d_j q_{m,j}.
+\]
+All coefficients of $Q$ are positive. The program checks, coefficient by coefficient,
+\[
+ \left|[x^i]\,(L_0+1+x)\left(P-Q\sum_{j\le L_0}d_j\right)\right|
+ <.009[x^i]Q,\qquad 0\le i<L_0 .
+\]
+The leading terms of $P$ and $Q\sum d_j$ agree identically since each ratio tends to one. Thus no degree above the checked list remains.
+
+For $j\le m$, subtract the product for $q_{m,j}$ from one and bound by the sum of the deficits. Each is $(i-1)/(2m-i-1)\le(i-1)/m$. Thus $n(1-q_{m,j})\le(j+2)^2$, also true for $j>m$. The remaining contribution costs at most
+\[
+ \sum_{k>L_0+2} k^5|b_k|<.0001 .
+\]
+For a moment of degree $p$, the norm error is multiplied by at most $p!(\eta/(\eta-1))^p$, by the binomial theorem at exponent $k+p$. This proves the required bounds since $.0245<D<.0246$.
+
+\head{Conclusion.}
+The reciprocal weight in the first difference is half the difference of $(2n-3)^{-1}$ and $(2n-1)^{-1}$. Summing to infinity proves the effective estimate. The first values give $.20<V_n<.34$ for $3\le n\le11$ and $V_{10}>.24$. Monotonicity thereafter and the value of $S$ give both sharp endpoints. For $n\ge11$,
+\[
+ \frac{V_n}{V_{n-1}}-1<
+ \frac{.034}{.24(2n-5)(2n-3)}<
+ \frac3{(n+1)(2n-3)}=\frac{c_{n+1}c_{n-1}}{c_n^2}-1.
+\]
+Use $V_{n+1}>V_n$ to get strict log-convexity. Direct comparisons at $2\le n\le10$ give exactly the two exceptions. This proves the theorem.\hfill$\square$

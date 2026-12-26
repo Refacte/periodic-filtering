@@ -1,0 +1,3 @@
+PASS independent two-cell cubic vs branch, relative discrepancy below 1e-20
+diagnostic h, k, gamma, width constant 1.915008048155 0.389788878693 472.292313066523 0.092028969092
+PASS 22 mutated rows rejected in wider NEG and POS tables

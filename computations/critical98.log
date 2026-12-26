@@ -1,0 +1,5 @@
+PASS rate box, nonzero divisors and odd width base
+PASS even and odd nonlinear tails below .012 and .006
+PASS even center between .068 and .112, odd cubic gain between .18 and .23
+PASS even width below .00037, odd width below 1.349
+PASS limiting gains in (.0907,.0908) and (.2051,.2054)

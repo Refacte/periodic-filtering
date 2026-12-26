@@ -1,0 +1,82 @@
+\clearpage
+\sct{269\quad Absolute error in finite precision}
+A small perturbation of a raw tap vector can have infinite worst-case error on unbounded affine inputs. We separate the affine part before any recursive calculation. Retain the families of Section 265. Here $h=2^{-p}\le1$ denotes an absolute grid step, $G=3+2D$ and $K$ counts available consecutive second differences, including the one at output.
+
+\begin{theorem}[Uniform implementation and a necessary grid size]\label{grid95}
+Fix a rate as in Theorem~\ref{sheet95}. For both constructions of Theorem~\ref{match95} there exist $M\ge1$ and $\rho>1$ independent of order. If $Mh\le1/2$, a rounded implementation differs pointwise from its ideal full-history output by at most
+\[
+ C_\lambda G (h+\rho^{-K}).
+\]
+Its recursive state is bounded by $4M^2 G$ for any run length. It uses $O(N)$ fixed-point operations per new sample in the bounded part. The affine readout requires range for the actual observations and precision adapted to their first difference.
+
+Conversely every rule with outputs in a fixed lattice of step $h$ has worst-case absolute error at least $D/2+R+h/2$. Thus for each fixed noise width the least output fractional precision to retain the order of the bound in Section 265 is
+\[
+ p=jN(N-1)\log_2(1/\mu)+jN\log_2(1/r)
+   +2N\log_2(1/\theta)+3\log_2 N+O_{\lambda,D}(1),
+\]
+with $j=1,2$ respectively. Here retaining the order means excess at most a fixed constant times that bound. The lattice lower bound concerns output resolution. It imposes no claim about the necessary precision of each internal operation.
+\end{theorem}
+
+\head{Proof of necessity.}
+At zero observations the supremum target magnitude is exactly the unrestricted minimax risk. Indeed at any feasible data the half-difference of two feasible signals and errors is feasible at zero data. Thus the conditional target interval has radius at most the zero-data radius, and midpoint recovery attains that bound. Symmetry proves the reverse inequality. Now add the same constant to a nearly extremal opposite pair and to its common observations so their target midpoint lies halfway between grid values. The two targets remain indistinguishable. At least one error is at least their half-separation plus $h/2$. Take the supremum.
+
+\clearpage
+\sct{270\quad A bounded transfer on second differences}
+Let $x$ denote one sample of delay and put $D_0(x)=\prod_j(1-r\tau_j x)$, using $\tau_j=z^j$ for the prescribed construction. Let $P_i$ denote the respective trial physical polygon. Section 268 gives the formal transfer
+\[
+ \sum_{i\ge0}\beta_i x^i=1+m(x-1)+(1-x)^2 W(x),
+ \qquad W(x)=\sum_{i\ge0}P_{i+1}x^i=U(x)/D_0(x).
+\]
+In both cases $\deg U<N$. Indeed $D_0\sum P_i x^i$ has degree below $N$ by the recurrence. Subtract $mD_0$ and divide by $x$. A zero root causes no problem.
+
+Fix $1<\rho<1/r$ and let $\|f\|_\rho=\sum|f_i|\rho^i$. The bound $\sum|\tau_j|\le1/(1-\mu)$ of Section 267 also holds for the prescribed roots. Thus
+\[
+ \|D_0\|_\rho\le e^{r\rho/(1-\mu)},\qquad
+ \|1/D_0\|_\rho\le \exp\!\left(\frac{r\rho}{(1-r\rho)(1-\mu)}\right).
+\]
+The first $N$ polygon values agree with the true values, bounded by $m r^i$ by Section 260. Hence the truncation of $D_0\sum P_i x^i$ below $N$ has norm at most $m\|D_0\|_\rho/(1-r\rho)$. The subtraction above gives a uniform bound for $\|U\|_\rho$. Take $M\ge1$ bounding all three displayed or derived coefficient norms. Then $\|W\|_\rho\le M^2$.
+
+\head{Input preparation.}
+Round each observation once to a multiple of $h$ with error at most $h/2$. Form exact second differences of the rounded observations. The ideal differences have magnitude at most $1+2D$ by the derivative Lipschitz bound and the observation errors. The rounded differences $g$ have magnitude at most $G$ and differ from them by at most $2h$. Begin with zero prehistory for $g$ and the state. Relative to full history the ideal convolution on these prepared data has error at most
+\[
+ M^2(2h+G\rho^{-K}).
+\]
+Initialization zeros the unavailable \emph{differences}. Forming artificial differences against zero observations can produce unbounded errors.
+
+\clearpage
+\sct{271\quad One rounding per sample and no time growth}
+Use dyadic $\bar U,\bar D_0$ with $\bar D_0(0)=1$ exactly, each polynomial within $h$ in ordinary coefficient one-norm. For example take coefficient step $h/2^{\lceil\log_2(2N)\rceil}$ with one step of allowed error per coefficient. On $g$ compute the causal recurrence
+\[
+ \bar y_n=\operatorname{round}_h\left(
+    \sum_{i=0}^{N-1}\bar U_i g_{n-i}
+    -\sum_{i=1}^{N}\bar D_{0,i}\bar y_{n-i}\right).
+\]
+Accumulate products exactly before rounding. Write $y=Wg$ with the same start. For an arbitrary finite horizon let $E$ be the maximum $|\bar y_n-y_n|$ up to that horizon. Apply $1/D_0$ causally to the residual, using $\|y\|_\infty\le M^2G$. Then
+\[
+ E\le M\{hG+h(M^2G+E)+h\},\qquad
+ E\le 2Mh((1+M^2)G+1).
+\]
+In particular $\|\bar y\|_\infty\le4M^2G$. The estimates are independent of the horizon. Every partial accumulator has magnitude at most $(M+1)(1+4M^2)G$ by absolute summation. Thus one may use signed range strictly exceeding this bound with $2p+\lceil\log_2(2N)\rceil$ fractional bits in the accumulator. The state needs only $p$ fractional bits. The same bounds justify these ranges inductively by comparison with the unlimited-range computation.
+
+\head{Affine readout.}
+For rounded observations $a_0,a_1$ put $\Delta=a_1-a_0$. Evaluate $a_0+\bar m\Delta+\bar y$ and round to the output grid, choosing $|\bar m-m|\le h/(2\max(1,|\Delta|))$. This costs at most $(3/2+m)h$ including input errors. Together the estimates prove the pointwise claim. For target scale $L_N=\theta^{2N}N^{-3}d_N^j$, take $h\lesssim L_N/G$ and $K\ge\log_\rho(G/L_N)$. The necessary grid inequality supplies the other direction.\hfill$\square$
+
+Replacing $m$ by one inexact fixed coefficient for all slopes would fail even on affine ramps. This precision result allows a variable-range input and output interface. Also a reset requiring $K$ observed differences generally needs more than $N$ samples. Last lag in Theorem~\ref{match95} measures recurrence design, not cold-start history.
+
+\clearpage
+\sct{272\quad Computing the denominator without separating roots}
+\head{A sufficient precision for synthesis.}
+The online bounds do not imply that fitting the denominator is well conditioned. For the free design we give a sufficient offline accuracy assuming access to moments. Use the $N$ by $N$ unscaled moment matrix $H=(Y_{i+l})_{0\le i,l<N}$ and vector $b=(Y_{N+i})_{0\le i<N}$. For the monic $\pi_N=t^N+\sum_{i<N}v_i t^i$ solve $Hv=-b$ by orthogonality. Repeating Section 266 with nodes $z^j$, $0\le j<N$, gives
+\[
+ u^THu\ge\eta_N\|u\|_1^2,\qquad
+ \eta_N=C_\lambda^{-1} c_{N-1}\mu^{(N-1)(N-2)}
+\]
+for a sufficiently large constant. Also $\|v\|_1\le\exp(1/(1-\mu))$ by Section 267. If the moments have absolute errors at most $\delta<\eta_N/2$, the perturbed symmetric quadratic form is at least $(\eta_N/2)\|u\|_1^2$. Solving exactly on dyadic data and testing the difference equation against $\widehat v-v$ proves
+\[
+ \|\widehat v-v\|_1\le2\delta(1+\|v\|_1)/\eta_N.
+\]
+Here the maximum entry error controls the bilinear form on two coefficient one-balls with no dimensional factor.
+
+Reverse the monic polynomial and substitute $rx$ to obtain $D_0$. For exact $r$ this costs at most the displayed one-norm error. The numerator construction of Section 270 uses only truncation, bounded multiplication, subtraction and a coefficient shift. The first $N$ physical moments cost at most $C_\lambda\delta$ in one-norm by geometric decay. Thus $\delta\lesssim_\lambda h\eta_N$ suffices with a fixed safety factor before final rounding. Approximating $r,\lambda,m$ to a sufficiently small constant times $h$ also suffices here since $\sum i(r')^{i-1}$ is bounded for $r'$ in a fixed compact subinterval of $(0,1)$. The prescribed factors admit the same direct perturbation bound in $r,z$ by summing their derivatives.
+
+This requires $p+(N-1)(N-2)\log_2(1/\mu)+O_\lambda(N)$ fractional bits in the supplied moments for the free construction. This is a sufficient input accuracy for an exact rational solve. It does not bound the bit lengths of every intermediate or the cost of producing the initial moments.

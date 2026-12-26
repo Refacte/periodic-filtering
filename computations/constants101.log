@@ -1,0 +1,7 @@
+PASS weighted sum, Parseval and far-right comparisons
+PASS frame, high-band radius and four-degree projected inversion
+PASS signs through scaled argument 200 and positive cut thereafter
+PASS root counts, curvature allowances, Taylor disk and jump margins
+PASS direct forcing negative control at four sizes
+PASS test norm absorption and displacement constants
+PASS relative error constant 10^10 including all four contributions

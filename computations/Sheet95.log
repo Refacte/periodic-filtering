@@ -1,0 +1,8 @@
+PASS first 47 terms at .455 exceed -.10, geometric correction below .01
+PASS small approximate inverse below 30, defect and residual verified
+PASS pair approximate inverse below 30, defect and residual verified
+PASS reaches initial height zero, all subsequent heights interior
+PASS local sheets match actual orbit, discriminant root in (0.908351084186289487, 0.908351084186289488)
+PASS main coefficient in (0.248,0.249), l1 variation below 0.044, tail beyond 12 below 0.00002
+PASS all Taylor signs and all-order bounds from degree 48
+PASS theta between .8932563218503203 and .8932563218503204, first prefix ratio between .01427 and .01429

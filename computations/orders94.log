@@ -1,0 +1,12 @@
+24 scalar lower > 1e-29
+d 2 lower > 10^-42 upper < 10^-38 ratio < 1/5000000000
+d 3 lower > 10^-55 upper < 10^-49 ratio < 3/250000000
+d 4 lower > 10^-68 upper < 10^-60 ratio < 3/10000000
+d 5 lower > 10^-81 upper < 10^-70 ratio < 1/1250
+d 6 lower > 10^-94 upper < 10^-80 ratio < 13/25
+25 scalar lower > 1e-29
+d 2 lower > 10^-43 upper < 10^-39 ratio < 1/5000000000
+d 3 lower > 10^-57 upper < 10^-51 ratio < 3/250000000
+d 4 lower > 10^-71 upper < 10^-63 ratio < 3/10000000
+d 5 lower > 10^-84 upper < 10^-73 ratio < 1/1250
+d 6 lower > 10^-98 upper < 10^-84 ratio < 13/25

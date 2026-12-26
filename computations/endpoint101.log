@@ -1,0 +1,3 @@
+PASS rational endpoint p/10^100003 with 100004 numerator digits
+PASS 10/10^100003 < critical gap < 14/10^100003
+PASS numerator file SHA256 63c3574be0e6ec00014ea13a635855b316f1e14bffac1624bb60fb9b702a3884

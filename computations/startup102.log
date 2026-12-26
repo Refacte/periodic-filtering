@@ -1,0 +1,2 @@
+PASS rational boxes for tanh, S and its first two derivatives, cosh(2.4)
+PASS determinant lower bounds above .83 and 1.35 in the odd and even units

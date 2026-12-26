@@ -1,0 +1,3 @@
+PASS inner polynomial, equations, reciprocal and tail
+PASS outer polynomial, equations, divided reciprocal and tail
+PASS simple fold test, transversality, negative slope

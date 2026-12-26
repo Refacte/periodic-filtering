@@ -1,0 +1,150 @@
+\clearpage
+\sct{368\quad Positivity on the whole scaled axis}
+\begin{theorem}[Both limiting parities]\label{axis100}
+For $f=t,J$ the two limiting profiles are strictly positive at every $s>0$. There is a common $\omega\in(233/128,233/128+.002)$ and a constant $b_f>0$ for each observable such that for $i=0,1$
+\[
+ f_i(s)=\frac{b_f}{4\sqrt\pi}e^{\omega s}s^{-3/2}(1+O(1/s)),
+ \qquad f_0(s)-f_1(s)=O(e^{1.5s}/s^2)
+\]
+as $s\to\infty$. On $s\ge3$,
+\[
+ t_i(s)>\frac{.18\,e^{1.5s}}{2\pi s^2},
+ \qquad J_i(s)>\frac{1.28\,e^{1.5s}}{2\pi s^2}.
+\]
+\end{theorem}
+
+\head{Computer-assisted proof.}
+The argument has three verified parts. The detailed estimates accompany the programs in \texttt{Bridge100.md}, \texttt{Infinity100.md} and \texttt{Contour100.md}.
+
+Through $s=3$ use the same degree-210 inputs as Section 356, with images through 600. The direct majorant with $3^{j/2}/\Gamma(j/2)$ now gives only .40 for the residual sum. Retain the gamma dependence. Convexity gives $\psi(1+p)\ge\log p$, hence $\Gamma(1+p+\rho s)\ge\Gamma(1+p)p^{\rho s}$. With
+\[
+ L_i=s^{q_i-1+\rho s}(s/3)^{84},\qquad
+ \omega_{i,c}=(.12,.58,.24,1)\quad\text{in the order of Section 357},
+\]
+there are at least 20 powers of $s/3$ left from $j\ge211$, including odd inversion. The displacement is at most
+\[
+ \frac{.41}{3}\frac5{.12}
+ \left(\frac{20}{3e\cdot1.88\log(105)}\right)^{20}
+ <5.2\cdot10^{-11}
+\]
+by maximizing the power times $105^{-1.88s}$. Here the scaled inverse norm is below five.
+
+\clearpage
+\sct{369\quad From convolution to two Laplace transforms}
+The program \texttt{bridge100.py} checks the derivative through degree 168 on 120 cells with bound .87. The remaining ratio is $u=4\sqrt{3/84}$ and $10^9 u^{169}/(1-u)<.01$. The nonlinear derivative on the radius $10^{-9}$ ball costs less than .01 as in Section 358 with beta factor $4^{-83.5}$ per extra slot. The map preserves the ball. The polynomial quotients of Section 359 exceed .025 on 192 cells. The actual loss is below .011 using the derivative bound 100 for each coordinate of $J$, a change below $2\cdot10^{-6}L_i$ and gamma factor at most 5040. Thus both normalized profiles exceed .014.
+
+\head{Laplace characters.}
+For large $\Re y$ let $F_\pm(y)$ transform the sum and difference of the even and odd profiles. We use this notation for a vector or a scalar observable as indicated. Scalar constants are removed before inversion. In $\int_0^\infty e^{-bs}|f|\,\dd s$ summed over both parities, convolution is submultiplicative. Prescribe the solution through two and apply the negative inverse linear part to the nonlinear terms on the tail. The inverse is uniformly bounded there, the nonlinearities are entire of order at least two after linear subtraction, and the initial norm tends to zero as $b\to\infty$. A small ball contracts. The solution agrees with the continuous one by the one-slot argument of Section 362, now in weighted $L^1$.
+
+Let $\mathcal C,\mathcal B$ be the current and shifted vector terms in Section 353 with constants removed. For the width and center pair,
+\[
+ \mathcal C(F_\pm(y))+\mathcal B(F_\mp(y+1))=0 .
+\]
+We need analytic continuation over a region large enough to move the inversion contour and sufficiently small integral errors on the two new lines. The two characters have different singularities. This is what will make the two parity profiles agree to leading order.
+
+\clearpage
+\sct{370\quad Controlling the branches at infinity}
+On $\Re y\ge20$ or $|\Im y|\ge25,\ \Re y\ge-.15|\Im y|$ take the large solution $u=y+\rho\log u$ by contraction, $\xi=\pm u^{-1/2}$, $W_y=\Re y+.8|\Im y|+20$. Then $|u|\ge25$, $36\le W_y\le2.1|u|$, and the next argument is $X(\xi)$ from Section 354 including the minus sign. Let $f$ be the degree-60 input truncation and $C(\xi),B(\xi)$ the derivatives of $\mathcal C,\mathcal B$ at $f(\xi)$.
+
+Use the kernel vectors of $M(-1)$ and $M(-1/r)$ for the columns of $P_0$, normalizing the first by its second component and the second by its first. Write $\beta=(1,r)$ and $Q_0=C(0)P_0$. Take $P=P_0(I+\xi S)$ with $S_{2j}=0$ and
+\[
+ S_{1j}=\frac{[Q_0^{-1}(-B'(0)-\beta_j C'(0))(P_0)_j]_1}{1+\beta_j}.
+\]
+Then $Q=C P$ and $V=B(X)P(X)$ satisfy $Q^{-1}V|_0=\operatorname{diag}(1,r)$ with vanishing linear term in its first row. The code \texttt{infinity100.py} through degree 420 and Cauchy tails give $\|Q^{-1}\|<5/2$, $\|Q^{-1}V\|\le1+5|\xi|^2$ and residual below $4\cdot10^{-25}(5|\xi|)^{61}$.
+
+Solve for the error in the frame $P$ with radius $10^{-17}(36/W_y)^{20}$. Since $W_{y+1}=W_y+1$, the linear factor in these units is at most $(1+11/W_y)/(1+20/W_y)\le1-5/W_y$. Nonlinear and residual costs are each below $1/W_y$. Iteration differences decay by the product of $1-4/(W_y+j)$, giving locally uniform convergence. On the real ray the true transform differs from $f$ by $O(y^{-61/2})$ by the local expansion of Section 358 and termwise Laplace estimates of Section 354. Uniqueness identifies the branch.
+
+\clearpage
+\sct{371\quad Verified continuation to the two vertical lines}
+The preceding physical-coordinate error is at most $3\cdot10^{-17}(36/W_y)^{20}$. Differentiating the approximants and using Cauchy on errors at radius $.03|\Im y|$ gives single-ray second derivative integrals above height 26 below $.00785$ for $t$ and $.01833$ for $J$, at each nonnegative real part.
+
+The program \texttt{contour100.py} covers $0\le\Im y\le26$ from real part 24 down to 1 for plus and 1.5 for minus, temporarily omitting $1.8125<\Re y<1.828125$, $0\le\Im y<1/128$ for plus. Translate left one unit at a time with character exchange. Use dyadic squares and disks of radius $7/8$ times the side. The 1,739 nonseed tiles use polynomials through degree 29 in the local disk variable. Seed by Section 370. In the second residual row omit the constant divisor $\alpha^2$ throughout these tests.
+
+For residual $R$, current and delayed Jacobians $D_0,D_1$ and $P=D_0(0)^{-1}$, use absolute coefficient norms, matrix row sums and Cauchy tails $10^5\,5^{-30}(5/4)$ from radius five. Let $e_0$ be the delayed error and put
+\[
+ K=\|I-PD_0\|,\quad M=\|P\|,\quad
+ r_*=\max_i\{\|(PR)_i\|+e_0\textstyle\sum_j\|(PD_1)_{ij}\|\}.
+\]
+With $W$ rounded up from $1.04 r_* /(1-K)+10^{-22}$ the tests verify
+\[
+ K<.79,\quad W<10^{-8},\quad K+5\cdot10^{-5}M<.95,\qquad
+ 1000M\max(W,e_0)^2<.035(1-K)W .
+\]
+The Jacobian Lipschitz bound 1000 thus gives a contracting correction preserving radius $W$, with uniqueness within $5\cdot10^{-8}$. At the midpoint of every shared subedge the proposals agree within $10^{-8}$. The delayed branches already agree by induction, so uniqueness identifies the germs. They agree on the full edge by continuation. The connected top overlap matches Section 370.
+
+\clearpage
+\sct{372\quad The short slit and the real fold}
+Let $y_0=233/128$ and use the disk $|y-y_0|\le3/256$, covering the indentation. Write $A,T$ for the current width and center transforms. Denote the shifted contributions in the two equations by $G,-U$ respectively. Put
+\[
+ T=.88+.05\zeta,\quad A=\frac{T-G}{2+\chi-T},\quad
+ F=e^{\alpha T}\{\cosh B+\alpha(\chi-2-T)S(B)\}-U,
+ \qquad B=\alpha(1+A).
+\]
+Let $D=J(A,T)$ from Section 353. The delayed inputs are regular. The program verifies on $|\zeta|\le1$ for a fixed scalar $q$, $\Re q>.006$,
+\[
+ |F-q\zeta^2|<.0028,\qquad |F_\zeta-2q\zeta|<.0026,
+ \qquad \Re F_y<-.099,\quad \Re D_\zeta>.159 .
+\]
+On $|\zeta|=.04$ the derivative difference is below .00036. At $y_0$ the constant lies between .000129 and .000134, with nonconstant sum below .000021 on the small disk. The tests use the center polynomial and integrate $F_y$ to bound parameter changes.
+
+By Rouch\'e there are exactly two roots in the unit disk, with one simple stationary point inside $.04$. The stationary value has derivative with strictly negative real part, hence is injective by integration over segments. Its one zero lies between $y_0$ and $y_0+.002$. This gives an ordinary real fold at $\omega$. At $117/64$ the outer solution has $.8399<T<.8791$ and there is no root within $.04$ in $\zeta$ by the derivative bound in $y$. Thus we select the smaller root. Its square-root coefficient is negative and its imaginary part stays negative on the upper lip to the left of the fold. The same holds for $J$ by integrating $D_\zeta$ vertically. The simple roots continue on the slit disk and the upper overlap with the tiled region is connected. This fills the missing region. Conjugate for the lower half.
+
+\clearpage
+\sct{373\quad Inverting the two characters}
+For each scalar observable put $B(x)=-\Im F_+(x+i0)$. On $[1,1.8125]$ subdivide each real edge into 16 pieces. Subtract from the proposed midpoint bound the derivative norm times normalized half-length and the disk error. The program verifies positivity and, using left endpoints for the exponentials,
+\[
+ m^2\int_{l_m}^{1.8125} e^{m(x-1.5)}B(x)\dd x>
+ \begin{cases}.75&f=t,\\3.2&f=J,\end{cases}
+ \quad l_3=1,\quad l_4=1.5,\quad m=3,4 .
+\]
+This bound holds over the whole cut with every $s\ge3$ in place of $m$. On $[3,4]$ the kernel increases since $2/s+x-1.5\ge0$. Beyond four retain only $x\ge1.5$.
+
+Set $c_+=1,c_-=1.5$, $A_\pm=\int_0^\infty|F_\pm''(c_\pm+iv)|\dd v$. Using 43 disks on each segment through height 26 with the tails of Section 371 gives
+\[
+\begin{array}{c|ccc}
+ & A_+&A_-& B(1)\\\hline
+ t&<.208&<.568&>.21\\
+ J&<.819&<1.919&>.92
+\end{array}
+\qquad \Im F_+'(1+i0)>0 .
+\]
+For $I_\pm=\Re\int_0^\infty e^{ivs} F_\pm(c_\pm+iv)\dd v$ two integrations by parts give
+\[
+ I_\pm=-\Im F_\pm(c_\pm+i0)/s+\Im F_\pm'(c_\pm+i0)/s^2+E,
+ \qquad |E|\le A_\pm/s^2 .
+\]
+Hence $I_+>0$ for $s\ge3$, $|I_-|\le A_-/s^2$. Fourier inversion on the right is justified first for $s^2 f$ by integrability of the transform derivative of order two, then by parts. The transforms and first derivatives vanish uniformly at vertical infinity over bounded horizontal spans. Consequently the contours move across the verified strips with vanishing horizontal costs.
+
+\clearpage
+\sct{374\quad A common leading equivalent}
+Including both lips with their orientations gives
+\[
+ 2\pi f_i(s)=\int_1^\omega e^{xs}B(x)\dd x+
+          e^s I_+ +(-1)^i e^{1.5s}I_- .
+\]
+For the center the remaining lower margin after division by $e^{1.5s}/s^2$ exceeds $.75-.568>.18$. For the determinant it exceeds $3.2-1.919>1.28$. Together with Section 369 this proves both strict signs on the whole positive axis.
+
+At the endpoint the jump has the expansion
+\[
+ B(x)=b_f\sqrt{\omega-x}+O((\omega-x)^{3/2}),\qquad b_f>0.
+\]
+Indeed $b_f$ is the negative of the square-root coefficient from Section 372. The even powers in the local coordinate are real. Integrate the leading term by substituting $s(\omega-x)$ and use $\Gamma(3/2)=\sqrt\pi/2$. The next term costs a relative $O(1/s)$ and both vertical terms are exponentially smaller. Only the second vertical term survives in the parity difference. This proves Theorem~\ref{axis100}.\hfill$\square$
+
+\head{What the continuum result implies immediately.}
+Theorem~\ref{profiles99} now gives strict signs at every degree $1\le n\le 2S/\epsilon$ sufficiently near onset for each fixed $S$. Any sequence of failures tending to onset would therefore satisfy $\epsilon n\to\infty$. This leaves open the joint limit of the rate and the order.
+
+\head{Width and height.}
+Both limiting width profiles are nonnegative by the preceding finite ranges. For $x=(-1)^i e^{-s}$ the hat equation gives
+\[
+ a_i(s)=\frac{1-x}{2(1+x)+\chi(1-x)}(t+a*t)_i(s)>0 .
+\]
+The same compact grid estimate applies to the positive-degree part of $-X$. By Section 308 its limit is
+\[
+ \frac{1-r}{(1-rx)S(\alpha)}
+ \big[e^{\alpha t}S(\alpha(1+a))\big]_i(s)
+ \ \ge\ \frac{(1-r)\alpha}{1-rx}\,t_i(s)>0 ,
+\]
+using convolution and the positive Taylor coefficients at $\alpha$. The product estimates of Section 367 apply since the observable is entire and the scalar denominator stays separated from zero.
+
+\head{Why that last limit requires another estimate.}
+On a physical grid the Fourier period grows as $4\pi/\epsilon$. A pointwise bound on the transform derivative on that period loses an entire inverse power of $\epsilon$ in inversion. Even a fold location error tending to zero can become arbitrarily large in the exponential factor at a moving order. We keep the perturbed fold explicitly and control a frequency integral uniformly in the mesh.

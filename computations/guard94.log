@@ -1,0 +1,6 @@
+PASS rejected one last-place rate change
+PASS rejected tightened lower without slack
+PASS rejected alternating root sign loss
+PASS rejected unsupported ratio for order 6
+PASS rejected missing linear curvature correction
+PASS rejected wrong sign in the scaled equation

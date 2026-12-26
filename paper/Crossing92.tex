@@ -1,0 +1,347 @@
+\clearpage
+\sct{211\quad A single crossing at each large budget}
+Theorem~\ref{shift91} leaves open the number of changes of winner very close to a predicted boundary. An estimate on the values alone would allow repeated switches. Here we control the variation of the optimized values.
+
+\begin{theorem}[Local uniqueness and next displacement]\label{cross92}
+There is a fixed closed interval $I$ about $\lambda_0$ with $\lambda_0$ in its interior such that for every sufficiently large $N$, under either multiplier convention separately, there is exactly one rate $\lambda_N\in I$ at which the best stride changes. Throughout $I$, uniformly over all $D\ge0$, the winning strides are precisely
+\[
+ \begin{array}{c|ccc}
+  &\lambda<\lambda_N&\lambda=\lambda_N&\lambda>\lambda_N\\ \hline
+  K &1&1,2&2 .
+ \end{array}
+\]
+With $e=\epsilon_0=y_N(h_0)$ signed as in Section 209, and derivatives taken in the full rate $\lambda$,
+\[
+ \boxed{\lambda_N=\lambda_0+\sigma_* e+
+      N\eta\sigma_*^2 e^2+O(e^2),\qquad
+      \eta=(\mu'/\mu)(\lambda_0).}
+\]
+Here $.36582834<\eta<.36582835$. The second coefficient $\eta\sigma_*^2$ is between $256.7324$ and $256.7325$ if prescribed and between $82.0847$ and $82.0849$ if free.
+\end{theorem}
+
+Thus both boundaries move to the right of their own linear predictions for all sufficiently large $N$, including odd $N$. The two conventions disagree on the open interval between the boundaries, of length
+\[
+ |\sigma_*^{\rm p}-\sigma_*^{\rm f}|\,|e|+O(Ne^2)
+ \quad\text{with}\quad
+ 11.51186<|\sigma_*^{\rm p}-\sigma_*^{\rm f}|<11.51187 .
+\]
+For odd $N$ the prescribed boundary comes first. For even $N$ the free boundary comes first. The assertion concerns this neighborhood and gives no numerical starting budget.
+
+\head{Proof.}
+Use Sections 202--209 on a sufficiently small compact interval in the positive band. We shrink it a finite number of times. We first justify smooth dependence of the infinite trajectory.
+
+\clearpage
+\sct{212\quad A smooth local suffix}
+All derivatives below use $\lambda$, including when a height is indexed by $h=\lambda/2$. Consider $y=(y_j)_{j\ge1}$ in the space $c_0$ of sequences tending to zero with the supremum norm. Write $X_j=q_\lambda+y_j$, fixing $X_0=0$. The equation map has components
+\[
+ G_j=r^{-1}\partial_2 L(X_{j-1},X_j)+\partial_1 L(X_j,X_{j+1}).
+\]
+This is a smooth map to $c_0$ near the solution at $\lambda_0$. Indeed every cell is mixed by Section 147. Away from the first cell there are two simple interior switches with uniform separation by convergence and finite compactness. In cell zero keep the left endpoint fixed. Its fixed zero and simple interior switch give smooth dependence on rate and right height. Uniform local Taylor bounds give the supremum norm derivatives, and the stationary equation vanishes for every rate, so the output tends to zero.
+
+\head{Invertibility.}
+The tridiagonal derivative $H$ in $y$ has rows tending to $(a,b,ra)$, with $b>(1+r)a$ by Section 74. Replacing finitely many leading rows by identity rows gives a bounded inverse on $c_0$, by diagonal scaling and a Neumann series. To undo the finite rank change it suffices to check injectivity. Indeed an injective identity plus finite rank map is onto by solving the correction on the finite dimensional range of the perturbation. With $v_0=0$,
+\[
+ \sum_{j\ge1}r^j v_j(Hv)_j
+  =\sum_{j\ge0} r^j D^2L(X_j,X_{j+1})[[v]_j,[v]_j].
+\]
+Both sums converge absolutely. Use only the right coordinate at zero. By Section 205 this form is strictly positive for $v\ne0$. The implicit function theorem applies, and finite-site continuity plus uniform tail convergence identifies its branch with the actual solution.
+
+\head{A second application.}
+At stationarity prescribe $X_0=q_\lambda+x$. The same argument at $x=0$ uses the constant tridiagonal operator directly. The first centered height is a smooth function $F(\lambda,x)$, with $F(\lambda,0)=0$ and $F_x(\lambda,0)=z$ since the decaying linear solution with boundary value one is $z^j$. All sufficiently late actual suffixes lie on this branch by uniform convergence and local uniqueness.
+
+\clearpage
+\sct{213\quad Sensitivity of the alternating mode}
+Write $F(\lambda,x)=x f(\lambda,x)$ with $f$ smooth, $f(\lambda,0)=z$ and $0<c\le |f|\le\rho<1$ locally. The ratios $R_j=y'_j/y_j$ for all sufficiently large $j$ satisfy
+\[
+ R_{j+1}=R_j+\frac{f_\lambda}{f}(\lambda,y_j)
+            +\frac{f_x}{f}(\lambda,y_j)y_j R_j .
+\]
+The starting ratio at a fixed late site is bounded by Sections 75 and 212. The products of $1+C|y_j|$ are bounded because $\sum |y_j|$ is uniformly bounded. Iteration gives $|R_j|=O(j+1)$. Now
+\[
+ R_{j+1}-R_j=\mu'/\mu+O((j+1)\mu^j).
+\]
+Summing this sharper estimate gives
+\[
+ \boxed{\epsilon'/\epsilon=N\mu'/\mu+O(1)},\qquad
+ |y'_j|\le C(j+1)\mu^j\quad(j\ge0)
+\]
+after enlarging $C$ on the initial sites. This controls the rate dependence of the signed finite-site error without differentiating an infinite product.
+
+\head{Comparing scales.}
+For $B=N-K$, $K=1,2$, set $\delta=y_B$ as before. For all $i\ge0$,
+\[
+ \left|\frac{y_{B+i}}{\delta}-z^i\right|
+ +\frac1B\left|\left(\frac{y_{B+i}}{\delta}-z^i\right)'\right|
+ \le C|\delta|.
+\]
+Indeed write the first ratio as a product of $i$ factors $f(\lambda,y_{B+j})$. Each factor differs from $z$ by $O(|\delta|\mu^j)$ and its total derivative differs from $z'$ by $O((B+j+1)|\delta|\mu^j)$. Telescope the product difference and differentiate each summand. For $i\ge2$ the resulting bound is at most $CB|\delta|i^2\rho^{i-2}$ for the derivative. The cases $i=0,1$ are direct. In particular
+\[
+ \frac{\delta^2}{t\epsilon^2}=\frac{1}{t m^2}+O(|\delta|),\qquad
+ \left(\frac{\delta^2}{t\epsilon^2}-\frac{1}{t m^2}\right)'=O(B|\delta|).
+\]
+The denominator is safe because $m=z^K$ is bounded away from zero.
+
+\clearpage
+\sct{214\quad Differentiation through the optimized prefix}
+Fix the seeds and allowed drift $\theta=(w_0,\ldots,w_{K-1},d)$ in any fixed compact box as in Section 204. For the earlier sites use scaled displacements $v_l=(\widetilde X_{B-l}-X_{B-l})/\delta$, with $v_0=u-1$, $v_B=0$. Let $S_-$ be the sum of prefix tangent remainders in units $p_B\delta^2$. In
+$\|v\|_r^2=\sum_{l=0}^B r^{-l}v_l^2$
+the reflected vector $v_l^0=(u-1)(rz)^l$ for $0\le l<B$, $v_B^0=0$, stays bounded.
+
+The ball argument of Section 205 gives a unique minimizer $v^*$ with
+$\|v^*-v^0\|_r\le C|\delta|$. Indeed the unscaled change $x$ of any improving point satisfies $cx^2\le C\delta^2 x$, and strict convexity holds throughout the local ball. A minimum exists inside by compactness in finite dimensions. The Hessian in the free coordinates is positive definite, so the minimizer depends smoothly on the parameters locally. It remains in the positive-tap box off the origin through the seam. The bounded seeds and drift give the same interiority up to $N+1$. Section 207 therefore gives zero penalty at this very minimizer for every $D$.
+
+\head{The partial derivative.}
+By stationarity the derivative of the minimized prefix is the rate partial holding $v$ fixed at $v^*$. For a true pair $Y=(X_{B-l},X_{B-l+1})$ and $V=(v_l,v_{l-1})$, the exact scaled term is
+\[
+ r^{-l}\int_0^1(1-s)D^2L_\lambda(Y+s\delta V)[V,V]\dd s.
+\]
+At $l=B$ use only the free right coordinate. On a bounded weighted ball the rate partial of the sum is $CB$-Lipschitz in $v$. Indeed $|Y'|\le C$, $|\delta'|\le CB|\delta|$ and $|(r^{-l})'|=lr^{-l}$. Differentiating the integral, then varying $V$, gives a bound $CB r^{-l}|V|$ for the gradient of the partial in this pair. Sum by weighted Cauchy--Schwarz, shifting a weight by at most $1/r$. Thus replacing $v^*$ by $v^0$ in the partial costs $O(B|\delta|)$.
+
+\clearpage
+\sct{215\quad Comparing rate partials on the two sides}
+At $v^0$ compare with the partial of the infinite stationary quadratic in Section 206. Before weighting, the difference of cell values and $1/B$ times the difference of rate partials are at most
+\[
+ C|\delta|\mu^{-l}|(v_l^0,v_{l-1}^0)|^2\qquad (1\le l<B)
+\]
+by Sections 204, 213 and the smooth Hessian formula. For the finitely many initial cells one only needs bounded derivatives, since $|\delta|\mu^{-l}$ is then bounded below. After weighting, sum using $r^{-l}\mu^{-l}(r\mu)^{2l}=(r\mu)^l$. The cut cell and entire omitted stationary tail cost $O(B(r\mu^2)^B)$ in the partial. At infinite reflection the stationary partial equals the total derivative of $Q_-$, because the interior equations vanish and the boundary value is fixed. Termwise differentiation here is justified by geometric convergence even with an extra factor $l$. Hence
+\[
+  (\min_v S_-)'=\partial_\lambda Q_-+O(B|\delta|).
+\]
+
+\head{The repeated side.}
+Use $S_+$ for its analogous sum, and put
+$\widehat H_i=[w]_i-[y_{B+\cdot}/\delta]_i$ using the exact repeated normalized heights from Section 204. Let $H_i=[W-x]_i$. Choose $M>1$ with $\sup_I r M^4<1$. Then, with $A_i=(1+i)^3 M^i$,
+\[
+ |\widehat H_i-H_i|+B^{-1}|(\widehat H_i-H_i)'|
+       \le C|\delta|A_i,\qquad
+ |\widehat H_i|+|\widehat H_i'|\le C A_i .
+\]
+Indeed the multiplier ratio $1-\delta d/A$ differs from one by $O(|\delta|)$, its derivative is $O(B|\delta|)$, and its modulus is below $M$. Apply the geometric power formula of Section 204 and Section 213. Since $B|\delta|$ stays bounded, these estimates also cover the rate derivatives of the full scaled displacements. The centered true pair $X=[y_{B+\cdot}]_i$ satisfies $|X|+B^{-1}|X'|\le C|\delta|$.
+
+\clearpage
+\sct{216\quad Tangencies far out in the tail}
+The free trial need not stay in a compact set of normalized heights. In the centered notation of Section 203 put
+$U(\lambda,X,v)=\mathcal B(X,v)-Q(v)$.
+For small $X$ and arbitrary $v$ we have
+\[
+ \begin{aligned}
+ |U|+|U_\lambda|&\le C(|X|+|v|)|v|^2,\\
+ |U_X|&\le C|v|^2,\qquad
+ |U_v|\le C(|X|+|v|)|v|.
+ \end{aligned}
+\]
+Near zero the smooth integrated Hessian proves the bounds, including for the partial holding centered coordinates fixed. Outside a fixed displacement ball the cell integral is still $C^1$. Its strictly convex kernel has at most two zeros, even at a tangency, so dominated convergence gives continuous first derivatives. The endpoint derivatives stay bounded, and the rate derivative grows at most linearly in $|v|$ by the cell formula. All tangent coefficients at the base have bounded derivatives. Together with the explicit quadratic these estimates prove the claims there as well.
+
+Substitute $v=\delta\widehat H_i$. The chain rule, $|\delta'/\delta|\le CB$, and Section 215 give
+\[
+ \left|\mathcal B(X,v)/\delta^2-Q(H_i)\right|
+ +\frac1B\left|\left(\mathcal B(X,v)/\delta^2-Q(H_i)\right)'\right|
+ \le C|\delta| A_i^3 .
+\]
+Indeed $U/\delta^2$ has this bound and the quadratic difference obeys it by polarization. The discount derivative costs one factor $i$. Summability of $(1+i)r^i A_i^3$ uniformly justifies termwise differentiation and gives
+\[
+ \partial_\lambda S_+=\partial_\lambda Q_++O(B|\delta|).
+\]
+Here and in Section 215 the partial fixes the scaled seeds and drift. No second derivative of a trial cell far from the base has been used.
+
+\head{A common objective.}
+Set $F_N(\lambda,\theta)=\delta^2(\min_v S_-+S_+)/(t\epsilon^2)$, suppressing $K$. The minimum in $\theta$ equals $P_{N,K}/\epsilon^2$ by Sections 204 and 214 on a sufficiently large fixed box. The objective is continuous jointly and continuously differentiable in rate, by the preceding bounds for each fixed large $N$.
+
+\clearpage
+\sct{217\quad A slope estimate without selecting a minimizer}
+Write $Q_K(\theta),C_K(\theta)$ as in Section 207. Combining Sections 213--216 and the value expansion gives
+\[
+ \partial_\lambda F_N(\lambda,\theta)
+    =\partial_\lambda\big(Q_K(\theta)/(tm^2)\big)+O(B|\delta|).
+\]
+Let $\theta_0$ minimize the quadratic, smoothly in rate by its positive Hessian. Include $\theta_0$ in the box. Every active seed vector $\theta$ minimizing $F_N$ has $x=|\theta-\theta_0|$ satisfying
+\[
+ c x^2\le C|\delta|x+C\delta^2.
+\]
+This follows by comparison with $\theta_0$ in Section 207 before the common positive rescaling. Thus $x=O(|\delta|)$, and stationarity at $\theta_0$ gives
+\[
+ |\partial_\lambda F_N(\lambda,\theta)-L_K'(\lambda)|
+      \le C N|\epsilon|
+      \quad\text{at every active vector.}
+\]
+
+\head{Passing to values.}
+Let $g=\min_\theta F_N-L_K$, continuous by compactness. On any closed subinterval $[a_0,b_0]$ take $\tau>C N\sup|\epsilon|$ there. The minimum of $g(\lambda)-\tau\lambda$ occurs at $b_0$. At any earlier point freeze one active vector. Its tilted value has strictly negative derivative there and supplies an upper bound touching the envelope, so a small right step decreases the envelope. Likewise $g(\lambda)+\tau\lambda$ has its minimum at $a_0$ by a left step. Consequently
+\[
+ |g(b_0)-g(a_0)|\le C N\sup_{[a_0,b_0]}|\epsilon|\,(b_0-a_0).
+\]
+This argument needs no unique choice of the minimizing drift.
+
+Take $I$ small enough that $(L_2-L_1)'<J/2<0$. Since $N\sup_I|\epsilon|\to0$, the normalized gap $(P_{N,2}-P_{N,1})/\epsilon^2$ is strictly decreasing on $I$ for all sufficiently large $N$, with secant slopes below $J/4$. It converges uniformly to $L_2-L_1$. Opposite endpoint signs give exactly one zero.
+
+\clearpage
+\sct{218\quad Other strides and the next displacement}
+For $B\to\infty$, Sections 106 and 197 give uniform separation of the two leading strides from all the others on a small enough fixed interval. Indeed at the central rate the first entries of the odd and even lists tie, while the next two entries are strictly larger. Continuity preserves both gaps and the two lists remain increasing. For bounded $B$, pass to fixed $B$ and a limiting rate in $I$. A competitor on the scale of strides one and two would have excess $o(p_N)$. As in Section 179 the limiting determinant is
+\[
+  (\lambda^{-2}-q_\lambda)(X_{B+1}-X_B)
+\]
+at the limiting rate. This is nonzero since the first factor is positive and the true sites alternate strictly about $q_\lambda$ by Sections 75 and 147. The argument covers $B=0$ with the fixed origin. Thus no further stride intervenes.
+
+\head{Second displacement.}
+Write $\Delta=\lambda_N-\lambda_0$. The secant bound and the value at the center give $\Delta=O(|e|)$. Integrating Section 213 for $\log|\epsilon|$ from the center to the crossing gives
+\[
+ \epsilon(\lambda_N)/e
+ =1+N\eta\Delta+O(|\Delta|+N^2\Delta^2)
+ =1+N\eta\Delta+O(|e|),
+\]
+since the sign is constant and $N^2|e|\to0$. Section 208 at the zero now yields
+\[
+ 0=J\Delta+\mathcal C e(1+N\eta\Delta)+O(e^2).
+\]
+Divide by $J$ and expand $(1-N\eta\sigma_* e)^{-1}$. The discarded term $O(N^2|e|^3)$ is $o(e^2)$. This proves the expansion with the displayed sign.
+
+Differentiate $b/a=1/\mu+r\mu$ at the tie to obtain
+\[
+ \eta=\frac{-r\mu-(b'-2a')/a}{1/\mu-r\mu}.
+\]
+Section 219 gives the numerical bounds, including strict positivity. Subtraction of the two expansions gives the length and orientation claimed on page 212.\hfill$\square$
+
+The second displacement dominates a bounded multiple of $e^2$. Resolving the coefficient of $e^2$ itself would require finer information about the optimized price and the rate dependence of the orbit amplitude.
+
+\clearpage
+\sct{219\quad Independent arithmetic in final-site coordinates}
+A second integer enclosure, \texttt{moments92.py}, uses no right-tail cutoff. It locates the unique zero of $b-2a$ by sign bisection on $[1.147,1.148]$, using the actual switches of Section 74. It differentiates their formulas directly in the full rate. Section 198 supplies uniqueness. Section 218 then gives $\eta$. Directed endpoints are integers in units $10^{-60}$. For $0\le x\le2$ the degree 64 Taylor polynomial of $e^{-x}$ has error at most $2^{65}/65!<10^{-60}$. Square roots use the integer floor and one extra unit. Reciprocals require strict separation from zero.
+
+\head{An independent normalization.}
+Use $\epsilon$ in place of $\delta$ in the exact trial coordinates of Section 204, rescaling both seeds and drift. Put $X_i^*=z^{i-K}$. The true centered heights have first two coefficients $X_i^*$ and $\beta((X_i^*)^2-X_i^*)$ in powers of $\epsilon$, by the local forward map and its inverse through at most two sites. The reflected seam displacement thus has coefficients $w_0-z^{-K}$ and $-\beta(z^{-2K}-z^{-K})$ in these coordinates. The mixed quadratic term on the left has denominator $r(1-rz^2)$. The pure cubic and the base-point term use the two cubic denominators in Section 206. Divide the sum of both sides by $t$.
+
+On the right separate $i=l+nK$ by residue class. Every coefficient to be summed is a linear combination of $n^d (z^{Kn})^j$, $0\le d,j\le3$, times $r^{l+nK}$. With $v=t z^{Kj}$, the sums after removing $r^l$ are
+\[
+ (v\partial_v)^d(1-v)^{-1},\qquad |v|<1.
+\]
+This includes the cell straddling two periods. Reconstruct the quadratic Hessian and gradient from values at zero, signed unit vectors and sums of unit vectors. Solve by interval elimination with positive pivots and evaluate the cubic at that solution. This bypasses the minimizing formulas in Section 207 and the price conversion in Section 208. Both certificates give the same signs and the same shifts to all digits quoted in Theorem~\ref{shift91}. The second certificate gives the additional bounds in Theorem~\ref{cross92}.
+
+\clearpage
+\sct{220\quad The fourth-order prefix estimate is sharp}
+Return to the units of Section 205. We can isolate the first term discarded when one uses the reflected prefix. Hold the trial seam at $X_B+\delta E$ with $E$ bounded and keep its continuation fixed. Put $\sigma=rz$. Let $F_B(x)$ denote the prefix integral divided by $p_B$, with displacement $\delta E\sigma^l+x_l$ at sites $B-l$, $1\le l<B$. The origin stays at zero.
+
+\begin{theorem}[Saving at fixed seam]\label{gain92}
+On a sufficiently small closed neighborhood of $\lambda_0$, uniformly for $E$ in bounded sets,
+\[
+ F_B(0)-\min_x F_B(x)=\delta^4\mathcal G(E)+O(|\delta|^5).
+\]
+The coefficient is strictly positive for every $E\ne0$. At $E=0$ the saving is zero. For the bounded seeds and drift of Section 204 this is also the total saving divided by $p_B$, uniformly for all noise widths.
+\end{theorem}
+
+For a formula write
+\[
+ \begin{aligned}
+ P(x,y,w)&=T_2(x,y)/r+T_1(y,w),\\
+ \alpha&=(1/z,1,z),\qquad \kappa=(\sigma,1,1/\sigma),\\
+ U&=DP(\alpha)[\kappa],\qquad V=P(\kappa),\\
+ (c_1,\rho_1)&=(EU,r),\qquad (c_2,\rho_2)=(E^2 V,\sigma^2).
+ \end{aligned}
+\]
+Use $D_0(v)=av+b+ra/v$ and $J_0(u,v)=uv/(r-uv)$. Then
+\[
+ \boxed{\displaystyle
+ \mathcal G(E)=\frac12\sum_{i,j=1}^2 c_i c_j
+  \frac{J_0(\rho_i,\rho_j)-J_0(\rho_i,\sigma)}{D_0(\rho_j)} .}
+\]
+At $\lambda_0$ the leading choices $E=u-1$ of Section 207 give the following values to within $10^{-5}$ by the checker in Section 219.
+\[
+ \begin{array}{c|rr}
+   & K=1 & K=2\\ \hline
+  \text{prescribed}&272.08028&2.40270\\
+  \text{free}&81.79256&0.73063
+ \end{array}
+\]
+The four numbers use the respective $B=N-K$. Other fourth-order terms enter when the seeds or the drift are reoptimized.
+
+\clearpage
+\sct{221\quad Two geometric forcing terms}
+\head{Proof of Theorem~\ref{gain92}.}
+Write $d_0=|\delta|$, $\eta_l=d_0\mu^{-l}$, $\gamma_l=\sum_{i=1}^2 c_i\rho_i^l$. In the weighted metric of Section 205 the gradient at the reflected trial satisfies
+\[
+ g_l=\delta^2\gamma_l+O(d_0^2 r^l\eta_l),\qquad 1\le l<B.
+\]
+Indeed at late physical sites the centered true triple in order of increasing site is $\delta z^{-l}\alpha+O(\eta_l^2)$ by Section 204. Its displacement is $h=\delta E\sigma^l\kappa$. Subtract the true hat equation. The stationary linearization kills $h$. The quadratic part $P$ contributes
+\[
+ DP(\delta z^{-l}\alpha)[h]=\delta^2 E r^l U,
+ \qquad P(h)=\delta^2 E^2 \sigma^{2l}V .
+\]
+The derivative of the remaining terms is $O(\eta_l^2)$ along the segment. Together with the triple approximation this costs $O(\eta_l^2|h|)$. At the finitely many early sites $\eta_l$ stays bounded below and the estimate of Section 205 suffices, including the cut at zero.
+
+\head{Correcting the trial.}
+In this ordering the limiting Hessian is
+$(Hw)_l=aw_{l+1}+bw_l+ra w_{l-1}$ with $w_0=0$. Set
+\[
+ w_l=\sum_{i=1}^2\frac{c_i(\rho_i^l-\sigma^l)}{D_0(\rho_i)} .
+\]
+Then $Hw=\gamma$, $w_0=0$ and $|w_l|\le C r^l$. In fact $\sigma$ is the decaying homogeneous root, and the two positive bases have nonzero denominators. Retain only $1\le l<B$, obtaining $w^{(B)}$. All along $x=-s\delta^2 w^{(B)}$, $0\le s\le1$,
+\[
+ (\nabla^2 F_B(x)w^{(B)})_l=\gamma_l+O(r^l\eta_l).
+\]
+The neighboring entries have size $O(r^l)$ and the row coefficients differ from their limits by $O(\eta_l)$. At the initial sites use boundedness again. This includes the omitted $O(r^B)$ entry at the origin.
+
+\clearpage
+\sct{222\quad Uniform remainder for the prefix saving}
+Shrink the interval so $\sup r/\mu<1$, possible by Section 208. Then
+\[
+ \sum_{1\le l<B} r^l\eta_l=O(d_0),\qquad
+ \sum_{1\le l<B} r^l\eta_l^2=O(d_0).
+\]
+For the second bound use $\sup_l\eta_l=O(1)$ on this finite range. Extending the second series to infinity would fail at the crossing, where $r>\mu^2$.
+
+Integration of the Hessian estimate in Section 221 gives the gradient along the correction as
+$(1-s)\delta^2\gamma_l+O(d_0^2 r^l\eta_l)$.
+Thus
+\[
+ F_B(0)-F_B(-\delta^2 w^{(B)})
+    =\tfrac12\delta^4\sum_{l\ge1} r^{-l}\gamma_l w_l+O(d_0^5).
+\]
+The first sum bound above controls the error. The added infinite tail costs $O(d_0^4 r^B)=O(d_0^5)$. At $s=1$ the squared weighted gradient norm is at most $C d_0^4\sum_{l<B}r^l\eta_l^2=O(d_0^5)$. The correction has norm $O(d_0^2)$ so the same uniform curvature holds on a ball of half the earlier radius. Section 205 bounds all additional saving by a constant times the squared gradient norm. Summing the geometric products now gives the formula of Section 220.
+
+By positive cell curvature, $\langle w,Hw\rangle_r\ge c\|w\|_r^2$ first on finite supports with fixed seam, then by truncation since both shifts are bounded in this metric. The checker of Section 219 gives $-228<U<-227$ at the tie, so $U\ne0$ nearby. If $E\ne0$, then $r^{-l}\gamma_l\to EU\ne0$. Consequently $2\mathcal G(E)=\langle w,Hw\rangle_r>0$. At zero displacement the true prefix already minimizes. The noise assertion follows from positivity of both prefixes with the same continuation by Sections 207 and 214.\hfill$\square$
+
+The accompanying modules \texttt{Prefix92}, \texttt{Normalize92}, \texttt{Crossing92} and \texttt{Gain92} check selected inequalities and identities. The uniform analytic estimates and interval programs are separate from the formal proofs.
+
+\clearpage
+\sct{223\quad Two quantitative checks on the tie}
+\head{Prefix estimate with the weights visible.}
+In Section 205 let $|g_l|\le C_g|\delta|^2r^l$ in the metric with weights $r^{-l}$. If the local quadratic lower bound is $c\|x\|_r^2$ above the tangent, the saving in units $p_B$ is at most
+\[
+ \frac{\|g\|_r^2}{4c}\le
+ \frac{C_g^2r}{4c(1-r)}|\delta|^4 .
+\]
+Every improving prefix has $|x_l|\le r^{l/2}\|g\|_r/c$. For the origin the only first-cell variation is in its right height. Charge the missing reflected left entry to the first interior row just once. In Section 76 the summable heights in the cancellation are the physical ones $p_jX_j$ and their trial analogues. The normalized heights need not be summable.
+
+\head{Signed normalization without series division.}
+Write $P=P_{N,K}$ and use $L_K,M_K$ of Section 208. For bounded remainders $a_0,b_0$ put
+\[
+ u=\beta m(m-1)+a_0\delta,\qquad g=m+u\delta,\qquad
+ \epsilon=g\delta,\qquad
+ tP=Q_K\delta^2+C_K\delta^3+b_0\delta^4.
+\]
+Direct subtraction gives the exact identity
+\[
+ \begin{aligned}
+ t(P-L_K\epsilon^2-M_K\epsilon^3)
+ =\delta^4\big[ b_0&-tL_K(2ma_0+u^2)\\
+                   &-tM_K u(g^2+gm+m^2)\big].
+ \end{aligned}
+\]
+For $|m|\ge 2c_0>0$, $|u\delta|\le c_0$ and $t\ge t_0>0$, a uniform bound $H$ on the bracket yields an error at most $H|\epsilon|^4/(t_0 c_0^4)$. These inequalities hold for large $N$ on the indicated compact band. At the displaced rate the leading difference divided by $e^3$ uses $(\epsilon/e)^2(L_2-L_1)/e$. The cubic difference uses $(\epsilon/e)^3(M_2-M_1)$. The ratio tends uniformly to one for bounded shifts. The sign of $e^3$ still changes with parity.
+
+\clearpage
+\sct{224\quad Comparing with earlier recovery and filter results}
+The proposed contribution in Sections 202--222 is a comparison of optimized errors at a common last free lag. Several ingredients have close precedents.
+
+\head{Best polygons.}
+The unrestricted fixed-origin uniqueness for a continuous integrable kernel can also be deduced from
+\href{https://doi.org/10.1016/j.jat.2003.12.004}{Damas and Marano, J.\ Approx.\ Theory 126 (2004), 60--113}
+on splines with infinitely many simple knots. On the positive half-line subtract $E(0)(1-t)_+$ from the target $E(t)=e^{-\lambda t}/\lambda$ and extend the result oddly. On the whole integer lattice the unique best integrable linear spline in $L^1$ is odd by symmetry. Restrict and restore the hat. The correspondence doubles the error of every competing half-line polygon with fixed origin. Our separate orbit analysis is needed for tap admissibility, positivity and prices with a prescribed recurrence.
+
+\head{Alternation.}
+\href{https://www.jstor.org/stable/2005921}{Schoenberg and Silliman, On semicardinal quadrature formulae (1974)}, Corollary 1 and Sections 6--7, give geometric endpoint corrections with alternating modes. A sign change in a coefficient does not decide the sign of an optimized error difference. In Section 208 the common quadratic cancels and the cubic coefficient survives. The sign then determines the better stride for each parity. The two multiplier choices produce different displacements.
+
+\head{Rates and design variables.}
+\href{https://doi.org/10.1002/rnc.5513}{Kim and Hagiwara (2021)} give a second-order degradation bound for sampled-data controller synthesis using piecewise linear kernel approximation. Their index measures the discretization of a lifted operator. In our comparison $N=B+K$ fixes a lag budget, with the final $K$ taps furnishing the repeated tail. The signals have bounded curvature, with arbitrary bounded measurement errors. Exponential localization also has general precedents in
+\href{https://arxiv.org/abs/2101.03067}{Shin, Anitescu and Zavala} on graph-structured programs. Here both geometric forcing coefficients in Section 221 are needed to price the prefix correction.
+
+The accompanying literature notes give further comparisons and search limits. These observations support a narrow statement of the contribution and leave independent verification of priority open.

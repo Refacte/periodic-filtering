@@ -1,0 +1,2 @@
+PASS model f=-p+p^2/4, cutoff 3040 delta 9/1280
+PASS rejected oversized collar

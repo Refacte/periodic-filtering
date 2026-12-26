@@ -1,0 +1,111 @@
+\clearpage
+\sct{265\quad The price of a free denominator}
+Write $\mathcal F_{0,N}$ for the infimum of $H-R$ with a monic real recurrence of degree at most $N$ from tap one. The prescribed price $\mathcal P_{0,N}$ uses physical roots $rz^j$, $0\le j<N$. We count last lag and allow $N$ feedback coefficients. Write
+\[
+ d_N=r^N\mu^{N(N-1)} .
+\]
+
+\begin{theorem}[Matching bounds at growing order]\label{match95}
+At every fixed rate in Theorem~\ref{sheet95}, uniformly over all noise widths as $N$ increases,
+\[
+ \boxed{\displaystyle
+ \mathcal P_{0,N}\asymp_\lambda \theta^{2N} N^{-3}d_N,\qquad
+ \mathcal F_{0,N}\asymp_\lambda \theta^{2N} N^{-3}d_N^2 .}
+\]
+Both upper bounds are achieved up to constant factors with strictly positive taps. For free feedback one may use the $N$ Gaussian nodes for $\nu$, scaled by $r$, as the physical roots. The lower bound allows multiple and nonreal roots.
+\end{theorem}
+
+Thus the leading quadratic term in minus log excess doubles. For target excess $\varepsilon\downarrow0$ the smallest last lag in each family is
+\[
+ \sqrt{\frac{\log(1/\varepsilon)}{j|\log\mu|}}+O_\lambda(1),
+ \qquad j=1\ \text{or}\ 2
+\]
+in the same order. Indeed the linear and logarithmic terms change the inversion by bounded amounts. Every fixed smaller degree has positive excess by the finite rank obstruction below. This comparison concerns the additional error above the optimal risk, including when the latter has a substantial noise contribution.
+
+\head{Proof for the prescribed polynomial.}
+Let $P_N(t)=\prod_{j<N}(t-z^j)$. For $n\ge N$ each factor at $z^n$ is $-z^j(1-z^{n-j})$. Hence the values have common sign and modulus comparable to $\mu^{N(N-1)/2}$ by the two convergent products $\prod_{k\ge1}(1\pm\mu^k)$. Moreover $\sum_{n\ge N}c_n\asymp c_N$ by Theorem~\ref{sheet95}. Thus the first residual $\int P_N\,\mathrm d\nu$ has modulus comparable to $c_N\mu^{N(N-1)/2}$, and insertion of $t^i$ cannot increase it. Theorem~\ref{growing94} gives both bounds.
+
+\clearpage
+\sct{266\quad A rank obstruction without a dimension loss}
+Let $M_{il}=s^{i+l}Y_{i+l}$ for $0\le i,l\le N$, $h_j=sz^j$. For a real polynomial $p$ of degree at most $N$ use the same symbol for its ascending coefficient vector. Then
+\[
+ p^T M p=\sum_{j\ge0} c_j p(h_j)^2 .
+\]
+The Lagrange polynomial $\ell_j$ on $h_0,\ldots,h_N$ at node $h_j$ satisfies
+\[
+ \|\ell_j\|_1\le
+ C s^{-N}\mu^{-N(N-1)/2}\mu^{(N-j)(N-j-1)/2} .
+\]
+Indeed its numerator has coefficient norm at most $\prod_{m\ge0}(1+s\mu^m)$. Its denominator has modulus at least
+\[
+ s^N \mu^{j(j-1)/2+j(N-j)} \prod_{m\ge1}(1-\mu^m)^2
+\]
+since any positive difference of exponents occurs at most twice. By interpolation, Cauchy--Schwarz and $\min_{j\le N}c_j\gtrsim c_N$,
+\[
+ \|p\|_1^2
+ \le (p^T M p)\sum_{j=0}^N\frac{\|\ell_j\|_1^2}{c_j}
+ \le \frac{C}{c_N d_N}\,p^T M p.
+\]
+The series $\sum_{m\ge0}\mu^{m(m-1)}$ is finite. Keeping the coefficient one-norm avoids paying for repetitions along a Hankel antidiagonal.
+
+For every trial the corresponding $\widetilde M$ is singular. Indeed the polygon recurrence of Section 246 provides a null vector after division of its normalized polynomial coefficients by $s^i$ and zero extension. Thus for some nonzero real $p$,
+\[
+ 0<p^TMp=p^T(M-\widetilde M)p
+ \le\|p\|_1^2 \max_{0\le i\le2N}s^i|Y_i-\widetilde Y_i|.
+\]
+Some weighted site error is at least a constant times $c_N d_N$. The origin is fixed. If an unweighted error on these sites exceeds one, the convex lower bound of Section 252 already costs a constant times $r^{2N}$. Otherwise use the quadratic part of that bound on the largest weighted error. In both cases $H-R\gtrsim c_N^2 d_N^2$. No stability hypothesis on the trial denominator has been imposed.
+
+\clearpage
+\sct{267\quad A matching Gaussian construction}
+In $L^2(\nu)$ compress multiplication by $t$ orthogonally to polynomials of degree less than $N$. Call the result $T$. The constant one is cyclic since $T^j1=t^j$ for $j<N$. This symmetric operator has simple eigenvalues $\tau_j$ in $(-\mu,1)$ and positive spectral weights $a_j$ at one. The strict endpoints follow from infinite support. Now $T^N1$ is the projection of $t^N$. Splitting each $i<2N$ into exponents at most $N$ and $N-1$ and taking inner products gives
+\[
+ \widetilde Y_i=\sum_{j=1}^N a_j\tau_j^i,\qquad
+ \widetilde Y_i=Y_i\quad(0\le i<2N).
+\]
+Use the sum for all $i\ge0$, including the convention $0^0=1$. Its monic nodal polynomial $\pi_N(t)=\prod_j(t-\tau_j)$ is orthogonal to all lower degrees by this exactness. Thus
+\[
+ \int\pi_N^2\,\mathrm d\nu\le\int P_N^2\,\mathrm d\nu
+ \le C c_N\mu^{N(N-1)} .
+\]
+
+\head{A uniform bound on the denominator.}
+For an orthonormal eigenbasis $f_j$, apply Bessel's inequality to the normalized indicator of each atom. This gives
+\[
+ \sum_j|\tau_j|\le\sum_j\int |t|\,|f_j(t)|^2\,\mathrm d\nu
+ \le\sum_{m\ge0}\mu^m=(1-\mu)^{-1}.
+\]
+On $|w|=s$, the modulus of $\prod_j(1-w\tau_j)$ is at least $\exp[-s/((1-s)(1-\mu))]$ by the logarithm bound.
+
+Integrate the polynomial $(\pi_N(1/w)^2-\pi_N(t)^2)/(1-wt)$ of degree at most $2N-1$ by the exact rule. Rearranging gives
+\[
+ \sum_{i\ge0}(Y_i-\widetilde Y_i)w^i
+ =\frac{w^{2N}}{\prod_j(1-w\tau_j)^2}
+   \int\frac{\pi_N(t)^2}{1-wt}\,\mathrm d\nu(t).
+\]
+Parseval on $|w|=s$ bounds the squared weighted error by $C c_N^2 d_N^2$. The upper tangent estimate of Section 248 applies on every changed cell since the two sequences agree through $2N-1$. It remains to check feasibility and the noise charge.
+
+\clearpage
+\sct{268\quad Positive taps in spite of negative nodes}
+Write $P_i=\lambda r^i\widetilde Y_i$ for the physical trial polygon, $m=1/\lambda$. Then $P_0=m$ by exactness. Use
+\[
+ \beta_0=1-m+P_1,\qquad
+ \beta_i=P_{i-1}-2P_i+P_{i+1}\quad(i\ge1).
+\]
+Geometric decay gives finite absolute second moment. Telescoping gives both affine moments. The tap recurrence holds from the first positive lag with roots $r\tau_j$ by the formula, including when one node is zero. The $2N$ matches use only $N$ seeds and the choice of denominator.
+
+Let $b=(1+\mu)/2$. Take $k$ fixed so large that
+\[
+ \nu(\mathbb R)\left(\frac{b+\mu}{1+\mu}\right)^k<A/2 .
+\]
+The polynomial $((t+\mu)/(1+\mu))^k$ is between zero and one on the support and equals one at the atom of mass $A$ at one. For $2N>k$ exactness puts at least $A/2$ of the trial mass in $[b,1]$. Consequently
+\[
+ \begin{aligned}
+ \frac{\beta_i}{\lambda r^{i-1}}
+ &=\sum_j a_j(1-r\tau_j)^2\tau_j^{i-1}\\
+ &\ge (A/2)(1-r)^2b^{i-1}-\nu(\mathbb R)(1+r)^2\mu^{i-1}.
+ \end{aligned}
+\]
+Since $b>\mu$, this is positive beyond a fixed index independently of $N$. All earlier taps, including the current tap, agree with the true positive taps for sufficiently large $N$. Thus the rule pays only the unavoidable noise level. This completes Theorem~\ref{match95}.\hfill$\square$
+
+\head{Dependence on the initial site.}
+For an even fixed shift $B$ the new masses $c_n z^{Bn}$ are still positive. At an odd shift they generally have both signs. The positive quadrature argument cannot be applied unchanged. The accompanying review of Theorem~\ref{growing94} gives a separate signed interpolation proof under a small consecutive ratio condition, which holds here for all sufficiently late starting sites. The sharp bounds at site zero above use no such smallness assumption.

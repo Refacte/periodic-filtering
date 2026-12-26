@@ -1,0 +1,22 @@
+rate [1.340e-58 +/- 2.82e-62] free [3.190e-59 +/- 2.21e-63] inv [4.201 +/- 2.18e-4]
+PASS rate contraction [4.0753e-42 +/- 4.03e-47]
+cycle [3.658e-45 +/- 3.90e-49] [2.930e-45 +/- 3.96e-49] inv [5.377 +/- 3.05e-4]
+PASS cycle contraction [1.3314e-27 +/- 4.22e-32] [1.3358e-27 +/- 4.75e-32]
+log mult [1.279e-27 +/- 2.54e-31] inv [0.4209 +/- 2.82e-6]
+PASS multiplier contraction [4.7629e-23 +/- 1.65e-28]
+PASS r 0 C_r [0.24764946696374758 +/- 4.01e-18] error [1.18015e-22 +/- 4.81e-28]
+PASS r 1 C_r [0.02451138242739002 +/- 6.33e-18] error [4.33392e-18 +/- 1.51e-24]
+PASS r 2 C_r [-0.00815121640 +/- 1.32e-12] error [6.82252e-13 +/- 2.80e-19]
+PASS r 3 C_r [-1.826727 +/- 4.03e-7] error [2.44545e-7 +/- 2.62e-13]
+PASS r 4 C_r [-1.13e+2 +/- 0.344] error [0.156471 +/- 1.10e-7]
+PASS 2192 finite difference overlaps
+PASS all m >= 550 odd-power remainder [4.14450482 +/- 2.28e-9] degree 431 coefficient upper bound below -107
+PASS G negative from n=22, F negative from n=19
+PASS E crosses zero at [6.436760e-5 +/- 2.37e-12] [-7.973641e-5 +/- 5.37e-12]
+PASS early extrema, reversals, convexity exceptions and old D bounds
+PASS n 11 first residual [8.270049376e-6 +/- 3.69e-16] third scale [2.656892 +/- 1.59e-7]
+PASS n 12 first residual [-5.272495643e-7 +/- 1.97e-17] third scale [0.6597601 +/- 4.95e-8]
+PASS n 18 first residual [3.106066744e-9 +/- 4.82e-19] third scale [1.422735 +/- 2.58e-7]
+PASS n 19 first residual [-4.123620865e-8 +/- 1.69e-18] third scale [1.445256 +/- 5.28e-8]
+PASS best constants [0.001018902050 +/- 1.65e-13] [1.826727 +/- 4.03e-7] both thresholds n=12
+PASS weighted norm < 2 for growing truncation

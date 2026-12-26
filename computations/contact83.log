@@ -1,0 +1,6 @@
+B active min_anchor/f max_switch_residual/(f*h^2) sum_normalized_curvature_defect/h^3
+16 46 0.477810795 0.00562423913 0.0000721892037
+32 92 0.488790596 0.00568799656 0.0000695753246
+64 184 0.494366136 0.00572033677 0.0000682792696
+128 368 0.497175719 0.00573662405 0.0000676343009
+PASS reference diagnostics and 22 exact nonsingular rational Hankel samples

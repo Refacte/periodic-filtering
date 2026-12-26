@@ -1,0 +1,117 @@
+\clearpage
+\sct{303\quad Which coefficients matter?}
+Take a fixed sufficiently late $J$ as in Section 289. Write $Y_i^{[J]}=\sum_{n\ge0}c_n z^{ni}$, including zeros. We have $c_0=A>0$ and $|c_n|\le C u^n$ with $u<1$. Define
+\[
+ b_n^*=\log^+(1/|c_n|),\qquad b_n^*=+\infty\text{ at a zero}.
+\]
+Changing $J$ by a fixed amount changes finite losses by $O(n)$ and leaves the zeros unchanged. Consider the condition
+\[
+ \tag{D}\label{denscond}
+ \forall\,\epsilon>0,\qquad
+ \#\{0\le n<m:b_n^*>\epsilon m^2\}=o(m).
+\]
+Equivalently $\sum_{n<m}\min(b_n^*,m^2)=o(m^3)$ by splitting at $\epsilon m^2$. This is a density-one condition with a size requirement. It allows isolated coefficients of arbitrarily small modulus among the nonzero ones.
+
+\begin{theorem}[Characterization by density]\label{density97}
+At each fixed rate the following three assertions are equivalent.
+\begin{enumerate}
+\item Condition \eqref{denscond} holds.
+\item At zero prefix and zero noise, $\log(\mathcal F_{0,d}/p_d)=2d^2\log\mu+o(d^2)$.
+\item As $d\to\infty$, uniformly over all $B,D\ge0$,
+\[
+ \begin{aligned}
+ \log(\mathcal P_{B,d}/p_N)&=2(Bd+T_d)\log\mu+o(dN),\\
+ \log(\mathcal F_{B,d}/p_N)&=2(Bd+2T_d)\log\mu+o(dN).
+ \end{aligned}
+\]
+\end{enumerate}
+For the last assertion with $N\to\infty$ allowing bounded orders, it is necessary and sufficient to add $c_n\ne0$ for every $n$ to condition \eqref{denscond}.
+\end{theorem}
+
+The converse in this theorem uses volumes of nested Hankel columns. The forward implication must tolerate both cancellations and very small masses. Simply deleting small masses in the original sequence may give an error much larger than the price under study.
+
+\clearpage
+\sct{304\quad A quantitative estimate with missing coefficients}
+\head{Proof of sufficiency.}
+Let $M\ge1$ be a loss threshold. Suppose that up to index $2d$ inclusive there are $h$ bad indices with $b_n^*>M$. Take $m=\lceil C_0\sqrt{M+1}\rceil$, where $C_0$ is sufficiently large at our rate. Assume $h+m\le d/2$ and $d$ sufficiently large. We prove both estimates of Section 303 with errors
+\[
+                         O_\lambda\big(d(m+h)+Bh\big).
+\]
+In particular, if no modes are lost through $2d$ at threshold $C d\log(d+2)$, the error is $O_\lambda(d^{3/2}\sqrt{\log(d+2)})$, independently of the length of the prefix.
+
+Start the moment expansion at $b=\max(B,J)$ and put $l=b-J$. Its masses are $c_n z^{ln}$ at $a_n=z^n$. On any subset of nodes with increasing indices $n_0,\ldots,n_k$ the sum of absolute cardinal polynomial values at a later node is bounded by a constant, and the sum of coefficient one-norms is at most
+\[
+ C\mu^{-\sum_{i<k}n_i}.
+\]
+Indeed, at index $j$ the denominator is bounded below by a fixed product constant times $\mu^{\sum_{i<j}n_i+(k-j)n_j}$. Subtract this exponent from $\sum_{i<k}n_i$ to gain at least $T_{k-j}$. The numerator has bounded coefficient sum. Evaluation at a later node instead gains at least $T_{k-j+1}$. These summable bounds hold regardless of the gaps.
+
+Choose the first $d+1$ good indices. For any polynomial $q$ of degree at most $d$ with unit Euclidean coefficient norm, its maximum modulus $W$ there satisfies $W\ge C^{-1}\mu^{T_d+dh}$ since $n_i\le i+h$. At any later node its modulus is at most $C W$. For an index $j$ attaining the maximum (now the actual power index), isolate that atom from $q(S)Y^{[b]}$ by the cardinal polynomial at $j$ on \emph{all} indices through $k=d+h+m$. This kills the interspersed bad indices exactly. The later tail has modulus at most
+\[
+ C W\mu^{lj+T_{m+1}}\sum_{n>k}|c_n|
+ \le \tfrac12 W\mu^{lj}e^{-M}.
+\]
+This is where the square root of the allowed loss enters.
+
+\clearpage
+\sct{305\quad The opposite estimate using a homogeneous system}
+The isolating functional costs $C s^{-k}\mu^{-T_k}$ on the weighted norm. Thus
+\[
+ \log\delta_{b,d}\ge (ld+2T_d)\log\mu-O_\lambda(d(m+h)+lh).
+\]
+For the prescribed residual take the first good $j\ge d$, so $j\le d+h$. Use the cardinal polynomial at $j$ on $d,\ldots,k$. Its coefficient sum is at most $C\mu^{-d(k-d)-T_{k-d}}$. The factors $|P_d(a_n)|$ are comparable to $\mu^{T_d}$ for every $n\ge d$. This gives the same lower estimate with $2T_d$ replaced by $T_d$ for the log of the residual norm. Restricting to the late rows costs at most $s^{b-B}$ in the lower bounds. Section 251 gives the prescribed upper estimate.
+
+For the upper bound on $\delta$ use the unit $q$ of Section 291 annihilating the first $d$ rows at $b$. Write $W'=\sup_{n\ge d}|q(a_n)|$. The exact row equations tested with the cardinal polynomials at indices $0,\ldots,d-1$ give
+\[
+ |q(a_j)|\le C e^M\mu^{T_{m+1}} W'
+ \quad (j<d-m,\ j\text{ good}).
+\]
+Interpolate on just these good indices. There are $k'\ge d-m-h$ of them. By Section 304 the interpolant contributes at most $W'/2$ at all nodes beyond the first $d$, on increasing $C_0$. The interpolation remainder in any monomial of degree at least $k'$ contains the nodal product of modulus at most $C\mu^{T_{k'}}$ times a uniformly bounded complete homogeneous polynomial as in Section 291. The boundedness uses at most one unit node and otherwise distinct strictly smaller moduli. Thus $W'\le C\sqrt{d+1}\mu^{T_{k'}}$.
+
+Finally use the full first $d$ nodes in the row elimination, without dividing by any mass. The interpolation error in $t^i$ at each later node costs at most $C\mu^{T_d}$ for every $i\ge d$. The remaining total absolute mass is $O(\mu^{ld})$. Hence
+\[
+ \delta_{b,d}\le C\sqrt{d+1}\mu^{ld+T_d+T_{k'}}.
+\]
+For $B<J$ construct in degree $d-(J-B)$ and multiply by $t^{J-B}$ as in Section 291. The same estimates use the original bounds on $h,m$ with a fixed change of order and a logarithmic cost $O_\lambda(d)$.
+
+\clearpage
+\sct{306\quad Volumes detect a positive fraction of small modes}
+Replacing $l$ by $B$ costs $O_\lambda(d)$. We have $H=O_\lambda(dN)$, so Theorem~\ref{rows97} and Section 250 prove the quantitative claim. Under \eqref{denscond} take $M=o(d^2)$ with $h=o(d)$ by a diagonal choice, first using threshold $d^2/j$ until the next threshold gives at most $d/(j+1)$ bad indices for all subsequent orders. This proves the third assertion, which implies the second.
+
+\head{Necessity.}
+Assume the second assertion. In fixed prefix zero, Section 284 gives $H_{0,j}=|\log\mu|j^2+o(j^2)$ by first absorbing the square-root error. Padding any unit polynomial $q$ at $J$ by $t^J$ gives $\delta_{0,j+J}\le\delta_{J,j}$. Indeed $(S^Jq(S)Y^{[0]})_i=(q(S)Y^{[J]})_i$ and both rows have weight $s^i$. Therefore
+\[
+ \log\delta_{J,j}\ge 2T_j\log\mu-o(j^2).
+\]
+Let $\mathcal V_k$ denote the volume of the first $k$ columns of the weighted Hankel array at $J$, the square root of their Gram determinant. Column $j$ has distance at least $\delta_{J,j}$ from the span of earlier columns since the corresponding polynomial is monic. Gram--Schmidt gives
+\[
+ \log\mathcal V_k\ge 2\log\mu\sum_{j<k}T_j-o(k^3).
+\]
+The first column has fixed nonzero norm.
+
+Expand the exterior product of the columns using $v_n=((sa_n)^i)_{i\ge0}$ and multilinearity. For each subset $S=\{n_0<\cdots<n_{k-1}\}$ the scalar determinant is the Vandermonde at $a_{n_j}$ times $\prod_{n\in S}c_n$. The norm of the product of the $v_n$ is given by a second Vandermonde. Indeed their Gram entries are $(1-s^2a_n a_m)^{-1}$, so the Cauchy determinant gives
+\[
+ \left\|\bigwedge_{n\in S}v_n\right\|=
+ \frac{s^{T_k}\prod_{i<j}|a_{n_i}-a_{n_j}|}
+ {\big(\prod_{n,m\in S}(1-s^2a_na_m)\big)^{1/2}}.
+\]
+Finite truncation followed by absolute convergence justifies the expansion. The denominator is bounded below by a positive constant using the convergent product over $1-s^2\mu^{i+j}$.
+
+\clearpage
+\sct{307\quad An aggregate obstruction and a fixed-order obstruction}
+Put $\kappa=|\log\mu|$, $k=2m$, $m\ge2$ and
+$E_m=\sum_{n<m}\min(b_n^*,m^2)$. For any subset $S$ as above, let $j$ count the omitted indices below $m$. For $i\ge m$ necessarily $n_i\ge i+j$. The extra cost of the two Vandermondes in the negative logarithm is at least
+\[
+ 2\kappa\sum_{i<k}(k-1-i)(n_i-i)
+ \ge 2\kappa j T_m\ge \tfrac12\kappa j m^2 .
+\]
+The baseline is $2\kappa\sum_{i<k}(k-1-i)i=2\kappa\sum_{i<k}T_i$. The factors after taking out the larger node in each difference cost at most $\exp(O(k))$ by the convergent product bound. Reserve half of each logarithmic mass loss for summing the subsets, since $\sum_n\sqrt{|c_n|}<\infty$. The other half charges the retained indices below $m$. Large masses cost only a fixed factor since they are finite in number. With $\eta=\min(1,\kappa)/2$ we obtain
+\[
+ \log\mathcal V_{2m}
+ \le -2\kappa\sum_{i<2m}T_i-\eta E_m+O_\lambda(m).
+\]
+Here $s^{T_k}\le1$ was discarded. Comparison with Section 306 forces $E_m=o(m^3)$. Even if the free law is assumed only at zero prefix, this proves necessity. Quantitatively a zero-prefix log error $O(d^{3/2}\sqrt{\log(d+2)})$ forces $E_m=O(m^{5/2}\sqrt{\log(m+2)})$ by the same summation.
+
+For bounded $d$ and $B\to\infty$, Theorem~\ref{feedback94} gives the slope $2n_d\log\mu$ in $B$ for free feedback with $n_d$ the $d$th surviving exponent counted from zero. A single missing power forces $n_d>d$ for some fixed $d$. Conversely if no powers vanish, Section 245 gives the required slopes for both families. Finitely many bounded orders can be combined with the uniform large-order estimates. This proves Theorem~\ref{density97}.\hfill$\square$
+
+\head{Scope.}
+The criterion characterizes leading exponents. It does not identify the sharper remainder in Section 288 with a density condition. In particular infinite support by itself says nothing about the size of $E_m$.

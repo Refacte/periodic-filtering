@@ -1,0 +1,87 @@
+\clearpage
+\sct{315\quad Calibrating the least singular value}
+We can replace logarithmic accuracy by relative accuracy under the hypotheses of Section 296. All estimates here are for $d\to\infty$, uniformly in $B\ge J$ and $D\ge0$. Use the exact signed ratio $h_d=\Delta_{d+1}/\Delta_d$, not just its leading asymptotic. Let $|V_d|_2$ be the Euclidean norm of the unweighted coefficients and set $\alpha_d=V_d'(0)-V_{d+1}'(0)$.
+
+\begin{theorem}[A common first correction]\label{cal97}
+Under the hypotheses of Theorem~\ref{gauss96}, $\alpha_d=O_\lambda(\mu^d)$ and
+\[
+ \begin{aligned}
+ \frac{|V_d|_2^2\,\delta_{B,d}^2}{s^{2d}h_d^2}
+   &=1+\frac{2r}{1-z}\alpha_d+O_\lambda(\mu^{2d}),\\
+ \frac{\mathcal F_{B,d}}{U p_{B+2d} h_d^2}
+   &=1+2r\left(\mu+\frac{2}{1-z}\right)\alpha_d+O_\lambda(\mu^{2d}),\\
+ \frac{\mathcal F_{B,d}}{U p_N |V_d|_2^2\delta_{B,d}^2}
+   &=1+2r\left(\mu+\frac{1}{1-z}\right)\alpha_d+O_\lambda(\mu^{2d}).
+ \end{aligned}
+\]
+In particular $\mathcal F_{B,d}\sim U p_N |V|_2^2\delta_{B,d}^2$. These statements apply throughout the interval of Section 294 without extra hypotheses.
+\end{theorem}
+
+\head{Proof.}
+For $k$ near $d$, $j\le k$ near $d$ and any fixed $0<\sigma<1$, Section 298 gives
+\[
+ \sum_{i\ge0}\mathcal L(t^iQ_k Q_j)x^i
+   =h_k x^{k-j} V_j(x)R_{k+1}(x),\qquad
+ R_m(x)=\frac{\Delta_m[\mathcal L/(1-xt)]}{\Delta_m}.
+\]
+Indeed the replacement of $Q_j(t)$ by $Q_j(1/x)$ costs a divided difference of degree below $k$. The right side has absolute coefficient norm $O_\sigma(|h_k|)$ at $\sigma$. The same identity holds with $Q_j$ replaced by any polynomial of degree at most $k$ and $x^{k-j}V_j$ replaced by its degree-$k$ reversal. This follows by linearity of the divided difference argument.
+
+\clearpage
+\sct{316\quad Two projections of the same two-term forcing}
+By monicity and orthogonality,
+\[
+ tQ_d=Q_{d+1}+\alpha_d Q_d+\beta_d Q_{d-1},
+ \qquad\beta_d=h_d/h_{d-1}.
+\]
+Indeed the first two terms cancel the degrees $d+1,d$ and testing against $Q_{d-1}$ gives the third coefficient. Invertibility of $H_{d-1}$ annihilates the remaining orthogonal polynomial of degree at most $d-2$. Only large sections are needed. Thus $\mathcal L(t Q_d^2)=h_d\alpha_d$. Section 298 bounds $\alpha_d$ by $O(\mu^d)$, and Section 297 gives $|\beta_d|+|h_{d+1}/h_d|=O(\mu^{2d})$.
+
+Apply the preceding mixed identity to the three-term expansion in $\mathcal L((tQ_d)^2/(1-xt))/h_d$. The terms involving $Q_{d+1}$ cost $O_\sigma(|h_{d+1}/h_d|)$. The others cost $O_\sigma(|\alpha_d|^2+|\alpha_d\beta_d|+|\beta_d|)$, including the square of $Q_{d-1}$. Consequently the one-sided forcing satisfies
+\[
+ f_i=s^i\mathcal L(t^iQ_d^2)/h_d,\qquad
+ f=e_0+s\alpha_d e_1+O(\mu^{2d})
+\]
+in absolute coefficient norm at any fixed delay radius $1\le\rho<1/s$. Here $e_j$ denotes a unit impulse and $\sigma=s\rho$.
+
+Write $A_1=V_d(sL)$, $A_2=A_1^2$, $T_1=1$, $T_2=1+\xi L$, $C_j=A_j/T_j$. All filters and inverses have uniformly bounded absolute coefficient sums at $\rho$, by Section 298 and convergence of the infinite product. Section 282 gives the minimum of $\|T_jg\|^2$ subject to $P_+A_jg=f$ as
+\[
+ m_j=\|P_+(C_j^*)^{-1} f\|^2,\qquad
+ g_*=A_j^{-1}C_j^*P_+(C_j^*)^{-1}f .
+\]
+The coefficient of $L$ in $C_j^{-1}$ is $(j-1)\xi-jsV_d'(0)$ with $V_d'(0)=-1/(1-z)+O(\mu^d)$. Thus
+\[
+ m_j=1+2r\left((j-1)\mu+\frac{j}{1-z}\right)\alpha_d+O(\mu^{2d}).
+\]
+The negative of $g_*$ solves the problem for $-f$.
+
+\clearpage
+\sct{317\quad The singular vector and the perturbed denominator}
+For a polynomial $p$ of degree at most $d$, set $w_j=\mathcal L(t^jp)$, $g_i=s^iw_{d+i}/h_d$ on $i\ge-d$ and zero earlier. Then
+\[
+ P_+A_1g=\left[x^d p(1/x) R_{d+1}(x)\right]_{x\mapsto sx}.
+\]
+Indeed the left side takes the combination $Q_d$ of consecutive moment rows. Taking $p=Q_d$ gives zero past and bounded $\|g\|_2$ by causal inversion. Since $1\le|Q_d|_2=|V_d|_2=O(1)$, the Euclidean unit minimizer for $\delta$ has $\|g\|_2=\delta/(s^d |h_d|)=O(1)$.
+
+Write $a=[t^d]p$. From the first $d$ rows, whose right sides $w_j$ have modulus at most $C|h_d|$, the inverse estimate of Section 297 gives
+\[
+ \|p-a Q_d\|_1=O(|h_d/h_{d-1}|)=O(\mu^{2d}),\qquad
+ |a|=1/|V_d|_2+O(\mu^{2d}) .
+\]
+Thus $P_+A_1g=af+O_{\ell^2}(\mu^{2d})$. Subtract the causal lift of the error by $A_1^{-1}$ to deduce $\|g\|_2^2\ge a^2m_1-O(\mu^{2d})$.
+
+Conversely the exact optimizer for $j=1$ vanishes before $-d$, since $C_1^*$ has at most $d$ advances. Prescribe its negative entries and solve for a monic $p$ using $H_d$ with right sides $w_j=h_d s^{d-j}g_{*,j-d}$ in the first $d$ rows. The same inverse estimate gives $p=Q_d+O_{\ell^1}(\mu^{2d})$. Its projected equation differs by $O_{\ell^2}(\mu^{2d})$ from the optimal one. The past agrees, so causal inversion gives $\|g-g_*\|_2=O(\mu^{2d})$. Dividing by $|p|_2$ proves the first assertion.
+
+\head{The actual price.}
+Put $M=B+2d$. Use $g_i=s^i u_{2d+i}/h_d$ as in Section 299, retaining all earlier prefix errors back to the physical origin, and extending by zero at and before it. Only indices from $-2d$ onward enter the product constraint. This distinction permits nonzero errors on an arbitrarily long prefix when estimating the energy.
+
+\clearpage
+\sct{318\quad Moving back to the physical origin}
+Consider a trial of cost $O(p_M h_d^2)$. Section 252 gives $\|P_{\{i\le0\}}g\|_2=O(1)$. Section 298 gives $\|\widetilde Q_d-Q_d\|_1=O(\mu^{2d})$. Thus at any fixed delay radius $1<\rho<1/s$ both the filter $V_d(sL)\widetilde V_d(sL)$ and the forcing in Section 299 differ from $A_2,-f$ respectively by $O(\mu^{2d})$ in coefficient norm, using Section 315 at $s\rho$. The perturbed product has uniformly bounded causal inverse at $\rho$. The past has bounded square norm with weight $\rho^i$ there. Invert on the right to obtain
+\[
+ \|g\|_2+\|(\rho^i g_i)_{i\ge0}\|_2=O(1),\qquad
+ \|P_+A_2g+f\|_2=O(\mu^{2d}).
+\]
+The same estimates hold for the stationary minimizer $g_*$ with forcing $-f$. Its left weighted norm with weight $\mu^i$ is bounded by Section 282, since $C_2$ has bounded coefficient sum at $1/\mu$ by Section 298. Remove entries at $i\le-M$ to get $g^\circ$, changing the norm by at most $O(\mu^M)$. As in Section 283, in any pairing with $g^\circ$ the two quadratic forms differ by $O(\mu^M)$ times the norm of the other slot. The stationary cross term against $g-g_*$ costs $O(\mu^{2d})$ by orthogonality after subtracting the causal lift of its projected residual. Since $M\ge2d$, expansion at $g^\circ$ and positivity of the remaining quadratic give the lower bound $U m_2-O(\mu^{2d})$ in units $p_M h_d^2$.
+
+For the upper bound retain $g_*$ on $-d<i<0$ and zero earlier. Fit the first $d$ rows as in Section 299, preserving the first $d+1$ data. The input changes are $O(|h_d|)$, so the same polynomial and inversion bounds apply directly. Propagation reproduces all $2d$ data. Section 299 gives positivity and physical decay. The past differs by $O(\mu^d)$, hence so does the whole sequence by causal inversion. The remaining quadratic is now $O(\mu^{2d})$.
+
+For both bounds take $K$ with $\rho^{-K}<\mu$. Through site $M+Kd$ the errors are $O(|h_d|s^{-Kd})=O(\mu^{2d})$, giving that order of scaled Taylor error. Later terms cost $O(\rho^{-2Kd})$ by Section 248 and the weighted estimate. This proves the second assertion. Division gives the third.\hfill$\square$

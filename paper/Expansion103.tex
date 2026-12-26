@@ -1,0 +1,187 @@
+\clearpage
+\sct{399\quad The constant in the sharp expansion}
+Theorem~\ref{log102} separates the effect of the moving scale from the displacement of the fold. The remaining constant comes from both. We enclose it using the real orbit to the right of the fold.
+
+\begin{theorem}[Certified second-order constant]\label{K103}
+In the notation and degree-60 coordinate of Theorem~\ref{log102},
+\[
+\begin{aligned}
+ |\Omega'_0+0.276238429975419027368281295126049723557|&<10^{-38},\\
+ |K-0.301495508838883900638210149703336386269|&<10^{-38}.
+\end{aligned}
+\]
+Writing $L=\log(1/\epsilon)$, the coefficient of $\epsilon^2$ in the expansion of $R_\epsilon/(l\sqrt\epsilon)$ is $aL^2+dL+e$. Each of $a,d,e$ is within $10^{-38}$ of the corresponding rational below.
+\[
+\begin{aligned}
+ a&\simeq 0.442242507646839355702076024556739996535,\\
+ d&\simeq 0.961080868284426707724891929121518918772,\\
+ e&\simeq 0.591877341361063282457658002216771825443 .
+\end{aligned}
+\]
+\end{theorem}
+
+\head{Computer-assisted proof.}
+With $H(h)=h[w^3]t$ in the normalization $t_1=1$, Section 396 gives
+\[
+ 2p(h)=\log(1+h\rho_h)-\log(H(h)/H(0)).
+\]
+For $v=[h]H/H(0)$ one gets $p'(0)=(\rho-v)/2$ and
+\[
+ p''(0)=\rho'_0-\rho^2/2-[h^2]H/H(0)+v^2/2 .
+\]
+The determinant of the original two rows and the eliminated scalar equation give independent cubic computations in \texttt{psecond103.py}. Both yield
+\[
+ K_0=(p'(0)+p''(0))/2+5/48+\rho/4
+   =0.6187120572209935\ldots .
+\]
+We need $K=K_0-\omega/4-\Omega'_0/2$. The expanded coefficient $e$ is $K+(b+\omega)^2/8$. Thus a numerical enclosure of $K$ and one of the constant term after expanding the square answer different questions.
+
+\clearpage
+\sct{400\quad A quantitative terminal bound for differentiation}
+Write $Z_h(x)$ for the input pair of either character, $s_h(x)=f_h(\xi_h(x))$ for the polynomial proposal, $P(x)$ for the critical frame and $b_x=(25/x)^{30}$. For $x\ge100$ the bounds for $\partial=\partial_h|_0$ and $\partial=\partial_x$ are
+\[
+ \|Z_0-s_0\|\le3\cdot10^{-25}x b_x,\qquad
+ \|\partial Z-\partial s\|\le3\cdot10^{-19}x^3 b_x .
+\]
+We give the details since the errors propagate through hundreds of steps.
+
+\head{Values.}
+Use the current and delayed matrices of Section 370, including the normalization of the second row. Passing from the polynomial to the true pair, or averaging on the joining segment, changes either matrix by at most $3000\cdot10^{-17}(36/(x+20))^{20}$ by the old error estimate. The framed inverse costs at most 3 and the transfer at most $1+6/x$. The free error in frame units is at most $1.2\cdot10^{-24}b_x$ by the order-61 defect. The gain over $j$ steps is at most $((x+j)/x)^6$. The old bound kills the terminal term. Thus
+\[
+ \|P^{-1}(Z_0-s_0)\|
+ \le1.2\cdot10^{-24} b_x(1+x/23)\le10^{-25}x b_x .
+\]
+
+\head{Derivatives.}
+Differentiation at fixed spatial argument gives
+\[
+ (1-\rho/u)\dot u=u^2/2-\rho u+\rho'_0\log u,\qquad
+ \dot\xi=-\xi\dot u/(2u).
+\]
+Both derivatives of $\xi$ cost at most $\sqrt x$. By the sums in Section 393 and $5|\xi|\le1/2$, the total defect derivative is at most
+\[
+ (1.81\cdot10^{-22}+305\cdot4\cdot10^{-25}\sqrt x)\,b_x .
+\]
+The number 305 uses $5k\,2^{61-k}\le305$ for $k\ge61$. Subtract the differentiated equations. In each block the extra forcing is at most $1000\cdot3\cdot10^{-25}x b_x(20\sqrt{x+1}+2)$ by the value bound and mixed derivative estimate. After inversion the full source costs at most $10^{-19}x^2 b_x$. Sum with the same gain to obtain the factor $1+x/21$. The terminal term vanishes by Section 397 for the mesh derivative and by Cauchy for the spatial derivative. Returning from the frame proves the bounds.
+
+\clearpage
+\sct{401\quad Two orders of derivative transport}
+For $1\le j\le N$ use the character $(-1)^j$ at $y+j$. On the right start with Section 400. Move toward the fold, checking the selected branch against the critical input bounds for $j\ge19$ and the certified real edges of Section 371 below that. Restore the unscaled second equation. Let $D_j,E_j$ denote the current and delayed Jacobians. Use the critical frame $P_j$ for $j\ge19$ and the identity below. For the input error take mean Jacobians on the joining segments. For each derivative $u_j$ reevaluate the Jacobians on the tighter input enclosures and solve
+\[
+ D_j u_j+E_j u_{j+1}+c_j=0 .
+\]
+Here $c_j$ is zero for the spatial derivative and the direct parameter derivative along the physical branch for the mesh derivative. Precondition each residual by $(D_jP_j)^{-1}$. One computation transports derivative centers and their error radii from the far end. The second accumulates both adjoint rows from the fold end. They use the same terminal estimates.
+
+\head{Stationarity.}
+Eliminate the current width and write the scalar residual as $F(y,T)$ in the unscaled center. On $|T-.88|\le.0021$ we check $F_{TT}>2$. At a trial center $T_*$ the distance to the stationary center is at most $|F_T|/2$ and the value error at most $|F_T|^2/2$. Two strict opposite signs at the trial argument endpoints enclose the fold. We repeat the transport over that entire interval. At its stationary point
+\[
+ \Omega'_0=-F_h/F_y,\qquad F_y<-.099 .
+\]
+This procedure never takes a derivative of a root at its collision.
+
+The two lengths 640 and 850 and both multiplication orders certify the stated bounds in \texttt{constant103.py}. In addition,
+\[
+ |\omega-1.821343053479276515829064037730827029239002918|<10^{-46}.
+\]
+Substituting in Theorem~\ref{log102} proves the claim. See \texttt{Constant103.md} for the error propagation, and \texttt{Chart-review103.md} for a second check of the terminal bounds.\hfill$\square$
+
+The precision applies to the coefficients. Quantifying the remainder at a specified positive mesh is a separate problem.
+\clearpage
+\sct{402\quad The logarithmic structure to every fixed order}
+\begin{theorem}[Expansion and finite extraction]\label{orders103}
+Put $L=\log(1/\epsilon)$. For every fixed integer $J\ge1$ there are coefficients independent of $J$ such that
+\[
+ \log\frac{R_\epsilon}{l\sqrt\epsilon}
+ =\sum_{n=1}^J \epsilon^n(A_nL+B_n)
+    +O_J(\epsilon^{J+1}L).
+\]
+At order $n$ in the normalized radius itself the coefficient is a polynomial of degree $n$ in $L$, with leading coefficient $(-\rho/2)^n/n!$. The remainder through $J$ is $O_J(\epsilon^{J+1}L^{J+1})$. Each $A_n$ can be computed from the physical center recurrence through degree $2n+3$.
+\end{theorem}
+
+\head{Proof.}
+Take $m\ge\max(30,J+10)$. In Section 393 use degree $2m$, freezing the cubic center coefficient at zero and the last odd one at its formal critical value. Write $\sigma_m(h)$ for the varying logarithmic parameter and $l_m(h)$ for the linear coefficient. This finite system is analytic and invertible locally. At criticality the projected cubic equation fixes $l$. The degree-five condition fixes $\rho$ with a nonzero slope. Each subsequent odd projection has pivot proportional to $n-3$ on the coefficient of odd degree $n\ge5$, by Section 356. The first row at odd degrees and the even pairs are invertible in the remaining unknowns. This proves the assertion by triangular elimination.
+
+Let $\Psi_h(\xi,w)$ be the single implicit step from the delayed correction $w$ to the current one in the moving frame. For small complex arguments,
+\[
+ \|\Psi_h(\xi,0)\|\le C_m|\xi|^{2m+1},\qquad
+ \|\partial_w\Psi_h\|\le1+\tfrac{19}4|\xi|^2+
+ C_m(|\xi|^3+|h|+|w|).
+\]
+Indeed the critical derivative agrees through order two with the negative of the quotient in Section 370. For real $h\ge0$ replace the term $C_m|h|$ by $.51h+C_m h|\xi|$ using the eigenvalues of Section 394 at zero and analyticity at fixed $\xi$. Only the polynomial order varies here. No growth bound in $m$ is assumed.
+
+\clearpage
+\sct{403\quad Comparing physical scales}
+On a sufficiently distant right half-plane use the same coordinate as in Section 394. Write $\phi=(1-e^{-hx})/h$, $d=e^{-hx}$, $T=d/\phi$, $\nu=m-1$. Then $|\xi|^2\le1.01T$ by contracting near $(1-e^{-hy})/h$. For the pointwise correction radius $E=d\phi^{-\nu}$, the real-mesh gain in separate radii is at most
+\[
+ (1+.6h+6T)e^{-h}(1+T\phi_h(1))^{-\nu}\le1-.2h-2T,
+ \qquad \phi_h(1)=(1-e^{-h})/h.
+\]
+The inequality holds for small $h,T$ by the two strict first derivative inequalities at zero. The free term divided by $ET$ is $O_m(d^{m-3/2}\phi^{-1/2})$. Thus the solution exists in this radius. At zero mesh iterate with the vanishing product of $1-2/(x+j)$. The original limiting solution has correction $O_m(x^{-20})$ by agreement of the lower jets. Its difference from the new solution vanishes on transport from infinity since the gain is at most $1+6/x$ per step.
+
+At fixed positive mesh the right germ has first center coefficient
+\[
+ \tau_m=l_m(h)h^{(1+h\sigma_m(h))/2}
+\]
+in $e^{-hy/2}$. Triangular uniqueness identifies the same physical series as before, now at this scale. By the cubic computation in Section 396,
+\[
+ l_m(h)^2=(1+h\sigma_m(h))/(2h t_3).
+\]
+The resulting translation of the degree-60 solution is $y\mapsto y-\delta_m$ with
+\[
+ \delta_m=\frac2h\log\frac{l_m(h)}{l_{30}(h)}
+        +(\sigma_m(h)-\sigma_{30}(h))\log h
+        =O_m(h|\log h|).
+\]
+Here $\sigma_m(0)=\sigma_{30}(0)$ and the cubic formula makes the first logarithm $O_m(h^2)$. The translation tends to zero, which identifies the physical branch in the regular disks and then at the collar. We do not differentiate this translation to high orders.
+
+\clearpage
+\sct{404\quad Summable increments on shrinking parameter disks}
+Fix a distant right seed with bounded imaginary heights, and let $x_j=x+j$. For $|\tau|\le\kappa/x_j$ the argument at the $j$th point is analytic with $|\xi_\tau|^2\le1.02/x_j$. Use the scaled comparison of Section 397 on $|u/x_j-1|=.01$ with $\kappa$ sufficiently small. Write $\Phi_j$ for the step at this argument. On corrections of radius $2^\nu x_{j+1}^{-\nu}$ the gain is at most $1+7/x_j$ by Section 402. The free cost is $O_m(x_j^{-m-1/2})$, so the output fits the current radius $2^\nu x_j^{-\nu}$.
+
+Let $D_j$ be the composition of the first $j$ steps applied to zero, with $D_0=0$. The increment $\Delta_j=D_{j+1}-D_j$ is analytic on $|\tau|\le\kappa/x_j$. The last step uses the local substitution $X(\xi_j)$, so it needs no mesh disk at index $j+1$. Only the terminal input to the first $j$ steps changes. Since the gain product costs at most $(x_j/x)^7$,
+\[
+ \|\Delta_j\|\le C_m x_j^{7-m-1/2}.
+\]
+Sum these increments coefficientwise through $J$. Cauchy costs at most a factor $(x_j/\kappa)^i$ at order $i$, so the coefficients are absolutely summable.
+
+Take $N=\lfloor\kappa/(4h)\rfloor$. The real solution at the last point fits the terminal radius. Replacing it by zero costs $O_m(h^{m-8})$ at the seed. Each of the first $N$ increments is evaluated inside half its own parameter disk. The total Taylor remainder is bounded by
+\[
+ C_{m,J}h^{J+1}\sum_{j<N}x_j^{7-m-1/2+J+1}
+ =O_{m,J}(h^{J+1}).
+\]
+The missing coefficient tails cost $O_{m,J}(h^{m-15/2})$. This proves the desired expansion on the fixed seed without exchanging an infinite iteration and a mesh derivative.
+
+Transport along the finite regular path and solve the stationary system as in Section 397. The fold $\Omega_{m,h}$ has a polynomial expansion through $J$ with the same error order. In
+\[
+ \log\frac{R_\epsilon}{l\sqrt\epsilon}
+ =\log\frac{l_m(h)}l+\frac12\log\frac h\epsilon
+    +\frac h2\sigma_m(h)\log h-\frac h2\Omega_{m,h}
+\]
+only the third term supplies a logarithm. Uniqueness makes each coefficient intrinsic. Exponentiation gives the stated leading powers.
+
+\clearpage
+\sct{405\quad Reading the logarithms from finitely many center coefficients}
+Use the odd part of the physical series with $t_1=1$. Put
+\[
+ G_\epsilon(w)=\sum_{k\ge0}\frac{t_{2k+1}}{t_3^k}w^{2k+1},\qquad
+ \beta=\frac{1+h\sigma_m(h)}2,\qquad
+ W_\beta(z)=z(1+z^2/\beta)^{-\beta}.
+\]
+Only finite jets are needed. Each ratio is analytic at zero mesh by rescaling degree $i$ by $\epsilon^{\lfloor(i-1)/2\rfloor}$. At odd outputs both forcing rows contain the factor $\epsilon$ canceled by the simple zero of the determinant.
+
+Substitute $z=\sqrt{\beta/h}\,\xi$. The physical argument is $W_\beta(z)/\sqrt{t_3}$ by the cubic normalization. Thus for $2\le j<m$ the chart center polynomial $t_{m,h}$ satisfies
+\[
+ Q_j(\epsilon,\beta)=[z^{2j+1}]G_\epsilon(W_\beta(z))
+ =\left(\frac h\beta\right)^j\frac{[\xi^{2j+1}]t_{m,h}}{l_m(h)}
+ =O_m(\epsilon^j).
+\]
+At zero mesh $G_0$ inverts $W_{1/2}$ through the retained degree. Hence
+\[
+ \partial_\beta Q_j(0,1/2)
+ =[z^{2j+1}]z\{2z^2-(1+2z^2)\log(1+2z^2)\}
+ =\frac{(-1)^{j+1}2^j}{j(j-1)}.
+\]
+Choose $j=n+1$. The right side of the coefficient equation vanishes through order $n$. This nonzero pivot therefore determines $[\epsilon^n]\beta$ from the earlier coefficients and physical degrees through $2n+3$. Section 404 gives $A_n=-[\epsilon^n]\beta$. This proves the theorem.\hfill$\square$
+
+\head{A finite sign observation.}
+The verifier \texttt{rawlog103.py} computes all 24 coefficients through degree 51 of the center series using both growing rows and the common row $j=25$. They agree, with $(-1)^n A_n>0$ for $1\le n\le24$. In particular $A_3=-2.5016724262\ldots$. The sign for arbitrary $n$ remains open. See \texttt{Orders103.md} for the full proof and \texttt{Cutoff-review103.md} for an alternative recurrence.

@@ -1,0 +1,10 @@
+PASS rejected unsigned odd inverse
+PASS rejected missing trajectory correction
+PASS rejected half-rate slope
+PASS rejected lost seed and drift product
+PASS rejected transposed base displacement
+PASS rejected missing discount
+PASS rejected cut away tail at 12
+PASS rejected wrong reflected sign
+PASS rejected second multiplier omitted
+PASS rejected missing cubic tangent

@@ -1,0 +1,275 @@
+\clearpage
+\sct{416\quad Checking the cycle and the infinite tail}
+We first give independent tests of Theorems~\ref{cycle104}--\ref{shape104}. Then we sharpen the coefficient estimates and ask what is left after the exact logarithmic term has been removed.
+
+\head{The forward derivative.}
+The order of the two blocks in the forward return matters. A direct calculation in $Z=-\epsilon$ forms the monodromy
+\[
+ B_+^{-1}C_-B_-^{-1}C_+
+\]
+and solves its characteristic recurrence for the root starting at 1. One gets $M_Z(0)=-2$, as required by $h=-\log(1+Z)$. The test in \texttt{identity105.py} uses the rate equation directly. It checks 305 coefficient overlaps and 60 pullbacks. The analytic proof in Section 408 loses two powers from the trial cycle residual, then recovers one power in the eigenvalue comparison by evenness. Reversing the step or treating the trial points as exact would not justify the claimed germ.
+
+\head{A second certificate.}
+With $\mathcal D(u)=\sum b_k u^k$ as in Section 409, we obtain the larger disk
+\[
+ \|\mathcal D\|_\eta=\sum|b_k|\eta^k<2.201,
+ \qquad \eta=17689/16384=(133/128)^2 .
+\]
+The verifier \texttt{wiener105.py} uses integer polynomial centers with common denominator $2^{410}$. Real floating point supplies proposals. Each product charges the full discarded tail and one integer unit for each retained coefficient division. Exponentials use the degree-32 Taylor polynomial after scaling to norm at most $1/2048$, followed by squaring. The initial Taylor tail is at most $2/(33!\,2048^{33})$.
+
+The verifier solves both scalar stationary equations, differentiates the original blocks, forms the full return characteristic equation and tests explicit fixed polynomial preconditioners on the even subalgebra. It verifies 515 prefixes with allowance below $5.85\cdot10^{-21}$ for every prefix, including all later ones. In particular the fourth remains the smallest. The error after degree $m$ at $|u|\le\eta$ is at most $2.201(|u|/\eta)^{m+1}$.
+
+See \texttt{Identity-review105.md}, \texttt{Wiener-review105.md} and \texttt{Shape-review105.md} for the line audits, exact zeros, integer bounds and independent coefficient tests.
+
+\clearpage
+\sct{417\quad Successive differences as derivatives}
+Put $U(x)=1-\sqrt{1-x}$, $f=\mathcal D$ and
+\[
+ W_m(g)=-[x^m]g(U(x))/c_m,\qquad
+ F_{r,n}=W_{n-r}(f^{(2r)}),\qquad C_r=-f^{(2r+1)}(1).
+\]
+Here $n\ge r+1$, $F_{0,n}=V_n$, $F_{1,n}=D_n$, $C_0=S$ and $C_1=D$. Each fixed row tends to $C_r$ by Section 410. Set
+\[
+ T_{p,n}=\frac{1}{2^p p!\prod_{i=1}^p(2n-2i-1)},\qquad T_{0,n}=1 .
+\]
+
+\begin{theorem}[Sharp error and growing truncation]\label{sharp105}
+For $1\le p<n$ one has
+\[
+ V_n=\sum_{r<p}(-1)^r C_r T_{r,n}+(-1)^p T_{p,n}R_{p,n},
+\]
+where $R_{p,n}$ is a convex average of $F_{p,m}$ for $m\ge n$. For $n\ge160$ and $p=\lfloor n/160\rfloor$ the absolute error after that sum is below $46(2p+1)e^{-p}$.
+
+For every $n\ge12$, with $z_n=V_n-S+D T_{1,n}$,
+\[
+ 2n(2n-3)|z_n|<-C_2/8,\qquad
+ 0<z_n-C_2T_{2,n}<-C_3 T_{3,n}.
+\]
+Both upper constants are best possible and both upper bounds fail at $11$. The first constant is within $1.7\cdot10^{-13}$ of $.001018902050$ and the second within $4.1\cdot10^{-7}$ of $1.826727$.
+\end{theorem}
+
+\head{Proof.}
+For $g(u)=f(u)+(1-u)f'(u)$,
+\[
+ g(U)=f(U)+2(1-x)(f(U))',\qquad (g(U))'=f''(U)/2 .
+\]
+Compare coefficients with $c_{m+1}/c_m=(2m-1)/(2m+2)$, first for $f$ and then for its even derivatives. This gives
+\[
+ F_{r,n+1}-F_{r,n}
+   =\frac{F_{r+1,n}}{(2n-2r-3)(2n-2r-1)} \qquad(n\ge r+2).
+\]
+This gives a second proof of the boundary term in Section 414.
+
+\clearpage
+\sct{418\quad Error bounds for the difference expansion}
+Sum the last identity from $n$ to infinity and repeat on the next row. Since
+\[
+ T_{p,n}-T_{p,n+1}
+  =\frac{T_{p-1,n-1}}{(2n-3)(2n-1)},
+\]
+all weights of the last row are positive and their sum is $T_{p,n}$. This proves the expansion by induction. The sums converge absolutely since each row used at fixed depth is bounded. In particular $R_{p,n}\to C_p$ for fixed $p$.
+
+\head{Depth proportional to the index.}
+Write $\delta=\eta-1$. The coefficient weights in Section 410 are at most 1. The binomial theorem bounds the factorial moment of order $2p+1$ by $(2p+1)!\|f\|_\eta/\delta^{2p+1}$. Therefore
+\[
+ T_{p,n}|R_{p,n}|
+ \le \frac{\|f\|_\eta(2p+1)(2p-1)!!}
+ {\delta^{2p+1}\prod_{i=1}^p(2n-2i-1)}.
+\]
+The trapezoid inequality for the concave logarithm on the unit subintervals of $[1/2,p+1/2]$ gives
+\[
+ \sum_{j=1}^p\log(j-1/2)\le p\log(p+1/2)-p
+ <p\log p-p+1/2 .
+\]
+For $p=\lfloor n/160\rfloor\ge1$ each denominator factor is at least $317p$. Use $317\delta^2>2$ and $2.201\sqrt{\mathrm e}/\delta<46$.
+
+\head{Independent tests for the sharp bounds.}
+For the small correction terms use the original polynomial $P$ of degree 439 with error below $3.2\cdot10^{-24}$ at $\eta_0=(201/200)^2$. In $W_m(f^{(2r)})$ the error costs at most
+\[
+ 3.2\cdot10^{-24}\left(\frac{2r+1}{\mathrm e\log\eta_0}\right)^{2r+1}
+\]
+by maximizing $k^{2r+1}\eta_0^{-k}$. The program \texttt{shape105.py} uses direct composition for $1\le m\le550$, with the entire omitted error charged. It checks the original shape inequalities and 2,192 difference identities by overlap. The new rows give $-.00816<C_2<-.00815$, $-1.827<C_3<-1.826$ and $-114<C_4<-112$.
+
+\clearpage
+\sct{419\quad How the constants become sharp}
+For $m\ge550$ expand $P^{(8)}$ around 1. The even powers of $\sqrt{1-x}$ contribute zero to $[x^m]$, while the odd powers give
+\[
+ W_m(P^{(8)})=\sum_{j=0}^{215}(-1)^{j+1}P^{(9+2j)}(1)\,T_{j,m}.
+\]
+This follows directly from the fractional binomial coefficients. The absolute sum for $j\ge1$ is bounded by its majorant at $550$, below $4.4$. Including the norm error in the leading term gives $F_{4,n}<-107$ for $n-4\ge550$. Together with the finite tests this shows $F_{4,n}<0$ for every $n\ge22$. Consequently
+\[
+ C_3<F_{3,n}\le F_{3,22}<-.80\qquad(n\ge22).
+\]
+The finite tests also give $F_{3,n}<0$ from 19 through 21.
+
+By the average formula,
+\[
+ z_n=T_{2,n}R_{2,n},\qquad
+ z_n-C_2T_{2,n}=-T_{3,n}R_{3,n},\qquad
+ R_{2,n}=C_2-\frac{R_{3,n}}{6(2n-7)}.
+\]
+Thus the second bound holds from 22 on. For $n\ge23$, $R_{2,n}<0$ since $1.827/(6\cdot39)<.00815$. Moreover
+\[
+ -R_{3,n}>.80>15(2n-7)(-C_2)/n .
+\]
+It follows that $|R_{2,n}|<(-C_2)(1-5/(2n))$, proving the first bound. The verifier checks both estimates for $12\le n\le22$ and both failures at 11, with a separate evaluation of the scale factors. The limit of each average proves sharpness.\hfill$\square$
+
+In particular the first constant improves the $.011$ in Theorem~\ref{shape104} by a factor greater than ten. The first residual $z_n$ is negative at 12, positive from 13 through 18 and negative thereafter by the direct tests and the preceding signs. These statements concern the logarithmic part only.
+
+\clearpage
+\sct{420\quad After removing the logarithmic part}
+Write $b(h)=\beta(-\epsilon)$, $h=-\log(1-\epsilon)$ and use the analytic functions
+\[
+ \sigma(h)=\frac{2b(h)-1}{h},\qquad
+ \ell_*^2=\frac{b(h)}{h t_3(h)} .
+\]
+Here $t_3$ is in the physical normalization and the square root is positive at zero. Use a star for the fold in this exact scale. Put
+\[
+ \begin{aligned}
+ \mathcal{H}(\epsilon)&=\log\frac{R_\epsilon}{\ell\sqrt\epsilon}
+       -(1/2-b(h))\log(1/\epsilon)\\
+ &=\log(\ell_*/\ell)+b(h)\log(h/\epsilon)-\tfrac12 h\Omega_*(h).
+ \end{aligned}
+\]
+The last identity follows by the right-germ comparison of Section 403. Ordinary convergence of $\sum B_n\epsilon^n$ is equivalent to convergence of the formal fold series in this scale.
+
+\begin{theorem}[Uniform estimates for the regular part]\label{regular105}
+On each sufficiently small closed subsector $|\arg\epsilon|\le\theta<\pi/2$ the regular part continues from the positive ray and satisfies, for some $C,D>0$ independent of $p$,
+\[
+ \left|\mathcal{H}(\epsilon)-\sum_{1\le n<p}B_n\epsilon^n\right|
+       \le C D^p p!\,|\epsilon|^p,\qquad p\ge1 .
+\]
+In particular the Borel transform $\sum B_n t^n/n!$ has positive radius. Taking $p=\lfloor1/(2D|\epsilon|)\rfloor$ gives error at most $C2^{-p}$ for small mesh.
+\end{theorem}
+
+\head{Proof.}
+We give the proof in stages. The full estimates are in \texttt{Regular105.md} and Part IV of \texttt{Identity-review105.md}. We continue the selected stationary system. No ordering of singularities in a complex optimization problem is implicit. Use a slightly larger sector in $h$, still inside the right half-plane.
+
+At each fixed degree $j\ge1$ solve the two chart equations for coefficients $f_j(h)$ with the exact $\sigma,\ell_*$. At odd degrees above one the equilibrium pencil at $(-\mu)^j$ has a simple zero in its determinant. Compare with degree $2m$ in Section 402. The logarithmic parameter differs by $O_m(h^{m-2})$ and the linear center by $O_m(h^{m-1})$ by Theorem~\ref{cycle104}. Each odd inversion loses at most one more power. Taking $m$ arbitrarily large proves removability and agreement of the critical coefficients.
+
+\clearpage
+\sct{421\quad Uniform bounds for the chart}
+Let $z=-e^{-h/2}$ and take $\kappa>0$ small. At $|h|=\kappa/j$ the inverse pencil at $z^j$ for $j\ge2$ is uniformly bounded. The root other than $z$ stays separated. The gap $|z^j-z|$ for odd $j\ge3$ is bounded below by a constant times $(j-1)|h|$, and for even $j$ it stays bounded away from zero. No other singularity occurs in the disk. Use the maximum principle after the removal in Section 420.
+
+More precisely, put $W_j=P D_0^{j-1}\sqrt{j!}$, with $P$ bounding $f_1$. For $1\le i<j$, Cauchy's estimate on $|\xi|=a_0/\sqrt j$ gives
+\[
+ |[\xi^j]X_h^i|\le C(\sqrt j/a_0)^{j-i},
+\]
+since $X_h=z\xi(1+O(\xi^2))$. Multiplying by $W_i/W_j$ costs at most $C(\sqrt{\mathrm e}/(a_0D_0))^{j-i}$ in all, using $j!/i!\ge(j/\mathrm e)^{j-i}$. Thus the lower-degree shift costs $O(W_j/D_0)$. Each shifted input has a fixed multiple of the same majorant. Since $\sum_{i=1}^{j-1}\binom ji^{-1/2}\le4$ by separating the endpoints, convolution of $p$ copies of $W$ costs at most $W_j(4P/D_0)^{p-1}$. Analytic nonlinear terms start at $p=2$. Choosing $D_0$ large proves $\|f_j\|\le W_j$ inductively.
+
+For $F_m=\sum_{j\le m}f_j\xi^j$ the one-step defect is bounded by
+\[
+ C m^{-1/2}(\sqrt m\,|\xi|/a_*)^{m+1}
+ \quad (|h|\le\kappa/m,\ |\xi|\le a_*/\sqrt m).
+\]
+Indeed choose $2D_0 a_*<1/2$. The majorants then decrease geometrically even in the shifted argument, giving $O(m^{-1/2})$ on the circle. The defect vanishes through degree $m$. The same majorants give exponentially small differences of successive polynomials on their common disks.
+
+\head{Sectorial coordinate.}
+On a strip of bounded height far to the right write $x=\Re y$, $a=\Re h>0$, $d=e^{-ax}$, $\phi=(1-d)/a$, $T=d/\phi\le1/x$. With $p_0=(1-e^{-hy})/h$ use
+\[
+ U=p_0+\frac{\exp(h\sigma\log U/(1+h\sigma))-1}{h},
+ \qquad \xi_\pm=\pm e^{-hy/2}/\sqrt U .
+\]
+Here $c_\theta\phi\le|p_0|\le2/|h|$ since $\Re(hy)\ge ax/2$. The argument stays away from the cut. On the disk of radius $C\log(2|p_0|)$ about $p_0$ the correction is of logarithmic size with derivative $O(1/|p_0|)$. Contraction gives $|\xi|^2\le C_\theta T$.
+
+\clearpage
+\sct{422\quad Controlling the infinite orbit}
+Use the moving frame of Section 402 around a fixed $F_L$. For a delayed correction $w$ the derivative of the implicit step is bounded in norm by
+\[
+ e^{a/2}+C_0|\xi|^2+O_L(|\xi|^3+|h||\xi|+\|w\|).
+\]
+In the first row the critical linear term vanishes. Keep the exact constant of modulus $e^{a/2}$. An $O(|h|)$ bound here would lose control on wide sectors. The second row sum stays strictly below one. The critical quadratic bound is independent of $L$ since the low degrees agree.
+
+Take radii $E(x)=d\phi^{-\nu}$. The preceding estimate on the tube gives $1+.6a+KT$ where $K$ depends only on the sector and the quadratic bound. Choose $\nu>K+10$, $\nu\ge20$, then $L\ge2\nu+5$ and finally enlarge the starting abscissa and reduce the mesh. The gain in tube units is at most
+\[
+ (1+.6a+KT)e^{-a}(1+T(1-e^{-a})/a)^{-\nu}
+ \le 1-.2a-2T
+\]
+by the strict margins in both first derivatives at zero. The free term divided by $ET$ is $O_L(d^{(L+1)/2-2}\phi^{\nu+1-(L+1)/2})$. Hence iteration converges locally uniformly. For positive $h$ the same construction works at every height by $\Re p_0\ge\phi$. Period exchange and the $O_h(e^{-hx})$ correction identify the right germ of Section 420. At zero the product of normalized gains vanishes as in Section 403.
+
+\head{A moving terminal point.}
+Fix a distant seed disk. Start $N_m=Am$ steps farther right with $F_m$ of the appropriate character, where $A$ is a large fixed integer. Take $|h|\le c/m$ with $c$ small. At $x=N_m+O(1)$ and beyond, $F_m-F_L=O_L(|\xi|^{L+1})=o(E)$ uniformly. Increase $A$ so $C_\theta mT(x)/a_*^2\le1/4$. Uniform local inversion converts the defect to a step error. For $j\ge0$,
+\[
+ \prod_{i<j}(1+.6a+K T(x+i))\le e^{.6aj}(1+j/x)^{K'},
+ \qquad \frac{T(x+j)}{T(x)}\le\min(e^{-aj},x/(x+j)),
+\]
+by Bernoulli with integer $K'\ge K$ and monotonicity of $(e^v-1)/v$. Use one power of the ratio for exponential decay. With $\gamma=(m+1)/2$ the sum of transported errors costs at most
+\[
+ C m^{-1/2}2^{-(m+1)}\sum_{j\ge0}(1+j/x)^{K'+1-\gamma}
+ \le C m^{-1/2}2^{-(m+1)}(1+x/(\gamma-K'-2))
+\]
+for large $m$. The remote boundary disappears by the tube gain. The estimate includes the critical limit with $T=1/x$.
+
+\clearpage
+\sct{423\quad From shrinking disks to all orders}
+On the full disk $|h|\le c/m$ up to step $N_m+A$, reduce $c$ so that the coordinate of Section 404 gives $|\xi|^2\le1.02/x$. The tube $x^{-18}$ around $F_L$ is invariant. Indeed the derivative is bounded by $1+7/x$ by the critical quadratic estimate $(19/4)1.02/x$, the smallness of $x|h|$ and the higher order errors. The resulting gap of order $1/x$ in tube units absorbs the free term $O_L(x^{-(L+1)/2})$. The proposals lie in this tube, as does the true sector solution since $\phi\ge x/2$ here.
+
+Compare consecutive proposals by first transporting the later one through $A$ extra steps. The defect and polynomial difference on this block are exponentially small by Section 421. The first $N_m$ steps cost at most $(1+N_m/\Re y)^7$ from seed $y$, a loss absorbed in the exponential. Section 422 gives the same conclusion for the discrepancy with the sector solution. The finite chains converge at zero to the critical solution. Cauchy on a smaller seed disk gives the derivative estimates too.
+
+Transport through the fixed regular steps to the delayed data, then solve the stationary equations using their invertible critical Jacobian. These operations are locally Lipschitz on smaller disks by the implicit function theorem. All chains remain close to the critical branch for large $m$ and small disks by telescoping from a fixed sufficiently late chain. Substitution into Section 420 gives holomorphic approximants $P_m(\epsilon)$ vanishing at zero and constants $c_1,\lambda>0$ with
+\[
+ |P_{m+1}-P_m|\le Ce^{-\lambda m}\quad (|\epsilon|\le c_1/(m+1)),\qquad
+ |\mathcal H-P_m|\le Ce^{-\lambda m}\quad (|\epsilon|\le c_1/m\text{ in sector}).
+\]
+The degree-$j$ increment costs at most $Ce^{-\lambda m}((m+1)/c_1)^j$ by Cauchy. These bounds sum to $C'D_1^j j!$ by reserving half the exponential for summation.
+
+Put $t=|\epsilon|$, $M=\lfloor c_1/(2t)\rfloor$. Telescope up to $P_M$ inside half-disks. Each Taylor error costs twice its degree-$p$ bound times $t^p$. For each omitted increment $m\ge M$, put $v=(m+1)t/c_1>1/2$ and bound its missing polynomial by $Ce^{-\lambda m}(4v)^p$ since $\sum_{j<p}v^j\le(4v)^p$. The sector discrepancy costs $O(e^{-\lambda c_1/(2t)})$. Summing proves the claim by uniqueness in Theorem~\ref{orders103}.\hfill$\square$
+
+For any sufficiently large starting index $m_0$, splitting the exponential again gives
+\[
+ |B_n-[\epsilon^n]P_{m_0+n^2}|\le C D_2^n n! e^{-\lambda n^2/2}.
+\]
+Thus the finite-chain coefficients and the $B_n$ have the same root limsup. Deciding its finiteness still requires a bound uniform in $n$.
+
+\clearpage
+\sct{424\quad An analytic cycle with a divergent fold}
+The last estimate does not resolve ordinary convergence. To see why the distinction matters, consider an analytic system with the same kind of sign change, transverse contraction in the backward direction and an actual radius fold.
+
+\begin{theorem}[A comparison with exact Gevrey order one]\label{model105}
+For $a>0$, $r=e^{-a}$, consider the local step
+\[
+ X=-\xi\left(e^h+\frac{e^h-1}{h}\xi^2\right)^{-1/2},\qquad
+ U(T)-rU(T_+)=\xi^2,\qquad U(T)=2T-T^2 .
+\]
+The logarithmic quotient of the slow two-step multiplier is identically $1/2$. The selected branch below has a simple radius fold. Its regular logarithm in $\epsilon=1-e^{-h}$ has Gevrey order one and fails every smaller nonnegative order. In particular its power series has radius zero.
+\end{theorem}
+
+\head{Proof.}
+Put $q_h(y)=h/(e^{hy}-1)$ with $q_0(y)=1/y$ and let
+\[
+ G_h(y)=\sum_{j\ge0} r^j q_h(y+j),\qquad G_h(Y(h))=1 .
+\]
+The crossing is unique and simple on the positive ray since $G_h$ decreases from infinity to zero with strictly negative derivative. The shift carries $\xi^2=q_h(y)$ to $q_h(y+1)$. At the cycle $\xi^2=-h$, $U=-h/(1-r)$ the first derivative of $X$ is $-e^h$. Triangularity gives double multipliers $e^{2h},r^{-2}$.
+
+Take $U=G_h(y)$, $T=1-\sqrt{1-G_h(y)}$. For $v=\sqrt h e^{-hy/2}$ and $h>0$,
+\[
+ G_h=\sum_{j\ge0}r^j\frac{v^2e^{-hj}}{1-v^2e^{-hj}/h}.
+\]
+The positive crossing occurs before $\sqrt h$. Nonnegative coefficients give $|G_h|<1$ at all smaller moduli. Thus the radius is exactly $\sqrt h e^{-hY(h)/2}$, with regular logarithm $\tfrac12\log(h/\epsilon)-hY(h)/2$.
+
+Near $Y_0=Y(0)$ the summand of index $j$ costs $O(r^j/(1+j))$ on $|h|\le c/(1+j)$ and on the positive ray. Partial sums and derivatives on smaller spatial disks approach $G_0,G'_0$ as length increases on these shrinking disks, by dominated convergence. The nonzero derivative gives analytic roots there for large lengths by contraction with the fixed inverse at $Y_0$. Consecutive roots differ by $O(r^j)$, as does the true root from the partial one on the ray. Section 423 gives the upper estimate and justifies the formal equation at each fixed order.
+
+\clearpage
+\sct{425\quad Testing cancellation in the implicit equation}
+Write $t/(e^t-1)=\sum g_k t^k$, $M_l=\sum_{j\ge0}r^j(j+Y_0)^l$. Subtracting the poles at $\pm2\pi i$ of residues $\pm2\pi i$ gives $|g_k|\le C(2\pi)^{-k}$ and $|g_n|\ge c(2\pi)^{-n}$ for large even $n$, since the two contributions then add. Similarly $e^{Y_0t}/(1-e^{t-a})$ has unique nearest pole with principal part $e^{aY_0}/(a-t)$. Thus $M_l$ lies between positive constant multiples of $l!a^{-l}$.
+
+Suppose $\widehat Y=Y_0+V$ has coefficients bounded by $CB^m(m!)^s$ with $0\le s<1$. Take the coefficient of large even degree $n$ in
+\[
+ G_0(Y_0+V)-1+\sum_{k\ge1} g_k h^k\sum_{j\ge0}r^j(j+Y_0+V)^{k-1}=0.
+\]
+The term $k=n$ is $g_n M_{n-1}$ of modulus at least $c(2\pi)^{-n}(n-1)!a^{1-n}$. For $m\ge l\ge1$ the composition count gives
+\[
+ |[h^m]V^l|\le C^l B^m (m!)^s\binom{m-1}{l-1}.
+\]
+Thus the analytic $G_0$ term costs $O(B_1^n(n!)^s)$ and is negligible. For $1\le k<n$ put $m=n-k$ and use
+\[
+ \binom{k-1}l M_{k-1-l}\le C (k-1)!a^{1-k}a^l/l!.
+\]
+Expanding the power and summing in $l$, the ratio to the lower scale is at most
+\[
+ C B_2^m (m!)^s\frac{(n-m-1)!}{(n-1)!}\le C B_2^m/(m!)^{1-s}.
+\]
+This is summable and the middle expression tends to zero for fixed $m\ge1$. Dominated convergence contradicts cancellation. The coefficient order is preserved under analytic invertible changes at zero by Cauchy on a fixed small circle applied to the inner powers. A shift of degree costs at most a polynomial factor. This proves the assertion for the regular logarithm.\hfill$\square$
+
+\head{What the physical coefficients say.}
+The comparison is a separate system. For the filter, \texttt{fold105.py} uses degree 113 and shifts 150, 230 and 340. It suggests $B_3\simeq .35783350548$, $B_4\simeq-1.45640096154$ and alternating signs through 40 starting at 3. The tail is uncertified. Apparent rapid growth in a longer test moved with the cutoff. Neither calculation decides convergence. The next issue is cancellation in the physical stationary equation, beyond absolute estimates for finite chains.

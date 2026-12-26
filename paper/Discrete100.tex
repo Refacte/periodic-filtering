@@ -1,0 +1,106 @@
+\clearpage
+\sct{375\quad Every discrete order sufficiently near onset}
+\begin{theorem}[Uniform discrete tail and the onset interval]\label{all100}
+There exists $\lambda_0<\lambda_c$ such that for $\lambda_0<\lambda<\lambda_c$ the lists $a,t,J,-X$ have strictly positive coefficients of every positive degree. Thus Theorem~\ref{front98} applies there. More precisely, with the scaling of Section 352 and $s=n\epsilon/2$, for $f=t,J$,
+\[
+ \widehat f_n=
+ \frac{b_{f,\epsilon}}{4\sqrt\pi}e^{\omega_\epsilon s}s^{-3/2}
+ (1+O(1/s)),
+ \qquad \omega_\epsilon\to\omega,\quad b_{f,\epsilon}\to b_f>0 .
+\]
+The error as $s\to\infty$ is uniform for all sufficiently small positive $\epsilon$ and the exponent is common to the two observables. The neighborhood is qualitative.
+\end{theorem}
+
+\head{Proof.}
+Put $h=\epsilon/2$, $s_n=nh$, $d_\epsilon=-\log(1-\epsilon)/\epsilon$,
+$u_n=\epsilon(\widehat a_n,\widehat t_n)$ for $n\ge1$, $u_0=0$. Products are ordinary and the delay multiplier is $x_n=(-1)^n e^{-d_\epsilon s_n}$. Denote the actual linear part by $M_\epsilon(x_n)$ and the nonlinearities by $N_0(u)+\mathcal X N_1(u)$, each entire starting at degree two.
+
+Choose $\eta>0$ small enough for Section 367 through $2\eta$. On this segment $|u_n|\le C\epsilon s_n^{-1/2}$. On $s_n\ge\eta$ the inverse matrices are uniformly bounded since $|x_n|\le e^{-\eta}$. Thus in the sum norm with weights $e^{-b s_n}$ the same tail contraction as Section 369 gives arbitrarily small total norm $r_0$ for sufficiently large fixed $b$. The initial sum is $O(b^{-1/2})$ and triangular uniqueness identifies the solution. In addition
+\[
+ \sup_n s_n e^{-b s_n}|u_n|\le C\epsilon .
+\]
+Indeed distribute $s_n$ over the slots, bounding one by the earlier supremum and all others in the small sum norm. The resulting multiplier is $O(r_0)$.
+
+\clearpage
+\sct{376\quad Uniform frequency integrals}
+For $H=\pi/\epsilon$ define
+\[
+ F^\epsilon_\pm(y)=\sum_{n\ge1}(\pm1)^n u_n e^{-ys_n}.
+\]
+The period in imaginary height is $4H$. Translation by $2iH$ exchanges characters and the delay shifts by $d_\epsilon$ with character exchange. On each fixed bounded real strip sufficiently far right,
+\[
+ \|F^\epsilon_\pm\|_\infty\le r_0,\qquad
+ \|(F^\epsilon_\pm)'\|_2+\|(F^\epsilon_\pm)''\|_1\le C
+\]
+in unnormalized frequency norms on a period. For the first derivative use Parseval and the preceding supremum times the first moment sum, allowing one unit of exponential slack.
+
+For $g\in W^{2,1}(\mathbb R)$ the samples give
+\[
+ h\left|\sum_{n\in\mathbb Z}g(nh)e^{-ivnh}\right|\le C_g/(1+v^2),
+ \qquad |v|\le\pi/h .
+\]
+Indeed use $\|g\|_1+h\|g'\|_1$ near zero. Elsewhere the sum of absolute second differences is bounded by $h\|g''\|_1$ by the tent kernel. Divide by $|1-e^{-ivh}|^2$. Thus these samples also act as bounded multipliers on periodic Fourier $L^1$ by convolution. Parity restrictions use two translates.
+
+Take a smooth cutoff $\psi$ equal to one through $\eta$ and zero after $2\eta$. At $\Re y=x$, the initial second derivative uses samples of $s^2\psi(s)e^{-xs}f_i(s)$ for $f=a,t$ up to the grid error. The continuum functions extended by zero are in $W^{2,1}$ by Section 365, the worst power being $s^{3/2}$ with integrable second derivative. The sample errors after multiplication by $s^2$ are $O(\epsilon\log(e/\epsilon))$ by Section 367 and the odd weight ratio $1+O(\epsilon/s)$, allowing bounded indices. With the extra coefficient factor $\epsilon$, Parseval and Cauchy--Schwarz give total frequency $L^1$ error $O(\sqrt\epsilon\log(e/\epsilon))$.
+
+\clearpage
+\sct{377\quad Absorption and the high frequencies}
+The complementary second derivative uses the two unshifted nonlinearities with coefficient multipliers
+\[
+ -(1-\psi(s_n))\,M_\epsilon(x_n)^{-1}x_n^j,\qquad j=0,1 .
+\]
+They have uniformly bounded Fourier $L^1$ operator norms. For each parity extend evenly through zero, with value zero near zero. For $j=0$ subtract the constant matrix $-M_\epsilon(0)^{-1}$ on the entire real line and restore it as an identity multiplier. In either case the remainder and its first two derivatives decay uniformly exponentially. Apply Section 376. By the chain rule the nonlinear derivative costs at most
+\[
+ C r_0\|(F^\epsilon_\pm)''\|_1+C\|(F^\epsilon_\pm)'\|_2^2.
+\]
+Choose $r_0$ sufficiently small initially and absorb. For each mesh all norms were finite by the exponential slack. This proves the uniform estimates.
+
+Far to the right the transforms converge locally uniformly to the continuum ones by the Riemann sums on each parity. The small end costs $O(\sqrt\eta)$ for a window of length $\eta$, and the large end is suppressed by exponential slack. Also, uniformly on bounded real strips there,
+\[
+ \lim_{V\to\infty}\limsup_{\epsilon\downarrow0}
+ \sup_{V\le |v|\le H}|F^\epsilon_\pm(x+iv)|=0 .
+\]
+Discard both ends and approximate the compact middle profiles by step functions. Each step costs at most $C\epsilon/|1-e^{-iv\epsilon}|\le C'/|v|$ on this band.
+
+Continue left to $c=1.5$ in a fixed finite number of strips of width $1/2$. At high frequencies the current pair is an analytic function of the small delayed pair by uniform invertibility at zero. Each step takes data strictly inside the preceding region since $1\le d_\epsilon<2$. Initial smallness suffices for all steps by choosing $V$ large. The first derivative $L^2$ and second derivative $L^1$ bounds propagate by the chain rule. The same holds for $J$. Extend slightly past the band ends by character exchange.
+
+\clearpage
+\sct{378\quad Following the moving fold}
+At bounded imaginary heights, including an overlap with the high band, first continue on the same strips down to real part two. The limiting current derivative is invertible by Sections 370--371. At infinity this uses the invertible frame matrix and the small derivative of the correction. On the tiles it follows from the preconditioned bound. The analytic implicit function theorem on a finite cover selects the nearby solutions with a uniform uniqueness radius. Delayed values converge on smaller open patches by the preceding step, also with derivatives. This gives convergence and agreement on overlaps at each step. In the high band use uniqueness of the small solution.
+
+In the last strip from two to $1.5$ all delayed arguments have real part at least $2.5$. Away from the fold treat the two plus lips as separate regular neighborhoods. The minus solution is regular throughout. In a fixed small disk about $\omega$ use the scalar elimination of Section 372. The system $F=F_\zeta=0$ is nonsingular since $F_y F_{\zeta\zeta}\ne0$. The moving real fold $\omega_\epsilon$ converges to $\omega$. Indeed the stationary point and stationary value persist analytically in the complex argument, and the latter has one simple zero there. Factor the residual about the stationary point and absorb the nonvanishing quadratic factor by an analytic change of coordinate. The branches are analytic in $\sqrt{y-\omega_\epsilon}$ in a common disk with bounded coefficients. Match the smaller real root on the right and continue on both lips.
+
+Consequently for $f=t,J$, removing the scalar constant, we have on a fixed terminal segment
+\[
+ B_{f,\epsilon}(x)=-\Im F^\epsilon_{+,f}(x+i0)
+ =b_{f,\epsilon}\sqrt{\omega_\epsilon-x}
+       +O((\omega_\epsilon-x)^{3/2}),
+ \qquad b_{f,\epsilon}\to b_f>0 .
+\]
+The rest of the slit is uniformly bounded. On the two copies of the line $\Re y=c$, values and first derivatives at height zero and integrals of the absolute second derivatives up to $H$ are uniformly bounded. Both compact analytic continuation and the high-frequency estimate are needed for this assertion.
+
+\clearpage
+\sct{379\quad Cancellation at the frequency endpoints}
+For $s=nh$ put $Q=F^\epsilon_{+,f}+(-1)^n F^\epsilon_{-,f}$. Then
+\[
+ Q(y+2iH)=(-1)^n Q(y),\qquad e^{2iHs}=(-1)^n .
+\]
+The translation identity holds at the band ends throughout the deformation by analytic uniqueness from the right, also for derivatives. Thus both horizontal contributions cancel. On the starting line the inverse is $1/(4\pi)$ times the integral of $e^{ys}Q(y)$ in imaginary height over $[-H,H]$, by folding the full period and using $4H\epsilon=4\pi$.
+
+Move to $c$ and include the oriented slit. This yields
+\[
+ 2\pi\widehat f_n=\int_c^{\omega_\epsilon}e^{xs}B_{f,\epsilon}(x)\dd x
+       +e^{cs}\Re\int_0^H e^{ivs}Q(c+iv)\dd v .
+\]
+The last real integral is uniformly $O(1/s+1/s^2)$. In the full integral the terms at $\pm H$ in two integrations by parts cancel. The remaining boundary terms and the second derivative integral are controlled by Section 378. On the terminal part of the slit substitute $v=s(\omega_\epsilon-x)$. The rest of the slit and the vertical term are exponentially smaller uniformly. This proves the equivalent of Theorem~\ref{all100}.
+
+Choose a large fixed $S$ for positivity on $s\ge S$. On compact subintervals of $(0,S]$ use Theorems~\ref{profiles99} and \ref{axis100}, and at zero use Section 362. The hat and chord recover width and height. This proves the theorem.\hfill$\square$
+
+\head{A radius consequence.}
+Taking $n$th roots at fixed mesh gives the radius in the normalization $t_1=1$,
+\[
+ R_\epsilon=\sqrt{\epsilon/(2W)}\,
+ \exp\left[-\frac{\epsilon}2
+       \{\rho\log(1/\epsilon)+b+\omega_\epsilon\}\right].
+\]
+The full proof is in \texttt{Discrete100.md}. This result leaves an intermediate compact range for the joint test. The onset neighborhood has no certified numerical endpoint yet, and the compact decision procedure has not been run over the remaining range.

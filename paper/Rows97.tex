@@ -1,0 +1,20 @@
+\clearpage
+\sct{302\quad A sharper bound for the number of rows}
+We retain the notation of Sections 281--291. Write $\delta=\delta_{B,d}$, $H=\log(1/\delta)$, $N=B+d$ and $T_j=\binom j2$. Throughout the new results the positive rate is fixed strictly below onset.
+
+\begin{theorem}[Rows and price]\label{rows97}
+Uniformly in the split and noise width for large $N$, put
+\[
+ L=1+\min\{\sqrt H,H/(B+1)\}.
+\]
+Then $c_\lambda p_N\delta^2\le\mathcal F_{B,d}\le p_N\delta^2\exp(C_\lambda L)$. The first $O_\lambda(L)$ rows determine $\delta$ within constant factors. In particular if $H=O_\lambda(dN)$ the logarithmic error and the row count are $O_\lambda(d)$.
+\end{theorem}
+
+\head{Proof.}
+For the lower estimate consider price at most $p_N$. Section 252 gives
+$\sum_{i\ge0}r^i\psi(u_i)\le C r^d$
+for normalized errors $u$. Here $\psi$ is comparable to the square up to one and to absolute value above one. Through index $d$ every $u_i$ is bounded and their squares sum to $O(1)$. A Euclidean unit annihilator $q$ gives $w=q(S)Y=-q(S)u$, hence $w_0=O(1)$. As $Y_i=A+O(\mu^{B+i})$, the transient contribution to $w$ is uniformly bounded by Cauchy--Schwarz. Thus $Aq(1)=O(1)$ and $\sup_i|w_i|\le M$ independently of order.
+
+In the sum of $|q_j u_{i+j}|$, separate errors of modulus at most one from larger errors. The two partial sums $a,b$ satisfy $a^2,b\le C\sum_{j\le d}\psi(u_{i+j})$. Either $|w_i|\le 2a$ or $|w_i|^2\le 2Mb$. Multiply by $r^{i+d}$ and sum, using $\sum_{j\le d}r^{d-j}\le1/(1-r)$. This proves the lower bound by the same curvature estimate.
+
+In Section 285 use $E'_m=\sqrt{d+1}\exp(Cm)\mu^{mB+T_m}$, also retaining $\mu^{m(i-J)}$ for $i\ge J$. Section 251 gives this directly, absorbing the fixed shift loss $\mu^{-mJ}$ into the exponential, including for $B<J$. Choose $m=\lceil K L\rceil$. Then $m\gtrsim Kd$ by Section 284. Either $m^2\ge K^2H$ or $mB\ge KH/2$ for large $N$. Hence $E'_m\le\delta^2$ for fixed sufficiently large $K$. The extrapolation and bilateral inversion in Sections 285--286 give both remaining estimates. One can stop at $E'_m\le\delta_m$ using a valid forcing bound. If $H=O(dN)$, splitting at $B=d$ gives the final assertion.\hfill$\square$

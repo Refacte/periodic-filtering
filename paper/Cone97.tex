@@ -1,0 +1,136 @@
+\clearpage
+\sct{308\quad All orders down to arbitrarily small rates}
+The analytic argument in Section 289 allows exceptionally small values. We now exclude them on another interval by a direct coefficient induction.
+
+\begin{theorem}[Small rates]\label{small97}
+If $0<\lambda\le1/10$, every positive-degree coefficient of $-X$ in Section 260 is positive and at least $e^{-C_\lambda n}$ in degree $n$. The positive measure of Section 292 exists from the initial site. Both formulas in Theorem~\ref{generic96} hold with error $O_\lambda(d^{3/2})$, uniformly over all splits and widths, with no exceptional rates in this interval.
+\end{theorem}
+
+\head{Proof.}
+Put $\alpha=\lambda/4,\ \chi=\tanh\alpha$, $S(b)=\sinh(b)/b$. For the two switches $U,V$ of Section 260 set
+\[
+ C=(U+V)/2,\quad C_0=(2+\chi)/4,\quad
+ a=2(V-U)-1,\quad t=4(C_0-C),\quad b=\alpha(1+a).
+\]
+Both $a,t$ vanish at zero. Write $Y=1-X$, $B_*=Y-rY(zw)$. At either switch $T$ the chord equation is $Y-B_* T=Qe^{-\lambda T}$. Subtract and average to obtain
+\[
+ B_*=(1-r)e^{\alpha t}S(b)/S(\alpha),\quad
+ Y=B_* C+Q e^{-\lambda C}\cosh b .
+\]
+The hat equation becomes $(1+a)C+[(1+a)(1-C)](zw)=1$. For each $n\ge1$ put $x=z^n$ and
+\[
+ c=\frac{1-x}{2(1+x)+\chi(1-x)},\qquad k=\frac4{1-rx}-2-\chi .
+\]
+Coefficient extraction, using $Y_n=(B_*)_n/(1-rx)$, gives
+\[
+ a_n=c(t_n+[at]_n),\qquad
+ [e^{\alpha t}(\cosh b-\alpha(k+t)S(b))]_n=0 .
+\]
+Here $k$ is constant during extraction of degree $n$. Since $(B_*)_1>0$, the first equation and the chord formula give $t_1>0$ and $a_1>0$.
+
+\clearpage
+\sct{309\quad A cone for the two switch coordinates}
+Let $g=S-kS'$, $\eta=(k S-S')/g$ with functions evaluated at $\alpha$. For $n\ge2$ assume positivity through $n-1$ and put $A=[at]_n$. Divide the second equation by $\alpha^2g$. Since $\cosh\alpha-S=\alpha S'$, it reads
+\[
+ a_n-\eta t_n+HA=0,\qquad
+ H=\sum_{m\ge2}\sum_{j+\ell=m}
+ \frac{\alpha^{m-2} [a^j t^\ell]_n}{g A j!\ell!}
+ \big(\cosh^{(j)}\alpha-(\ell+\alpha k)S^{(j)}(\alpha)\big).
+\]
+Thus $t_n=(c+H)A/(\eta-c)$ and $R_n=a_n/t_n=c(\eta+H)/(c+H)$. We prove simultaneously
+\[
+\begin{array}{c|cccc}
+ n&1&2&3,4&\ge5\\ \hline
+ R_n &[1,1.063]&[1,2.7]&[1,2.45]&[.937,2.45]
+\end{array}
+\qquad [a^2]_n\le3.4a_n .
+\]
+
+\head{Scalar bounds.}
+Here $\alpha\le.025$, $.999\alpha\le\chi\le\alpha$, $r\ge.9$, $s\ge.95$. Put $J=S(2\alpha)\le1.00042$. From the stationary switch slopes the multiplier satisfies
+\[
+ \beta\mu-r\mu^2=1,\qquad
+ \beta=\frac{(1+r)(2J-1)+8sJ}{2J+1}.
+\]
+Thus $\beta>3.165$, $\mu<.36$, and $s\mu<1/3$ since $\beta/s>10/3$. At $\mu_*=(1+\chi)/(3-\chi)$ one has $k(-\mu_*)>1$ using $r=((1-\chi)/(1+\chi))^2$. If $\mu\le\mu_*$ then $1<k(-\mu)\le2$, $g>0$ and $\eta>1$, whereas $c\le1$. This contradicts the linear equation $c=\eta$. Thus $\mu>1/3$ and $1<c_1<1.063$, where $c_i$ denotes $c$ at $x=z^i$.
+
+The integral $S(v)=\int_0^1\cosh(vu)\,du$ gives
+$1\le S<1.000105$, $\alpha/3\le S'\le.334\alpha$, $1/3\le S''\le1.000313/3$, $S'''\le.201\alpha$. Also $0\le S''-S'/\alpha\le.168\alpha^2$ by the series and the bound on $\cosh\alpha-1$.
+
+\clearpage
+\sct{310\quad Bounding the nonlinear forcing}
+Put $p=[a^2]_n/A$, $q=[t^2]_n/A$ and $h=(p-q)/2$. The quadratic term in $H$ is $H_2=U_*p+V_*-W_*q$ where
+\[
+ 2g U_*=\cosh\alpha-\alpha k S'',\quad
+ g V_*=\sinh\alpha-(1+\alpha k)S',\quad
+ 2g W_*=(2+\alpha k)S-\cosh\alpha .
+\]
+For $1.79\le k\le2.5$, $g>.979$, $0\le U_*-1/2\le.00011$,
+$.644\alpha\le V_*\le.682\alpha$ and $0\le W_*-1/2\le1.71\alpha$.
+Indeed $2g(U_*-1/2)=\alpha S'-\alpha k(S''-S'/\alpha)$ and $2g(W_*-1/2)=\alpha k S+(k-\alpha)S'$.
+
+At $n=2$, $.381<c<.4$ and $2.419<k\le2.5-\chi$ by $r\mu^2<1/9$. Hence $2.419<\eta<2.521$ by $\eta=k+(k^2-1)S'/g$. With $p=c_1,\ q=1/c_1$ we get $-1.07\alpha\le H=H_2\le.08$. Both coefficients are positive, $1<R_2<2.7$, $t_2<.26 t_1^2$ and $[a^2]_2/a_2\le1.063/.381<3.4$ by Section 309.
+
+For $n\ge3$, $-.36^3\le x\le.36^4$ gives
+\[
+ .477<c<.549,\quad 1.79<k<2.07,\quad g>.982,\quad
+ -.058<\eta-1/c\le0 .
+\]
+For the last bound add $(k^2-1)S'/g$ to
+$k-1/c=-2\chi-4(1-r)x/((1-rx)(1-x))$. If $x<0$ use $k<2$, $1-r\le4\alpha$. Also $c_3>.53$ and $c_n>.491$ for $n\ge5$.
+
+By induction $p\le2.7$, $1/2.7\le q\le T=1.07$. Now $1.17\alpha\le W_*-1/2\le1.41\alpha$, hence $-.022<H_2-h<.0066$. The cubic to quartic estimates on the next page retain their signs to avoid losing the margin in the ratio test.
+
+\clearpage
+\sct{311\quad Pairing the exceptional second coefficient}
+For $m=3,4$ the factors in parentheses in Section 309 obey the following bounds, in order of decreasing $j$, using the integral for $S$.
+\[
+\begin{array}{c|ccccc}
+ 3 &[0,.026]&[.648,.668]&[0,.026]&[-2.054,0]&\\
+ 4 &[0,1.001]&[0,.026]&[0,.335]&[-.026,.026]&[-3.054,0]
+\end{array}
+\]
+For example $S''''\le1.000313/5$. Repeatedly use $[a^2]_i\le3.4a_i$ with a further positive-order factor still present. Thus $[a^{m-1}t]_n\le3.4^{m-2}A$. Replacing $t$ by $a$ costs at most $2.7$ and the converse costs at most $T$. With $j=2$ and $j=0$ grouped for the cubic lower bound, we get
+\[
+ \begin{aligned}
+ H_3&\ge \frac{.085}{.982}\left(\frac{.648}2-\frac{2.054 T^2}6\right)>-.006,\\
+ H_3&\le\frac{.085}{.982}\left(\frac{.026(2.7)}6+\frac{.668}2+\frac{.026 T}2\right)<.032 .
+ \end{aligned}
+\]
+In degree four the same table gives $-.0012<H_4<.0016$. All higher degrees together cost at most
+\[
+ \frac{2.7(1.026)}{.982}\sum_{m\ge5}
+ \frac{(.085)^{m-2}(2.07)^m(m+1.1)}{m!}<.0035
+\]
+by $e^\alpha<1.026$ and successive ratios below $.035$. Hence $-.035<H-h<.048$.
+
+For $i+j=n$, $h$ is a weighted average of $(R_iR_j-1)/(R_i+R_j)$ with weights $a_i t_j+t_i a_j$ over ordered pairs. At $n=3$, $0\le h<.50$. At $n=4$ the mixed value is below $.457$ and the diagonal value below $1.165$. The mixed weight dominates because $a_3 t_1\ge c_3 a_2t_1^2>2a_2t_2$. Thus $0\le h<.812$. In both cases $-.035<H<.86$ gives positive coefficients and $1<R_n<2.45$ by Section 309.
+
+\clearpage
+\sct{312\quad Closing the induction}
+For $n\ge5$ at least one index in each pair is at least three. Since the paired expression is increasing in each variable,
+\[
+ \frac{.937-1/.937}2-.035 < H <
+ \frac{2.7(2.45)-1}{2.7+2.45}+.048 .
+\]
+Throughout the induction $\eta>c$, $c+H>0$. Thus $t_n>0$ and $a_n>0$. The ratio decreases in $H$. Writing it as
+\[
+ R_n=\frac{1+c(\eta-1/c+H)}{c+H}
+\]
+and inserting the endpoints above gives $.939<R_n<2.434$. Use $\eta-1/c=-.058$ at the upper endpoint of $H$ for the lower bound and zero at its lower endpoint for the upper bound. Both extrema then occur at the smallest allowed $c=.491$ by direct differentiation.
+
+For $n\ge3$, $H\ge p/2-.65$ by the preceding estimates. Consequently
+\[
+ \frac{[a^2]_n}{a_n}
+ =\frac{p(\eta-c)}{c(\eta+H)}
+ \le \frac{2.7(2.10-.477)}{.477(2.10-.65+2.7/2)}<3.4 .
+\]
+First increase $p$ after replacing $H$ by its lower bound, then use monotonicity in $c,\eta$. This finishes the induction.
+
+Keeping the first summand of $[a^2]_n$ gives $a_n\ge a_1(a_1/3.4)^{n-1}$. All derivatives of $S$ at $\alpha$ are positive. Hence the chord formula gives the explicit lower bound
+\[
+ -X_n\ge\frac{(1-r)\alpha}{2.7(1+r)}\,a_1(a_1/3.4)^{n-1}.
+\]
+Theorem~\ref{segment96} now yields the positive measure. In Section 304 we may take $M=C_\lambda d$, $h=0$ after rescaling at fixed $J$. For bounded orders the slopes follow with bounded errors from Section 245. This proves Theorem~\ref{small97}.\hfill$\square$
+
+The scalar constants in Sections 309--312 are terminating decimals interpreted as rationals. The supplementary program \texttt{cone97.py} checks the tight endpoint substitutions. The supplementary proof in \texttt{Generic-review97.md} also gives a shorter induction on the smaller interval through $.01$. The module \texttt{Cone97.lean} concerns that smaller cone.

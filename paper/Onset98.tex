@@ -1,0 +1,170 @@
+\clearpage
+\sct{321\quad A second interval and the approach to onset}
+\begin{theorem}[Switch centers around the tie]\label{centertie98}
+Throughout $1.1375\le\lambda\le1.1575$ every $t_n$, $n\ge1$, is strictly positive. In the variable of Section 294,
+\[
+ t_n\sim 2 h_C(\rho)\rho^{-n}|[w^n]\sqrt{1-w}|,
+ \qquad h_C=(1+k)\sqrt G,\qquad h_C(\rho)>.31 .
+\]
+The center Hankel forms of Theorem~\ref{center97} are strictly positive definite at every finite size.
+\end{theorem}
+
+\head{Proof.}
+Reuse the validated solution of Sections 294--295, including the sign of the square root. Now $U+V=m+l+h_C\sqrt{1-w/\rho}$. The integer check \texttt{center98.py} gives a constant coefficient for $h_C$ above $.38$ with sum of remaining moduli including errors below $.07$. The tails of $h_C$ from 13 and $m+l$ from 48 are below $.00005$ and $10^{-9}$ respectively. Therefore for $n\ge48$, with $b_n=|[w^n]\sqrt{1-w}|$,
+\[
+ \rho^n t_n/(2b_n)>.38-.07-320(.00005+10^{-9})>.29
+\]
+by Section 295. The same calculation checks the first 47 signs directly. For fixed $j$, $b_{n-j}/b_n\to1$. For $j\le n/2$ the ratio is bounded, and beyond $n/2$ the factor $\rho^j$ beats the polynomial bound. This proves the limit. The center measure has infinitely many distinct atoms of positive mass, proving strict definiteness.\hfill$\square$
+
+\head{Near the other endpoint.}
+Let $\lambda_c=2h_c$, $z=-\mu$, $\epsilon=1-\mu^2$. We normalize the positive argument scale by $t_1=1$. Then $\epsilon\asymp\lambda_c-\lambda$ near onset. Indeed Section 313 gives
+\[
+ (1-\mu)(1-r\mu)=\mu(\beta-1-r),\qquad
+ \beta-1-r=\frac{s(1+r)}{a+s/2}
+ \left(\frac{4\tanh(\lambda/2)}{\lambda}-1\right),
+\]
+where $a$ here is the scalar of Section 313. The zero is simple by strict concavity of $\tanh$ on the positive axis. Below, $a$ again denotes the width series of Section 308.
+
+\clearpage
+\sct{322\quad A growing range of strict signs}
+Write $[f]_n=[w^n]f$. Separate the odd and even parts by
+\[
+ t(\sqrt\epsilon w)=\sqrt\epsilon P+\epsilon K,\qquad
+ a(\sqrt\epsilon w)=\sqrt\epsilon A+\epsilon B ,
+\]
+where $P,A$ are odd, $K,B$ even, with zero constants. Use $P_n=[P]_n$ and likewise for the other series.
+
+\begin{theorem}[Positivity up to the inverse gap]\label{onset98}
+Let $3.829\le\lambda<\lambda_c$, $0<\epsilon\le .001$ and $M=\lfloor .001/\epsilon\rfloor$. The coefficients of $t,a,-X$ are strictly positive through $2M+1$. For odd $n=2m+1$ in this range,
+\[
+ 1.34P_n\le A_n\le1.35P_n,\qquad
+ .18[P^3]_n\le mP_n\le .23[P^3]_n .
+\]
+For even $n=2m$ in the range, $m\ge1$,
+\[
+ .06[P^2]_n\le K_n\le .12[P^2]_n,\qquad
+ 0<B_n\le .0006[P^2]_n .
+\]
+\end{theorem}
+
+\head{Proof.}
+Eliminate the linear width from Section 309. At $x=z^n$ put
+\[
+ F_{j\ell}(x)=c\,{\bf1}_{j=\ell=1}+
+ \frac{\alpha^{j+\ell-2}}{g j!\ell!}
+ \big(\cosh^{(j)}\alpha-(\ell+\alpha k)S^{(j)}(\alpha)\big).
+\]
+Then $(\eta-c)t_n=\sum_{j+\ell\ge2} F_{j\ell}(x)[a^jt^\ell]_n$. For $d=.001$ the even $x$ belong to $[1-d,1]$. The odd $x$ lie in $[-1,-1+1.51d]$, since $1-\mu=\epsilon/(1+\mu)$ and $1-(1-\epsilon)^m\le m\epsilon$.
+
+Induct on degree. Use the intervals $I=[1.34,1.35]$, $J=[0,.0006]$, $H=[.06,.12]$ for odd width relative to $P$, even width and even center relative to $P^2$. The linear start uses $P_1=1$ and $A_1=c_1\in I$. All scalar enclosures in this proof are checked with outward balls by \texttt{critical98.py}, using $3.830016<\lambda_c<3.830017$ from the equation in Section 321.
+
+\clearpage
+\sct{323\quad Bounding every nonlinear term}
+For an even output divide the equation at the scaled argument by $\epsilon$, for an odd output above one by $\epsilon^{3/2}$. Call the leading weights $p=2,3$ respectively. In an input product with $i$ even widths out of $j$ and $b$ even centers out of $\ell$ the weight is $q=j+\ell+i+b$. The residual factor is $\epsilon^{(q-p)/2}$. Only $q\ge p$ of the same parity occurs.
+
+Every input index is strictly smaller than the output. After bounding the factors by multiples of $P,P^2$, repeatedly replace $P^3$ by $8mP$ inside a longer product. Indeed for $q>p$ at least one other factor is present, so the induction estimate $[P^3]_{2h+1}\le8hP_{2h+1}$ applies at a strictly earlier degree, $h\le m$. Thus
+\[
+ \epsilon^{(q-p)/2}[P^q]_n
+ \le(8m\epsilon)^{(q-p)/2}[P^p]_n .
+\]
+The denominator $[P^p]_n$ is positive from earlier odd signs. This argument never needs a bound on the current unknown.
+
+For $p<q\le12$ sum, in units of $[P^p]_n$,
+\[
+ |F_{j\ell}|\binom ji\binom{\ell}b
+ 1.35^{j-i}(.0006)^i(.12)^b(.008)^{(q-p)/2}
+\]
+over those choices, with $j+\ell\ge2$. For larger $q$ add $1000(.008)^{\lceil(13-p)/2\rceil}$. Indeed in both boxes $g>.65$, $1<k<2$, $0\le c<2$ at the true inputs and $\alpha<1$. All derivatives of $\cosh$ and $S$ there have modulus at most $3$. Before the power of $.008$ the entire sum is at most
+\[
+ (3/.65)(3+1.12)\exp(1.3506+1.12)+2(1.3506)(1.12)<1000 .
+\]
+This gives errors of modulus below $.012,.006$ for $p=2,3$ respectively.
+
+At even $n$ the interval for $K_n/[P^2]_n$ is therefore contained in
+\[
+ \frac{F_{20} I^2+F_{11}I+F_{02}+[-.012,.012]}{\eta-c}
+ \ \subset\ (.068,.112),\qquad \eta-c>1 .
+\]
+The width equation gives $0<B_n/[P^2]_n\le\sup c(H+I+.008JH)<.00037$. Here the extra even pair uses one cubic replacement.
+
+\clearpage
+\sct{324\quad The odd divisor and two limiting gains}
+For odd $n=2m+1>1$, $\eta(z)=c(z)$ by the linear equation. The mean value theorem gives
+\[
+ \frac{\eta(x)-c(x)}{m\epsilon}
+ =D(\xi)\,\frac{\mu}{m}\sum_{j=0}^{m-1}(1-\epsilon)^j ,
+ \qquad D=\frac{4r(S^2-(S')^2)}{(1-rx)^2 g^2}
+       +\frac4{(2(1+x)+\chi(1-x))^2}.
+\]
+Here $\xi$ lies between $z$ and $x$. The average including $\mu$ is in $[.998,1]$ by Bernoulli's inequality. One has $D>1$. Define the interval expression
+\[
+ L(I,J,H)=(F_{11} I+2F_{02})H+(F_{11}+2F_{20} I)J
+              +\sum_{i=0}^3 F_{i,3-i} I^i .
+\]
+At weight three, group $AK$ with $PK$ before bounding $K$. In fact $[AK]_n/[PK]_n\in I$ by positive weights, and $[PK]_n/[P^3]_n\in H$. Pair $AB$ with $PB$ in the same way. The cubic inputs of weight three are all odd. Consequently
+\[
+ \frac{mP_n}{[P^3]_n}
+ \in\frac{L(I,J,H)+[-.006,.006]}{D(\xi)[.998,1]}
+ \subset (.18,.23) .
+\]
+Now $A_n=c(P_n+\epsilon[AK+BP]_n)$. The lower bound follows from $c>1.34$ and the upper from $\sup c(1+.008(IH+J))<1.349$. This closes the induction. The chord equation gives the height signs.\hfill$\square$
+
+\head{The two constants.}
+At $\lambda_c$ take $a_*=c(-1)$ locally in this discussion. With subscripts $\pm$ denoting evaluation at $\pm1$, let
+\[
+ K_*=\frac{F_{20,+}a_*^2+F_{11,+}a_*+F_{02,+}}{\eta_+},
+ \qquad W_*=\frac{L_-(a_*,0,K_*)}{D_-}.
+\]
+The same check gives $.0907<K_*<.0908$ and $.2051<W_*<.2054$. These are gains in the rescaled equations. The actual coefficients of $t$ carry inverse powers of $\epsilon$.
+
+\clearpage
+\sct{325\quad Shape of the growing block}
+\begin{theorem}[Two parity profiles]\label{shape98}
+In Theorem~\ref{onset98}, uniformly for $1\le m\le M$, with $C_m=4^{-m}\binom{2m}{m}$,
+\[
+ \begin{aligned}
+ \epsilon^m t_{2m+1}
+   &=C_m(2W_*)^m\exp\{O(\epsilon m\log(em))\},\\
+ \epsilon^{m-1} t_{2m}
+   &=K_*(2W_*)^{m-1}\exp\{O(\epsilon m\log(em))\}.
+ \end{aligned}
+\]
+In particular these are relative equivalents if $\epsilon m\log(em)\to0$.
+\end{theorem}
+
+\head{Proof.}
+The nonlinear tails of Section 323 cost $O(m\epsilon)$ by keeping $8m\epsilon$ in the first extra pair. All the scalar functions in the boxes are smooth with bounded derivatives. The distance of the rate from onset is $O(\epsilon)$ by Section 321. The distance of $x$ from its endpoint is $O((m+1)\epsilon)$. Thus
+\[
+ A_{2m+1}/P_{2m+1}=a_*+O((m+1)\epsilon),
+ \qquad B_{2m}/[P^2]_{2m}=O(m\epsilon)
+\]
+by the two width estimates, the first also at $m=0$. The even forcing now gives $K_{2m}/[P^2]_{2m}=K_*+O(m\epsilon)$ by positive weighting. Substituting all three estimates in Section 324 gives
+\[
+ \frac{mP_{2m+1}}{[P^3]_{2m+1}}=W_*+O(m\epsilon)
+       =W_*\exp(\theta_m),\qquad |\theta_m|\le C\epsilon m .
+\]
+The last step uses the positive lower bound in Theorem~\ref{onset98}.
+
+Put $b_m=C_m(2W_*)^m$. The unperturbed recurrence is $mb_m=W_*\sum_{i+j+k=m-1} b_i b_j b_k$ by differentiating $(1-2W_*x)^{-1/2}$. At size $m>0$ draw the three child sizes with probabilities proportional to $b_i b_j b_k$, independently continuing below them and stopping at zero. Since $P_1=b_0=1$, $P_{2m+1}/b_m$ is the expected product of $\exp(\theta_h)$ over all internal vertices of subtree size $h$. We bound its logarithm on the next page.
+
+\clearpage
+\sct{326\quad Summing the local errors}
+Let $T_m$ be the sum of the subtree sizes in the random tree of Section 325, and let $f(m)=m\log(em)$, $f(0)=0$. For any fixed $x_0>0$ there is $L_0<\infty$ such that
+\[
+ {\mathbb E} e^{sT_m}\le e^{L_0s f(m)}\qquad(0\le sm\le x_0,\ s\ge0).
+\]
+To prove this, put $\Delta=f(m)-f(i)-f(j)-f(k)$ at the first split, $m\ge1$. Then $\Delta\ge1$. Each marginal has probabilities
+\[
+ \Pr(i=l)=\frac{C_l}{(2m-1)C_{m-1}},\qquad 0\le l<m ,
+\]
+because $\sum_{j+k=h} C_j C_k=1$ and $\sum_{l<m} C_l=(2m-1)C_{m-1}$. Thus for $0<u<1/2$ the chance any child has size above $(1-u)m$ is at most $C'u$. Indeed $C_l\asymp(l+1)^{-1/2}$ and at most $um$ indices qualify in each marginal.
+
+Otherwise $\Delta\ge 1-(m-1)\log(1-u)\ge -m\log(1-u)$. Choose $u$ so that $C'u<e^{-x_0}/2$ and then $L_0$ large enough that
+\[
+ {\mathbb E}\exp(-L_0 x\Delta/m)\le e^{-x}
+\]
+at $x=x_0$. The inequality holds throughout $[0,x_0]$ by log convexity, with equality at zero. Induct in $m$ using $x=sm$, conditional independence and $T_m=m+T_i+T_j+T_k$ to obtain the exponential moment bound.
+
+Apply it with $s=C\epsilon$, $x_0=.001C$ for positive $C$ in Section 325. The lower bound follows from $\mathbb E e^{-sT_m}\ge1/\mathbb E e^{sT_m}$. Finally convolve two odd series using $\sum_{i+j=m-1}b_i b_j=(2W_*)^{m-1}$ and use the even estimate there. This proves Theorem~\ref{shape98}.\hfill$\square$
+
+The range of positivity is larger than the range of relative equivalence supplied here. At a fixed subcritical rate, neither range extends to arbitrarily high order.

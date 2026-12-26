@@ -1,6 +1,6 @@
 # Lean companion
 
-This directory contains selected formal results for Henry Shin's *Sharp relative bounds for recursive low-pass filtering on periodic grids*. [Checks.log](Checks.log) records 661 public declaration checks in 77 modules. The numbers in the filenames distinguish successive groups of implementations.
+This directory contains selected formal results for Henry Shin's *Sharp relative bounds for recursive low-pass filtering on periodic grids*. [Checks.log](Checks.log) records 1,100 public declaration checks in 137 modules. The numbers in the filenames distinguish successive groups of implementations.
 
 ## Build and check
 
@@ -16,7 +16,7 @@ The recorded run used these pinned versions and already compiled dependencies on
 
 ## Scope
 
-The repository includes proofs of geometric estimates, polynomial and moment identities, bounds on errors, sign tests and conditional comparison lemmas. Recent examples include
+The repository includes proofs of geometric estimates, polynomial and moment identities, bounds on errors, sign tests and conditional comparison lemmas. The newest modules are [Ray106](Ray106.lean), [Window106](Window106.lean), [Projection106](Projection106.lean) and [Nested106](Nested106.lean). These check selected parts of the determinant transport, extraction, projection and discrete norm proofs. Earlier examples include
 
 * [Support90](Support90.lean) for local root enclosures, the longer linear test and the budget comparison.
 * [Secant90](Secant90.lean) for positive secants and forced difference equations.

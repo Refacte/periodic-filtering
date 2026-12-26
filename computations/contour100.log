@@ -1,0 +1,6 @@
+PASS analytic rectangles 1739 tiles
+PASS simple real fold, lower branch and sign on short cut
+PASS cut lower bounds .75 and 3.2
+PASS ray 1 43 disks
+PASS ray -1 43 disks
+PASS inversion dominance for s >= 3

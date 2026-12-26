@@ -1,0 +1,5 @@
+PASS exact integer exp brackets, 335000 bits, 600 terms after 1, 600 squares
+PASS 12 < 10^100003 * lambda_c - p < 13
+PASS proposed integer k = p+12 is the true floor, adjoining larger grid point fails as a lower bound
+PASS numerator file SHA256 63c3574be0e6ec00014ea13a635855b316f1e14bffac1624bb60fb9b702a3884
+PASS 6e-21 < lambda_c - 3.8300160963090749627 < 7e-21

@@ -1,0 +1,71 @@
+\clearpage
+\sct{327\quad Pairing the two earliest lags}
+\begin{theorem}[A wider interval]\label{extend98}
+For $0<\lambda\le1/4$, in every degree $n\ge1$ the coefficients $a_n,t_n$ are strictly positive and $t_n\le1.07a_n$, $[a^2]_n\le3.4a_n$. In particular Theorem~\ref{center97} applies.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+Through $1/10$ use Sections 308--312. For clarity, at orders three and four in Section 311 one must retain $\eta=1/c+\delta$, $-.058<\delta\le0$. For $-.035<H<.86$ the lower endpoint of $(1+c(\delta+H))/(c+H)$ occurs at $c=.549$, $H=.86$, $\delta=-.058$, giving more than $1.022$. The upper bound is below $2.225$ at $c=.477$, $H=-.035$, $\delta=0$.
+
+For $1/10\le\lambda\le1/4$ the supplementary program \texttt{extend98.py} checks the following inequalities on 30 closed cells of width $1/200$. Use
+\[
+ Q_i=1/c_i,\quad b_i=t_i/a_i,\quad A_i=[at]_i,\quad
+ L=.485,\quad U=.974,\quad M=3.3.
+\]
+Normalize by $a_1=1$. Induct on strict positivity, $L\le b_i\le U$ for $i\ge3$, and $[a^2]_i\le M a_i$ for all $i\ge1$. Use Section 314 through order 12, omitting the rescaling so $f=g_i=1$, $D_n=1-z^{n-1}$. Normalize at the end. The Taylor enclosures check the base and $L<b_1<1$, $0<b_2<L$.
+
+Suppose $n\ge13$. Write $\overline Q_j$ for an upper bound on $Q_i$ for $i\ge j$ from $|z^i|\le\mu^j$. Since $(Q_{n-1}-b_{n-1})a_{n-1}=A_{n-1}\ge (b_1+L)a_{n-2}$,
+\[
+ 0<\frac{a_2a_{n-2}}{a_{n-1}}\le
+ \omega=\frac{a_2(\overline Q_{12}-L)}{b_1+L},
+ \qquad b_1-L>\omega(L-b_2).
+\]
+Hence $A_n\ge L[a^2]_n$. Indeed in the sum $\sum_{i+j=n}a_i a_j(b_i-L)$, index one covers the sole possible deficit at two.
+
+\clearpage
+\sct{328\quad A signed cubic correction}
+Set $Q=Q_n$, $G=A_n H$ with $H$ from Section 309. Average the placements of the center factors over each ordered composition of $n$ into $m$ positive parts. Its contribution to $G$, after removing the product of the $a_i$, is
+\[
+ d_m(x)=\frac{\alpha^{m-2}}{m!g}\sum_{j=0}^m e_j(x)
+ \big(\cosh^{(m-j)}\alpha-(j+\alpha k)S^{(m-j)}(\alpha)\big)
+\]
+where the entries of $x$ are the associated $b_i$ and $e_j$ is elementary symmetric. This expression is separately affine. Write $D=[b_2,\max(b_1,U)]$ with outward endpoints. For $4\le m\le6$ some part is at least three. Use the vertex range $I_m$ on $[L,U]\times D^{m-1}$ by symmetry. Since $[a^m]_n\le M^{m-2}[a^2]_n$ by contraction at earlier degrees, the entire remainder from order four divided by $A_n$ belongs to
+\[
+ \mathcal E=\sum_{m=4}^6\frac{M^{m-2}}L\,\operatorname{hull}(0,I_m)
+ +[-1,1]\frac{(\alpha M)^5\,2^7 e^\alpha(8+\alpha k)}
+ {gL\,7!(1-18\alpha M/64)} .
+\]
+Indeed $\sum e_j\le2^m$, the derivatives cost at most $e^\alpha$ and the successive ratios from seven are at most $18\alpha M/64$. For $S^{(j)}$, $j\le6$, sum $\alpha^h/(h!(h+j+1))$ over $h<30$ of parity $j$. The rest costs less than $2/(10^{30}30!)$ since $\alpha<.1$.
+
+For the cubic set
+\[
+ C_i(y)=\frac1{a_i}\sum_{p+q=i}a_p a_q d_3(b_p,b_q,y).
+\]
+Evaluate directly through $i=4$, including $C_1=0$. For $i\ge5$ write $C_i(y)$ as $Q_i-b_i$ times an average of $2d_3(u,v,y)/(u+v)$ on $[L,U]\times D$. The weights $a_p a_q(b_p+b_q)/2$ sum to $A_i$ and one part is at least three. The inner range needs only the four vertices by separate linear fractional dependence with positive denominator. Keep the weights fixed as $y$ varies.
+
+\clearpage
+\sct{329\quad Testing both slope bounds}
+Take the actual remainder $e\in\mathcal E$. For $i+j=n$ and $x=b_i$, $y=b_j$, put
+\[
+ W=(x+y)/2,\quad F_{ij}=d_2(x,y)+\tfrac12(C_i(y)+C_j(x))+eW,
+ \qquad P_{ij}(B)=(Q-B)F_{ij}+(1-B\eta)W .
+\]
+Thus $\sum_{i+j=n}a_i a_j F_{ij}=G$ by the two equivalent choices of which part to split for the cubic. Ordered pairs include each diagonal once. The equations $Q a_n=t_n+A_n$, $\eta t_n=a_n+G$ give
+\[
+ (Q\eta-1)(t_n-Ba_n)=\sum_{i+j=n}a_i a_j P_{ij}(B).
+\]
+We test $g>0$, $Q\eta>1$, $Q>U$ and both choices of $B$, with sign $+1$ at $L$ and $-1$ at $U$.
+
+For $i=3,4$, use the known $b_i$ and $C_i$, with both endpoints for $b_j$. For $i,j\ge5$ test all four outer vertices. For $i=1$ test both
+\[
+ P_{1,n-1}(B),\qquad P_{1,n-1}(B)+\omega P_{2,n-2}(B)
+\]
+at the large-index endpoints taken independently. This covers the actual weight ratio by Section 327, including the reflected ordered pairs. Since $n\ge13$ no pairs remain. All the tested signed expressions exceed $.003$.
+
+For validity of the outer tests, fix each inner choice of weights and slopes in the averages of Section 328. The resulting product of $Q_i-x$ with an affine function of $y$ is separately affine, as is its reflected version. At the vertices the interval evaluations allow every inner choice. The test even allows independent outer variables on the diagonal. Thus it gives strict signs for both sums.
+
+It follows that $La_n<t_n<Ua_n$. Since $0<L<U$, both coefficients are positive. Finally the same parameter checks give
+\[
+ [a^2]_n\le A_n/L=(Q-b_n)a_n/L\le (Q-L)a_n/L<M a_n.
+\]
+This closes the simultaneous induction.\hfill$\square$

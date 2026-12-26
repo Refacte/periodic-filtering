@@ -1,0 +1,8 @@
+PASS prescribed 3 40 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS free 3 40 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS prescribed 5 80 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS free 5 80 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS prescribed 7 104 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS free 7 104 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS prescribed 9 72 fractional bits, 4096 steps, 10 direct checks < 2 grid units
+PASS free 9 72 fractional bits, 4096 steps, 10 direct checks < 2 grid units

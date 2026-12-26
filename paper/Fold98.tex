@@ -1,0 +1,76 @@
+\clearpage
+\sct{330\quad The dominant singularity at small rates}
+\begin{theorem}[One square root]\label{fold98}
+At each $0<\lambda\le1/4$ the series $a,t,-X$ have a common finite radius $R>w_*$, where the argument scale is that of Section 293. Their sole singularity on this circle is the positive point $R$, and for each of the three series $f$,
+\[
+ [w^n]f\sim K_f R^{-n}n^{-3/2},\qquad K_f>0 .
+\]
+Consequently Theorems~\ref{gauss96} and \ref{cal97} apply from $J=0$ at these rates, uniformly in the prefix and noise width. In particular for the masses of Section 296, $c_{n+1}/c_n\to w_*/R$.
+\end{theorem}
+
+\head{Proof.}
+We use the full coefficient estimates of Theorem~\ref{extend98}. In this proof let $h=1+a$, $v=\chi-t$, $u=\lambda C=\alpha(2+v)$, $b=\alpha h$. The hat and endpoint equations yield
+\[
+ \begin{aligned}
+ hu&=G(w)=\lambda\{1-h(zw)(1-C(zw))\},\\
+ F(h,u)&=e^{-u}\big(\cosh b+(u-\lambda)S(b)\big)=rY(zw)/Q .
+ \end{aligned}
+\]
+Indeed $Y=1-X$, $Y-rY(zw)=\lambda Q e^{-u} S(b)$ by subtraction of the two chord equations, and the average gives the second identity.
+
+The radius $R$ of $a$ is finite by the geometric lower bound of Section 319. The series $t$ has at least this radius. Positivity of all derivatives of $S$ at $\alpha$ gives the same radius $R$ for $Y$ by Section 319 and the chord formula. Hence $R>w_*$ by Section 293. Both right sides above are analytic in $|w|<R/\mu$.
+
+On the positive radius $h$ increases. If it diverged, $u=G/h$ would tend to zero and $F$ would grow without bound, impossible. Thus $h,u,t,Y$ stay bounded. Nonnegative coefficients give absolute convergence and continuity on the closed disk. The point $R$ must be singular for $a$ by the argument of Section 293.
+
+\clearpage
+\sct{331\quad A determinant with positive coefficients}
+The Jacobian is singular precisely when
+\[
+ hF_h-uF_u=e^{-u}\alpha^2 J=0,\qquad
+ J=(h^2+v^2-4)S(b)+2v h S'(b).
+\]
+This follows by $bS'(b)=\cosh b-S(b)$. In particular $J(R)=0$ by the implicit function theorem and continuity.
+
+Use $\preceq$ for coefficientwise bounds and abbreviate $S=S(b)$, $S_0=S(\alpha)$. Two useful inequalities are
+\[
+ 0\preceq S-S_0\preceq\alpha aS,\qquad
+ 0\preceq S'(b)\preceq bS .
+\]
+For the first, $S'(\alpha)\le\alpha S_0$ and $S^{(j)}(\alpha)\le S_0$ by the integral. As $a^j\preceq3.4^{j-1}a$, we obtain
+\[
+ S-S_0\preceq\alpha S_0 a\left(\alpha+
+    \sum_{j\ge2}(3.4\alpha)^{j-1}/j!\right)
+ \preceq\alpha S_0a
+\]
+by $\alpha\le1/16$ and a geometric sum. The second follows directly from the series in $b$, since $h$ has nonnegative coefficients.
+
+Keep the constant $J_0$ and drop the nonnegative terms of positive degree from $\chi^2 S+t^2 S+2\chi h S'$. Then
+\[
+ \begin{aligned}
+ J-J_0&\succeq (2a+a^2)S-3(S-S_0)-2t(\chi S+hS')\\
+ &\succeq S\{(2-3\alpha)a+a^2-2.14a(\chi+\alpha h^2)\}\\
+ &\succeq S(1.54a+.27a^2).
+ \end{aligned}
+\]
+In the last line use $ah^2\preceq a+5.4a^2$, $\chi\le\alpha\le1/16$. Since $-J_0\le3S_0$, we have $1.54a(R)+.27a(R)^2\le3$, so $a(R)<1.6$.
+
+Each positive-degree coefficient of $J$ is strictly positive. At any other zero on $|w|=R$, equality in the triangle inequality would require every positive power of $w/R$ to be one. Thus the Jacobian is invertible at every other point. The analytic implicit function theorem extends both unknowns across each such point, and the chord extends $Y$ as well.
+
+\clearpage
+\sct{332\quad Ruling out a higher order contact}
+At the positive endpoint $h\ge1$, $-2<v\le1/16$ since $t(R)\le1.07a(R)$. Set $\ell=S'(b)/S(b)$. The exponential integral over $[-1,1]$ gives $0\le\ell'\le1$ as a variance, with derivative in $b$. Also $0\le\ell\le b$. At fixed $hu=G$, $dv/dh=-(2+v)/h$, so
+\[
+ \frac{d}{dh}\frac{J}{S(b)}
+ =2h-\frac{2v(2+v)}h-4\ell+2v h\alpha\ell'>0 .
+\]
+Indeed the second term costs at most $1/3$ and the last two together at most $h/2$.
+
+Eliminate $u$ by $G(w)/h$ and write $\Phi(h,w)=F(h,G(w)/h)-rY(zw)/Q$. At $(h(R),R)$ we have $\Phi=\Phi_h=0$ and $\Phi_{hh}\ne0$ because $h\Phi_h=e^{-u}\alpha^2J$. Solve $\Phi_h(H(w),w)=0$ analytically. Taylor expansion gives
+\[
+ \Phi(h,w)=\Phi(H(w),w)+(h-H(w))^2 E(h,w)
+\]
+with $E$ a nonvanishing analytic function locally. Replacing $h-H$ by $(h-H)\sqrt E$ is an invertible analytic change of variable.
+
+The stationary value cannot vanish identically or to even order, since either case would give an analytic branch through $R$. For odd order $k$, $|J(w)|$ along the positive radius is comparable to $(R-w)^{k/2}$ by differentiating this normal form. But $-J(w)\ge [J]_1(R-w)$ by Section 331. Hence $k=1$.
+
+The leading square root in $h$ has negative coefficient by monotonicity. Both $dt/dh=(2+v)/h$ and the logarithmic derivative $\alpha((2+v)/h+\ell)$ of the chord difference at fixed $G$ are strictly positive there. The shifted $Y$ is analytic, so the two other series inherit the sign. Subtract the leading square root. The boundary remainder has an integrable second angular derivative and continuous first derivative by the local expansion. Two integrations by parts cost $O(R^{-n}n^{-2})$. The binomial formula gives the asserted equivalents and Section 293 gives the mass ratio.\hfill$\square$

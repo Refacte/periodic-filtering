@@ -1,0 +1,124 @@
+\clearpage
+\sct{758\quad A sharp price with the entire jump held fixed}
+
+Take $P_0=0$ in Section 754. Consider the comparison class
+obtained from the actual primitive $P$ by adding any real
+polynomial divisible by $z^{250}$. This preserves both jumps,
+every earlier coefficient and even the eventual asymptotic
+expansion. It does not preserve the stationary equations.
+
+\begin{theorem}[Sharp radial price]\label{balance127}
+The infimum of $\mathcal A((F_s-F_0)/s)$ in this class with
+at least one failure $C_m+d_m\le0$, $m\ge249$, equals
+\[
+ B_s=\min_{k\ge250}
+ \left\{C_{k-1}\gamma(ks)+e^{ks}J_k/s\right\},\qquad
+ \gamma(x)=(e^x-1)/x .
+\]
+In particular
+\[
+ 1.02261\cdot10^{-34}< B_s-1 <1.02263\cdot10^{-34}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Section 754 gives the lower bound and growth of $\gamma$
+ensures a minimizing integer. For the reverse direction set
+the failing coefficient at equality. At every other index up
+to any finite cutoff set the real secant coefficient to zero.
+This is possible independently by adding real monomials since
+the multiplier $\gamma(ks)$ is positive. Beyond the cutoff the
+old squared tail tends to zero by square integrability of the
+traces. The same infimum permits strict failure by a limit.
+
+Let $A,B$ denote the first two factorial numerators on odd $m$
+after division by $b$, from Section 560. Put $K_0=\sqrt{2A/s}$.
+By \texttt{balance127.py}, $1.12\cdot10^{37}<K_0<1.14\cdot10^{37}$.
+At $k=34\cdot2^{118}$ use all ten positive terms and omit the
+geometric debit. The jump contribution is below $10^{-740}$
+through $2K_0+2$ since $R-1<2s$ and
+\[
+ e^{ks}J_k/s\le e^{ks}\frac{6.327\cdot10^{28}(2s)^{12}}{132bs}.
+\]
+This gives the upper endpoint of the bracket.
+
+\clearpage
+\sct{759\quad Locating the vulnerable mode}
+
+Through $m=799$ the reserves exceed two. From 800 the geometric
+debit times $m$ is below $10^{-380}$. Even $m$ retain the extra
+constant $2K/b>10^{-7}$ in Section 669. On odd $m$ use
+$C_m\gamma(ks)>1+(A-10^{-380})/k+ks/2$ and minimize to get
+the lower endpoint. Already $577/k+ks/2$ excludes $k$ outside
+$[K_0/2,2K_0]$ by monotonicity on the two exterior rays.
+\hfill$\square$
+
+\begin{theorem}[Two possible integers]\label{twok127}
+Set $\kappa=K_0+B/A-2A/3$. Every minimizing $k$ above is even
+and satisfies
+\[
+ \kappa-10^{-18}\le k\le\kappa+2+10^{-18},
+ \qquad -28.13<B/A-2A/3<-28.11 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Let $H(k)$ denote the expression minimized. In the band put
+$t=1/k,\ x=sk^2$. Dropping the jump and geometric debit
+temporarily, the value at $k+l$, $l=0,2$, is
+\[
+ \gamma(xt(1+lt))\left(
+ 1+\sum_{j=1}^{10}\frac{A_j t^j}
+ {\prod_{i=1}^j(1+(l-i)t)}\right),
+ \quad A_1=A,\quad A_2=B .
+\]
+At fixed $x<5000$ this costs below three on $|t|=10^{-4}$
+by the same checker. Subtracting through third degree gives
+\[
+ H(k+2)-H(k)=(x-2A)t^2+(2x^2/3-4B)t^3+E,\qquad
+ |E|<10^{18}t^4.
+\]
+Indeed the first-order cross term involving $A$ has the same
+cubic coefficient for both shifts. Cauchy costs below
+$10^{17}t^4$ and the restored charges fit the remainder.
+
+\clearpage
+\sct{760\quad The correction in the minimizing degree}
+
+Write $r=k/K_0$, $v=k-K_0$. Dividing the difference by
+$2sK_0t^2$ gives
+\[
+ v(r+1)/2+\frac{2A}3r^3-\frac{B}{Ar}+e,
+ \qquad |e|<10^{-20}.
+\]
+For $1/2\le r\le2$ the last two explicit terms combined cost
+below 4000, with derivative in $r$ below 7000 in absolute value.
+Thus for $|v|>10^4$ the sign is the sign of $v$ and of
+$k-\kappa$. Otherwise the error in replacing the expression by
+$k-\kappa$ is below
+\[
+ (10^8/2+7000\cdot10^4)/K_0+10^{-20}<10^{-18}.
+\]
+A minimizing integer cannot have a negative forward difference
+or a positive preceding difference. The preceding index is in
+the band whenever needed for the upper exclusion. This gives
+the claimed interval, of length strictly below four.
+\hfill$\square$
+
+\head{What is determined.}
+The formula uses the exact physical $A,B$. The present enclosures
+of $A$ do not determine $K_0$ to integer accuracy.
+The bracket on the price does not need that precision.
+The vulnerable index of this comparison, approximately
+$1.12926\cdot10^{37}$, is not a prediction of a physical
+failure. It is where a unit price on the projected radial
+difference has the least spare room.
+
+\head{What remains.}
+The cut sign is favorable up to the whole original radius,
+but the angular amount actually spent is unknown. A proof of
+one bound in Section 754 or the family in Section 755 would
+settle the entire gap at once. The separate finite checks of
+Section 747 could advance the measured prefix, without resolving
+the infinite tail. Under the existing writer and physical
+assumptions the first unproved order is still 251.

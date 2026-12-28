@@ -1,0 +1,12 @@
+rate [1.340e-58 +/- 2.82e-62] free [3.190e-59 +/- 2.21e-63] inv [4.201 +/- 2.18e-4]
+PASS rate contraction [4.0753e-42 +/- 4.03e-47]
+cycle [3.658e-45 +/- 3.90e-49] [2.930e-45 +/- 3.96e-49] inv [5.377 +/- 3.05e-4]
+PASS cycle contraction [1.3314e-27 +/- 4.22e-32] [1.3358e-27 +/- 4.75e-32]
+log mult [1.279e-27 +/- 2.54e-31] inv [0.4209 +/- 2.82e-6]
+PASS multiplier contraction [4.7629e-23 +/- 1.65e-28]
+germ [0.95750402 +/- 4.08e-9] [1.5514804 +/- 3.51e-8]
+germ [0.50000000 +/- 3e-13] [1.7266001 +/- 3.09e-8]
+germ [0.20524847 +/- 3.47e-9] [0.41282460 +/- 3.33e-9]
+PASS shift and nonlinear majorant
+PASS prefix and outer annulus powers
+PASS log coefficient envelope and q remainder exponents

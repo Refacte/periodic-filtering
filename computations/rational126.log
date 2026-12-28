@@ -1,0 +1,5 @@
+PASS positive quotient and strict gap 0 0 77 through 325
+PASS positive quotient and strict gap 0 4 68 through 316
+PASS positive quotient and strict gap 1 0 77 through 325
+PASS positive quotient and strict gap 1 4 68 through 316
+PASS 290 exact factorizations and box separations, direct rows through 599

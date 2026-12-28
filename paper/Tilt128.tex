@@ -1,0 +1,158 @@
+\clearpage
+\sct{764\quad A wider cut and one more mesh order}
+
+\begin{theorem}[Wider physical collar]\label{wider128}
+Keep the hypotheses of Theorem~\ref{collar127} and the full
+sixteenth stored slot of the degree-221 chart. Set
+$\delta=2^{-167}$ and $P_W=a_1+a_2u+a_3u^2/2$.
+On $|u|\le\delta$ the two parity germs satisfy
+\[
+ \|q-P_3\|<7\cdot10^{-80},\quad
+ \|W-P_W\|<2\cdot10^{-52},\quad
+ \|W'-P_W'\|<.094 .
+\]
+On the real interval from zero, $q,q',q'',W,W'$ and
+$11G(u)/u^{11}$ are positive with continuous endpoint values.
+With the additional sector and continuation inputs of Sections
+716--717 the signed coefficients are positive from $1+2^{177}S^{12}$.
+\end{theorem}
+
+\head{Proof.}
+We give the main estimates here, with the detailed comparisons
+and reproducing calculations in \texttt{CollarReview128.md}
+and \texttt{collarcheck128.py}. On lengths $m=5000\cdot2^i$
+use mesh weight $.005/m$. Keep the polynomial through 14
+for the central spatial chart. Its first fifteen mesh equations
+vanish through spatial degree 221. On the $.25$ circle these
+orders therefore cost a factor $(|s|/.25)^{222}$.
+The remaining mesh orders use the independent $.009$ disk.
+The total weighted defect is below $10^{-43}$.
+The local inverse gives the recurrence with coefficients
+$5,1/4$ for the forcing and the next fast error.
+
+Use exact end charts at the same length to pass to the smaller
+mesh disk. The last $m/20$ sites reduce the outgoing fast
+error to the long-chart scale. On doubling, append the
+translated solution on that smaller disk. No new central
+defect is charged on the common interval. The proof of the
+real interface and the identification by fixed mesh order
+are given in Parts 2--5 of the review.
+
+\clearpage
+\sct{765\quad Which decay controls the continuation?}
+
+At mesh order 15 work first modulo order 16. The extra
+stored chart slot restores the spatial zero through degree
+221 also at this order. The weighted defect in the quotient
+is below $6.85\cdot10^{-57}$. After harmonic extraction the
+unweighted order-15 price is below $2.542\cdot10^{98}$.
+Use the scalar chart estimates for the higher orders and
+sum the differentiated series as in Part 6 of the review.
+This gives the three displayed estimates and derivative
+remainders below $5\cdot10^{-29},3\cdot10^{22}$ for $q',q''$.
+The low jets then give the signs, averaging $q$ against
+$11t^{10}$ on $0\le t\le1$ for the primitive at $tu$.
+Without the last slot the weaker estimate
+$\|q-P_3\|<7\cdot10^{-43}$ still gives both jump signs.
+
+For the physical contour use the two decay rates separately.
+In the notation of the review $\nu_a=2^{-56}$ for the analytic
+differences and $\nu_y=2^{-75}$ for the physical remainder.
+The latter pays $e^{\tau y}$ and the former $e^{3\tau j/r}$.
+The bounds there give $\tau<\nu_y$, $3\tau/r<\nu_a/2$ and
+$2^{13}A(2\delta)<\nu_a/2$. Regroup the logarithmic terms
+from $S^9$, retaining $S^{12}$ for the entire contribution.
+Together with the off-axis projections this gives a residual
+bound $e^{202S^{12}}$ on the outer circle. At $k_0=2^{177}S^{12}$
+we have $k_0\delta/4=256S^{12}$, so Section 541 applies.
+\hfill$\square$
+
+The offset improves by $2^{68}$. Even after this change the
+result leaves a very large interval between the computed
+prefix and the asymptotic theorem. The following consequence
+of the slope estimate concerns the separate support problem.
+
+\clearpage
+\sct{766\quad At most one gain across both parities}
+
+Return to $m\ge K_*=2^{245}S^{12}$, the widths and common
+moment hypotheses of Section 748. Assume the physical density
+bounds of Section 764 on both parities. We use no wider
+off-axis continuation here. For the parity of $m$ put
+\[
+ c=\frac{a_2}{2a_1},\quad
+ g=\frac{a_3+3a_2}{4a_1}-c(c+1),\quad
+ z_*=-3g/2,\quad B_m=J_m-ch+z_*h^2 .
+\]
+
+\begin{theorem}[Endpoint isolation]\label{isolate128}
+Put $\rho=3\cdot10^{97}h^3$. For every finite $A\ge0$,
+\[
+ \lfloor B_m-\rho\rfloor\le N_m(A)
+           \le\lceil B_m+\rho\rceil-1 .
+\]
+Even with a different nonnegative mass at each integer, consecutive
+degrees rise by zero or one. A given first failed degree can be
+bought by a finite mass at most once across both parities,
+at the final index of an even-valued zero-mass plateau.
+\end{theorem}
+
+\head{Proof.}
+Details are in \texttt{TiltReview128.md}.
+Set $u(t)=(1-t)^{-1/2}-1$, $f(t)=W(u(t))/W(0)$.
+For $113\le z\le114$ replace the Jacobi exponent $\alpha$
+by $\alpha-\ell$, $\ell=c-zh$, and use
+$D(t)=f(t)(1-t)^\ell$, extended constantly after $24h$.
+The density product is unchanged through the cutoff.
+We have $D(0)=1$, $D'(0)=zh$ and
+\[
+ |D''-g|\le10^{97}h,\qquad |D-1|\le10^6h^2
+\]
+on the short interval. Indeed the remainder in $W'$ vanishes
+to second order. Schwarz and Cauchy give
+$|W''(u)-a_3|<1.32\cdot10^{100}u$ for $0<u\le13h$.
+The chain and product rules give the claims.
+Beyond the cutoff, in the old polynomial normalization,
+the squared integrand costs at most
+$\exp(T(.51\log v-.499v))$ for $v=t/h\ge24$, below $e^{-10T}$.
+
+\clearpage
+\sct{767\quad The secant at an extremal polynomial}
+
+For $|N-B_m|\le1.5$ use each degree and $\beta$ of Section 748.
+Write $\dd\nu=t^\beta(1-t)^{\alpha-\ell}\dd t$.
+The weighted maximum for $D\dd\nu$ differs from the original
+quotient maximum by less than $e^{-T}$ using the denominator
+$e^{-8T}$. Here and below $\nu$ denotes a measure.
+The ordinary Jacobi comparison uses $m_z=m-2\ell$ only
+as a real parameter. Its center is $J_m-ch+zh^2$ up to $h^3$.
+In the scaled zero estimate even $10^{82}/(m_zh)^{1/3}<h^3$,
+using $m>10^{2000001}$. The coarse rounding allowance
+of Section 748 alone would not suffice.
+
+For either maximum $q$ with maximizer $p$ set $U=(t-q)p$.
+Then $|q-2h|<4\cdot10^6h^2$ and
+\[
+ \left|\frac{\int tU^2\dd\nu}{\int U^2\dd\nu}-h\right|<6\cdot10^6h^2 .
+\]
+Indeed $U$ is orthogonal through degree $d$ in the corresponding
+weight. In the ordinary weight use the diagonal recurrence
+at $d+1$. For the weighted maximizer its normalized ordinary
+projection through $d$ has norm at most $10^6h^2$ by $|D-1|$.
+With averages against $U^2\dd\nu$ it follows that
+\[
+ \left|\left\langle\frac{D(t)-D(q)}{t-q}\right\rangle
+                 -(z-z_*)h\right|<2\cdot10^{97}h^2 .
+\]
+Use $zh+g(t+q)/2$ and the second derivative bound.
+At $z=z_*+2\cdot10^{97}h$ the ordinary maximizer raises
+the quotient on weighting. At $z=z_*-2\cdot10^{97}h$ the
+weighted maximizer raises it on removing the weight.
+The ordinary edges therefore bracket the physical edge up to
+$e^{-T}$. Section 749 now gives the claimed rounding tests.
+
+Both parities have $68.78109<c<68.78110$ and
+$113.72<z_*<113.74$. Thus $.49h<B_{m+1}-B_m<.51h$.
+This exceeds $2\rho$ and is below $1-2\rho$. A mass gain
+requires the center within $\rho$ of the failed integer.
+The spacing and Section 750 prove the rest.\hfill$\square$

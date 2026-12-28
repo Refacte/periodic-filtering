@@ -1,0 +1,13 @@
+PASS real division >=3702 bits, nonaxis inverse at 3923 bits and center error <1e-1189
+PASS finite dyadic frame charge [1.361196807 +/- 4.13e-10]
+PASS standard and narrow erosion. Positive losses: standard 429 narrow 7
+PASS 429 nonzero dyadics and the real-axis zero, minimum spacing [1.3993845e-1185 +/- 2.37e-1193]
+PASS exact position reconstruction 4efe5e76e84709bc9b84e636bfa11264264fb8ca9408ad8c49eb717363e0de9c
+PASS descending affine transport debit [7.7432868e-1119 +/- 2.34e-1127]
+PASS gauge 229 [0.159082212894437388 +/- 1.11e-19]
+PASS gauge 230 [0.107132104572872272 +/- 4.17e-19]
+PASS independent signs 247 [29.69212624 +/- 4.10e-9] [29.69212666 +/- 3.48e-9]
+PASS independent signs 248 [29.39489868 +/- 3.74e-10] [29.39489891 +/- 1.41e-9]
+PASS independent signs 249 [29.10534081 +/- 1.38e-9] [29.10615343 +/- 1.45e-9]
+PASS independent signs 250 [23.71758112 +/- 3.12e-9] [33.93120834 +/- 2.32e-9]
+PASS last three anchors and increments with narrower uniform complex charge

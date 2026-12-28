@@ -1,0 +1,243 @@
+\clearpage
+\sct{874\quad Cancellation in the spatial recurrence}
+
+We now bound a whole infinite part of the signed input,
+uniformly in the order. First improve the chart estimate
+in Part IV of \texttt{Regular-review106.md}. In this argument
+$j$ denotes spatial degree. Write $z=-\mu=-e^{-h/2}$.
+Use the equilibrium column basis $P_0(h)$ of
+\texttt{Chart102.md}, so the delayed derivative after current
+inversion has diagonal matrix
+$\Lambda=\operatorname{diag}(\mu^{-1},e^{-4\alpha}\mu)$.
+For a small fixed $\delta>0$ put $d_j=\min(\delta,\pi/j)$.
+Write $a_j,b_j$ for the suprema on $|h|\le d_j$ of the norms
+of the degree-$j$ coefficients of the formal chart and its
+shift by $X_h$, respectively, in this basis divided by
+$\sqrt{j!}$.
+
+\begin{theorem}[Preconditioning the spatial rows]\label{symbol132}
+For sufficiently small $\delta$,
+$\sum_{j\ge1}(a_j+b_j)t^j<\infty$ for every $0<t<\sqrt\pi$.
+Consequently the defect estimate of Section 421 holds for
+all sufficiently large $m$ with $\kappa=\pi$ and any
+$a_*<\sqrt{\pi\mathrm e}$, $a_*>0$.
+\end{theorem}
+
+\head{Proof.}
+Set $g_j=P_0^{-1} f_j/\sqrt{j!}$, $f_j$ as in Section 420.
+After current inversion the exact rows for $j\ge2$ are
+\[
+ g_j+\Lambda\sum_{i=1}^j D_{j,i}g_i=H_j,\qquad
+ D_{j,i}=[\xi^j]X_h(\xi)^i\sqrt{i!/j!}.
+\]
+Here $H_j$ contains the nonlinear terms. The only possible
+slow resonance on the disks is $h=0$, removable by Section
+420. Indeed $|(j-1)h/2|<\pi/2$, and the fast eigenvalue
+times $z^j$ has modulus strictly below one.
+On the boundary circles the inverses of $I+\Lambda z^j$
+are uniformly bounded by compactness, taking the two limiting
+parities separately. The proof of Section 421 now supplies
+an initial positive radius on these disks.
+
+\clearpage
+\sct{875\quad Inverting the limiting shift before taking norms}
+
+\head{Proof continued.}
+The coefficients vanish for odd gaps. For fixed $p$ and
+$i=j-2p$ the expansion of $X_h/(z\xi)$ begins with
+$1+(-1/2+O(h))\xi^2$. Thus uniformly for $|h|\le\pi/j$,
+\[
+ D_{j,j-2p}=z^j(-1/2)^p/p!+o(1).
+\]
+Indeed all terms using a higher coefficient have fewer than
+$p$ factors. Also for all $i\le j$,
+$|D_{j,i}|\le C(\sqrt{\mathrm e}/4)^{j-i}$ by Cauchy
+on $|\xi|=4/\sqrt j$ for large $j$. The ratio
+$|X_h/\xi|^i$ is bounded there. Enlarge $C$ for the finite
+initial rows, using their own smaller spatial circles.
+
+Fix $t^2<R<\pi$. Only on $|h|=\pi/j$ for large $j$ define
+\[
+ B_l=[w^l](I+\Lambda z^j e^{-w/2})^{-1}.
+\]
+The slow zeros have $w=-(j-1)h$ modulo $4\pi\mathrm i$ for
+odd $j$, with a further shift by $2\pi\mathrm i$ for even $j$.
+Thus their distance from zero is at least $\pi(1-1/j)$.
+The fast product has limiting upper modulus at most
+$e^{-4\alpha(0)}e^\pi<.52$ on $|w|\le R$.
+Compactness gives $\|B_l\|\le C_R R^{-l}$ uniformly.
+
+At this same $h$, multiply row $j-2l$ by $B_l$ and sum
+over $l\ge0$ for which $j-2l\ge2$. The coefficient of $g_j$
+is exactly $I$. For each fixed $p\ge1$ that of $g_{j-2p}$
+tends uniformly to zero. The leading sum is the degree-$p$
+coefficient of the inverse times its defining matrix.
+This uses $B_p$ on the identity part as well. The replacement
+of $z^{j-2l}$ by $z^j$ costs $o(1)$ at fixed $l$.
+Apply the maximum principle to $g_j$ itself. The multipliers
+$B_l$ need not be regular inside the circle.
+
+\clearpage
+\sct{876\quad Closing the coefficient estimate}
+
+\head{Proof continued.}
+The coefficient at gap $2p$ is bounded in norm by
+\[
+ C_R'\sum_{l=0}^p R^{-l}(\mathrm e/16)^{p-l}.
+\]
+This is summable with weights $t^{2p}$. Taking suprema over
+the row circles first, dominated convergence gives vanishing
+weighted off-diagonal column sums as the column tends to
+infinity. Also $\sum_{j\le n}b_jt^j\le C_t A_n$ for
+$A_n=\sum_{j\le n}a_jt^j$, by the bound on $D$.
+
+Suppose the theorem's series converges at $t/\sqrt2$.
+Write $u_i=(a_i+b_i)t^i$. The total nonlinear charge through
+$n$ is bounded by a constant times
+\[
+ \sum_{s\ge2}K^s
+ \sum_{\substack{i_l\ge1\\j=\sum i_l\le n}}
+ \frac{\prod_l u_{i_l}}{\sqrt{\binom j{i_1,\ldots,i_s}}}.
+\]
+Indeed the analytic nonlinearities admit a common polydisk,
+lower-degree disks contain the current circle, and shifts
+by $2l$ cost at most $\sum C_R(t^2/R)^l$ in all.
+Terms with every $i_l<M$ have bounded total for fixed $M$,
+by restoring the individual factorials and retaining
+$1/\sqrt{j!}$ against exponential growth.
+
+Otherwise designate a largest entry at least $M$.
+Adding another entry $i$ costs at most
+$\max(2,1+M/i)^{-i/2}$ by expanding the binomial.
+The sum of these factors times $u_i$ is $H_M=o(1)$
+by the hypothesis at $t/\sqrt2$. Thus the remainder costs
+at most $C(1+C_t)A_n\sum_{s\ge2}s K^s H_M^{s-1}$.
+Absorb this and the late columns by increasing $M$ and
+the starting column. Iterate from the initial radius.
+Finally choose $a_*<a'<t\sqrt{\mathrm e}$ and use Stirling
+as in Part IV of the earlier review. Both spatial arguments
+are below $a'/\sqrt m$ on the stated disk, the two series
+are $O(m^{-1/2})$ there, and the residual vanishes through
+degree $m$. Schwarz gives the assertion.\hfill$\square$
+
+\clearpage
+\sct{877\quad An exponentially small physical tail beyond six times the order}
+
+Return to site indices. Set $n_k=\max(j_0,6k)$.
+At remote sites in Section 872 take the trial coefficient
+from $F_{3j}$ evaluated at the prescribed clock at site $j$.
+Use this choice from a fixed sufficiently large site onward.
+
+\begin{theorem}[Uniform remote response]\label{remote132}
+With all lower coefficients exact, as $k\to\infty$,
+\[
+ \sum_{j\ge n_k} (|t_{j,k}|+|L_jq_{j,k}|)
+       =O(e^{-.75k}).
+\]
+Here $t_{j,k}$ is the compensated scalar in Section 871.
+For each sufficiently large $k$ define
+\[
+ \Delta_k^{\rm fin}=
+ \big(C_k-\sum_{j_0\le j<n_k}L_j q_{j,k}\big)/c_k.
+\]
+The error in the square root of the adverse energy on either
+parity of $[K,2K)$, or any subset of it, is $O(2^{-K})$.
+\end{theorem}
+
+\head{Proof.}
+For the $k$th computation truncate $Y^0$ after $k$. On
+$|Z|\le.14/(n+1)$ for $n\ge6k$, it differs from $Y$ at
+mesh zero by $O(1/n)$ uniformly. Indeed $G_i=O(1)$ by
+the established endpoint expansion, which only uses eventual
+asymptotics. The predicted coefficient in the same units is
+bounded too. Undoing $W_i$, successive factorial majorants
+on these disks have ratio at most $.14 k/(A(n+1))$.
+The gauge divided by $Z$ and the factor $a$ are analytic.
+Thus the prescribed polynomial stays in a fixed position
+disk. No sign assumption at any finite order is used.
+
+Compare terminals at $n$ and $n+1$, of degrees $3n$ and
+$3(n+1)$ respectively. On the disk above, $|h|\le.141/(n+1)$
+eventually. At distant sites $i\le n+1$ the full-disk clock
+gives $|\xi_i|^2\le1.081/i$.
+
+\clearpage
+\sct{878\quad Transport, Cauchy extraction and order uniformity}
+
+\head{Proof continued.}
+Indeed for $v=h(i+Y^0)$, $|v|\le.142$ eventually, and
+$|(e^v-1)/v|\ge1-(e^{.142}-1-.142)/.142>1/1.081$.
+In the clock of Section 421,
+$e^{h(i+Y^0)}U/i=(e^v-1)/v+O((1+\log i)/i)$,
+where $U$ here is the clock denominator. The fixed point
+estimate follows since $(1-e^{-v})/v$ stays near one.
+
+Use Theorem~\ref{symbol132} with $a_*=2.91$. The spatial
+ratio for degrees through $3(n+1)$ at site $n$ is eventually
+less than $.62$, since $\sqrt{3\cdot1.081}/2.91<.62$.
+The one-step defect and the difference of the two nested
+charts there cost $O(.62^{3n})$ by Schwarz. The latter
+difference starts at degree $3n+1$. Both terminals are
+in the fixed-degree tube as in Section 423 by removing a
+fixed prefix of degree at least 40 from the series estimate.
+All transport to $j\le n$ costs at most a polynomial in $n$
+uniformly for large $j$. Indeed the critical linear term
+vanishes and $|h|=O(1/i)$, so the local gain is at most
+$1+C/i$. The tube assertion is detailed in the companion
+\texttt{Uniform132.md}. Since $-3\log(.62)>1.43$,
+the difference at $j$ costs $O(e^{-1.42n})$.
+
+For fixed $k,j$ this limit gives the prescribed jet. One
+may compare to the fixed chart of Section 873 at cutoff $n$,
+using the same argument and the same position. The first
+omitted spatial power controls the difference. Take the
+fixed degree as large as necessary for this identification.
+On the new disks the Cauchy costs give, for $j\ge6k$,
+\[
+ \|[Z^k](F_{3j}-\widehat x_j)\|\le
+ C\sum_{n\ge j}e^{-1.42 n}((n+1)/.14)^k .
+\]
+All constants on the right are independent of $k$.
+
+\clearpage
+\sct{879\quad What remains in the signed estimate}
+
+\head{Proof continued.}
+Successive terms have ratio at most $e^{-1.42+1/6}<.29$.
+Since $\|T_j\|=O(1)$, $P(s_j)^{-1}$ is bounded and
+$\|L_j\|+d_j=O(j^{3/2})$, Section 872 bounds the requested
+tail by a constant times
+\[
+ W_k(6k)^{3/2}e^{-1.42\cdot6k}((6k+1)/.14)^k .
+\]
+The extra power $j^{3/2}$ still leaves a geometric ratio
+bounded away from one. Now
+$6(1.42)-\log(6\mathrm e A/.14)>.77$. Stirling proves
+the first assertion. The negative part is 1-Lipschitz and
+$(1-r_k^2)^{-1}<k$, so the energy norm error costs
+$O(\sqrt K e^{-.75K})=O(2^{-K})$.\hfill$\square$
+
+\head{A finite stationary alternative.}
+For $G_k$ directly, one may start at $6k$ with $F_{18k}$
+and solve the two stationary conditions of that finite chain.
+Read the coefficient of the gauge plus the resulting
+position divided by $a$, with the usual weight $W_k$.
+The error is again $O(e^{-.75k})$. Perform the
+comparison uniformly on a fixed position disk. Transport
+each increment to a fixed regular seed and through the
+finitely many remaining sites. The stationary solve is
+locally Lipschitz on smaller position disks by the invertible
+critical Jacobian. Telescoping from a fixed late chain puts
+all these maps in that neighborhood on the same shrinking
+mesh disks as in Section 423. Identifying the limiting jets
+commutes with this implicit solve. Cauchy and the preceding
+sum give the claim, with no lower physical jets required.
+
+\head{Limit of this result.}
+The remote estimate is uniform but has an unevaluated
+constant and starting index. The finite input before $6k$
+still requires cancellation. The supremum in Section 872
+can depend on the choice of trial coefficients even though
+the physical output cannot. We give no bound of $.49$ or
+5 for those physical tests beyond the measured results.
+

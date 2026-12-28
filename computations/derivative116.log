@@ -1,0 +1,10 @@
+PASS least energy margin among n>=232 occurs at n=310, (6127.716,6127.72)
+PASS margin at n=231 in (5544,5832) throughout, baseline >5831.315
+Cstar 0.0522038993 0.0522039095
+Mstar 3072.2886 3072.2902
+fixed .0522039044 3072.2886 3072.2902
+baseline 2300.8854 2300.8870
+baseline other 3403.6627 3403.6643
+top 2732.6665 2732.6681
+PASS derivative norm of amplitude direction in (230580.0537,230580.0538)
+No physical derivative energy or physical sample is enclosed.

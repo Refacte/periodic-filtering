@@ -1,0 +1,133 @@
+# Theorems 222 and 229 | Sign reconstruction and the proposed dyadics
+
+[Independent check](../computations/mid124.py) · [Transcript](../computations/mid124.log) · [Recovered proposed positions](../computations/positions124.csv) · [Original observations](circle122) · [Original arithmetic discussion](Center123.md)
+
+**Result.** Theorem 222 passes. In Theorem 229 the assertion about the midpoint can be derived under the pinned writer execution model. There is also a minor distinction between the ideal and stored constant frames in Section 687. The direct calculation below covers the exact stored frame. Under the physical hypotheses of Theorem 221 and the specified arithmetic model, the positive signs extend through 250. The least permanent onset is 230 or at least 252. Order 251 remains inconclusive by this calculation.
+
+This uses the successful original high-precision runs, the specified versions of the writer, the FLINT source algorithms linked below and correct execution of the stated elementary and outward interval operations. The source argument makes no assertion about arbitrary interval libraries or about output strings from an unknown writer. The archive hashes and replays cannot authenticate the historical execution or formally verify the native binary. Recovering the positions does not recover every intermediate state, the fold-center proposals or a new full set of trajectory residuals.
+
+## 1. Line review of Theorem 222
+
+Line references are to [Recover123.tex](../paper/Recover123.tex), with the original sign audit in [SignReview123.md](SignReview123.md).
+
+* Lines 4–28. Retain both the change of centers and the signed change of radii. If the original writer interval contains the calculated interval enlarged on *both* sides by \(p\), and the new interval loses at most \(e\) on either side, an error \(d\le p-e\) is safe. The writer ball in each decimal coordinate lies inside the original \(1.02\cdot10^{-1106}\) rectangle by the exact dyadic tests in [third123](../computations/third123.py). The same check handles the different padding on the four narrow repeats. Replacing the writer interval with the reader interval without this comparison could lose points.
+* Lines 30–43. Taking the real part of the coefficient transform with the negative phase gives \(a_i\cos\theta_i+b_i\sin\theta_i\). The omitted phase contribution per node is below \(2\cdot10^{-78}10^{-1210}\), safely covered by \(10^{-1280}\). The independent check in [mid124](../computations/mid124.py) transforms the decimal centers again as enclosures with the complex discrete Fourier transform, paying \(1.45\cdot10^{-1106}\) per node for the original coordinate errors. This verification of the thresholds does not use the extra midpoint estimate.
+* Lines 48–67. The convention is \(k=n-1\), \(h=-\log(1-\epsilon)\) and the signed variable is \(-\epsilon\). Thus the coefficient of the physical term \(-hY/2\) is \((-1)^k[\epsilon^k]h_eY/2\). Each strict sign is that of \(C-t_n\). At either endpoint of the resulting interval one requested sign vanishes. Necessity and sufficiency therefore have open endpoints. The constant amplitude comparison keeps the stationary part fixed.
+* Lines 69–78. Restoring the held polynomial requires \(y_\ell/(2(n-\ell))\) through \(\min(k,62)\). The observation term uses \(\rho^{-k}\) in the unscaled coefficient. The alias and cutoff terms from the normalized disk each use \(4096^k\) exactly once. The root interval is from [signs104.py](../computations/signs104.py), line 54. The independent transform verifies every inequality from 26 through 247. In particular the intervals for \(t_{229}\) and \(t_{230}\) have centers about .159082212894437388 and .107132104572872272. The strict bounds \(t_n>.165\) for 26–228 and \(t_n<-.013\) for 231–247 exclude any other active constraint.
+* Lines 80–90. The analytic amplitudes vary with \(n\). The upper estimate and monotonicity from [Section 569](../paper/Energy116.tex) and the [order 229 reading](../computations/gauge116.log) imply all the requisite comparisons. The sharper order-247 estimate only needs the outward printing step for a padded ball. Its radius is \(1.01\cdot10^{-1106}\), so the maximum deviation of the unpadded computed interval from the printed center is \(10^{-1108}\). The physical error must still be added.
+
+## 2. Line review of Theorem 229
+
+Line references are to [Center123.tex](../paper/Center123.tex).
+
+* Lines 4–19. The transport uses the *fixed* proposed position along the residual comparison. The true stationary position enters later via the averaged inverse. By [Section 656](../paper/Lift122.tex) and [Sections 625–627](../paper/Descent120.tex), an error injected at row \(j\) costs the product from \(J\) through \(j-1\), including the empty product at \(J\). The triangular transport acts after the current inverse. Each normalized local equation costs at most \(1.11^2\) times the raw bound, once for \(1/|\alpha|^2\) and once for the current inverse by [Section 593](../paper/Research118.tex). No extra inverse acts on the error at \(M\).
+* Lines 20–27. The calculation in [center123.py](../computations/center123.py) uses the ideal critical parameter in its constant frame. [larger119.py](../computations/larger119.py) actually constructs finite dyadics \(p,q\) for the second row of that frame, taking the two midpoints at 340 bits. The check here repeats that construction, including the rescaling of the archived rate coefficients, and verifies that the sum of the two deviations from the critical entries is below \(10^{-95}\). More directly, for either linear frame coefficient \(T=\left(\begin{smallmatrix}x&y\\u&v\end{smallmatrix}\right)\) it bounds
+\[
+ \|P^{-1}T\|_\infty=
+ \frac{\max\{|qx-u|+|qy-v|,\ |u-px|+|v-py|\}}{|q-p|}.
+\]
+The total at spatial radius .024 is below 1.361197. This covers the original factor 1.4.
+* Lines 29–41. Independently set \(b_M=4\cdot10^{-1150}\) and \(b_i=L_i b_{i+1}+1.11^2\cdot10^{-1130}\). Use \(d_J=1.4 b_J\) and the stated low and fold charges. [Section 641](../paper/Transfer121.tex) gives the bound \(88000d_J+77000000d_O+4.008d_F+8\max(d_J,d_O,d_F)<7.75\cdot10^{-1119}\). This is an absolute complex bound on the difference from the mathematical value at the proposed dyadic. Applying it to an arbitrary point of the padded interval would be invalid.
+* Lines 44–63. The \(8.01\cdot10^{-1119}\) coordinate allowance includes the extra \(10^{-1121}\). The change from 1.187 to 1.156 applies only to the remote chart estimate in [Section 667](../paper/Sharper122.tex). The real and imaginary observation prices are separate from the cutoff and alias. Reconstructing the proposed dyadics as below lets us transform their mathematical values directly and use the complex charge without the rectangle factor. With the old transport constants this gives \(23.7175<X_{250}<33.9313\), in agreement with all four bounds of the statement. The next enclosure straddles zero. The logic of the least onset excludes every start from 231 through 251 if 230 fails.
+* Lines 74–85. The old consistency test locates near-lattice values. Its limitation concerning whole spacings was real. Sections 3–6 below prove a scale small enough to exclude that ambiguity for the specified writer.
+* Lines 90–126. The three new anchors follow from dividing the scaled observation by \(m(m-1)/(227\cdot226)\) and subtracting \(C_m\). The independent transform confirms their intervals and all three negative increments in \((-2,0)\). The increment budget begins at 248 and the remaining stationary observations at order 250. For \(m=j+2n\), \(j=246,247\), minimizing the positive margin divided by \(\sqrt n\) or \(n\) recovers the active lengths 9 and 18. The original [center123](../computations/center123.py) checks through 599, then \(.99\phi_m/m\) increases. This is a sufficient test for later signs. The finite increments alone cannot bound their successors.
+
+## 3. Midpoint proof and input assumptions
+
+Use [python-flint 0.9.0](https://github.com/flintlib/python-flint/releases/tag/0.9.0) and [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0). The links below are fixed to the source commits of these releases. Assume execution of [fast122.py](../computations/fast122.py), lines 53–82, with [grid121.py](../computations/grid121.py), [station121.py](../computations/station121.py) and the accepted input precision pairs in [Run122.md](Run122.md). We require their completed residual, exactness, width and serialization checks. The only input precision properties used below are the asserted coordinate radii below \(10^{-1190}\), the specified 340-bit held dyadics and the precisions at the last stages. The two initial precision choices therefore need no separate numerical trajectory proof here.
+
+Let \(z\) be the exact node of modulus \(\rho=6381510\cdot10^{-12}\), \(h=-\log(1-z)\), \(y(z)=\sum_{\ell=0}^{62} y_\ell z^\ell\) the exact polynomial on the held dyadics, \(Y\) the exact proposed dyadic and
+\[
+ d=Y-y(z),\quad x=hd,\quad v=2z,\quad q=x/v .
+\]
+A hat denotes the midpoint of the corresponding computed ball. Let \(c\) be the complex pair of exact printed decimal centers. The check in [mid124.py](../computations/mid124.py) verifies the following sizes. All 429 nonzero coordinates of \(c\) have absolute value between \(6\cdot10^{-88}\) and \(3\cdot10^{-80}\), and the real observation at zero exceeds \(2\cdot10^{-80}\). The other coordinate there is exactly zero. Since the computed ball is contained in the original checked writer enclosure, both \(q\) and \(\hat q\) lie within \(1.02\cdot10^{-1106}\) of \(c\) per coordinate. Hence \(|q|<4.5\cdot10^{-80}\), and at the real point \(q>2\cdot10^{-80}\) by the recorded digits. The log series gives \(6\cdot10^{-6}<|h|<10^{-5}\). Therefore \(|d|<3\cdot10^{-79}\), and at node zero \(x>2\cdot10^{-85}\). These size bounds use the coarse certificate only.
+
+At \(p\) bits write \(\eta_p=2^{1-p}\). For finite nonzero values this bounds the relative error of one rounded midpoint operation. Use [the rounding mode](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb.h#L25-L31), [addition](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/add.c#L12-L23), [subtraction](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/sub.c#L12-L23), [real multiplication](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/mul.c#L13-L125), [complex multiplication](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/acb/mul.c#L107-L244) and [the underlying complex products](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arf/complex_mul.c#L12-L305). They round the midpoint separately, including when a component vanishes. The complex product forms the exact two scalar products or their integer equivalents before final component rounding. Thus an error bound relative to the **result** holds also in Euclidean modulus by summing the two squared component bounds. Exact zero carries zero rounding error. The [Python wrappers](https://github.com/flintlib/python-flint/blob/572c8a213a88c0f92feb1bdb938ce4622f4517fa/src/flint/types/acb.pyx#L379-L445) pass the active precision.
+
+The last proposed position uses 3910 bits at 1176 decimal digits, followed by a separate 1180-decimal residual test that retains this position. The final quotient uses 3923 bits. The Horner computation of the trial uses 3990 bits, since the 1200-decimal setting is installed before the position polynomial is evaluated. The 240-bit reference rows are created *after* the trial value. The proof pass restores its own precision after each guard and before the fold, with no further change in the quotient. Thus \(\eta_{3990}<10^{-1200}\) and \(\eta_{3923}<10^{-1180}\).
+
+## 4. From exact polynomial to quotient inputs
+
+The checked sums are
+\[
+ \sum |y_i|4096^{-i}<2,\qquad
+ \sum_{i>0}|y_i|4096^{-i}<.00007,\qquad
+ \sum_{i>0} i|y_i| (10^{-5})^{i-1}<.277 .
+\]
+For the suffix starting at \(i\), multiply the evaluation by \(4096^{-i}\). The effective multiplier at the input midpoint is \(4096|\hat z|<.027\). Compare with the exact polynomial at \(\hat z\) first. Each rounded multiply and add has scaled input result below three by induction from the highest coefficient. The scaled error satisfies \(e_i\le.027e_{i+1}+6\cdot10^{-1200}\), so \(e_i<10^{-1199}\). Every positive-index scaled midpoint has modulus below .0001. Since \(|\hat z-z|<2\cdot10^{-1190}\), the derivative sum gives
+\[
+ |\hat y-y(z)|<.277(2\cdot10^{-1190})+10^{-1199}<6\cdot10^{-1191}.
+\]
+Subtraction costs at most \(4\cdot10^{-79}\eta_{3923}\) beyond this bound. Multiplication and denominator formation give
+\[
+ \begin{aligned}
+ |\hat x-x|&<10^{-5}(6\cdot10^{-1191}+4\cdot10^{-79}10^{-1180})
+      +2\cdot10^{-1190}(3\cdot10^{-79})+5\cdot10^{-84}10^{-1180}<10^{-1195},\\
+ |\hat v-v|&<4\cdot10^{-1190}+2\cdot10^{-5}10^{-1180}<10^{-1184}.
+ \end{aligned}
+\]
+Here the exact unrounded numerator multiplication involves \(\hat h\hat d\). The error identity uses \(\hat h(\hat d-d)+(\hat h-h)d\), and \(|\hat h|<10^{-5}\) with room. Since \(|\hat v|>10^{-5}\), the **unrounded** quotient of these last two midpoints differs from \(q\) by less than \(2\cdot10^{-1190}\) and has modulus below \(5\cdot10^{-80}\).
+
+## 5. Division, including the real point
+
+**Nonreal nodes.** On the odd 429 grid, \(1\le i\le214\), both coordinates of \(2z\) are nonzero. The check even gives \(|\Re z|,|\Im z|>10^{-8}\). The complex denominator ball cannot be exact. An exact dyadic complex number would have dyadic squared modulus, whereas the reduced denominator of \(4\rho^2\) has a factor five. The special exact-denominator path is thus excluded independently of the internal precision of the mesh.
+
+The dispatch in [acb_div](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/acb/div.c#L12-L119) first checks for a purely real or purely imaginary denominator. All numerator cases inside those branches are unreachable here. For our inexact nonaxis denominator it calls [acb_inv](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/acb/inv.c#L13-L184) followed by the complex multiplication. This inverse has **no test on relative accuracy** in its valid nonaxis inexact branch. The two positive lower magnitudes ensure it cannot use the indeterminate case. It forms [the sum of squares](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arf/sosq.c#L13-L77) at \(p+3\) bits and calls the two underlying real floating divisions at \(p=3923\), negating the second midpoint. The radius corrections are separate. Rounding the positive sum of squares, then the two divisions and the final complex product gives relative error at most
+\[
+ \frac{(1+\eta_p)^2}{1-\eta_{p+3}}-1 <10\cdot10^{-1180}
+\]
+in modulus against the quotient of the two midpoints. For instance, the first two operations perturb the true reciprocal by at most \((\eta_{p+3}+\eta_p)/(1-\eta_{p+3})\) times its modulus. Multiply this perturbed vector by the numerator and add the final rounding charge. This bound permits a zero component in the numerator.
+
+**Real node.** At index zero the input arrays are explicitly made real, and the updates are real throughout. The real division requires a separate argument since [arb_div](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/div.c#L311-L385) may reduce the requested precision. The proposed position is exact. For the real Horner calculation, write \(R_i\) for the scaled computed radius at index \(i\). Each real addition or subtraction has radius bounded by twice the sum of input radii and an output ulp. For multiplication use twice
+\[
+ |\hat x_1|r_2+|\hat x_2|r_1+r_1r_2+\mathrm{ulp}.
+\]
+These factors are generous. In [the magnitude operations](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/mag.h#L106-L154), [fast products and accumulations](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/mag.h#L304-L411), [addition](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/mag/add.c#L12-L58), [multiply-add](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/mag/addmul.c#L12-L63) and [ulp embedding](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arf.h#L967-L1038), each elementary step with nonzero result increases the ideal upper bound by a relative factor below \(1+2^{-20}\). Indeed the larger aligned mantissa has at least \(2^{28}\) units before normalization, and a right alignment or discarded low product adds at most two units, followed by at most a one-bit normalization rounding. The upper conversion of a floating midpoint also uses the leading 30 bits with outward correction. There are fewer than 20 such positive steps in one scalar multiplication or addition, and \((1+2^{-20})^{20}<2\). In our application each ulp charge is covered by \(2^{1-p}\) times the modulus of the exact unrounded midpoint result because the rounding direction is toward zero.
+
+Take \(r_z<10^{-1190}\). The positive-index midpoint bound of Section 4 gives
+\[
+ R_i \le 4\left(.027R_{i+1}+4096(.0001)r_z+
+                    4096 R_{i+1}r_z+6\cdot10^{-1200}\right)<10^{-1189}.
+\]
+The last inequality follows by downward induction starting with zero at 62. Hence the real subtraction radius is below \(5\cdot10^{-1189}\). For the numerator, the product formula gives an upper bound
+\[
+ 2\left(10^{-5}(5\cdot10^{-1189})+4\cdot10^{-79}10^{-1190}
+ +5\cdot10^{-1189}10^{-1190}+5\cdot10^{-84}10^{-1180}\right)<10^{-1191}.
+\]
+The denominator radius is below \(10^{-1179}\). Section 4 and the positive observation at node zero give \(|\hat x|>10^{-85}\), \(|\hat v|>10^{-5}\).
+
+For a finite nonzero midpoint and positive radius the [accuracy definition](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb.h#L259-L265) and [exponent calculation](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/rel_error_bits.c#L12-L45) give \(E_{\rm mid}-E_{\rm rad}-1>\log_2(|\hat x|/r_x)-2\), with \(2^{E-1}\le |x|<2^E\). Exact inputs pass this lower bound as well. Thus numerator and denominator have at least 3672 accuracy bits since \(4\cdot 2^{3672}<10^{1106}\). The fast denominator estimate uses the exponent difference without the extra subtraction. Its two exponent macros read the same first fields in [mag_struct](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb_types.h#L19-L35) and [arf_struct](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arf_types.h#L42-L48). The denominator contains the nondyadic real \(2\rho\) and cannot be exact. Neither zero-midpoint special case applies. The accuracy is far above the wide-division threshold and the requested precision is below the [Newton threshold](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/div.c#L12-L29). With 30 magnitude bits the resulting floating division has at least \(\min(3923,3672+30)=3702\) bits. Its absolute rounding cost is at most \(5\cdot10^{-80}2^{-3701}\). Combining both cases with the input error yields
+\[
+                 |\hat q-q|<3\cdot10^{-1190}.
+\]
+
+For the signs alone, the independent narrow real observation is a second option. The shift between the real centers plus the narrow radius and its transfer loss is far below the extra allowance in Section 688. That shortcut alone would not identify the original proposed real position.
+
+## 6. The padded decimal midpoint and exact recovery
+
+Adding a zero-centered radius leaves the quotient midpoint unchanged because its precision is at most 3923 bits. The [Python formatter](https://github.com/flintlib/python-flint/blob/572c8a213a88c0f92feb1bdb938ce4622f4517fa/src/flint/types/arb.pyx#L437-L451) sets the extra-digits flag and requests \(n=1114\) with radius and no condensation. [The decimal formatter](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/get_str.c#L294-L408) then omits both accuracy-driven truncations. Its only final midpoint rounding is to the requested number of significant digits. At the real node the zero imaginary midpoint stays zero throughout.
+
+For each nonzero coordinate, the checked size and the printed outward radius put the absolute input midpoint between \(10^{-88}\) and \(10^{-79}\), larger than its padded radius. Its binary exponent \(e\) lies in \([-300,-250]\). The [scaling algorithm](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/get_fmpz_mid_rad_10exp.c#L33-L102) floors a binary midpoint approximation to \(1119-e\log(2)/\log(10)\) to obtain the decimal shift \(m\). Its working precision is 26 bits. The exact quantity ranges from 1194 to 1210, and interval checks at all 51 exponents in [mid124.py](../computations/mid124.py) confirm the expected scale. We can avoid any assumption on how tightly the cached constant encloses \(\log(10)\).
+
+* The [numerator](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/const_log2.c#L52-L72) is strictly between zero and one. The [denominator](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/const_log10.c#L36-L53) encloses \(\log(10)>2\) and its [returned midpoint](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb.h#L569-L591) has at most 26 bits. A denominator containing zero gives an indeterminate ratio and cannot produce the finite scaling exponent of a successful conversion. Thus its midpoint exceeds one. The ordinary quotient midpoint is then below two.
+* For [wide division](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/div.c#L221-L264) even a nearly cancelling denominator gives a nonzero [lower magnitude](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/get_mag_lower.c#L33-L87) greater than \(2^{-34}\) if conversion succeeds. In the nonsubtractive branches at least one unit of \(2^{E-30}\) remains, with \(E\ge1\) the midpoint exponent. In close cancellation the positive difference of midpoint and 30-bit radius is at least \(2^{-30}\), as both are multiples of that unit when the radius is at least one half. A smaller radius leaves a gap over one half. Rounding this difference down to 30 bits and taking the lower magnitude costs much less than a factor 16. Hence with numerator upper magnitude below two, [outward division](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/mag/div.c#L16-L51) and [endpoint averaging](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/set_interval.c#L61-L140) give a midpoint below \(2^{40}\). Multiplying by \(|e|\le300\), adding 1119 and flooring leave \(m<2^{60}\).
+* Every printed nonzero coordinate \(c_s\) fails the exact test \(10^{1191}c_s\in\mathbb Z\). The integer is rendered with unit \(10^{-m}\) before trailing digits are removed or rounded. Those operations cannot introduce a smaller unit. Hence \(m\ge1192\).
+
+On the 64-bit build this uses [the integer power algorithm](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/ui_pow_ui.c#L64-L218) with precision \(\min(3m,3730)\) since \(\lfloor1114(3.32192809488736)+30\rfloor=3730\). Through \(m=1250\) the odd mantissa \(5^m\) fits in that precision, including every intermediate power. Above 1250 the precision is 3730. Even if the power is inexact, its [assigned radius](https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/arb/ui_pow_ui.c#L318-L331) is at most \(2^{-3728}\) times its own midpoint. By enclosure this bounds the relative error against the exact power by \(2^{-3727}\). The scaled multiplication adds one midpoint rounding of relative size at most \(2^{-3729}\), bringing the total below \(2^{-3726}\). The conversion to integer discards less than one scaled unit. The final decimal rounding changes at most \(2\cdot10^{-1113}\) times the original magnitude. The factor two covers the small errors already incurred and a possible decimal exponent carry. Converting to unscaled units, each formatting cost is below
+\[
+           10^{-79}(2^{-3726}+2\cdot10^{-1113})+10^{-1190}
+           <2\cdot10^{-1190}.
+\]
+Combining with Section 5 gives the conservative per-coordinate bound
+\[
+                       |c_s-q_s|<10^{-1189}\qquad(s=1,2).
+\]
+This is stronger than the \(10^{-1121}\) premise of Theorem 229. It requires the midpoint behavior of the pinned arithmetic and successful writer execution. Containment in the final decimal interval alone does not suffice.
+
+**Recovering the proposed dyadics.** Enclose \(y(z)+2z(c+\Delta)/h\) at 1300 decimal digits with coordinate errors \(|\Delta_s|\le10^{-1189}\), using zero imaginary error at node zero. For each nonzero coordinate the resulting interval lies strictly between consecutive powers of two in modulus. With binary exponent \(e\), every 3910-bit proposed value is a multiple of \(2^{e-3910}\). Dividing the interval by this step gives a unique integer, with maximum displacement less than .001 in these units. Every nonzero spacing exceeds \(1.39\cdot10^{-1185}\). Thus we have the exact 215 **proposed positions**, including both coordinates wherever present. Evaluating \(h(Y-y)/(2z)\) again on them even gives complex error below \(10^{-1190}\) against the saved centers. These values refer to the finite candidate, and the trajectory and fold transport errors still have to be paid.
+
+The [position file](../computations/positions124.csv) records two signed integer and exponent pairs per node. Each coordinate is the integer times two to the indicated exponent. Run the following from the [computations directory](../computations/README.md) with the pinned Python environment and assertions enabled.
+
+    python -B mid124.py
+
+The checker regenerates the positions in memory and compares every byte with the file before transforming the recovered observations. The optional flag `--write` writes a new file only if none exists. The transcript includes its SHA-256 digest. The transformed values, gauge checks and separate trajectory certificates all retain the original analytic and branch premises.

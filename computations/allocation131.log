@@ -1,0 +1,10 @@
+mean target 2e-1236 necessary count 111 after [1.9853557e-1236 +/- 2.53e-1245]
+before [2.0079036e-1236 +/- 5.00e-1244] first 161,160,162,159,163,158
+mean target 1e-1237 necessary count 209 after [8.6086497e-1238 +/- 3.63e-1246]
+before [1.0164213e-1237 +/- 4.59e-1247] first 161,160,162,159,163,158
+mean target 1e-1241 necessary count 215 after 0
+before [1.2360384e-1238 +/- 1.28e-1246] first 161,160,162,159,163,158
+k 277 amplification [8.200410872e+1232 +/- 4.56e+1222] current [0.07454380393 +/- 3.42e-12] mean for one unit [1.219451093e-1233 +/- 1.79e-1243]
+k 278 amplification [9.223785734e+1236 +/- 1.01e+1226] current [838.4653963 +/- 2.94e-8] mean for one unit [1.084153545e-1237 +/- 2.11e-1247]
+k 279 amplification [1.033728311e+1241 +/- 3.61e+1231] current [9396851.177 +/- 4.02e-4] mean for one unit [9.673721702e-1242 +/- 4.06e-1252]
+PASS descending-order necessary redo counts in the additive price model

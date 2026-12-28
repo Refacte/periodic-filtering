@@ -1,0 +1,256 @@
+
+\clearpage
+\sct{559\quad The force response in first jets}
+
+We retain Theorems~\ref{prefix114}--\ref{band114}. This section records three points in their proofs that affect further use. The detailed line reviews are in \texttt{PrefixReview115.md}, \texttt{JetReview115.md} and \texttt{NormReview115.md}.
+
+\head{The fold.}
+The bound $W_{2450}<10^{-185}$ follows by direct substitution even though the program checks a weaker bound. The site-one error enters the stationary residual through the eliminated pair. Its inverse shifts the position before multiplication by $-h/2$. This last operation is why the error at $B_{25}$ is bounded by $3\cdot10^{-164}2^{24\cdot24}$, below $7.42\cdot10^9$. The sign tests apply after the correction. They do not require accurate initial decimal proposals.
+
+\head{The mixed derivative.}
+In Section 556 let $G$ be the sum of weighted force norms and $U$ the supremum of the scaled coordinate norms. Lift them separately by $G(g_0)+\eta G(g_1)$ and $U(v_0)+\eta U(v_1)$. For the finite critical inverse $R_0$ on the force ball the lifted map is
+\[
+      (g_0,g_1)\longmapsto(R_0(g_0),DR_0(g_0)g_1).
+\]
+Cauchy on lines of radius $8\cdot10^{-19}$ and polarization give derivative bounds $2500$ and $1.25\cdot10^{22}$ from the $2\cdot10^{-15}$ solution bound. In comparing two lifted outputs the linear component costs
+\[
+ 2500\,\eta G(\Delta g_1)
+       +1.25\cdot10^{22}\,\eta G(g_1)\,G(\Delta g_0).
+\]
+Thus $10^5$ suffices on the $10^{-20}$ lifted ball. The extra force from changing the mesh in either block is triangular. Its first coefficient depends only on the constant state. Count the terminal change once in the delayed block. On the exterior track retain the decaying bound $(1.5/(.23\sqrt m))^{61}$ before weighting. Align both translated windows on common cuts. These conventions preserve the slope interval in Theorem~\ref{slope114}.
+
+\head{The scale.}
+For $p<\pi<q$ use $q$ in the denominator of the zeroth term of $w_n F_n$ for a lower bound, and $p$ in the positive powers. The single lower endpoint in \texttt{compare114.py} also works for $229\le n\le235$ since $2p^2h_{n,1}>(n-2)h_{n,0}$ for the numerators $h_{n,j}=-(-1)^jl_j-(-1)^n r_j$ of Section 557. This last justification has a finite range.
+
+\clearpage
+\sct{560\quad Eleven terms of the physical expansion}
+Use $m=n-2$, $b=L-K$ and $(m)_j=m!/(m-j)!$. Write $C_a$ for the amplitude in Section 556 and put
+\[
+ J_a(\epsilon)=(h/\epsilon)e^{a(1/\epsilon-1/h)}C_a(h),
+ \quad h=-\log(1-\epsilon).
+\]
+Let $l_j^*,r_j^*$ be the imaginary coefficients of $J_{-A},J_A$. Set
+\[
+ h^*_{n,j}=-(-1)^j l_j^*-(-1)^n r_j^*,\qquad
+ U_n^*=\sum_{j=0}^{10}\frac{A^j h^*_{n,j}}{\pi(m)_j}.
+\]
+The asterisk denotes the exact local data. The corresponding $h_{n,j}$ without an asterisk uses the decimals of Section 557.
+
+\begin{theorem}[Endpoint corrections through degree ten]\label{jets115}
+Under the analytic identifications of Sections 537--540,
+\[
+ w_n x_n=U_n^*+O(m^{-11}),\qquad
+ \left|h^*_{n,j}/h_{n,j}-1\right|<10^{-7}\quad(0\le j\le10).
+\]
+For both parities the first and second numerators $A^j h^*_{n,j}/(\pi b)$ lie respectively in $(577,578)$ and $(206000,206100)$. For the fixed $G_n$ of Section 557 the ratios $U_n^*/(w_nG_n)$ are in
+\[
+ (.77221,.77222),\quad (1.78441,1.78442),\quad (4.14226,4.14227)
+\]
+at $229,230,231$ and more than double at each step from 229.
+\end{theorem}
+
+\head{Proof.}
+In the moment formula of Section 539 the residue for the logarithmic Taylor coefficient of order $j$, multiplied by $j!$, uses the factor
+\[
+ h^{-1}\left(\frac{h}{2\sinh(h/2)}\right)^2
+ e^{a(1/\epsilon-1/h)}(1/h+1/\epsilon-1/h)^j\,\dd h.
+\]
+It equals $(h/\epsilon)e^{a(1/\epsilon-1/h)}\epsilon^{-j-1}\dd\epsilon$. The two edge orientations give $-\Im J_{-A}/\pi$ and $+\Im J_A/\pi$ coefficientwise after the factorial conversion. Section 540 yields the stated expansion. The remaining issue is the evaluation of these local data, addressed on the next two pages.
+
+\clearpage
+\sct{561\quad Moving the chart at every site}
+
+The detailed estimates of \texttt{MultiAudit115.md} and the interval tests of \texttt{multi115.py} are part of this proof. Write $M$ for the return half-length, $r=2^{-24}$ and $\eta=5000r/M$, $M\ge5000$. Compute in $\mathbb C[\epsilon]/(\epsilon^{11})$ with the sum of absolute coefficients weighted by $\eta^j$. Use the mesh-dependent degree-199 spatial chart throughout the track. A comparison that leaves the interior chart at mesh zero would introduce a first-order forcing at every site.
+
+Take $|\Re Y|\le5$, $56\le-\Im Y\le87$ and $r_i=\max(56,|Y+i|/2)$. For time corrections of norm at most $.01$ the large time root lies within $.005|u_0|$ of the critical root. Indeed the fixed-point derivative $(hu+\sigma/u)/(1+hu)$ costs less than $.037$ there and the initial relative defect is below $.001$. Continue the log locally. The signed argument $s$ has norm at most $1.005/\sqrt{r_i}$. Compare $X_h(s)$ and $X_0(s)$ at this same argument. The ratio equation gives a difference below $.2\eta$.
+
+\head{Inversion.}
+The absolute determinant and adjugate estimates of the critical frame apply in the jet algebra. On radius $.15$ the change to the moving chart and its spatial derivative cost at most $10^{-7}$ and $10^{-6}$. The current matrix and delayed fast column change by less than $.0012$ and $.0004$, leaving inverse and fast gains below 4 and $.17$. Vanishing through spatial degree 199 yields free residual at most
+\[
+                 2\cdot10^5(5.025/\sqrt{r_i})^{200}.
+\]
+On the $.2$ argument circle both chart norms are below one. Each exponential costs less than $e^3$, and the two normalized rows together cost less than $10^4$. Thus even summing the geometric Cauchy tail in the jet argument costs less than the displayed prefactor.
+
+For an external force of weighted sum at most $10^{-18}$ write $E_i$ for the sum of its local norm and the free bound. The maximum of the argument increment and the fast norm is at most $5E_i+\|b_{i+1}\|/4$. Its weighted sum with weights $r_i^{3/2}$ is below $7\cdot10^{-18}$. Time conversion costs at most $100r_i^{3/2}$. Cauchy in the whole force space gives Lipschitz constant $10^4$ on the $10^{-19}$ ball, uniformly in length.
+
+\clearpage
+\sct{562\quad Matching and projection}
+
+Compare cuts $M\le M'\le2M$ at weight $\eta_{2M}$. On the last tenth of the negative track $\|s\|\le1.1/\sqrt M$. With $W=(5.5/\sqrt M)^{200}$ the last fast coefficient costs at most $2\cdot10^6 W$ by iteration. Extend the shorter track by its input chart on the right and the translated chart on the left, charging the fast discrepancy at the left join. The difference of return times costs at most $10^{26}M^{5/2} W$. After extracting degree ten the dyadic exponent is $-87.5$. Common translated cuts give period two and character interchange in the limit.
+
+On a sufficiently high fixed line first compare the analytic degree-199 chart with the growing chart on $|\epsilon|\le b'/M$. The spatial tail from 200 is $O(M^{-100})$ by the majorant ratio below $1/2$ of the high-line argument. Include the translated outgoing time in this comparison. Only now truncate in the mesh. Use weight $\min(\eta_M,b'/(2M))$ to absorb the Cauchy losses. The incoming forcing and outgoing inverse each cost $O(M^{3/2})$. Constant-state uniqueness on that line and the invertible current derivative identify all retained coefficients. Removing the weight loses at most $O(M^{10})$. Hence the limits agree through degree ten. Move the projection on the periodic limit to height 68.
+
+\head{Finite checks.}
+At $M=5000$ the ten offsets $j/5-68i$, $0\le j<10$, use 100,000 implicit steps. Check the input recentering, both state equations and the distance of the constant proposals to the critical chart. Identify higher coefficients by triangular uniqueness for the equations with these measured residuals. The total weighted forcing is below $4\cdot10^{-211}$, and the final comparison with the translated chart costs less than $10^{-215}$ in state. Include both in the time error. The projected dyadic tail is below $2.88\cdot10^{-19}$ and aliasing from modes $1+10l$, $l\ne0$, costs below $8.46\cdot10^{-16}$ using both heights 56 and 87. Inflate every unscaled harmonic coefficient by $10^{-11}$ in each component. Include the stationary time uncertainty before forming the two amplitudes.
+
+The interval comparisons are recorded in \texttt{multi115.log}. For growth from 229 use $(228-j)(230/229)^{3/2}>229-j$ for $j\le10$. Thereafter $n-1-j\ge229-j$. The two parity checks give the claimed doubling.\hfill$\square$
+
+This proves bounds for the terms of the expansion. Its big-O constant at finite order and the geometric contribution to the physical solution are separate issues.
+
+\clearpage
+\sct{563\quad Sharp radius and a diagonal filter}
+
+Return for this section to the comparison of Theorem~\ref{band114}. Write $c_n=w_n\widehat M_n$, $v_n=c_n/b$, $d_m=[z^m]D$ and $m=n-2$. A diagonal operator on the quotient by $\mathcal P_{226}$ multiplies each retained coefficient by $t_m$.
+
+\begin{theorem}[Sharp closed ball]\label{sharp115}
+For $T=I$ or for the operator below,
+\[
+ \left(\sum_{m\ge227}|t_m d_m|^2\right)^{1/2}\le b
+              \quad\Longrightarrow\quad N_{\rm alt}=230.
+\]
+The radius is sharp for arbitrary residuals. The second operator satisfies $1<t_m|v_{m+2}|<1.003$ at every retained mode.
+\end{theorem}
+
+\head{Construction and proof.}
+For the lower endpoint $p$ of the rational interval for $\pi$ in \texttt{norm115.py}, set
+\[
+ a_j=\left\lfloor\min_{n=230,231}
+ \frac{2^jp^{2j-1}h_{n,j}}{4503064022.215-241.725}\right\rfloor,\qquad
+ W(m)=1+\sum_{j=1}^{33}a_j/(m)_j.
+\]
+With $k=m-227$ put
+\[
+ S_k=1.52(.4)^k+.1(.5)^k+
+       (1.96+44.44k+92k(k-1))(.01)^k,\qquad t_m=(1+S_k)/W(m).
+\]
+Let $H_n=w_nG_n/b$. The exact checks and proof in \texttt{NormReview115.md} give $W\le v_n+H_n<1.001W$. Check the strict product bounds directly through 243. From 244 the ratio of consecutive $H_n/W(m)$ is at most $A/(R(n-34))<1/2$. At 244 one has $(10\cdot2^{15}+1)H_{244}<W(242)$, so $H_n/(W-H_n)<.1\cdot2^{-k}$. The upper estimate uses $S_k\le S_{15}<.00002$. For the identity, $v_{229}<-1$ and $v_n>1$ thereafter by the same finite checks and $mH_n<1$ from 240 with $a_1=577$.
+
+Each retained error is strictly smaller than $|c_n|$. On odd $n\to\infty$, both $v_n$ and $t_m$ tend to one. A single coefficient $d_m=-c_n$ makes $x_n=0$ and has cost tending to $b$. This proves sharpness in the stated class.\hfill$\square$
+
+\clearpage
+\sct{564\quad An exact test including a possible zero}
+
+A large error in the favorable direction can defeat a symmetric estimate. For $n\ge230$ define $y_n=w_n x_n/c_n$ and $q(y)=(y-1)^2/(1+y^2)$. We now act on each Taylor coefficient by a nonlinear function.
+
+\begin{theorem}[Complete norm criterion]\label{loss115}
+The equality $N_{\rm alt}=230$ is equivalent to
+\[
+ x_{229}\le0\qquad\hbox{and}\qquad
+ \exists\,p\in\mathbb N,\ p\ge1,\quad
+                 \sum_{n\ge230} q(y_n)^{2p}<1 .
+\]
+The sum is the squared Hardy norm of the series with coefficients $q(y_n)^p$ indexed from zero. Each sum is finite.
+\end{theorem}
+
+\head{Proof.}
+Here $0\le q\le2$ and $q(y)<1$ exactly for $y>0$. Also $q(y_n)\le(y_n-1)^2$, summable by Section 558 and $c_n>b$. Hence each fixed power is summable. If the norm test passes, every $y_n>0$. Conversely if every $y_n>0$, the summands tend to zero as $p$ grows and are dominated by $(y_n-1)^2$. The sum tends to zero. The condition at 229 is precisely what excludes every earlier permanent index.\hfill$\square$
+
+\head{A finite tail allowance.}
+Take $Y=(2^{S^2})^{45}$ as in Section 553 and $k=n-1\ge k_0=2^{245}Y$. Sections 541 and 545--547 and the scale substitution for Theorem~\ref{reduced113} bound the error in $w_n x_n$ about its leading terms by $(32Y+2^{476})/k<33Y/k$. The nonconstant terms and the geometric subtraction in $c_n$ cost less than $10^{15}/k$ for $n\ge236$. Multiply by $k$ and compare on each parity at 236 and 237 as in \texttt{collar115.py}. For $M\ge k_0$,
+\[
+ \sum_{n-1\ge M}q(y_n)^{2p}
+ \le\frac{(34Y/b)^{4p}}{(4p-1)(M-1)^{4p-1}} .
+\]
+Thus a strict test admits finite truncation. The cutoff is far too large for direct use. Equality at 229 would require an independent non-strict certificate. The Lean proof in \texttt{Onset115.lean} proves the equivalence given the coefficient hypotheses.
+
+\clearpage
+\sct{565\quad Two active constraints after differentiation}
+
+There is an intermediate test using just two exact corrections. For $3\le j\le33$ use the fixed decimals as before. With $g_n=w_n R^{-n}n^{-3/2}/b$ put
+\[
+ U_n=\sum_{j=0}^2\frac{A^j h^*_{n,j}}{\pi b(m)_j}
+   +\sum_{j=3}^{33}\frac{A^j h_{n,j}}{\pi b(m)_j},
+ \qquad s_n=\frac{m(m-1)}{227\cdot226}.
+\]
+Define $Y_n=s_n(w_nx_n/b-U_n)$, $Z_n=s_ng_n$ for $n\ge229$. Theorem~\ref{jets115} gives $Y,Z\in\ell^2$. In the coefficient picture this uses two derivatives followed by removal of degrees at most 224 and a fixed normalization.
+
+\begin{theorem}[Two active orders]\label{active115}
+For $C\in[.0485,.056]$ put $v_n(C)=U_n-Cg_n$. Then
+\[
+ \min_{n\ge229}s_n|v_n(C)|
+   =M(C):=\min\{-v_{229}(C),s_{230}v_{230}(C)\}>0.
+\]
+Thus $\|Y+CZ\|_2<M(C)$ suffices for onset at 230. The radius exceeds $14.40$ at $.055361$. Whether any $C$ passes is determined by two scalar quadratic minima.
+\end{theorem}
+
+\head{Proof.}
+The first two normalized numerators are bounded in Theorem~\ref{jets115}. The rational checks in \texttt{second115.py} and \texttt{SecondDerivative115.md} give the two signs, a maximum below $14.42$ at the intersection and scaled margins above $15.3$ for 231 through 239. From 240, $mCg_n<1$. Pairing the degree-zero lower bound $m(m-1)$ with the fourth term and the linear term $576(m-1)$ with the third gives
+\[
+ m(m-1)v_n(C)>206000+2\sqrt{576\cdot56\cdot10^6}
+                         +2\sqrt{13\cdot10^9}>790000.
+\]
+This exceeds $15.3\cdot227\cdot226$. On each of the two subintervals the squared norm minus the squared active margin has positive quadratic coefficient $\|Z\|^2-Z_i^2$ for $i=229$ or 230. Test its vertex projected onto that subinterval. A negative minimum suffices and is necessary for this strict test.\hfill$\square$
+
+The distance changes with $C$. Maximizing the available radius alone cannot certify feasibility.
+
+\clearpage
+\sct{566\quad A contour test at the first retained mode}
+
+Now use all eleven exact terms. Write $c_n^*=U_n^*-w_nG_n$ and let $D_*$ have high coefficients $w_nx_n-c_n^*$ at $m=n-2\ge227$. Equivalently subtract the eleven logarithmic Taylor terms of Section 540 from $-B_\epsilon(-Az)$ with its sign convention, differentiate, and add the entire series with coefficients $w_nG_n$. Low polynomial terms are immaterial. The remaining jump of $D_*$ is $O(u^{10})$ a distance $u$ along either cut because differentiation of the residual logarithmic multiplier loses one order.
+
+\begin{theorem}[One outer norm and one jump moment]\label{collar115}
+Assume continuation in $|z|\le\rho$, $\rho>1$, with only the two outward cuts from $\pm1$, continuous boundary values on each bank away from the endpoints and the local logarithmic representations above. Take
+\[
+ E=\inf_{P\in\mathcal P_{226}}
+      \|D_*(\rho e^{i\theta})-P(\rho e^{i\theta})\|_{L^2(\dd\theta/(2\pi))}.
+\]
+For $0<u<\rho-1$ bound the sum of absolute jumps divided by $2\pi$ by $u^{10}Q(u)$ with $Q$ bounded, nonnegative and nondecreasing. Extend $Q$ constantly to infinity at its limiting value. Set
+\[
+ J=\int_0^\infty \frac{u^{10}Q(u)}{(1+u)^{228}}\dd u,\quad
+ \kappa_\rho=\sup_{m\ge227}\rho^{227-m}
+                   \min\left\{11,\frac{(m)_{11}}{(227)_{11}}\right\}.
+\]
+Then
+\[
+        \boxed{\ \kappa_\rho\rho^{-227}E+J<46\cdot10^9
+                    \quad\Longrightarrow\quad N_{\rm alt}=230.\ }
+\]
+Here $\kappa_\rho=1$ for $\rho\ge227/216$. In particular at $\rho=1.10$ the pair $E\le5\cdot10^{19}$, $Q\le4\cdot10^{29}$ suffices.
+\end{theorem}
+
+The theorem is conditional. The continuation proved earlier supplies some collar. It gives neither this particular radius nor these two bounds.
+
+\clearpage
+\sct{567\quad Why the first mode controls the test}
+
+\head{Proof of Theorem~\ref{collar115}.}
+The first three scaled margins $c_n^*/10^9$ lie in
+\[
+ (-46.050,-46.048),\qquad (67.222,67.224),\qquad
+ (113.660,113.663).
+\]
+From 230, $(m)_{11}c_n^*$ increases on each parity. Indeed $(m)_{11}/(m)_j=(m-j)_{11-j}$ increases and the geometric term after scaling decreases by the ratio bound $A/(R(m-10))<1$. Also $c_n^*>b$ from 230 by the finite checks through 239, then $mH_n<1$ and the first correction. The rational bounds are in \texttt{collar115.py}. Since $11b>46\cdot10^9$, both estimates yield
+\[
+ \min\{11,(m)_{11}/(227)_{11}\}|c_n^*|>46\cdot10^9.
+\]
+
+Deform the coefficient contour after subtracting $P$. The endpoint circles vanish and the outer part costs at most $\rho^{-m}E$ by Cauchy--Schwarz and passage to the infimum. For the cuts use
+\[
+ \int_0^\infty u^{10}(1+u)^{-m-1}\dd u=10!/(m)_{11}.
+\]
+After normalization to probability, the mean of $Q$ decreases with $m$. Relative to the initial density the tilt $(1+u)^{227-m}$ decreases, so its covariance with $Q$ is nonpositive by integration of the two-point difference product. Hence the cuts cost at most $(227)_{11}J/(m)_{11}$. This proves the test. The ratio of successive uncapped outer factors is $(m+1)/(\rho(m-10))\le1$ for $\rho\ge227/216$. The displayed numerical pair costs less than $43\cdot10^9$.\hfill$\square$
+
+\head{A check on the size of the allowance.}
+Multiply every error by $(m)_{11}/(227)_{11}$. The fixed terms 11 through 33 together cost less than $9.761\cdot10^9$ uniformly by the sum of their absolute numerators at 227. The weighted geometric term costs less than $203\cdot10^9$. Thus even including those fitted terms, a relative geometric error up to $17\%$ and another weighted error up to $1.7\cdot10^9$ would fit. This is a sensitivity calculation. No such decomposition of the physical error has been established.
+
+The unresolved question is a bound on the physical remainder. Adding a polynomial at a retained mode leaves all logarithmic jets unchanged. Consequently even knowledge of all those jets alone would not settle the finite transition.
+
+\clearpage
+\sct{568\quad A test using only interior samples and energy}
+
+Use $f=D_*''/(b\cdot227\cdot226)$ and let $H$ be its projection onto degrees $a\ge225$. The eleventh-order remainder gives $[z^a]H=O(a^{-9})$. In particular $H'$ belongs to $H^2$. The argument of Section 565 with the exact eleven terms gives a scaled sign margin above $10.22$ at every retained order. The finite and low numerator checks for this change are in \texttt{collar115.py}.
+
+\begin{theorem}[Interior grid certificate]\label{grid115}
+Take $N>225$, $0<r<1$ and $B\ge\|H'\|_{H^2}$. For $\omega=e^{2\pi i/N}$ let
+\[
+ E_N^2=\sum_{j=225}^{N-1}\left|
+ \frac1N\sum_{k=0}^{N-1}f(r\omega^k)\omega^{-jk}\right|^2 .
+\]
+Then
+\[
+ \|H\|_{H^2}^2\le
+ \left(E_N+(1-r)B+\frac{3r^N B}{2N}\right)^2+(B/N)^2.
+\]
+An upper bound below $10.22^2$ proves onset at 230. For a fixed valid $B$ the right side tends to the true squared norm as $N\to\infty$ and $r\to1$.
+\end{theorem}
+
+\head{Proof.}
+The first 225 modes vanish from the retained residues. With $h_a=[z^a]H$ the measured vector has entries $r^jh_j+\sum_{\ell\ge1}r^{j+\ell N}h_{j+\ell N}$. Its alias term in each residue is bounded by
+\[
+ \frac{r^N}{N}\Big(\sum_{\ell\ge1}\ell^{-2}\Big)^{1/2}
+ \Big(\sum_{\ell\ge1}(j+\ell N)^2|h_{j+\ell N}|^2\Big)^{1/2}.
+\]
+Use $\sum\ell^{-2}\le2$ and disjoint residues. Removing radial damping costs at most $(1-r)B$ since $1-r^j\le j(1-r)$. The discarded tail has norm at most $B/N$. These estimates also give convergence by the reverse triangle inequality.\hfill$\square$
+
+\head{Stress tests.}
+At $N=2048$, $r=1-2^{-15}$, \texttt{grid115.py} encloses a synthetic norm between $7.3664$ and $7.3665$ and obtains an upper bound below $8.77$ despite a degree-224 term of size $10^{80}$. A degree-$N+224$ term of size 11 is invisible in $E_N$. The energy allowance detects the risk. The physical samples and energy bound are still missing.

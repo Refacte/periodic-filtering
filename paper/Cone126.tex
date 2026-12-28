@@ -1,0 +1,221 @@
+\clearpage
+\sct{738\quad Using all eleven earlier readings on each parity}
+
+The next test uses a different angular hypothesis. Retain the
+physical and finite inputs of Theorem 238, including Sections
+673--675, and the regular two-cut continuation at $\rho=1.10$.
+Write $h_i$ for the real outer coefficients of $D_*$ as before.
+Require only
+\[
+ \sum_{i\ge227}(h_i/E)^2\le1,\qquad E=10^{21}.
+\]
+This follows from the distance bound in Section 566.
+It omits all negative frequencies. Put $t=10u$.
+
+\begin{theorem}[Adverse floors from measured coefficients]\label{cone126}
+Each of the following lower bounds on both parities implies onset
+at 230. No order or upper bound is imposed on the jump.
+\[
+ \begin{array}{c|c|c}
+ &\text{sufficient}&\text{failure possible in comparison}\\\hline
+ k=0&q\ge-42.55\cdot10^{30}&q\ge-42.60\cdot10^{30}\\
+ k=4&q\ge-1165\cdot10^{30}t^4&q\ge-1166\cdot10^{30}t^4
+ \end{array}
+\]
+The right column concerns the projected angular constraint,
+continuation, prescribed coefficients through $m=248$ and the
+four jump coefficients on each parity, without the stationary
+equations. The witnesses can match any earlier readings inside
+the intervals used below.
+\end{theorem}
+
+The first row allows a constant adverse size over fifteen times
+the earlier sufficient value of Theorem 242. The angular condition
+here uses simultaneous control starting at 227. The second row
+allows a lower bound on the remainder after subtracting the
+positive cubic, provided that bound is at least $-1165\cdot
+10^{30}t^4$. It also works directly on $q$.
+
+The idea is to add the proposed floor in absolute value. A bad
+sign would then place a moment vector of a positive measure within
+one unit of the known vector with its last entry unchanged
+or decreased. A polynomial with one double positive zero separates the two.
+
+\clearpage
+\sct{739\quad Twelve coordinates and a double root}
+
+\head{Proof.}
+For either row write $q\ge-10^{30}Q t^k$. Put
+\[
+ l_i=\frac{E}{b\rho^i},\qquad
+ U_i=\frac{10^{30+k}}{b}\int_0^{.10}\frac{u^{10+k}\dd u}{(1+u)^{i+1}} .
+\]
+Fix $m\ge249$. Let $j=227$ for odd $m$, $228$ otherwise.
+Use $i=j,j+2,\ldots,j+20$ followed by $m$, and write $r_i=(i-j)/2$.
+Form the vector $v$ with entries
+\[
+ v_i=(d_i+Q U_i)/l_i\quad(i<m),\qquad
+ v_m=(-C_m+Q U_m)/l_m .
+\]
+Put $y=(C_m+d_m)/l_m$ and denote the last unit vector by $e$.
+Then, with $x=(\rho/(1+u))^2$, we have
+\[
+ v+ye=\int (x^{r_i})_i\dd\mu+\xi,\quad
+ \dd\mu=\frac{u^{10}(q+10^{30}Qt^k)}{b l_j(1+u)^{j+1}}\dd u,\quad
+ \xi_i=h_i/E .
+\]
+In particular $\mu\ge0$ and $\|\xi\|_2\le1$.
+
+It suffices to find $c$ with
+\[
+ c_m>0,\qquad \sum_i c_i x^{r_i}\ge0\quad(1\le x\le\rho^2),
+ \qquad -c\cdot v>\|c\|_2 .
+\]
+Indeed the scalar product forces $y>0$. The full abstract
+integral implication after normalization is checked in
+\texttt{Cone126.lean}. The certificate works even if the floor
+is violated, provided the integral of its polynomial against
+the negative part of $\mu$ is below $-c\cdot v-\|c\|_2$.
+For any modes treated directly in Section 740 retain their own
+loss bounds in that variant.
+
+\clearpage
+\sct{740\quad Two centers suffice for all orders}
+
+Take $z=1.091$ in the first row and $z=1.063$ in the second.
+Use the same $z$ on both parities and for every tested order.
+Let $w_i=z^{r_i}$, $p_i=r_i w_i$, and let $v^0$ be a vector of
+dyadic midpoints of the enclosures for $v$. Compute
+\[
+ c=\operatorname{proj}_{\operatorname{span}(w,p)}v^0-v^0 .
+\]
+Use the exact two by two Gram formula with outward bounds.
+The two vectors are independent by their first two entries.
+The polynomial has a double zero at $z$ by exact orthogonality.
+In every case the coefficients start and end positive with
+exactly two sign changes. By Descartes' rule this exhausts the
+positive zeros counted with multiplicity. The polynomial is
+nonnegative on the entire positive axis.
+
+Here is the finite verification in \texttt{cone126.py}. Use
+the first interval on the paired lines of \texttt{signs122.log}
+through $m=242$ and the last transform in \texttt{native125.log}
+thereafter. In the former convert by
+$d_i=226\cdot227 X_{i+2}/(i(i-1))-C_i$.
+For $s=10+k$ use
+\[
+ U_i=\frac{10^{30+k}s!}{b(i)_{s+1}}
+ \left(1-\frac{\sum_{a=0}^s\binom ia(.10)^a}{\rho^i}\right).
+\]
+The projection uses midpoints only to choose $c$. The last
+inequality uses the complete intervals.
+\[
+\begin{array}{c|c|c|c}
+ k& m\text{ tested by projection}&
+ \min(-c\cdot v/\|c\|_2)\text{ exceeds}&\text{index}\\ \hline
+ 0&249\text{--}325&1.00008&281\\
+ 4&249\text{--}316&1.0004&273
+\end{array}
+\]
+For the remaining indices through 599 the direct bound
+$D_m>Q U_m$ suffices. From 600 use $D_m>1$ by Section 737
+and $Q U_m\le Q U_{600}<1$ by the integral. This proves the
+two implications.
+
+A second check in \texttt{rational126.py} integrates by expanding
+in $1+u$, rounds outward to rational input boxes, then uses
+orthogonalization. For all 290 tests here and in Section 742,
+exact division by $(x-z)^2$ leaves strictly positive coefficients.
+The squared separation inequalities hold over the rational boxes.
+
+\clearpage
+\sct{741\quad Near matching witnesses}
+
+For the right column start on the odd parity with the negative
+floor and add a positive atom to give $\mu$ mass $H$ at $x=z$.
+Use $v$ from Section 739 with the indicated $Q$.
+\[
+\begin{array}{c|r|r|c|c}
+ k&Q&m&z&H\\\hline
+ 0&42.60&281&1.090668252&6.280058001\\
+ 4&1166&273&1.062844818&17.437005645
+\end{array}
+\]
+Take $\xi_i=v_i-Hz^{r_i}$ so the target is exactly zero.
+On the even parity take just a positive atom in the original
+jump integral, giving normalized moments
+$.0245(1.09)^{(i-228)/2}$. Use
+$\xi_i=d_i/l_i-.0245(1.09)^{(i-228)/2}$ there through 248.
+The sum of the squared costs on both parities is below $.9995$
+for either row by the same interval script. All other projected
+modes can be zero.
+
+To implement these limiting data with regular functions, all
+atom locations are interior and the changes of density have
+strictly positive factors there. Approximate the positive atoms
+by positive polynomial bumps as in Section 735, vanishing to
+order at least four at zero and at least two at $.10$. On the
+odd parity multiply the negative floor by
+\[
+ (1-(1-t)^L)^4(1-t^L)^2 .
+\]
+This preserves the lower bound, removes the initial jet and
+vanishes at the other end. As $L$ tends to infinity the
+multiplier tends to one at every interior point. Insert the
+positive initial cubics as in Section 735. The finite moments
+converge by concentration and dominated convergence.
+
+Use the two-cut integral there and a real polynomial to fit the
+earlier readings and the target exactly. Its angular prices
+converge to those just calculated. The strict slack even permits
+a small negative target. This proves the obstruction.\hfill$\square$
+
+The negative Fourier modes are unrestricted here. A counterexample
+with a bound on the full outer norm would require additional work.
+
+\clearpage
+\sct{742\quad Near matching tests for the primitive}
+
+\begin{theorem}[Primitive floors]\label{pcone126}
+Use the primitive continuation and orientation of Section 736
+and the finite premises of Section 738. Assume the real angular
+coefficients $H$ of the primitive satisfy
+$\sum_{i\ge227} H_{i+1}^2\le(4.4\cdot10^{18})^2$.
+Set $\widetilde q=11G/u^{11}$. For
+$\widetilde q\ge-10^{30}Qt^k$ on both parities, the following
+rows give sufficient values and comparison failures in the same
+sense as Theorem~\ref{cone126}.
+\[
+ \begin{array}{c|c|c|c|c}
+ k&\text{sufficient }Q&\text{failure at }Q&
+       \text{projection center}&\text{limiting index}\\\hline
+ 0&42.09&42.12&1.082&281\\
+ 4&882.6&883.45&1.056&273
+ \end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+Replace $l_i$ by $(i+1)l_i/250$ and $U_i$ by
+\[
+ \frac{(i+1)10^{30+k}}{11b}
+ \int_0^{.10}\frac{u^{11+k}}{(1+u)^{i+2}}\dd u .
+\]
+The extra factor $i+1$ cancels in the normalized vector.
+The density in Section 739 uses the new integrand with $i=j$,
+divided by the new $l_j$ and with $10^{30+k}u^k$ replaced by
+$\widetilde q+10^{30}Qt^k$. Thus $x$ is unchanged.
+Section 740 works on the same ranges, with ratios above
+$1.00008$. From 600 use the full integral to infinity
+in the upper bound for the loss. Its value times $Q$ is
+below one at 600 by \texttt{cone126.py} and decreases by the
+factorial formula. In fact the factor $i+1$ cancels the first
+factor of $(i+1)_{12+k}$.
+
+Use the witness pairs $(z,H)$ equal to
+$(1.082296901,6.743440774)$ and $(1.056222562,18.923721562)$
+at the indicated indices. For even $i$ take $(1.078,.0275)$.
+Squared costs are below $.9998$. Apply Section 741 to the
+primitive, with parities exchanged in the Cauchy kernels.
+Its cubic in $\widetilde q$ uses $11q_s/(11+s)$.
+Adjust the constant to give value zero at zero.\hfill$\square$

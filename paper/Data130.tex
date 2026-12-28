@@ -1,0 +1,81 @@
+\clearpage
+\sct{844\quad How much do the recorded error disks allow?}
+
+Keep $n=429$, $a=4096\rho$, $\omega=\exp(2\pi i/n)$ and
+$w=4096z$. Let $y$ be the held position polynomial of
+Section 638. At $z_i=\rho\omega^i$ put
+\[
+ t_i=-\frac{\log(1-z_i)}{2z_i}\bigl(Y_i-y(z_i)\bigr),
+ \qquad c_k=\frac{\sum_{i=0}^{n-1}t_i\omega^{-ik}}{na^k}.
+\]
+Use the exact proposed $Y_i$ and the rational upper prices
+$E_i$ of Section 793, completing by conjugacy and reflection.
+Write $g_1=1.17$, $g_2=1.033$, $B_1=2.02\cdot10^{-55}$,
+$B_2=10^{-112}$. The first cap uses the unrounded calculation
+in Section 791.
+
+\begin{theorem}[Sharpness for the recorded disks]\label{sharpdata130}
+Allow any $P=F_1+F_2$ with real Taylor coefficients in
+each summand, holomorphic and bounded by $B_j$ on its
+respective disk of radius $g_j$, satisfying
+$|P(a\omega^i)-t_i|\le E_i$. For $0\le k<n$ put
+\[
+ U_k=\bar E a^{-k}+
+ \sum_{j=1}^2\frac{B_j}{g_j^k((g_j/a)^n-1)}.
+\]
+The set of possible coefficients $[w^k]P$ lies in
+$c_k+[-U_k,U_k]$ and contains
+\[
+ c_k+(1-2\cdot10^{-25})[-U_k,U_k].
+\]
+\end{theorem}
+
+\head{Proof.}
+For the upper inclusion apply the Fourier formula and the
+two Cauchy bounds of Theorem~\ref{alias129}.
+For the reverse inclusion use $C(w)=\sum_{l=0}^{n-1}c_l w^l$.
+Its absolute coefficient sum at $g_1$ is below
+$2.215\cdot10^{-80}$ by \texttt{transfer130.py}.
+Here it matters that the whole held term was subtracted
+at the nodes, including its aliases.
+
+\clearpage
+\sct{845\quad Saturating the individual allowances}
+
+\head{Proof continued.}
+Fix $k$. Let $D$ interpolate $E_i\omega^{ik}$ on the
+same nodes with degree below $n$. It has real coefficients,
+$[w^k]D=\bar E a^{-k}$, and absolute coefficient sum at
+$g_1$ at most $\bar E\sum_{l<n}(g_1/a)^l<10^{-500}$.
+Put $\lambda=1.2\cdot10^{-25}$, so $C\pm D$ cost less
+than $\lambda B_1$. For each $g=g_j$ let $q=(a/g)^n$ and
+\[
+ H_g(w)=(w/g)^k\,\frac{q-(w/g)^n}{1-q(w/g)^n}.
+\]
+This function vanishes at all nodes, has norm at most one
+on its disk and contributes $q/g^k$ in slot $k$.
+Take the same choice of sign in
+\[
+ F_1=C\pm D\pm(1-\lambda)B_1 H_{g_1},
+ \qquad F_2=\pm B_2 H_{g_2}.
+\]
+The factor lost relative to the first alias allowance is
+$1-(1-\lambda)(1-q)$, and for the second it is $q$.
+Both losses are below $2\cdot10^{-25}$ since $q<10^{-670}$.
+Convexity gives the whole inner interval.\hfill$\square$
+
+\head{The first undecided order.}
+At $k=272$ convert $c_k$ to the original variable by
+multiplying by $4096^k$, then add $[z^k](-y(z)\log(1-z)/(2z))$. This is exactly
+$\sum_{l=0}^{62} [z^l]y/(2(k-l+1))$. Apply the sign
+$(-1)^k$ to the combined position contribution and include
+the analytic addition as in Section 793. In units of $X_{273}$
+the center is between $24.0969$ and $24.097$,
+the measured radius exceeds $47323$, and the replacement
+costs below $.005983$. Both signs remain possible even with
+all prices treated jointly in this class.
+
+The construction fixes the actual recorded disks. It imposes
+neither the stationary equations nor extra exact Taylor or
+off-grid data. Its extremizers can depend on $k$.
+It gives no counterexample to physical alternation.

@@ -1,0 +1,91 @@
+\clearpage
+\sct{674\quad Transferring the printed intervals}
+
+To complete the numerical proof of Theorem~\ref{result122}, check
+the change in parsing precision. Write $W$ for one coordinate
+interval parsed at 1180 digits and $R$ for the same text at 1260
+digits. For centers $c$ and radii $r$ charge
+\[
+ e=\max\{0,|c_W-c_R|+r_W-r_R\}.
+\]
+This is positive on 429 of 430 standard coordinates and seven of
+eight tighter repeats. On all these inputs $e<2\cdot10^{-1261}$
+by exact dyadic comparison in \texttt{third123.py}.
+
+The writer checks that $W$ contains the computed coordinate
+interval enlarged by $p=10^{-1107}$. If the actual solution is
+within $d$ of this computed interval, then $e+d\le p$ guarantees
+containment in $R$ by the triangle inequality. In Section 641 set
+\[
+ \begin{aligned}
+ d_J&=9G\{4\cdot10^{-v}+2(M-J)10^{1-u}\},\\
+ d_O&=3000\cdot10^{-u},\qquad d_F=10^{-f},\qquad G=4.68\cdot10^{10}.
+ \end{aligned}
+\]
+Retain the correction $8\max(d_J,d_O,d_F)$. The triples
+$(v,u,f)=(1150,1130,1120),(1153,1154,1135)$ give
+$d<1.38\cdot10^{-1108},1.39\cdot10^{-1132}$ respectively.
+For the second triple $p=2\cdot10^{-1132}$. Both tests pass.
+
+\head{A separate rational calculation.}
+Read the 429 decimal centers as exact rationals with coordinate
+errors $1.02\cdot10^{-1106}$, enclosing the full writer intervals.
+For $k=n-1$ compute
+\[
+ \frac{\sum_{i=0}^{428}(a_i\cos\theta_i+b_i\sin\theta_i)}
+ {429\rho^k},\qquad \theta_i=2\pi ik/429 ,
+\]
+where $a_i+{\rm i}b_i$ is the center at node $i$ and $\rho$ is
+the mesh radius. Multiply the coordinate error by the mean sum of
+absolute trigonometric factors before dividing by $\rho^k$.
+An integer calculation gives the factors within $10^{-1210}$,
+so $10^{-1280}$ covers their effect on the numerator mean.
+The full rounding argument is in \texttt{SignReview123.md}.
+
+\clearpage
+\sct{675\quad A sharp interval for the gauge amplitude}
+
+Write $Y$ for the physical position jet, $h_e=h/\epsilon$ and
+$R_0$ for the cycle radius of Section 569. Put
+\[
+ p_n=(-1)^{n-1}[\epsilon^{n-1}](h_eY/2),\qquad
+ t_n=-n^{3/2}R_0^n p_n .
+\]
+Vary the analytic contribution, keeping these stationary terms fixed.
+
+\begin{theorem}[Two active gauge constraints]\label{recover123}
+Under the premises of Theorem~\ref{result122}, the values
+$p_n+C/(n^{3/2}R_0^n)$ are strictly negative at $26\le n\le229$
+and strictly positive at $230\le n\le247$ exactly for
+$t_{230}<C<t_{229}$. Moreover
+\[
+ \begin{aligned}
+ .159082212894437&<t_{229}<.159082212894438,\\
+ .107132104572872&<t_{230}<.107132104572873 .
+ \end{aligned}
+\]
+\end{theorem}
+
+\head{Proof.}
+In Section 674 add $\frac12\sum_{\ell=0}^{\min(k,62)}
+y_\ell/(n-\ell)$, with $y_\ell=[\epsilon^\ell]y$, and apply
+$(-1)^k$. Include the alias and replacement bounds of Sections
+661 and 672 multiplied by $4096^k$ in these unscaled units
+before the factor $n^{3/2}R_0^n$. Using the root interval of
+\texttt{signs104.py}, \texttt{third123.py} gives the displayed
+bounds, $t_n>.165$ through 228 starting at 26, and $t_n<-.013$
+from 231 through 247. Each sign is the sign of $C-t_n$,
+proving both directions.\hfill$\square$
+
+For the actual varying amplitudes $n^{3/2}R_0^nq_n$, Section 569
+gives positivity and an upper bound .15444. At 230 monotonicity
+and the scalar check at 229 give a lower bound .15060. Hence the
+same signs follow without reconstructing the gauge polynomial.
+
+\head{A tighter last reading.}
+Assume also outward decimal printing as in FLINT 3.6.0.
+The standard writer adds $10^{-1106}$ before printing a radius
+$1.01\cdot10^{-1106}$. Thus the center error including $d$ is
+below $2.38\cdot10^{-1108}$. Repeating the last test gives
+$29.5470<X_{247}<29.8373$ and $.690<d_{245}<.940$ by Section 671.
+

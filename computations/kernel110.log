@@ -1,0 +1,2 @@
+PASS four finite signed contour examples, numerical residuals below 1e-42
+PASS all four reject reversed caps, missing primitive and missing character flip

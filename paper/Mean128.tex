@@ -1,0 +1,118 @@
+\clearpage
+\sct{773\quad The price for the mean absolute test}
+
+Let $a=\widehat V(250)$ and
+$\mathcal M(V)=\inf_{\deg L\le249}\int|V-L|$
+for complex trigonometric polynomials and normalized arclength.
+Use the original terminal argument of Section 761 and the
+hypotheses of Section 768. Keep all jumps and the primitive
+coefficients through degree 254 fixed. Allow real polynomial
+changes at higher degrees. Write $I$ for the infimum of
+$\mathcal M$ over changes with at least one sign failure.
+
+\begin{theorem}[Mean failure threshold]\label{mean128}
+One has $1.040601<I<1.040604$. In particular
+$\mathcal M(V)\le1.04060$ for the actual unmodeled secant
+would prove onset at 230. More precisely
+\[
+ 4.715\cdot10^{-765}
+ <a+B_s^2/(4a)-I<4.717\cdot10^{-765}.
+\]
+The same assertions hold on fixing through 259 with the
+stronger transfer hypotheses.
+\end{theorem}
+
+\head{Proof.}
+See \texttt{MeanReview128.md} and \texttt{Folded128.md}.
+Write $B=B_s$, $d=k_*-250$ and, using Section 769, set
+\[
+ S(t)=\sum_{j\ge1}t^j b_{jd-250},\qquad
+ \Phi(t)=(1-t^2)(a-S(t))+tB .
+\]
+For a failure at $k_*$ pair $Z=z^{-250}(V'-L)$ with the
+unimodular function
+\[
+ \frac{1-tz^d}{1-tz^{-d}}
+ =-tz^d+(1-t^2)\sum_{j\ge0}t^j z^{-jd}.
+\]
+The real pairing is at least $\Phi(t)$ since the coefficient at
+$d$ is at most $-B$. The free indices $-499,\ldots,-1$
+are avoided. Other failing frequencies cost more. For $k<750$
+use $C_{k-1}>2$. Otherwise use $k-250$ in the pairing.
+The gap of Section 768 and monotonicity on either side exceed
+the possible change in the negative-frequency charge.
+
+\clearpage
+\sct{774\quad Matching the phase while keeping the readings}
+
+With $.6642204<a<.6642250$ there is a unique maximum of
+$\Phi$ on $[.75,.76]$ at $t\in(.7527,.7528)$. Indeed the
+correction and its first two derivatives cost below $10^{-757}$
+by $b_j<10^{-760}$. For $\ell\ge500$ put
+\[
+ h_\ell=\sum_{j\ge0}(j+1)t^j b_{\ell+jd-250}.
+\]
+Seek $Z=(1-tz^d)^2p$ with $p$ nonnegative and even.
+Prescribe $p_\ell=-h_\ell$ at the high indices, and
+$p_j=\widehat V(250+j)-2th_{d-j}+t^2h_{2d-j}$ for
+$0\le j\le4$ or 9. The measured modes then agree.
+Since $h_d=S'(t)$ and $h_d-th_{2d}=S(t)/t$, the coefficient at
+$d$ is exactly $-B$ by the critical equation.
+
+To realize the low entries first remove $.01$ from $p_0$.
+The Toeplitz matrix with diagonals $500p_j/(500-j)$ remains
+positive definite by the interval test in \texttt{meancheck128.py}
+and the perturbation bounds in \texttt{Folded128.md}.
+Represent it by a real Gram family. Its shift is an isometry
+between the two overlapping blocks. Extend to an orthogonal
+map $U$ and use the first vector $u$ to form
+\[
+ \frac1{500}\left\|\sum_{j=0}^{499}z^j U^j u\right\|^2+.01 .
+\]
+This realizes the original low entries.
+Impose the high pairs through $H=\lfloor\exp(10^{685})\rfloor$.
+Since $h_\ell<1.74\cdot10^{-688}/(\ell-250)$, the change is
+below $.0035$. Before restoring the remaining negative modes
+the norm equals $\Phi(t)$ by substitution. Restoration costs
+below $\exp(-10^{684})$ by the square tail. Approximate the
+remaining free modes by finite polynomials as in Section 758.
+
+\clearpage
+\sct{775\quad The sign of the bank correction}
+
+For completeness the lower bound by $\Phi(t)$ is strict even
+as an infimum. Otherwise on an infimizing sequence put
+$Y=Z/(1-tz^d)^2$. Its $L^1$ norm stays bounded and
+$\int(|Y|-\Re Y)\to0$. Thus $\||Y|-Y\|_1\to0$
+by Cauchy--Schwarz. But its modes $-\ell$ for $\ell\ge500$
+are exactly $-h_\ell$. Integrating near the outer bank gives
+$h_\ell\ge c'/\ell$ for some $c'>0$. Positivity of the
+Fej\'er mean of $|Y|$ at zero, first passing to the limit
+at fixed order $N$, would bound
+\[
+ 2\sum_{\ell=500}^N(1-\ell/(N+1))h_\ell
+ \le999\sup\|Y\|_1 .
+\]
+Letting $N$ grow gives a contradiction.
+
+To compare with the original parabola, set
+\[
+ c=\frac{6.3262\cdot10^{28}s^{11}}{132b},\qquad
+ C=\frac{6.3266\cdot10^{28}e^{11s}s^{11}}{132b}.
+\]
+Section 769 gives $ce^{-js}\le b_j\le C$.
+For $x=t$ and $x=B/(2a)$ we therefore have
+\[
+ x(1+x)c\frac{(1-x)e^{-ds}}{1-xe^{-ds}}
+ \le (1-x^2)S(x)\le x(1+x)C .
+\]
+Both maxima occur in $(.7527,.7528)$. Evaluating the
+correction at both optimizers brackets the difference of the
+maxima. The interval calculation in \texttt{folded128.py} gives
+the stated margin even after the truncation charge.
+\hfill$\square$
+
+This estimates a difference formed with the same exact
+parameters. It would be impossible to see this shift by
+subtracting the two separately rounded prices.
+The physical mean remains unbounded at the required scale.

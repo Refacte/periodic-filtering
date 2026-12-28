@@ -1,0 +1,22 @@
+PASS Intervals131.lean 8d25f7d3a24d2ba34f5619b55b3ae9830a341ab20659961e87a4baaca1e1f6d5
+'Filter131.Intervals.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.variance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.clear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.margin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.debit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.cost_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.budget_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_free_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.gap_gt_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Readings131.lean b14d8679fea674262fec1a32063984608945151f3932ba3b6dad54e044ad8a68
+'Filter131.Readings.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Readings.exact_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS explicit replay of Intervals131 and Readings131, imports trusted, 19 new statements

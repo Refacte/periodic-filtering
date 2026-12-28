@@ -1,0 +1,13 @@
+PASS 275 gap -2 [1.799161615759e-108 +/- 2.34e-121]
+PASS 275 gap 2 [1.408498990662e-108 +/- 4.27e-121]
+PASS 275 excess [1.022618458006774391781416e-34 +/- 4.04e-59]
+PASS 276 [0.08568623242181 +/- 3.86e-15] [1.740751610558e-1457 +/- 1.47e-1470] [1.740971749870e-1457 +/- 2.51e-1470]
+277 squared charges from center intervals [2.93 +/- 4.63e-3] [0.0002 +/- 6.41e-5]
+PASS 278 minimax 249 [1.106934282097 +/- 4.16e-13]
+PASS 278 minimax 253 [1.096950985128 +/- 3.96e-13]
+PASS 278 rounded and single node choices
+PASS 279 low degree extension 5 [0.0065778970 +/- 2.21e-11]
+PASS 279 low degree extension 10 [0.0025425295 +/- 2.77e-11]
+PASS 279 correction [4.7154337e-765 +/- 4.77e-773] [4.7166275e-765 +/- 2.28e-775]
+PASS folded gap scalars
+PASS derivative model and adjacent differences on the measured head

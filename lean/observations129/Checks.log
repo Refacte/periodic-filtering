@@ -1,0 +1,5 @@
+Observations129.lean d40fa3ddad0e646e886a891bbd0ac3bb6b4b02f0cc0dee2ec32700e5ecb45de7
+'Filter129.Observations.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter129.Observations.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter129.Observations.sign_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS explicit replay of Observations129, imports trusted

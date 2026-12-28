@@ -1,0 +1,8 @@
+PASS 161 total .040155811 .040155813 4.39824697 4.39824714
+PASS 161 tail .040671218 .040671220 4.36845400 4.36845418
+PASS 162, all retained rows, both power endpoints, constant envelope, parity test
+PASS 163, signed sums with three original collars
+PASS 168, cap for 2047 at endpoints [4.34008594 +/- 2.62e-9] [4.33968043 +/- 2.35e-9]
+PASS 168, all other rows at upper endpoint exceed [4.342869347 +/- 2.46e-10]
+PASS slope and L2 example at radius 1.000042
+Conditional tests only. No physical samples or finite-slit bounds supplied.

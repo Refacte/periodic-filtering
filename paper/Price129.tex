@@ -1,0 +1,172 @@
+\clearpage
+\sct{797\quad A quantitative gap in the folded comparison}
+
+Use Theorem~\ref{mean128} and its notation for either prefix.
+Write $t$ for the critical point, $d=k_*-250$ and $A=10^{693}$.
+The small positive gap there has a definite logarithmic scale.
+
+\begin{theorem}[Size of the folded gap]\label{foldgap129}
+For the exact inputs in that comparison,
+\[
+             e^{-2A}<I-\Phi(t)<e^{-A}.
+\]
+\end{theorem}
+
+\head{Upper bound.}
+Write $K_n(\theta)=n^{-1}|\sum_{j=0}^{n-1}e^{ij\theta}|^2$.
+Use the real even extension in Theorem~\ref{mean128}, this time
+reserving $.0103+.35K_{500}$ before completing the low data.
+In the matrix with entries $500p_j/(500-j)$ on diagonal $j$
+this subtracts $.35$ everywhere and $.0103$ on the main diagonal.
+After the same adjacent row and column differences with factor $.95$
+strict diagonal dominance remains, with margin above $.002$
+by \texttt{pricetest129.py}.
+
+Put $H=\lfloor e^A\rfloor$. Subtract
+$2\sum_{\ell=500}^H h_\ell\cos(\ell\theta)$ as before.
+The sum in absolute values costs below $156$ since
+$h_\ell\le7.76\cdot10^{-692}/(\ell-250)$.
+For $|\theta|\le.001$ the reserved kernel alone exceeds $160$.
+Elsewhere replace both densities $h_\nu(v)$ by their common
+lower bound $6.3262\cdot10^{28}v^{11}/(11b)$. The error is
+below $.000064\cdot156<.0100$. The resulting coefficients
+decrease, with the first below $10^{-760}$, so summation by
+parts costs below $10^{-755}$. The resulting polynomial $p$
+exceeds $.0002$ everywhere.
+
+The exact repair in the factor multiplying $(1-tz^d)^2$ is
+$T=-\sum_{\ell>H}h_\ell z^{-\ell}$. Its linear term integrates
+to zero against $|1-tz^d|^2$. Thus
+$|p+T|\le p+\Re T+|T|^2/(2p)$ charges at most
+$10^4\|T\|_2^2<e^{-A}/2$. Approximate the free positive
+modes as before.
+
+\clearpage
+\sct{798\quad A Poisson kernel detects the missing mass}
+
+\head{Lower bound continued.}
+A failure away from $k_*$ already costs above
+$\Phi(t)+10^{-108}$. Otherwise write $Y=Z/(1-tz^d)^2$,
+$w=|Y|$, $N=e^{2A}$. Suppose
+$\|Z\|_1-\Phi(t)\le 2/N$. The phase pairing gives
+\[
+ \int(w-\Re Y)\le 2/(.06N),\qquad
+ \int w<.665,\qquad \|w-Y\|_1<10^{-750}.
+\]
+Indeed $Y_0=p_0\le a$, and use Cauchy--Schwarz for the
+last assertion. The fourth coefficient $Y_4=p_4$ has modulus
+below $.545$ by the same data check. At $-\ell$ for
+$\ell\ge500$ the coefficients of $Y$ are $-h_\ell$.
+
+Let $P$ be the Fourier sum of $w$ through degree 499.
+Comparison with $K_{10^{10}}*w$ gives $P\ge-.0001$.
+The loss in low weights is below $.00007$, and all other
+coefficients in that mean are smaller than $10^{-749}$.
+Apply exact quadrature at the 504th roots of unity to
+$(P+.0001)|1+z^4|^2$. Keeping only the term at 1 gives
+$P(1)\le252(.665+.0001+.546)<306$.
+
+Put $\rho=1-100/N$, $G=(1+\rho z)/(1-\rho z)$, $U=\Re G$.
+For $\ell\ge M=\lceil10^6/s\rceil$ one has
+$h_\ell>7.7\cdot10^{-692}/\ell$ by keeping $0\le j\le64$
+and $s-20/\ell\le v\le s$. Hence
+\[
+ 2\sum_{\ell\ge500}h_\ell\rho^\ell
+ >2(7.7\cdot10^{-692})(2A-200)>307.
+\]
+Replacing the first 499 powers of $\rho$ by one and the low
+coefficients of $Y$ by those of $w$ costs below $.01$.
+Thus $\Re\int GY<-.99$. But $|G|^2\le.04NU$, so
+$X=\int Uw\ge0$ satisfies
+$X\le-.99+\sqrt{(.16/.06)X}$, impossible.
+This proves the strict bounds even for the infimum.
+Details are in \texttt{PriceReview129.md}.\hfill$\square$
+
+\clearpage
+\sct{799\quad A one-sided test on the physical derivative}
+
+Use $F(z)=\sum_{j\ge0}x_jz^j$, $x_j=d_{249+j}$ from
+Theorem~\ref{positive128}, retaining the regular part.
+The required signs here are $x_j>-C_{249+j}$. Use the signed
+prefix through 250 and either measured head of
+Theorem~\ref{mean128}. Put $a_0=x_0$, $W=2\Re F-a_0$.
+All means use normalized arclength.
+
+\begin{theorem}[Negative mass on the unit circle]\label{realtrace129}
+The bound
+\[
+                  \int W_-\le(1-a_0)/2
+\]
+suffices for onset at 230. In particular $.16788$ suffices.
+In the class allowing higher real polynomial changes while
+keeping the measured head and all jumps, the failure infimum
+of this integral equals $(1-a_0)/2$ and is unattained.
+Without a failure requirement the infimum is zero.
+\end{theorem}
+
+\head{Proof.}
+For $j>0$, $|x_j|\le\|W\|_1=a_0+2\int W_-$ and
+$C_{249+j}>1$. The first reading gives $0<a_0<.664224$.
+The positive extension from Theorem~\ref{mean128} also works
+for the derivative readings since their difference from the
+secants is below $10^{-28}$. Let $p\ge0$ be that real even
+polynomial of degree at most 499 reproducing the readings.
+
+For even $j>998$ and $m\ge2$ take
+\[
+ p(\theta)\big[(1+u)K_m(j\theta+\pi)-uK_m(j\theta)\big],
+ \qquad (1+2u)a_0(1-1/m)=C_{249+j}.
+\]
+The low coefficients are unchanged, the coefficient at $j$
+is $-C_{249+j}$ and the negative mass costs at most $ua_0$.
+Here $u>0$. Realize the positive coefficients of this polynomial
+by changing the corresponding Taylor coefficients through any
+sufficiently high cutoff. The old remaining tail tends to zero
+in mean. Let $j,m$ grow, using $C_{249+j}\to1$ along this parity.
+For zero infimum use $p$ alone and the same repair.\hfill$\square$
+
+\clearpage
+\sct{800\quad Real and imaginary costs after a geometric model}
+
+Let $M$ be analytic with absolutely summable real coefficients,
+nonnegative above degree $q$. Assume the signs through $j=q$
+are known and write $E=F-M$. For a complex trigonometric
+polynomial $L$ of degree at most $q$ put
+\[
+ T_\beta=2(1-\beta)\Re E+2i\beta\Im E-L,
+ \qquad 0\le\beta\le1 .
+\]
+Every coefficient at $j>q$ is $x_j-M_j$. Thus
+$\int |T_\beta|\le1$ suffices. The endpoints use only one
+component. With $M=a_0/(1-.95z)$ and $L=0$, the contribution
+through $j=9$ to this norm is below $.019$ for every $\beta$.
+Indeed the squared model error there is below $.000180$ and
+the squared norm costs at most twice that. These numerical
+claims use the stronger ten readings.
+
+\begin{theorem}[A sharp adjacent difference test]\label{diffprice129}
+For $0<r<1$ assume $x_q\ge0$. With the signed prefix as above,
+\[
+         \sum_{j>q}(x_j-rx_{j-1})^2\le1-r^2
+\]
+suffices. The threshold is the unattained failure infimum for
+real polynomial changes above $q$ preserving the jumps.
+\end{theorem}
+
+\head{Proof.}
+Writing $e_j=x_j-rx_{j-1}$, one has
+$x_n=r^{n-q}x_q+\sum_{q<j\le n}r^{n-j}e_j$.
+Cauchy--Schwarz bounds the adverse sum by
+$\sqrt{1-r^{2(n-q)}}<1$ under the test. For a failure choose
+even $n>q$ and take $e_j$ proportional to $-r^{n-j}$ through
+$n$, attaining $x_n=-C_{249+n}$. Set subsequent differences
+to zero. The cost tends to $1-r^2$ as $n$ grows. For each $n$,
+restoring the old tail after a growing cutoff changes the
+square norm by a vanishing amount.\hfill$\square$
+
+The cost is the squared angular norm of
+$(1-rz)\sum_{j\ge q}x_j z^{j-q}-x_q$.
+At $r=.95$ the first nine differences cost below $.0000172$
+by \texttt{pricetest129.py}. Starting afresh at $q=9$ leaves
+the entire $.0975$ available. No estimate of that remaining
+physical norm is assumed.

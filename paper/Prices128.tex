@@ -1,0 +1,211 @@
+\clearpage
+\sct{768\quad The exact integer at the radial minimum}
+
+Use the hypotheses of Sections 708--709 and 754--760,
+including the original scaled projection bounds. There is more
+information in the scaled output than in the common unscaled
+allowance used earlier.
+
+\begin{theorem}[One minimizing integer]\label{loc128}
+For $s=2^{-236}$ the unique minimizing frequency is
+\[
+ k_* =11292565130734167556778052681891166502 .
+\]
+Precisely, $(B_s-1)10^{34}$ lies between
+$1.02261845800677439178$ and $1.02261845800677439179$.
+Both other neighboring even frequencies cost more than
+$B_s+1.40\cdot10^{-108}$.
+\end{theorem}
+
+\head{Proof.}
+The estimates and interval arithmetic are in
+\texttt{PriceReview128.md}, Parts 2--3, and
+\texttt{pricecheck128.py}. At weight $r=2^{-24}$ retain the
+common error $10^{-11}r^{14}$ in the \emph{scaled} harmonic,
+then divide by $r^j$ at order $j\le14$. Indeed the doubling
+term has initial factor $2^j$ and ratio $2^{j-108.5}$,
+both worst at order 14. The aliases and forcing have already
+been estimated in scaled units. Use the same projected
+amplitudes to compute $b=h^*_{{\rm odd},0}/\pi$ and all
+odd factorial numerators, including $A,B$ of Section 758.
+Keep the separate chart, position and serialization errors.
+
+This gives
+\[
+ .12179<\kappa-(k_*-1)<.12180 .
+\]
+The interval in Section 759 therefore contains just one
+even integer. At $k_*$ use the ten terms and charge both
+omitted contributions. In the two differences group the
+multipliers of each \emph{common} numerator before enclosing.
+The left and right gaps exceed respectively $1.79916$ and
+$1.40849$ times $10^{-108}$.\hfill$\square$
+
+This is a comparison price. No physical failure is predicted
+at this index.
+
+\clearpage
+\sct{769\quad The part of the angular estimate fixed by the cut}
+
+Use $P_0=0$, $V=(F_s-F_0)/s$ and the complete collar of
+Section 754. Let $h_\nu(v)=G_\nu(e^v-1)/b$ with $\nu$ the
+parity of the differentiated coefficient.
+
+\begin{theorem}[Negative spectrum and strictness]\label{bank128}
+With normalized angular measure put
+$N^2=\sum_{j\ge250}|\widehat V(-j)|^2$. Then
+\[
+ 1.7407\cdot10^{-1457}<N^2<1.7410\cdot10^{-1457}.
+\]
+The full squared distance to trigonometric polynomials of
+degree at most 249 has failure infimum $B_s^2+N^2$ in the
+class of Section 758. Neither that infimum nor the projected
+one is attained.
+\end{theorem}
+
+\head{Proof.}
+There is no inner coefficient at a negative index. Extraction
+on the outer banks gives, with $\nu=(-j-1)\bmod2$,
+\[
+ b_j=-\widehat V(-j)=s^{-1}\int_0^s h_\nu(v)e^{-j(s-v)}\dd v .
+\]
+Sum the two geometric kernels, one per parity. At $a=2s-u-v$
+their sum lies between $e^{-502s}/a$ and $e^{4s}/a$.
+Bounding $h_\nu(v)$ by the two multiples of $v^{11}$ in
+Part 4 of \texttt{PriceReview128.md} reduces the price to
+the integral of $u^{11}v^{11}/(2-u-v)$ on the unit square.
+It is between $.08568$ and $.08569$ by splitting at the diagonal
+and using $L_i=1/i-L_{i-1}$, $L_0=\log2$, as detailed there.
+The stated interval uses the unrounded bounds.
+
+All coefficients are real by reflection. Parseval adds exactly
+$N^2$ to the projected cost squared. Extracting once more at
+a radius strictly between $e^s$ and $1+2s$ gives
+$\widehat V(k)\sim h_\nu(s)/(ks)>0$ on both parities.
+Indeed integrate from $s$ outwards against $e^{-k(v-s)}$
+and use $d_{k-1}=O(k^{-11})$. Every finite polynomial change
+leaves a positive tail beyond the charged mode.\hfill$\square$
+
+\clearpage
+\sct{770\quad A projected test that the actual prefix rules out}
+
+\begin{theorem}[First-mode obstruction]\label{block128}
+With the Section 747 residual premises and the earlier physical prefix,
+$\mathcal A(V)^2>1.1641$ for $P_0=0$. No common-threshold
+cover as in Section 756 using only the projected tests with
+zero model can pass. Under the stronger mean residual test
+of Section 761 the squared cost on $250\le k\le259$ is
+between $2.925$ and $2.935$. The geometric subtraction in
+Section 757 reduces that part below $.000265$.
+\end{theorem}
+
+\head{Proof.}
+Use $m=k-1$ and the exact conversion
+\[
+ d_m=\frac{226\cdot227}{m(m-1)} X_{m+2}-C_m .
+\]
+Use the unrounded transform centers and fixed costs in
+\texttt{samplecheck127.log}, with the Section 747 debit and
+jump below $10^{-740}$. The first three secant coefficients
+exceed $.664222,.631412,.569451$. The printed lower bounds
+$28.54,28.28,27.98$ alone give squared cost above $1.14$.
+The stronger claim uses the unrounded inputs as in
+\texttt{pricecheck128.py}. An interior multiplier with
+$g(250h)\ge\tau$ satisfies
+$g(kh)\ge(250/k)\tau$ for $k=250,251,252$.
+Even with these factors the cost exceeds $1.065\tau$
+in norm. If instead the exterior stencil covers 250,
+its multiplier increases and $f(250s)\ge250s>10^{-70}$.
+The jump debit is again negligible. This rules out every
+choice of covering scales in the stated test.
+
+For the ten-mode bounds use the two-sided intervals of
+\texttt{transfer128.py}. Apply $\gamma(ks)$ to
+$d_m$ or $d_m-.7354(.95)^{m-247}$ before charging the slit.
+This gives both squared costs.\hfill$\square$
+
+Thus one may still try the model with remaining projected norm
+at most $.99986$. The unmodeled \emph{mean absolute} test also
+remains possible. The next results address these distinct
+ways of avoiding the obstruction.
+
+\clearpage
+\sct{771\quad Two interior evaluations}
+
+For $J=249$ or 253 suppose the signed prefix through $J+1$.
+Let $\mu$ be a nonnegative finite measure on $[0,1]$. Put
+\[
+ Q_m=1-\int r^{m-J}\dd\mu(r),\quad T_m=1-1/C_m,\qquad
+ F(z)=\sum_{m\ge J}d_m z^{m-J}.
+\]
+Call the measure feasible when $C_m Q_m\ge1$ for all $m\ge J$.
+Then $\|F(z)-\int F(rz)\dd\mu(r)\|_2\le1$ on the unit circle
+suffices for onset by Parseval. A failing mode costs at least
+one and the nonzero jump prevents finite support of the input.
+
+\begin{theorem}[Optimal nonnegative attenuation]\label{positive128}
+Among all feasible measures the minimum of
+$\sup_{m\ge J}C_m Q_m$ has a unique optimizer with exactly
+two atoms. The optima for $J=249,253$ lie within $10^{-10}$
+of $1.1069342821$ and $1.0969509851$, respectively.
+\end{theorem}
+
+\head{Proof.}
+Here and on the next page the arithmetic certificate is
+\texttt{pricecheck128.py}, with full details in Parts 6--7
+of \texttt{PriceReview128.md}. Put $q=T_J$ and take masses
+$q-p,p$ at $e^{-h},e^{-g}$ with $0<p<q$, $0<g<h$.
+Require alternating values $1,W,1,W,1$ of $C_mQ_m$ at
+\[
+ (249,295,605,2344,23483),\qquad
+ (253,299,607,2264,18387)
+\]
+respectively. The first is automatic. For the last four
+equations in $p,h,g,W$, on boxes of radius $10^{-22}$ the
+fixed inverse iteration moves the center by less than
+$10^{-24}$ and has Lipschitz constant below $10^{-14}$.
+Hence both roots exist. All other indices below 28000 pass
+strictly throughout the boxes. Beyond this range $C_m<1.03$
+and the two-atom moment times $m+577$ starts below 577
+and decreases. Use $C_m>1+577/m$ there.
+
+\clearpage
+\sct{772\quad Why a continuous mixture cannot improve it}
+
+\head{Proof continued.}
+For the five contacts $m_i$ set $n_i=m_i-J$, $i=0,\ldots,4$.
+Take $c_0=1$ and solve for the other four coefficients of
+\[
+ H(r)=\sum_{i=0}^4(-1)^i c_i r^{n_i}
+\]
+by requiring $H=rH'=0$ at each atom. The interval solve
+gives all $c_i>.0014$. Four sign changes are already exhausted
+by the two positive double roots. Since $H(0)=1$, this proves
+nonnegativity on the entire interval and excludes any other
+zero. If a competing feasible measure has cost $W'$,
+\[
+ 0\le\int H\dd\mu
+ \le\sum_{i\ {\rm even}}c_iT_{m_i}
+      -\sum_{i\ {\rm odd}}c_i(1-W'/C_{m_i}).
+\]
+Our measure attains both equalities and the last bound
+increases strictly with $W'$. At equality the support is forced
+and the total mass and the $n_2$ moment fix both weights.
+This proves optimality and uniqueness.\hfill$\square$
+
+\head{For direct use.}
+At $J=249$ take the exact decimals
+\[
+ q=.95662522,\quad p=.06490856,\quad
+ h=.001141172,\quad g=.00004218490 .
+\]
+The rounded values give $1<C_mQ_m<1.106935$ at every index.
+For the first three modes their total squared debit is below
+$.00244$ on the residual premises of Section 747.
+Use $F(z)-(q-p)F(e^{-h}z)-p F(e^{-g}z)$ directly.
+
+A simpler choice with one mass at $J=249$ uses
+$q=T_{249}$, $h=\log(q/T_{580})/331$. It is feasible
+by the same checker. It even minimizes $Q_m$ simultaneously
+through $m=580$ among feasible measures, by log convexity
+of moments between the two contacts.

@@ -1,0 +1,12 @@
+144 digit countertest [1.12450e-80 +/- 1.12e-86] [3.62637e-79 +/- 4.05e-85] [1.12450e-80 +/- 1.12e-86]
+PASS unique crossing by powers 0 1 417
+PASS unique crossing by powers 0 0 404
+PASS unique crossing by powers 1 0 386
+PASS primitive budget [2.747601e+30 +/- 6.56e+23]
+PASS paired cost 0 0 281 [0.9987033026 +/- 2.62e-12]
+PASS paired cost 0 4 273 [0.9987571389 +/- 4.20e-11]
+PASS paired cost 1 0 281 [0.9996268908 +/- 2.98e-11]
+PASS paired cost 1 4 273 [0.9986849153 +/- 4.90e-11]
+residual model 247 from 227 [0.4225 +/- 1.54e-5]
+residual model 247 from 233 [0.06499 +/- 8.23e-6]
+residual model 247 from 239 [0.0117 +/- 5.07e-5]

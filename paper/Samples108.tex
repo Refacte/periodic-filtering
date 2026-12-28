@@ -1,0 +1,87 @@
+\clearpage
+\sct{500\quad Recovering the ordinary coefficients from positive meshes}
+There is a way to test ordinary convergence which uses neither complex filter values nor extraction of an exponentially amplified transverse component. We give its sharp uniform price. Fix $C,D,\epsilon_0>0$. Use the class of real functions on $0<\epsilon\le\epsilon_0$ with expansion starting at order one and
+\[
+ \left|f(\epsilon)-\sum_{1\le j<m}B_j(f)\epsilon^j\right|
+                 \le C D^m m!\epsilon^m\qquad(m\ge1).
+\]
+The physical regular part belongs to such a class by Theorem~\ref{regular105}. Constants in this application need not be effective. Logs in the next result are natural.
+
+\begin{theorem}[Sharp precision from value samples]\label{samples108}
+Suppose at order $n$ each available positive value has arbitrary absolute error at most $\delta_n>0$. Uniform recovery of $B_n(f)$ with worst error of $n$th root tending to zero is possible if and only if
+\[
+ \boxed{\quad \frac{\log(1/\delta_n)}n-\log n-3\log\log n
+                                      \longrightarrow+\infty .\quad}
+\]
+For sufficiency $O(n\log n)$ samples at prespecified points suffice. Necessity holds even given the whole corrupted positive interval. The same leading and second terms hold if one additionally requires holomorphy and the same estimates on $0<|\epsilon|\le\epsilon_0$, $|\arg\epsilon|\le\pi/6$.
+\end{theorem}
+
+\head{Proof.}
+Take $m=\lceil n\log n\rceil$ for large $n$, $r=c/m$, and $0<Dc<e^{-2}$. Interpolate in $v=\epsilon/r$ at the $m$ points
+\[
+       v_j=\tfrac12(1-\cos((2j-1)\pi/(2m))),\qquad 1\le j\le m .
+\]
+Take $r^{-n}$ times the degree-$n$ coefficient of the interpolant of degree less than $m$. On the true Taylor polynomial through $m-1$ this is exact. Each input discrepancy is bounded by $\delta_n+C e^{-2m}$.
+
+\clearpage
+\sct{501\quad The factor of three in the logarithm}
+Write $T_j(\cos\theta)=\cos(j\theta)$. The polynomials $T_j(1-2v)$ for $0\le j<m$ are orthogonal on these nodes with equal weights, by summing the cosine progression. Each expansion coefficient of the discrepancy is at most twice the largest input discrepancy. For $1\le n\le j$ one has
+\[
+ |[v^n]T_j(1-2v)|=
+    \frac{4^n}{(2n)!}\prod_{i=0}^{n-1}(j^2-i^2)
+     \le(\mathrm e j/n)^{2n}.
+\]
+Indeed the equation $v(1-v)y''+(1/2-v)y'+j^2y=0$ from the cosine formula gives the coefficient ratio $-(j^2-i^2)/((i+1)(i+1/2))$. The error is bounded by
+\[
+          2m(\delta_n+C e^{-2m})
+                    \left(\frac{\mathrm e^2 m^3}{c n^2}\right)^n.
+\]
+This proves sufficiency. Two powers of $m$ come from endpoint differentiation and the third from the shrinking mesh interval.
+
+\head{A family invisible on the whole ray.}
+Suppose the precision condition fails. Pass to a subsequence with $\delta_n\ge(e^{-K}/(n\log^3 n))^n=:\Delta$ for a fixed $K>0$. Choose a sufficiently small fixed $\lambda>0$ and now set $m=\lfloor\lambda n\log n\rfloor$. Consider
+\[
+        f_n(\epsilon)=\frac{\Delta}2
+        \left[T_m\left(\frac{1-m\epsilon}{1+m\epsilon}\right)-1\right].
+\]
+It vanishes at zero and is bounded by $\Delta$ on the positive ray. The zero data are consistent with both signs. We must still check the \emph{same} estimates at all orders uniformly along the subsequence.
+
+\clearpage
+\sct{502\quad An all-orders lower witness}
+On every circle of radius $1/(2m)$ about any point in the closed right half-plane the argument of $T_m$ has modulus at most five by writing it as $2/(1+m\epsilon)-1$. The Chebyshev recurrence therefore gives $|f_n|\le\Delta\,11^m$ throughout these disks. Cauchy's estimate and Taylor's integral remainder on the segment from zero give, for every $p\ge1$, error at most
+\[
+       \Delta\,11^m(2m)^p|\epsilon|^p
+       \ \le\ \Delta\,11^m e^{2m/D}D^p p!|\epsilon|^p.
+\]
+Take $\lambda(\log11+2/D)<1/2$. Then $\Delta\,11^m e^{2m/D}\to0$ and the class condition holds eventually, even on the sector.
+
+In $T_m(1-2v)$ the coefficient signs alternate. With $v=m\epsilon/(1+m\epsilon)$ the coefficient $[\epsilon^n]v^j=m^n(-1)^{n-j}\binom{n-1}{j-1}$ for $1\le j\le n$. Thus every contribution has sign $(-1)^n$. Using just $j=n$ and $m\ge2n$ gives
+\[
+ |B_n(f_n)|\ge \frac{\Delta}2\,m^n
+       \frac{4^n (3m^2/4)^n}{(2n)!}
+ \ge\frac{\Delta}2\left(\frac{3m^3}{4n^2}\right)^n.
+\]
+The lower limit of its $n$th root on this subsequence is at least $3e^{-K}\lambda^3/4>0$. Opposite signs therefore force the claimed impossibility.\hfill$\square$
+
+\head{Physical interpretation.}
+Use the positive branch with the exact logarithm removed. Any errors in this subtraction count toward the sample error. The estimates concern the values entering the interpolation formula with subsequent computation exact. The lower witnesses vary with the order, so they supply no lower bound at all on an individual physical coefficient.
+
+\clearpage
+\sct{503\quad A real sequence deciding the radius}
+For a version requiring no explicit class constants take $m=\lceil n\log n\rceil$, $r=1/(m\log\log n)$ for sufficiently large $n$, and sample the actual $\mathcal H$ on the nodes of Section 500. Let $A_n$ be the coefficient estimate there. Even input errors as large as
+\[
+                 (n\log^4 n)^{-n}
+\]
+give $|A_n-B_n|^{1/n}\to0$. Indeed $D/\log\log n<e^{-2}$ eventually, and the extra factor $\log\log n$ in the root error is absorbed by $\log n$. Thus
+\[
+ \boxed{\quad \text{ordinary convergence on some disk}
+        \ \Longleftrightarrow\ 
+              \limsup_n |A_n|^{1/n}<\infty .\quad}
+\]
+The reciprocal of this limsup is the exact ordinary radius. This follows by the triangle inequality in both directions, including infinite or zero limsup.
+
+\head{Substitution of a finite Laplace interval.}
+For these nodes one may replace the physical values by the integral of Section 481 with endpoint $15$. The additional error at each node is bounded by $C e^{-15/r}$, below the displayed tolerance eventually. This removes any possible ambiguity about flat terms in the positive-mesh branch. It does not provide an efficient implementation for evaluating the integral.
+
+\head{Where the question stands.}
+The spatial test of Section 495 could witness divergence from a strict inequality of rates. The positive-value test works even in the absence of factorial growth. Neither estimate yet proves boundedness or unboundedness of the resulting ordinary roots. An entire Borel transform of superexponential growth would still be compatible with a zero ordinary radius. The finite diagnostics reported in \texttt{Growth108.md} are tests of cancellation and numerical sensitivity, independent of the proof of Theorem~\ref{samples108}.

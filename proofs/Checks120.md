@@ -1,0 +1,36 @@
+# The finite replacement
+
+This review records the estimates available at stage 120. See the [proof guide](README.md) and [latest finite comparison](Progress132.md) for subsequent results.
+
+**The physical onset at 230 remains open.** The finite replacement has now been executed on one positive real trajectory at the dyadic trial position. The two physical state components at site 2450 are enclosed to absolute error below \(10^{-850}\). For the same positive mesh and position the correction from the infinite germ costs less than \(10^{-1938}\). Neither observation is a stationary Taylor coefficient.
+
+## Audit of Theorems 178–189
+
+The line numbers in the three detailed reports refer to the retained sources of edition 119. No numbered statement required withdrawal. The results retain the earlier assumptions about the physical parameterization, chart and selected branch. The appendix is a research record of ordinary proofs and computer-assisted inequalities, with a separate Lean inventory.
+
+| Result | Essential checks and qualifications |
+|---|---|
+| 178 | [Tail review, part 1](TailReview120.md) checks the jump debit, nearest even index, adverse alias and actual attainability with free polynomial adjustments. The budget is open. Additional restrictions on the adjustable analytic part change the class. |
+| 179 | The same audit checks both endpoints, zero exponents and the inhomogeneous comparison. The original \(O(m^{-320})\) decay suffices for the faster barrier after subtracting the allowance. |
+| **180** | [Cutoff audit](TailReview120.md) tracks spatial and mesh radii, the actual 641 tube, moving frame, common position, contour substitution and separate fold comparison. The middle-row error is below \(7.33\cdot10^{-744}\) at 2450. The earlier \(2\cdot10^{-58}\) estimate compares exact solves. Section 606's suggested nodal accuracy is a sufficient input condition. |
+| **181** | [Fold review, part 1](FoldReview120.md) checks the order of truncation, the three kinds of rescaling, the extra logarithm slot, fold and state balls, and the identification of the old and enlarged solutions by uniqueness on common neighborhoods. Failure of 250000 as a computed upper allowance is not a lower bound on the actual operator. |
+| 182 | [Fold review, part 2](FoldReview120.md) checks both inverses, the derivative over the jet ring, subtraction before Cauchy, and exact linear response starting at 115. A holomorphic map alone need not respect the powers of the mesh. |
+| 183 | [Part 3](FoldReview120.md) checks the two frames, the force at each original radius, the sign of the second multiplier and recentering. The countermodels relax the equations above 2450. |
+| 184 | [Part 4](FoldReview120.md) checks that both cross terms enter and why higher terms vanish. The stored trial coefficients are not automatically the exact lower solution. |
+| 185 | [Family review](FamilyReview120.md) checks the induction and slope hypothesis. When applying the theorem, freeze the true constant in the affine multiplier. This handles the dependence of the derivative on the scalar root. |
+| 186 | The same review checks Taylor orders, storage conventions, scalar and tube radii, and the actual printed decimal intervals. The two old tables share input data. |
+| **187** | [Family review](FamilyReview120.md) challenges the invariant-box proof over whole parameter intervals, including the zero reciprocal site. The induction uses the image of a final box. Iteration count has no role in acceptance. Negative examples at odd sites survive. |
+| 188 | The kernel decomposition and coefficient signs hold at all positive orders for the kernel. Its physical limit here applies through order 229. The absolute sum enables both the stationary improvement and a fixed-radius transfer. |
+| 189 | [Tail review](TailReview120.md) verifies both signs of the source and matrix, the restoration of the weight only once, convergence and the dependence on exact lower data. Section 624 sharpens the remainder to \(.003 W_J(J/m)^{87}\). |
+
+## Main developments
+
+**190–191.** The four-step rule has a complete classification for all sites \(m\ge13100\) through degree 229 in the normalization of Section 612. Only the center at even degrees 136 through 228 has exceptional signs, at odd sites in [47 explicit intervals](../computations/familycheck120.log). The smallest exceptional site is 35683. The last is 799819. The endpoint for validity at every later site is sharp. The smallest absolute normalized value occurs at \(m=657869,\ k=216\) in the center and lies between \(1.368\cdot10^{-11}\) and \(1.370\cdot10^{-11}\). The code subdivides blocks of odd integers using estimates on a common Chebyshev interpolant. The interpolation argument includes the geometric factor from the first omitted mode. The zero constant of the spatial chart reduces the needed ellipse bound to \(110H\). The leading parity correction is proportional to \(D^2\) and has zero width component.
+
+**192–194.** The [mixed-radius proof](FoldReview120.md) improves the position norm bound to \(2.4\cdot10^{-43}\) and the two absolute stationary bounds to \(2\cdot10^{534},4\cdot10^{536}\). The main solve stays at \(R=2^{-11}\). Only the trial spatial omission paired with its row uses \(2R\). This saves about 25 further orders over edition 119. The high-slot algebra and the signed telescoping lemma are formalized.
+
+**195–196.** The [full-radius estimate](TailReview120.md) bounds the moving-frame transfer by \(4.68\cdot10^{10}\) on the full finite return. The improvement uses the first signed rate derivative. At radius .000375 an 864-node chart computation with errors below \(10^{-753}\) at spatial weight .023972 would suffice for the indicated replacement error. The other option samples the entire finite return. For example 3584 nodes on .00015 with terminal and step bounds \(10^{-808}\) suffice under the stated guard, exact reconstruction and fold assumptions. The small number of computed charts at .0082 cannot be substituted at the larger spatial cap.
+
+**197–200.** [Numerical proof](NodeReview120.md) and [three chart tests](../computations/nodes120.log) describe the parameter solves at all 385 representatives and degree-2001 computations at indices 0, 145 and 384 of the 768-node circle. The absolute spatial coefficient error at weight .0082 is below \(10^{-995}\) in each. The positive scalar solve at \(\epsilon=3/20000\) uses the actual argument below .00265, so truncation after degree 1031 with a separate remainder is sufficient. All 18,550 steps from 21000 to 2450 pass. See the [endpoint intervals](../computations/shoot120.log) and [tighter verification](../computations/recheck120.log). The fixed positive-mesh germ estimate uses a strictly contracting spatial shift. It is pointwise. Negative and complex meshes require their own estimates.
+
+The first 1580-digit chart trial failed the desired tolerance. The accepted tests use 2250 requested digits with 30 guard digits. A first eight-step blocking experiment exceeded the error guard at 7359. The certificates retain signed products for 64 and 128 steps, use paired residuals, and maximize outward upper endpoints in norm estimates. The two runs use the same rates and initial chart. The second verifies the printed decimals by exact rational comparisons.

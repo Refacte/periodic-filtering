@@ -1,0 +1,6 @@
+PASS moving and fixed radius, far mismatch [1.436115e-150 +/- 1.86e-157] allowance [6.355106e-128 +/- 1.51e-135]
+PASS starting radii [7.86488e-255 +/- 2.56e-261] [1.96989e-310 +/- 3.74e-316]
+PASS physical stationary scale, upper for S225 below 2e1445 under the chain hypotheses
+PASS exact functional, unit position allowance at 2^-24 [1.561368261e-1495 +/- 5.40e-1505]
+PASS exact directional tests, 10^200 ratio in a synthetic linear example
+PASS nonlinear inclusion with a closed self-map and rejected larger defects

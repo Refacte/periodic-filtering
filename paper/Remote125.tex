@@ -1,0 +1,76 @@
+\clearpage
+\sct{716\quad Starting the comparison earlier}
+
+Return to the much smaller collar $\delta=2^{-235}$. Use
+$P=2^{2^{10^8}},\ H=P^{10000},\ S=H^3$ as in Section 700. Set
+\[
+ n_*=S^9,\quad D=2^{13}A n_*,\quad Y_*=S^{12},\quad
+ K_*=2^{245}Y_* .
+\]
+Here $D$ is a rate in the scaled cut coordinate.
+
+\begin{theorem}[Earlier contour]\label{remote125}
+Under the critical and analytic inputs of Theorem 236, each scaled
+logarithmic multiplier has modulus at most $e^{350+D|v|}$
+for $|v|\le2\delta$. On the outer circle of radius $1+\delta$
+the undifferentiated residual after subtraction of the logarithmic
+terms through degree ten costs at most $e^{202Y_*}$. The signed
+coefficients are positive from $1+K_*$.
+\end{theorem}
+
+\head{Proof.}
+We give the main changes to Sections 700--703. Full corridor and
+contour estimates appear in \texttt{DistantReview125.md}, Parts 2--5.
+For seed and mesh radius $S^{-4}$ the weighted central mesh
+error is at most $10S^3P^{10}S^{-4}$. At the exit, for mesh at
+most $S^{-9}$, the last negative half gives fast error below
+$S^{-8}$. The old smaller exit bound is unnecessary.
+The bounded map to site 100 costs $10S^4$ in variations on the
+half disk. From there charge $(2P)^{101}$ for the regular steps.
+
+On input radius $S^{-5}$ this gives delayed data within $S^{-.99}$.
+Use $Q=P^{300}$ only on the final pair of equations.
+The data fit $Q^{-20}$ and the frozen Newton map on $Q^{-10}$
+has gain below $Q^2(Q^{-10}+Q^{-20})<1/2$. Its residual
+and data prices are $2Q$ and $2Q^2$. Including the gauge the
+entire real response costs less than $S^5$. Keeping the delayed
+functions as data here avoids charging the chain twice.
+
+\clearpage
+\sct{717\quad The two lower limits}
+
+At cost $l\ge n_*$, mesh $|h|\le2c/l$, split the state
+comparison at $i_0=\lceil S^2+10H+100\rceil$. On the short
+disk use Cauchy from zero. Charge the two graph tails in
+physical state units, including conversion of the corrections.
+This gives
+\[
+ 2P^{104}e^{-i_0}+16Pi_0|h|<S^{-5}/4 .
+\]
+Freeze the entire outgoing time shift before inversion on the
+translated grid. At heights $\pm H$ identify the two state
+solutions by the mean current inverse, then the two times by
+argument injectivity and the continued logarithm. Only here
+is the shift bounded by $P^{-15}$ for the original translation
+identity. The common-strip identity follows by continuation.
+Reindexing by two at the ends costs below
+$P^{700}(2^{-l/3}+e^{-j/2})$ at graph cost $j$.
+Thus the vertical sides cost below one after projection and the
+first harmonics cost below $e^{96}$. Sum the consecutive estimates
+as in Section 547 from $n_*$, keeping the first term
+$e^{D|v|}$ and using $2^{13}A|v|<\nu/2$ in the tail.
+This gives the claimed multiplier bound.
+
+The physical comparison starts separately at $Y_*$. Even its
+short cost $2^{-72}y-2$ exceeds $n_*$ there. The middle-line
+and probe proof retains the original polynomial losses. Each
+high-line exponential is paid with its decaying error. The
+normalized error fits $e^{-\nu y}$, $\nu=2^{-90}$, by the
+strict rate margins in Section 545. Retain the initial entire
+factor $e^{3\tau Y_*}$ in the endpoint split. The other angular
+estimates use the directional split $J=S^4$ from length $S^{10}$
+and cost below $e^{S^{11}}$. Together the bound after removing
+the constant logs is $e^{201Y_*}$, leaving room for the stated
+subtractions. Finally Section 541 applies with $T=e^{351}D$,
+$w=201Y_*$ since $K_*\delta/4=256Y_*$ and
+$32T+64/\delta^2<K_*b$.\hfill$\square$

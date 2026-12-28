@@ -1,0 +1,127 @@
+\clearpage
+\sct{855\quad Starting again at each doubled order}
+
+There is a second way to use the stationary equations.
+It needs no high derivative bound. Write
+$G_k=W_k[Z^k]U=R_{k-1}+y_{k-1}$, and for each parity put
+\[
+ z_k=G_k/c-1,\qquad r_k=(k-21)/(k+3),\qquad
+ e_k=\frac{((z_k-r_k z_{k-2})_-)^2}{1-r_k^2}.
+\]
+Here $c$ is the constant of the reserve on that parity.
+Both $z_{270},z_{271}$ are positive by Theorem~\ref{extended129}
+and the actual enclosures in \texttt{readout129.log},
+even though the latter interval for $y_{270}$ straddles zero.
+
+\begin{theorem}[Centered physical debit]\label{center130}
+Under the hypotheses of Sections 820 and 835, for $k\ge272$,
+$c^2 e_k$ is at most the corresponding debit of $y$, hence
+also that of the outer trace in Section 820.
+Moreover $e_k=0$ for every $k\ge N$ of Section 835.
+\end{theorem}
+
+\head{Proof.}
+With $m=k-1$, the ratio for the $j$th positive term
+of $R_m-c$ is $(m-j)(m-j-1)/(m(m-1))$ for $1\le j\le10$.
+Each exceeds $r_k$ by Section 821. The $j=1$ term alone
+contributes more than $1/k^2$ to the difference, since its
+numerator exceeds 577 and $(m-2)/m-r_k>20/m$.
+This proves the first claim, including the fixed cut by
+Theorem~\ref{adverse129}. For $k\ge N$ both outer terms
+together cost less than
+\[
+ 2k\exp(1.75n_*-s(k-2))/b < 1/k^2 .
+\]
+Indeed $sN>(1.75+.99d)n_*$,
+$\log N<.01d n_*$ and $k^3 e^{-sk}$ decreases there.
+The fixed cut is favorable. This proves exact vanishing
+of the adverse part.\hfill$\square$
+
+\clearpage
+\sct{856\quad A sharp uniform budget per doubling block}
+
+For $K=272\cdot2^j$, $j\ge0$, use the exact reference
+$U^0=U\bmod Z^K$ of degree less than $K$. Form the
+stationary correction $N_K$ by Section 840 with that
+reference. For $K\le k<2K$, set $G_k=W_k[Z^k]N_K$.
+Keep the two preceding values across the boundary.
+This gives exactly the data of Section 855 by
+Theorem~\ref{double130}. In particular, it constructs the
+next reference by adding the block, with no use of a
+later physical sign.
+
+\begin{theorem}[A local test for permanent onset]\label{restart130}
+On the physical hypotheses above, it suffices to show
+\[
+ \sum_{\substack{K\le k<\min(2K,N)\\ k\equiv a\pmod 2}} e_k
+ \ \le\ \frac{4095}{8192}
+ \quad (a=0,1)
+\]
+separately for every $K<N$. Here $N$ is the cutoff of
+Section 835. Without the cutoff the displayed constant is
+sharp for the sign implication over finite polynomial
+changes above the fixed head, preserving jumps alone.
+\end{theorem}
+
+\head{Proof.}
+Write $\rho=2^{-12}$, $E=(1-\rho)/2$ and
+$B=\sqrt{(1+\rho)/2}$. The product of all ratios of
+one parity in a full block is
+\[
+ P=\prod_{i=0}^{11}\frac{K+a-21+2i}{2K+a-21+2i}<\rho .
+\]
+Indeed successive factors of the original progression
+cancel with a shift of twelve. Writing $v_i=a-21+2i$,
+$\log(P/\rho)\le\sum v_i/(2K+v_i)\le\sum v_i/(2K)<0$.
+Also $P\to\rho$. For a prefix of a block with product $p$,
+the incoming value $x$ and the outgoing value $y$ satisfy
+$y\ge px-\sqrt{(1-p^2)E}$ by Theorem~\ref{budget130}.
+Section 855 lets us insert zero debits after the cutoff.
+
+\clearpage
+\sct{857\quad Strict signs and the limiting adversary}
+
+\head{Proof continued.}
+Every incoming value exceeds $-B$. This holds initially,
+and for a full block it follows by induction from
+\[
+ (1-P)^2B^2-(1-P^2)E=(1-P)(\rho-P)\ge0 .
+\]
+For any prefix $p>0$, the identity
+\[
+ (1-pB)^2-(1-p^2)E=(p-B)^2
+\]
+now gives $y>-1$. Thus $G_k>0$ throughout and
+Theorem~\ref{extended129} fixes the onset.
+
+For sharpness allow any $E'>E$ on each block
+of the infinite sequence of one parity. From any real input $x$, the same
+innovations as in Section 838 attain
+$y=px-\sqrt{(1-p^2)E'}$ for a nonempty prefix.
+Take each drop proportional to its variance $1-r_k^2$
+times the remaining product, with factor
+$\sqrt{E'/(1-p^2)}$. Apply this to consecutive full blocks.
+Their boundary values tend to
+\[
+ -\frac{\sqrt{(1-\rho^2)E'}}{1-\rho}
+ =-B\sqrt{E'/E},
+\]
+since the affine maps converge and contract by at most
+$\rho$. In a late block choose a prefix ending at the
+nearest allowed $k$ to $K B^{-1/12}$. The telescoping
+product has denominator factors $k+2-21+2i$, so $p\to B$.
+The attainable value tends to
+$-(B^2+E)\sqrt{E'/E}<-1$.
+
+Choose a finite such failure. Reset to zero at no cost
+and restore the original sequence at a much later block
+boundary. Its $z_k=O(k^{-1})$, so the return costs
+$O(k^{-1})$ and the remaining debits eventually vanish.
+All changes are finite and can be made in the primitive
+by changing the corresponding coefficients by $c\,\Delta z_k/k$,
+where $\Delta$ denotes the change. This proves sharpness.
+\hfill$\square$
+
+Neither the adversary nor the sharpness claim respects
+the stationary equations. Bounding the physical block
+sums, beginning with $272\le k<544$, remains open.

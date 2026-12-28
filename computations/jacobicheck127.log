@@ -1,0 +1,7 @@
+PASS 132 exact monic polynomials, variance, recurrence and normal form for beta 0,1,2
+PASS degree parity, atom-killing tests and finite window scalar bounds
+PASS density derivative and degree-three weighted tail allowances
+PASS matrix perturbation, adjacent edge gap and Lipschitz cost
+PASS Wronskian, slope, compact propagation and first-zero signs
+PASS Airy coefficient, degree shift, uniform rounding allowance
+PASS endpoint mass, strict quotient shift and plateau margins

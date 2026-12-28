@@ -1,0 +1,9 @@
+PASS rounded integers, least guaranteed gap at 277 18188222139844/22079079079057
+279 regular, terminal, fold [46.624960987 +/- 4.02e-10] [791.84043533 +/- 3.70e-9] [1.5587120668e-8 +/- 9.58e-20]
+coefficient sum at 1.51 [2.21416742470e-80 +/- 3.14e-92]
+PASS all other coefficients fixed, center, shift, adverse cost [23.1439469574 +/- 8.89e-12] [24.4430321954 +/- 3.39e-11] [1476.751780 +/- 4.54e-7]
+PASS full interpolation, guaranteed output shift above [30.483945727 +/- 4.16e-10]
+PASS shorter witness, maximum fraction and shift lower bound [0.9850050733 +/- 6.65e-12] [28.105700661 +/- 3.73e-10]
+dual remainder only at 279 [0.0085781207327 +/- 1.35e-14]
+dual remainder only at 280 [0.0096136732957 +/- 4.67e-14]
+PASS terminal, residual, shift and dual error arithmetic

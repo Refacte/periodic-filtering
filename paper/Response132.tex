@@ -1,0 +1,473 @@
+\clearpage
+\sct{863\quad Which stationary response has to be bounded?}
+
+The earlier sections give two ways to continue from a
+verified head. Theorem~\ref{double130} gives an exact doubling
+step. Theorem~\ref{restart130} permits a separate adverse
+budget on each block. We now show that a single sequence of
+positive weights, independent of the Taylor order, controls
+the first fold equation on every block.
+
+Throughout this supplement retain the physical and analytic
+hypotheses of Sections 839--840, 855 and 858. We use the true
+critical orbit at mesh zero. The numerical estimates use the
+stated interval and execution assumptions. No sign beyond
+the measured range is assumed.
+
+\head{Audit of the preceding step.}
+The file \texttt{BlockReview132.md} checks the two boundary
+values and the sharpness construction. In that construction
+one may propagate the unused parity by zero innovations until
+the common restoration. Its value is then $O(k^{-12})$ by the
+twelve-factor product. Restore both parities in a fresh late
+block. The price on each is $O(k^{-1})$. The counterexamples
+preserve jumps but impose no stationary equation.
+
+For a fixed horizon there is a sharper numerical threshold.
+On one parity let $P_i$ be the successive full block products,
+$u_i=\prod_{j<i}P_j$ and $d_0=0$,
+$d_{i+1}=P_i d_i+\sqrt{1-P_i^2}$. From an initial $x>0$
+the least attainable value at a nonempty prefix of product
+$p$ in block $i$, with separate budget $E$, is
+\[
+  p u_i x-\sqrt E\,(p d_i+\sqrt{1-p^2}).
+\]
+This follows by induction using the extremizers of
+Section 838 at every step. For failure of the strict sign
+take the minimum of
+$(1+p u_i x)^2/(p d_i+\sqrt{1-p^2})^2$ over these prefixes
+and both parities. It is attained and strictly larger than
+$4095/8192$ at each finite horizon, and decreases weakly to
+that constant. This concerns the same sequence comparison.
+
+\clearpage
+\sct{864\quad A correction using only the first equation}
+
+Use $a,U,W_k$ of Section 839. After the regular sites
+have been eliminated write $R,S$ for the first and second
+fold residuals there, and $\mathcal J$ for their Jacobian
+in $(Y,t)$ at the true solution. Let
+\[
+ H=-1/(aR_Y),\qquad H_j=[Z^j]H,\qquad h_e=\log(1+Z)/Z.
+\]
+
+\begin{theorem}[Half the center and a prescribed position]\label{half132}
+Let $1\le L\le K$, $K\ge250$. Let $U^0$ agree with $U$
+below degree $K$ and let $t^0$ agree with the physical center
+below degree $\lceil(K+L)/2\rceil$. With
+$Y^0=a(U^0-\mathcal G/Z)$ one has
+\[
+ U-U^0=H R(Y^0,t^0)\pmod {Z^{K+L}}.
+\]
+Only $H_0,\ldots,H_{L-1}$ are needed. In particular
+$L=K$ does not require a new implicit center solve for
+the position correction.
+\end{theorem}
+
+\head{Proof.}
+At fixed $Y$ the delayed data $G_1,F_1$ are fixed.
+Write $D=2+\chi-t$. Substitution gives $w_t=w/D$, so
+$R_t=S/D$ identically. At the true solution $R_t=0$
+as an entire formal series. The constant Jacobian is a unit
+by the contraction in Section 597. The triangular matrix
+has unit diagonal entries in the sense of invertibility,
+and $H=-h_e(\mathcal J^{-1})_{11}/2$.
+Expand $R$ at the true pair. Its only linear term is
+$aR_Y(U^0-U)$. Both squares and the mixed term vanish in
+the stated quotient, which proves the formula. In particular
+the residual starts at $K$.\hfill$\square$
+
+A physical center prefix still has to be obtained.
+The solved second equation in Section 840 is a linear
+combination of $R,S$. The formula above uses the vanishing
+of $S$ at the true solution and makes no replacement of that
+earlier implicit equation away from the solution.
+
+\clearpage
+\sct{865\quad Four strictly positive multipliers}
+
+\head{Finite calculation.}
+Apply the proof of Section 841 in the quotient through 229,
+or its projection through degree three, with
+\[
+ d=3\cdot10^{-36},\quad V=3\cdot10^{-37},\quad
+ \rho=2\cdot10^{-52},\quad E=10^{-57}.
+\]
+The regular gain is below $8\cdot10^{-20}$ and the
+displacement map costs less than $2.82\cdot10^{-50}$
+on the entire ball. The true solution is in the half ball.
+Cauchy on complex lines through it gives
+$\|I-I_0\mathcal J\|\le g=1.88\cdot10^{-14}$. Hence
+\[
+ \|H+h_e(I_0)_{11}/2\|_r\le .501(8g)/(1-g)<8\cdot10^{-14}
+ \qquad(r=1/4096).
+\]
+The reduced affine solve in \texttt{slope132.py} verifies
+its own terminal residual. Undo the signed mesh scale and
+allow $8\cdot10^{-14}4096^j$ in slot $j$. This gives
+\[
+\begin{array}{c|rr}
+ j&\text{lower}&\text{upper}\\ \hline
+ 0&3.93820138182&3.938201381821\\
+ 1&2.47799378&2.47799379\\
+ 2&16.04880&16.04882\\
+ 3&38.43&38.45
+\end{array}
+\]
+
+\head{A second check on Theorem~\ref{firsterror130}.}
+The enclosures of Section 862 give $|y_{i-1}|<2/3$
+for $250\le i\le277$. One may even use 563 and 6270000
+as upper bounds at the two subsequent undecided slots of
+that calculation. Retaining the factor $(m-499)/(m-1)$ at
+$m=k-j$ in Section 842 gives, for $500\le k\le521$,
+\[
+ |y_{k-1}-\nu_k|<9\cdot10^{-75}.
+\]
+The same bound with $1.3\cdot10^{-61}$ or $3.1\cdot10^{-57}$
+holds through 527 or 529 respectively. See the rational
+sum in \texttt{StationReview132.md}. This only estimates
+the nonlinear part for the reserve reference.
+
+\clearpage
+\sct{866\quad A uniform estimate on strips of length four}
+
+Divide each doubling block into consecutive strips from $K$
+through at most $K+3$. Reset at each strip, taking the actual
+two preceding $z$'s and predicting $z_i^0=r_i z_{i-2}^0$.
+Take the exact prefix below $K$ and
+$W_i[Z^i]U^0=c_i(1+z_i^0)$ on the strip,
+where $c_i$ is the parity constant. Use the first equation
+in Theorem~\ref{half132} and put
+\[
+ x_i=W_i[Z^i]R(Y^0,t^0),\quad
+ \gamma_i=\frac{r_{K+3}(K+2)(K+1)}{(i-1)(i-2)},\quad
+ b_i=\frac{(\gamma_i(x_{i-2})_+-x_i)_+}{\sqrt{1-r_i^2}} .
+\]
+In each such formula set $x$ outside that strip equal to zero.
+
+\begin{theorem}[Four-coefficient response]\label{strip132}
+In every full or truncated doubling block of Section 856,
+\[
+ \max_a\Big(\sum_{k\equiv a(2)}e_k\Big)^{1/2}
+ \le4.24\max_a\Big(\sum_{i\equiv a(2)}b_i^2\Big)^{1/2}.
+\]
+Thus $\sum b_i^2\le1/36$ per parity per block would suffice.
+\end{theorem}
+
+\head{Proof.}
+Subtract the predicted values before differencing. By parity
+and Theorem~\ref{half132}, with $i=k-j$,
+\[
+ c_k(z_k-r_k z_{k-2})=
+ \sum_{j=0}^{k-K} H_j\frac{W_k}{W_i}
+ \left(x_i-\frac{r_k(k-1)(k-2)}{(i-1)(i-2)}x_{i-2}\right).
+\]
+The subtracted term is at most $\gamma_i(x_{i-2})_+$.
+Use $c_k\ge1$, $W_k/W_i\le(20/K)^j$ and
+$\sqrt{(1-r_i^2)/(1-r_k^2)}\le1+j/(K+3)$.
+Each shift maps a single input parity injectively to a single
+output parity, even after discarding boundary entries.
+Take the triangle inequality with the positive upper bounds
+of Section 865. At $K=272$ the four factors sum to less
+than 4.24, and $4.24^2/36<4095/8192$.\hfill$\square$
+
+\clearpage
+\sct{867\quad The adjoint of the true critical trajectory}
+
+We next obtain a signed estimate without subdividing a
+block. At mesh zero use $J=2450$, $j_0=2454$,
+$\varepsilon_j=(-1)^j$, and the critical clock
+\[
+ v_j=j+Y+\sigma\log v_j,\qquad s_j=\varepsilon_j/\sqrt{v_j},
+ \qquad 1.88<\sigma<1.89 .
+\]
+Here $Y$ is the physical critical position. Use the large
+root. Testing the endpoints gives $j<v_j<1.02j$ for $j\ge J$.
+Write $P(s)$ for the moving frame of Section 420 and
+$f$ for the critical pair through degree 60, normalized
+by $f'(0)=\ell P(0)e_1$, $\ell>0$.
+
+Take $x_j$ as free state data and eliminate the sites below
+it with $t$ held fixed. At the true solution put
+\[
+ L_j=H_0R_{x_j}P(s_j)=(a_j,b_j),\quad
+ A_j=\varepsilon_j a_j,\qquad \beta_j=b_j/a_j .
+\]
+The signed transfer is $L_{j+1}=-L_j T_j$, with
+$T_j=Q_j^{-1}V_j$ for the current and delayed normalized
+residual derivatives. In particular, writing $U_j=A_{j+1}/A_j$,
+\[
+ U_j=T_{11}+\beta_j T_{21},\qquad
+ \beta_{j+1}=(T_{12}+\beta_j T_{22})/U_j .
+\]
+
+\head{Starting row.}
+The check in \texttt{tangent132.py} uses the actual state
+rectangles of Section 597 with radius $3\cdot10^{-46}$
+in each physical coordinate. With $C_i,D_i$ the unscaled
+derivatives of the current and outgoing pairs of Section 839,
+start at $(-f_{-,w}/(2+\chi-t),-1)D_1$ and multiply on the
+right by $C_i^{-1}\operatorname{diag}(-1,1)D_{i+1}$.
+All 2449 determinants are negative. On the columns
+$(1,\chi)^t,(1,\chi-2\alpha)^t$ the final row lies in
+$(14770,14771)\times(-144,-143)$. Changing to $P(s_J)$
+gives $A_J>78000$ and $|\beta_J|<.016$.
+See \texttt{TangentReview132.md} for the frame conversion.
+
+\clearpage
+\sct{868\quad Removal of an alternating cubic term}
+
+Let $T^c(s)$ use $f(s),f(X(s))$ in the transfer, with the
+same exact critical arguments $s=s_j$, $X(s_j)=s_{j+1}$.
+Use
+\[
+ u=[s^3]T^c_{11},\quad p=[s^2]T^c_{12},\quad
+ g=[s]T^c_{21},\quad r=T^c_{22}(0),\quad
+ \omega=p/(1-r),\quad \theta=u+\omega g .
+\]
+
+\begin{theorem}[Increasing critical weights]\label{velocity132}
+One has $A_j>0$ for all $j\ge J$. With
+$d_j=v_j^{3/2}-\varepsilon_j\theta/2$ and
+$\lambda_j=\ell A_j/d_j$, for $j\ge j_0$,
+\[
+ 1+.6/v_j^2\le\lambda_{j+1}/\lambda_j\le1+5.3/v_j^2,
+ \qquad \lambda_j\longrightarrow1 .
+\]
+In particular $1-\lambda_{j_0}<.002161$.
+\end{theorem}
+
+\head{Proof.}
+Put $t=|s|$ locally. By the right germ bound of
+\texttt{Infinity100.md} the state errors at both inputs
+are at most $\eta=3\cdot10^{-17}(36/j)^{20}$. The local
+derivative charges of \texttt{Orbit118.md} give
+\[
+ \|T_j-T^c(s)\|\le
+ \frac{1.1(4.6+22.5\cdot1.002)\eta}{1-1.1(22.5)\eta}
+ <31\eta<10^{-14} t^4 .
+\]
+For the last inequality test $j=J$ after multiplying by
+$(1.02j)^2$ and use decay thereafter.
+
+The constant transfer is $\operatorname{diag}(1,r)$.
+The frame cancels the first linear row. To see the exact
+quadratic entry differentiate the degree-60 chart equation.
+With $y=P^{-1}f'$ this gives
+\[
+ y(s)=-T^c(s)y(X(s))X'(s)+O(s^{60}),
+ \qquad X(s)=-s+s^3/2+O(s^5).
+\]
+The first component has zero linear term. Comparing the
+quadratic terms gives $([s^2]T^c_{11}-3/2)\ell=0$.
+
+\clearpage
+\sct{869\quad A two-step estimate for the fast coordinate}
+
+\head{Proof continued.}
+At $w=.0205$ sum the absolute coefficients up to degree 31
+with the tail $10^{16}(5w)^{32}/(1-5w)$ from the critical
+disk. To bound a remainder from degree $m$ divide its
+majorant by $w^m$ before multiplying by $t^m$.
+The calculation in \texttt{velocity132.py}, including the
+state allowance, gives $.72<\omega<.73$, $1<\theta<1.02$,
+$0<r<.022$, $|g|<.152$ and
+\[
+ \begin{array}{ll}
+ T_{11}=1+1.5t^2+us^3+[4.59,4.91]t^4,&
+ |T_{11}-1-1.5t^2|\le1.22t^3,\\
+ |T_{12}-pt^2|\le.715t^3,& |T_{12}|\le.722t^2,\\
+ |T_{21}-gs|\le.603t^2,& |T_{21}|\le.164t,\\
+ |T_{22}-r|\le.038t,& |T_{22}|\le.023 .
+ \end{array}
+\]
+Write primes for the next site, $v=v_j$, $\delta=v'-v$,
+$V=v'/v$. The clock gives
+$1\le\delta\le1/(1-\sigma/v)\le1+1.90/v<1.001$ and
+$V<1.00041$. At $J$, $v|\beta|\le50$. As long as this
+holds $U_j>1$ and
+\[
+ v'|\beta'|\le V(.722+.023v|\beta|).
+\]
+The bound drops to 2 and then to .8, which is invariant.
+In particular $U_j\le1+1.54t^2$ from $J+2$.
+
+For $m=|\beta-\omega t^2|/t^3$, subtract
+$\omega U_j(t')^2$ in the numerator, using $p+r\omega=\omega$.
+Thus from $J+2$,
+\[
+ m'\le V^{3/2}(.715+.8\cdot.038+
+ .73(1.54+1.001)t+.022m)<.79+.023m.
+\]
+At $J+2$, $m\le1.53\sqrt{1.02(J+2)}<77$. Two steps
+give $m\le1$ from $j_0$ onward.
+
+\clearpage
+\sct{870\quad Monotonicity and the tangent normalization}
+
+\head{Proof continued.}
+It follows that
+\[
+ U_j=1+1.5t^2+\theta s^3+[3.95,5.55]t^4 .
+\]
+Indeed the additional fourth-order error is at most
+$.152+.8\cdot.603$. On the other hand
+\[
+ D_j=\frac{d_{j+1}}{d_j}=
+ \frac{(1+\delta t^2)^{3/2}+\theta s^3/2}{1-\theta s^3/2}
+ =1+1.5t^2+\theta s^3+[.35,3.26]t^4 .
+\]
+For $0\le x\le1.001/J$ the second-order remainder of
+$(1+x)^{3/2}$ is in $[.37,.375]x^2$. Before division by
+$1-\theta s^3/2$ the fourth-order coefficient thus lies
+between $.37$ and $1.5\cdot1.90+.375(1.001)^2$, up to
+a cross term bounded by $.51t(1.5+1.02t)$.
+Since $1<D_j<1.001$, comparison proves the two ratio bounds.
+Omitting the alternating correction would leave a term of
+order $s^3$ with opposite signs on the two parities.
+
+Differentiate the true branch in $Y$ at zero mesh. All
+dependence of the first residual on position passes through
+$x_j$. Hence
+\[
+ L_j P(s_j)^{-1}\partial_Y x_j=H_0 R_Y=-1/2 .
+\]
+The germ estimate is uniform on a fixed complex neighborhood
+of $Y$, so the derivative error is $O(j^{-20})$ by Cauchy.
+Since $\partial_Y s_j=-\varepsilon_j/(2v_j^{3/2}(1-\sigma/v_j))$,
+the tangent in this frame equals
+$-\varepsilon_j(\ell e_1+O(t))/(2v_j^{3/2})$.
+Factor $a_j$ out of the row before passing to the limit.
+The bounded ratio then gives $\ell A_j/v_j^{3/2}\to1$.
+Thus $\lambda_j$ increases to one, and
+\[
+ 1-\lambda_{j_0}\le5.3\sum_{j\ge j_0}j^{-2}
+ <5.3/2453<.002161 .\qquad\square
+\]
+
+\clearpage
+\sct{871\quad Exact norm of the signed response}
+
+For real moving-frame site inputs $q_j$ set
+\[
+ t_j=\varepsilon_j d_j(q_{j,1}+\beta_j q_{j,2}),\qquad
+ S_m=\sum_{j\ge m} t_j .
+\]
+The relevant scalar is the sum after the alternating sign
+and fast coordinate have been included. Absolute site
+majorants can be much larger.
+
+\begin{theorem}[Sharp signed response]\label{signed132}
+For any convergent input series $\sum t_j$,
+\[
+ \ell\sum_{j\ge j_0} L_j q_j=\sum_{m\ge j_0}\mu_m S_m,\qquad
+ \mu_{j_0}=\lambda_{j_0},\quad
+ \mu_m=\lambda_m-\lambda_{m-1}\quad(m>j_0).
+\]
+The weights are positive and sum to one. The response lies
+between the extreme signed tails after normalization. Its
+operator norm before normalization in $\sup_m|S_m|$ is
+exactly $1/\ell$, on scalar inputs or modulo the kernel
+of the site projections.
+\end{theorem}
+
+\head{Proof.}
+Each normalized term equals $\lambda_j(S_j-S_{j+1})$.
+Summation through $n$ gives the corresponding partial sum
+on the right minus $\lambda_n S_{n+1}$. The last term tends
+to zero. Use Theorem~\ref{velocity132}. A single unit scalar
+input at site $n$ has tail norm one and normalized response
+$\lambda_n\to1$. This proves sharpness over the stated input
+class.\hfill$\square$
+
+The error in replacing the normalized response by $S_{j_0}$
+is at most
+\[
+ .002161\sup_{m>j_0}|S_m-S_{j_0}|.
+\]
+An upper bound alone only needs the positive part on the
+right. The weights work simultaneously for every Taylor
+order and every finite collection of such series. Sharpness
+over unrestricted inputs makes no assertion about which
+impulses can occur on the physical branch.
+
+\clearpage
+\sct{872\quad The physical signed inputs}
+
+Fix $k\ge272$. Take the physical prefix below $k$, and put
+$W_k[Z^k]U^0=c_k(1+r_k z_{k-2})$. Set $Y^0$ as in Section 864.
+Use the physical $t$ through $\lfloor k/2\rfloor$ for $t^0$.
+Let $\widehat x_j$ be the exact trajectory at the
+\emph{prescribed} position $Y^0$. Take trial states
+$\widetilde x_j$ equal to it below degree $k$ and with
+$[Z^k](\widetilde x_j-\widehat x_j)=o(j^{-3/2})$.
+Let $\Phi_j$ be the regular backward map. Form
+\[
+ \begin{split}
+ q_{j,k}&=W_k P(s_j)^{-1}[Z^k]
+  (\widetilde x_j-\Phi_j(Z,\widetilde x_{j+1})),\\
+ C_k&=H_0 W_k[Z^k]R(\widetilde x_{j_0},t^0),\qquad
+ B_{m,k}=(C_k-S_{m,k}/\ell)/c_k .
+ \end{split}
+\]
+Here the second line eliminates the lower sites from its
+indicated state, and $S_{m,k}$ uses Section 871.
+
+\begin{theorem}[Physical response on a block]\label{energy132}
+For each parity of each block put
+$\mathcal E(v)=\sum_k (v_k)_-^2/(1-r_k^2)$, and write
+$\Delta_k=z_k-r_k z_{k-2}$. Then
+\[
+ \Delta_k=\sum_m\mu_m B_{m,k},\qquad
+ \mathcal E(\Delta)\le\sum_m\mu_m\mathcal E(B_m).
+\]
+In particular $\mathcal E(B_{j_0})\le.49$ and
+$\sup_{m>j_0}\mathcal E(B_m)\le5$ on each required parity
+and block would prove permanent onset at 230.
+\end{theorem}
+
+\head{Proof.}
+Let $h_j=W_kP(s_j)^{-1}[Z^k](\widetilde x_j-\widehat x_j)$.
+At degree $k$ the linearization is exact, so
+$q_{j,k}=h_j+T_j h_{j+1}$ and
+$L_j q_{j,k}=L_jh_j-L_{j+1}h_{j+1}$.
+
+\clearpage
+\sct{873\quad Why the boundary term vanishes}
+
+\head{Proof continued.}
+By Theorem~\ref{velocity132}, $L_jh_j\to0$. The scalar series
+also converges since $1/\lambda_j$ is bounded and monotone
+and $\sum L_j q_{j,k}$ converges. By Theorem~\ref{half132}
+with $K=k,L=1$ and the identical lower coefficients,
+\[
+ c_k\Delta_k=H_0 W_k[Z^k]R(Y^0,t^0)
+ = C_k-L_{j_0}h_{j_0}=C_k-\sum_{j\ge j_0}L_jq_{j,k}.
+\]
+Apply Theorem~\ref{signed132}, then convexity of the squared
+negative part. Finally
+$.49+(5-.49)\cdot.002161<4095/8192$.
+Use Theorem~\ref{restart130}.\hfill$\square$
+
+\head{Construction without the unknown order.}
+At sufficiently large $j$ use the coefficient of the chart
+$F_L$ at the prescribed clock, $L=2k+40$, for the trial
+coefficient. Keep the lower coefficients exact. At the
+remaining finitely many sites any trial coefficient works.
+For a cutoff $n$ compare terminals at $n$ and $n+1$ on
+$|Z|\le c_k^*/n$ with $c_k^*$ small. Chart cancellation
+gives an error $O_k(n^{-(L+1)/2})$ before transport.
+Section 423 costs $O_k((n/j)^7)$, and Cauchy at order
+$k$ costs $O_k(n^k)$. Summing for $n\ge j$ gives
+$O_k(j^{-19.5})$. The same limit is obtained with the
+growing chart at cutoff $j+Am$ by the geometric tail of
+Section 421 with $A$ sufficiently large. Details and the
+corresponding block statement are in \texttt{TrialReview132.md}.
+
+The position in this argument is essential. Comparing instead
+to the true physical position leaves its order-$k$ discrepancy
+times $\partial_Y x_j$, generally of order $j^{-3/2}$. The
+tangent identity in Section 870 shows why dropping this
+term would amount to dropping the desired correction.
+

@@ -1,0 +1,257 @@
+\clearpage
+\sct{732\quad Allowing cancellation on the cut}
+
+We want a test that charges a negative excursion only after using
+the positive mass accumulated before it. The comparison also
+applies to signed readings on discrete panels.
+
+\begin{theorem}[Two levels for a signed integral]\label{abel126}
+Let $\mu,\nu$ be finite positive measures, $\mu$ of mass one.
+Let $f$ be real and integrable for the product and $P$ real and
+integrable for $\mu$ with integral $t$. If for almost every $v$
+with respect to $\mu$
+\[
+ \int f(v,u)\dd\nu(u)\ge-A-(B-A)P(v),
+\]
+then $\int\int f(v,u)\dd\mu(v)\dd\nu(u)\ge-A-(B-A)t$.
+\end{theorem}
+
+\head{Proof.}
+Integrate the hypothesis and use Fubini.\hfill$\square$
+
+For $0\le A\le B$ and $0\le t\le1$, this price is exact for
+two charges. Indeed $x+ty\le R$ for all $0\le x\le A$,
+$0\le y\le B-x$ if and only if $A+(B-A)t\le R$.
+Write $x+ty=(1-t)x+t(x+y)$ and take $x=A,y=B-A$.
+See \texttt{Abel126.lean} and \texttt{Threshold126.lean}.
+
+Use the physical and finite readings of Theorem 230, the regular
+continuation of Section 566 at $\rho=1.10$ and the normalization
+of Sections 669 and 712. Put $a=.10$, $E=10^{21}$ and assume
+the real angular coefficient $h_m\ge-E$ for $m\ge249$.
+Writing $k=m-249$, define on each parity
+\[
+ \dd\lambda=\frac{u^{10}\dd u}{b(1+u)^{250}},\quad
+ F(v)=\int_0^v q\dd\lambda,\quad
+ D_m=C_m-\frac{E}{b\rho^m},\quad B_*=D_{249}.
+\]
+Here $F$ is a local cumulative integral, independent of the
+older factorial constant. The signed quantity at $n=m+2$ satisfies
+\[
+ w_n x_n/b\ge D_m+\int_0^a (1+u)^{-k}\dd F(u).
+\]
+The even parity also uses the reference exponent 250.
+There is no need for an even coefficient at $m=249$.
+
+\clearpage
+\sct{733\quad A sharp two-level criterion}
+
+\begin{theorem}[Signed prefixes]\label{prefix126}
+With the preceding assumptions suppose on both parities
+\[
+ F(v)\ge-1\quad(0\le v\le s),\qquad
+ F(v)\ge-B_*\quad(0\le v\le a),\qquad F(a)>-B_* .
+\]
+Then onset is 230 provided $s_*\le s<a$, where
+\[
+ s_*=\max_{m>249}
+ \left(\frac{B_*-1}{D_m-1}\right)^{1/(m-249)}-1.
+\]
+The maximizing index is uniquely 417,
+$.00581234<s_*<.00581236$ and $12.09732<B_*<12.09734$.
+This threshold is best possible given just these comparisons.
+\end{theorem}
+
+\head{Proof.}
+Give $v$ the density $k(1+v)^{-k-1}$ on $(0,a)$ and a terminal
+atom of mass $(1+a)^{-k}$. This probability has survival function
+$(1+u)^{-k}$. Apply Theorem~\ref{abel126} with
+$f(v,u)=q(u){\bf1}_{u\le v}$, $\nu=\lambda$ and
+$P(v)={\bf1}_{v>s}$. The loss is at most
+$1+(B_*-1)(1+s)^{-k}$. For $k>0$ the inequality is strict by
+continuity near $F(0)=0$. For $k=0$ use the strict terminal
+hypothesis. The numerical comparisons are proved in Section 737
+and sharpness in Section 735.\hfill$\square$
+
+For a rounded version let $\nu_{249}$ be the probability law
+of Section 712. The unit in this normalization is
+\[
+ U=b(249)_{11}/(10!p_{249})>2.26658\cdot10^{29},\qquad
+ U B_*>2.74196\cdot10^{30}.
+\]
+It suffices that $\int_0^v q\dd\nu_{249}$ stay above
+$-2.26658\cdot10^{29}$ through $.005813$ and above
+$-2.74196\cdot10^{30}$ thereafter. The first interval has
+probability below $3.14\cdot10^{-7}$. Small probability alone
+does not bound the integral.
+
+\clearpage
+\sct{734\quad One adverse moment without an order assumption}
+
+\begin{theorem}[Optimal common weight]\label{weight126}
+Under Section 732 write $q^-=\max(0,-q)$. Onset is 230 if on
+each parity
+\[
+ \int_0^a q^-(u)w(u)\dd\lambda(u)<B_*,\qquad
+ w(u)=\sup_{m\ge249}\frac{B_*}{D_m}(1+u)^{249-m}.
+\]
+One may take weight $12.098$ up to $.005063$ and one thereafter.
+The exact weight above is the smallest common weight almost
+everywhere for this test over unrestricted integrable densities.
+\end{theorem}
+
+\head{Proof.}
+The integral dominates $B_*/D_m$ times each individual loss.
+The term at 249 is one. The first point from which $w=1$ is
+\[
+ s_0=\max_{m>249}(B_*/D_m)^{1/(m-249)}-1 .
+\]
+The unique maximum occurs at 404 with
+$.00506248<s_0<.00506250$. Also $D_m>1$ throughout.
+The conditional mass through $.005063$ is below $8.1\cdot10^{-8}$.
+
+If a proposed nonnegative weight fails to dominate the supremum
+on a set of positive measure, some fixed mode beats it on such a
+set. Use a negative constant on the set on that parity, zero
+elsewhere, and scale between the two thresholds. Take the angular
+coefficient at its lower limit. This proves necessity for a
+common test. Separate weights need only take suprema on their
+respective parities.\hfill$\square$
+
+Equivalently one can use a single conditional adverse moment
+below $2.74196\cdot10^{30}$ with the rounded weight.
+This needs neither a monotone envelope nor bounds on
+positive excursions. The signed criterion can exploit
+early positive values even when the negative part is large.
+
+An upper estimate on the entire angular norm suffices for the
+individual lower bounds. Uncontrolled angular terms cannot simply
+be dropped. Adding $-M z^{249}$ to the analytic residual preserves
+every jump, every earlier coefficient and the remote asymptotics,
+yet for large $M$ reverses the sign at 251 in this comparison class.
+
+\clearpage
+\sct{735\quad Sharpness with analytic jumps}
+
+The obstruction persists after imposing regularity, the first
+four jump coefficients and arbitrary fixed lower readings through
+$m=248$. These comparison functions need not solve the
+stationary equations.
+
+Take $0\le s<s_*$. At mode 417 two charges of masses
+$1$ at $0$ and $B_*-1$ just to the right of $s$ give a strict
+failure in the limit. Move the first point into $(0,s)$ for
+$s>0$ and the second into $(s,a)$, keeping a strict failure.
+At $s=0$ put both just to the right. Decrease each mass by a
+small positive amount. Use negative polynomial bumps
+$-c u^p(a-u)^r$ with $p\ge4,r\ge2$, normalized in $\lambda$.
+As $p+r$ increases with $ap/(p+r)$ tending to the chosen
+interior point, these probability shapes concentrate there.
+Indeed the limiting logarithm divided by the degree has a strict
+maximum there, giving exponential decay outside any neighborhood.
+Make the leakage from the second bump smaller than the slack.
+
+On both parities insert the prescribed positive cubic Taylor
+polynomial times $(1-(u/a)^4)^l$. This preserves the jet and
+its integral tends to zero by dominated convergence. Use the
+bumps only on the failing parity. The prefixes meet all the
+conditions except the required location of $s$, yet the loss
+exceeds $D_{417}$. Write $q_e,q_o$ for these polynomials. Set
+\[
+ D(z)=\frac12\int_0^a u^{10}
+ \left(\frac{q_e+q_o}{1+u-z}+\frac{q_e-q_o}{1+u+z}\right)\dd u .
+\]
+Expansion at zero gives exactly the two parity integrals.
+Polynomial division gives the local logarithms. Vanishing at
+$a$ ensures bounded joins and absolute integrability for angular
+interchange. The nonnegative outer Fourier modes vanish by
+expanding each kernel outside its pole. Add $-E(z/\rho)^{417}$
+and a polynomial of degree at most 248 to set the angular debit
+and fit the earlier readings. This proves the sharpness claim.
+
+The same construction with one bump works for a strict local
+deficit in a continuous candidate weight of Section 734. Neither
+construction is claimed to respect additional analytic norm bounds.
+
+\clearpage
+\sct{736\quad Testing the primitive directly}
+
+Let $\mathcal D$ be the primitive of $D_*$ vanishing at zero.
+Keep the finite data and the regular two-cut continuation for
+the primitive. Use
+\[
+ G(v)=\int_0^v u^{10}q(u)\dd u
+\]
+or read $G$ directly as its oriented jump divided by $2\pi i$,
+with parity $m+1$. At the negative cut the tangential derivative
+reverses sign and the coefficient parity changes by one. These
+signs cancel. The jump is zero at either initial endpoint.
+Use the primitive's angular coefficient at $m+1$ in place of
+the angular hypothesis of Section 732.
+
+\begin{theorem}[Undifferentiated adverse moment]\label{primitive126}
+Suppose these real angular coefficients are at least
+$-4.4\cdot10^{18}$ for $m\ge249$. Define
+\[
+ D'_m=C_m-\frac{(m+1)E}{250 b\rho^m},\qquad
+ W(u)=\sup_{m\ge249}\frac{(m+1)B_*}{250 D'_m}(1+u)^{249-m}.
+\]
+For onset at 230 it suffices on both parities that
+\[
+ \frac{250}b\int_0^a G^-(u)W(u)(1+u)^{-251}\dd u<B_* .
+\]
+Use $.017802/u$ below $.008236$ and one thereafter as a
+majorant. In particular $G^-(u)\le 2.74\cdot10^{30}u^{11}/11$
+suffices.
+\end{theorem}
+
+\head{Proof.}
+Extract coefficient $m+1$ and multiply by $m+1$. The angular
+loss gives exactly the stated debit because
+$250(4.4\cdot10^{18})=\rho E$. The proof of Section 734 now
+applies with the extra factor $(m+1)/250$. In particular
+$D'_{249}=B_*$. The first point from which $W=1$ lies between
+$.00823549$ and $.00823551$ and comes uniquely from 386.
+In fact $uW(u)\to B_*/(250e)$ as $u\downarrow0$, by the next
+upper bound and odd $m$ nearest $1/u$, for which $D'_m\to1$.
+
+\clearpage
+\sct{737\quad Verifying the infinite comparisons}
+
+Here are details common to the three tests.
+Use \texttt{adverse126.py} with the enclosures of Sections
+557--558. The first correction exceeds $577/m$, higher corrections
+are positive, and at 800 the geometric and larger angular debits
+together cost below $1/m$. After multiplication by $m$ both
+decrease from there by the factorial ratio and
+$(m+2)/m<1.10$, respectively. Hence both reserves exceed
+$1+570/m$ from 800. Check both above one from 249 through 799.
+
+For $250\le m<1500$ compare all three roots
+\[
+ \left(\frac{B_*-A}{D_m-A}\right)^{1/k}\quad(A=1,0),
+ \qquad
+ \left(\frac{(m+1)B_*}{250D'_m}\right)^{1/k}
+\]
+by intervals. After removing the respective maxima the other
+roots minus one lie below $.005812324$, $.005062411$ and
+$.008235458$. From 1500 use
+\[
+ \frac{11.098m}{570}<1.0058^k,\quad
+ 12.098<1.005^k,\quad
+ \frac{12.098(m+1)}{250}<1.008^k
+\]
+by the initial checks and ratios. For the stated small conditional
+masses divide $1-(1+s)^{-249}\sum_{j=0}^{10}\binom{249}j s^j$
+by its value at $.10$.
+
+On $0\le u\le.008236$ maximize $u(1+u)^{-k}$ at the upper
+endpoint or $1/(k-1)$ if interior. Through 799 the check gives
+$(m+1)u(1+u)^{-k}\le D'_m/e$. Thereafter the maximum on the
+half-line is at most $1/(e(m-250))$, while
+$(m+1)/(m-250)\le 1+570/m$. Thus $uW\le B_*/(250e)<.017802$.
+Finally integrate $u^{11}$ and $u^{10}$ against $(1+u)^{-251}$
+on the two pieces by expanding in $1+u$.
+The allowable multiplier of $u^{11}/11$ exceeds
+$2.7475\cdot10^{30}$. The script also checks by incomplete
+beta integration.\hfill$\square$

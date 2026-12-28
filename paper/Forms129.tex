@@ -1,0 +1,79 @@
+\clearpage
+\sct{825\quad A direct proof for singular Hankel forms}
+
+For $a\in\ell^2$ real, $t\le1$ and $d\ge0$ write
+\[
+ A_d(t)=(M_{i+j+1}-tM_{i+j})_{i,j<d},\qquad
+ B_d(t)=H_d-(1-t)^2u_d(t)u_d(t)^{\mathsf T}.
+\]
+Use the empty positive semidefinite matrix at $d=0$.
+Let $\mathcal F_d=\{t\le1:B_d(t)\succeq0\}$.
+
+\begin{theorem}[Interval below the preceding upper bound]\label{interval129}
+For every $d\ge0$,
+\[
+ \mathcal F_{d+1}\cap(-\infty,U_d]=[L_{d+1},U_d].
+\]
+For $t\le1$ one has the trichotomy
+\[
+ \begin{split}
+ t<\lambda &\iff \exists d\ge1:\ A_d(t)\succeq0,\ B_d(t)\not\succeq0,\\
+ \lambda<t &\iff \exists d\ge1:\ A_d(t)\not\succeq0,\\
+ \lambda=t &\iff \forall d\ge1:\ A_d(t)\succeq0,\ B_d(t)\succeq0 .
+ \end{split}
+\]
+\end{theorem}
+
+\head{Proof.}
+Here is an alternative argument for Theorem~\ref{joint129}
+that avoids the minimizer and works directly at $t$.
+Suppose $A_d(t)\succeq0$ and $B_d(t)\not\succeq0$.
+Take a polynomial $P$ of degree at most $d$ with
+$\int |P|^2\dd\mu<(1-t)^2|P(t)|^2$. If $P=(X-z)Q$
+with $\Re z\le t$, then
+\[
+ \int |P|^2\dd\mu-|t-z|^2\int |Q|^2\dd\mu
+ =\int (x-t)^2|Q|^2\dd\mu+
+  2(t-\Re z)\int(x-t)|Q|^2\dd\mu\ge0 .
+\]
+The real form controls complex inputs by summing over
+real and imaginary parts. Since $P(t)\ne0$, division
+by $|t-z|^2$ preserves the strict witness for $Q$.
+
+\clearpage
+\sct{826\quad From the discarded factors to equality}
+
+\head{Proof continued.}
+Discard all such factors. For the remaining polynomial,
+every root is strictly to the right of the vertical line
+through $t$. Thus the modulus at any real $x\le t$ is at
+least its modulus at $t$. Also $1-x\ge1-t$. Hence the same
+witness excludes all of this ray from $\mathcal F_d$.
+Closedness and the attained lower minimum give $t<L_d$.
+Conversely $t<L_d$ implies $t<\lambda$, so the first
+form is positive semidefinite and the second fails.
+This argument includes a constant witness, and at $t=1$
+both sides of the strict comparison are false.
+
+For $t\le U_d$, $A_{d+1}(t)$ is positive semidefinite.
+Indeed all Rayleigh quotients in Section 781 are at least
+$t$ and zero-energy polynomials give zero. Conversely
+this positivity implies $t\le U_d$, including the case of an
+empty quotient set. Apply the preceding comparison at
+degree $d+1$. Below $U_d$ feasibility is now equivalent to
+$t\ge L_{d+1}$, and $L_{d+1}\le\lambda\le U_d$.
+This proves the interval assertion, including its right endpoint.
+The two strict alternatives follow by taking the union over
+degrees and using convergence of both brackets.
+Their common complement gives the last line.\hfill$\square$
+
+\head{Formal scope.}
+The matrix and sequence statements here and in Theorems
+284, 285 and~\ref{joint129} use only square summability.
+See \texttt{Hankel129.lean} and \texttt{Upper129.lean}.
+A single rank-one subtraction can have disconnected
+feasible set above the preceding upper bound. Equality
+at the true limiting margin requires all degrees in the
+last characterization. The trichotomy gives finite
+strict witnesses on both sides and does not claim that
+every equality can be certified with finitely many moments.

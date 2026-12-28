@@ -1,0 +1,6 @@
+PASS legacy vacuous result reproduced, full rejected, tail accepted
+PASS unresolved cost separated, resolved with 24 terms, asymmetry rejected
+PASS unrestricted final head checked, invisible mode boundary respected
+PASS high favorable head distinguishes full and tail hypotheses
+PASS full and tail projections enclose a polynomial with aliases
+Synthetic tests only. No unknown physical data supplied.

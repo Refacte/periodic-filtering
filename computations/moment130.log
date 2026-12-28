@@ -1,0 +1,3 @@
+PASS signed Jensen spacings and common displacement intervals 389 mixed 212
+PASS exact equal-data pairs of support N-1 36 tail factor forced above 0.999
+PASS exact weighted triggers including repeated and negative entries 24

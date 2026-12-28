@@ -1,0 +1,4 @@
+PASS c, normalized curvature, quadratic shift [68.781092 +/- 3.69e-7] [-75.82 +/- 4.35e-3] [113.73 +/- 6.52e-3]
+PASS curvature transfer cost per h [8.0390894e+96 +/- 2.39e+88]
+PASS comparison, cutoff, secant and separation margins
+PASS maximum half-width divided by h squared [0.00300000 +/- 3e-13]

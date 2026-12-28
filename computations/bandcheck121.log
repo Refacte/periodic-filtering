@@ -1,0 +1,6 @@
+PASS hyperbolic triple-angle evaluation of gamma and positive sigma at zero
+PASS 149 Lobatto nodes and 460 oriented rows
+PASS exact 641 chart on 3/32 <= u <= 1, second x derivative >1e-4 for positive degrees, < -1e-4 for constants
+PASS physical odd triples on the same interval preserve strict curvature
+PASS 188 endpoint tests, 94 simple roots of the exact finite chart, unique smallest absolute value and next site
+PASS other 413 rows >3e-6, all bands and 7984641 exceptional pairs reproduced

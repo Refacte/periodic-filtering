@@ -1,0 +1,1 @@
+PASS rational Schur tests n=2..7, uniform tail n>=8

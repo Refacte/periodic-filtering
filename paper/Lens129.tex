@@ -1,0 +1,283 @@
+\clearpage
+\sct{818\quad From a vertical segment to the two outer arcs}
+
+Use the full hypotheses and the notation of
+Theorem~\ref{collardet129}. Retain the regular contribution.
+Its analytic part has a much better estimate on a thin arc
+than the one obtained by bounding an entire endpoint disk.
+
+\begin{theorem}[A physical angular estimate]\label{lens129}
+On the outer circle, including its limiting lips,
+\[
+ b\|V\|_\infty\le e^{108 n_*},\qquad
+ b^2\sum_{k\ge250} h_k^2\le e^{216 n_*}.
+\]
+For $k=m+1\ge K_1=2^{166}n_*$ one has $y_m>0$ and $v_m>1$.
+In particular the physical signs hold for $n\ge1+K_1$.
+\end{theorem}
+
+\head{Proof.}
+In the local variable $v$ of Theorem~\ref{wider129} set
+\[
+ x=\Re v+d^2/2,\quad y=\Im v,\quad
+ a=d/5,\quad c=.975d .
+\]
+The rectangle $0\le x\le a$, $|y|\le c$ lies inside $|v|<d$.
+On its left edge, $|1+v|^2\le(1-d^2/2)^2+c^2<1$.
+There $|\Re(1+v)|\le1-d^2/4$, so $|f|\le e^{6n_*}$.
+Subtracting the full local log term costs at most
+$200\exp(350+Dd)$ there. Thus $\log|U_\pm|\le 7n_*$ on
+this edge, with the bound $200Y$ on the other three.
+
+Use the nonnegative harmonic function
+\[
+ H(x,y)=\frac{x}{a}
+   +\frac2\pi\left(\arctan\frac{x}{c-y}
+                  +\arctan\frac{x}{c+y}\right).
+\]
+It vanishes on the open left edge and has boundary limits at
+least one on the other open edges. The maximum principle gives
+$\log|U_\pm|\le7n_*+200YH$. To omit corner values first add
+$\epsilon\sum_z\log(2d/|v-z|)$ over the four corners $z$
+to the majorant, then let $\epsilon$ decrease to zero.
+
+\clearpage
+\sct{819\quad The price of keeping the regular term}
+
+\head{Proof continued.}
+On either remaining outer arc, $\Re v>-d^2/4$, we have
+$0<x\le5d^2/8$ and
+\[
+ y^2\le(1+d^2/8)^2-(1-d^2/4)^2<.867^2d^2 .
+\]
+One denominator in the arctangents is at least $.975d$,
+the other at least $.108d$. Hence
+\[
+ H\le\frac{5d}8
+ \left(5+\frac2\pi\left(\frac1{.975}+\frac1{.108}\right)\right)
+ <8d .
+\]
+Since $dY=n_*/16$, the analytic part costs at most
+$e^{107n_*}$. The logs on the outer circle have modulus
+below 200. The local multiplier bound and the Taylor
+subtractions through degree ten cost in total less than
+$e^{2n_*}$. Indeed the coefficients through degree ten
+are at most $e^{350+Dd}d^{-10}$ by Cauchy, their arguments
+have modulus below three, and $Dd<2^{-60}n_*$.
+Use the directional bound directly on the rest of the circle.
+Reflection preserves the estimate. This gives the first
+assertion, and Bessel gives the second.
+
+For $k\ge K_1$ the inequality $k^{12}e^{108n_*-sk}<1/72$
+holds already at the left end since $sK_1>127n_*$
+and $12\log K_1+\log72<n_*$. The left side decreases.
+The cut lower bound in Theorem~\ref{collardet129}
+therefore proves strict positivity.\hfill$\square$
+
+One can replace $202Y$ by $108n_*$ in both envelopes at
+the end of the previous calculation, and $K_0$ by $K_1$.
+The gain $K_0/K_1=203\cdot2^{67}$ is independent of the
+number of measured modes. The absolute bound still grows
+far too quickly to certify an early sign by itself.
+
+\clearpage
+\sct{820\quad The adverse part of a difference}
+
+For one parity choose $p\ge249$ and put $m=p+2i$, $k=m+1$,
+\[
+ x_i=y_m,\quad w_i=k e^{-sk}h_k,\quad
+ u_i=kJ_k,\qquad x_i=w_i+u_i.
+\]
+For $i\ge1$ take $r_i=(m-20)/(m+4)$.
+Write $z_-=\max(0,-z)$ and set
+\[
+ D_i(z)=\frac{((z_i-r_i z_{i-1})_-)^2}{1-r_i^2}.
+\]
+
+\begin{theorem}[One-sided angular differences]\label{adverse129}
+For every $i\ge1$,
+\[
+  u_i\ge r_i u_{i-1},\qquad D_i(x)\le D_i(w),\qquad
+  (x_i)_-^2\le(x_0)_-^2+\sum_{j=1}^iD_j(x).
+\]
+Consequently a sufficient test for the remaining signs of this
+parity is $(x_0)_-^2+\sum_{i\ge1}D_i(w)\le1$.
+One may replace any subset of the summands by $D_i(x)$.
+The portion of the sum of $D_i(w)$ with $k\ge K_1$
+is below $e^{-n_*}$.
+\end{theorem}
+
+\head{Proof.}
+The low coefficients in \texttt{jetcheck126.log} and
+Theorem~\ref{wider129} give $q>6\cdot10^{28}$ and
+$0<q'<10^{30}$ on $[0,\delta]$. Thus $q(u)/u$ decreases
+for $0<u\le\delta$. It follows by integration that
+$G(u)/u^{12}=\int_0^1 t^{11}q(tu)/(tu)\dd t$ decreases
+there. Continue this quotient by zero after $\delta$.
+Relative to the probability density proportional to
+$u^{12}(1+u)^{-k+1}$ on the positive half-line, this
+nonnegative decreasing function and $(1+u)^{-2}$ have
+nonnegative covariance. This follows by integrating
+the product of their differences at two independent points.
+The $1/u$ singularity is integrable with this weight.
+
+\clearpage
+\sct{821\quad A radial integral and a finite stopping point}
+
+\head{Proof continued.}
+The two beta integrals give
+\[
+ \frac{u_i}{u_{i-1}}\ge
+ \frac{k}{k-2}\frac{{\rm B}(13,k-12)}{{\rm B}(13,k-14)}
+ =\frac{(m-12)(m-13)}{m(m-1)}\ge r_i.
+\]
+Consequently the cut can only reduce the adverse debit.
+For $a=(x_{i-1})_-$ and $e=(x_i-r_ix_{i-1})_-$ we have
+$(x_i)_-\le r_i a+e$ and
+$(r_i a+e)^2\le a^2+e^2/(1-r_i^2)$ by Cauchy--Schwarz.
+Iterate and use $R_m>1$.
+
+For the tail, $1/(1-r_i^2)=(m+4)^2/(48(m-8))<k$.
+By $(a-b)^2\le2(a^2+b^2)$, each frequency occurs at most
+twice, and $t^3 e^{-2st}$ decreases for $t\ge K_1-2$.
+Thus the remaining sum is bounded by
+\[
+ 10(K_1+4)^3\exp(216n_*-2s(K_1-2))/b^2<e^{-n_*}.
+\]
+This proves the stated tail bound.\hfill$\square$
+
+\head{A sufficient square integral.}
+For $Z(z)=\sum_{i\ge0}w_i z^i$ put
+\[
+ T(z)=2z(1-z)Z'(z)+(p+4-(p-18)z)Z(z)-(p+4)w_0 .
+\]
+Then
+\[
+ \sum_{i\ge1}D_i(w)\le\frac1{48}
+ \int_0^1 t^{p-9}\int_0^{2\pi}|T(te^{i\theta})|^2
+             \frac{\dd\theta}{2\pi}\dd t .
+\]
+Indeed $[z^i]T=(m+4)w_i-(m-20)w_{i-1}$ for $i\ge1$,
+and the radial integral supplies $1/(m-8)$.
+Here $w_i$ comes from the actual outer trace. One can instead
+use $x_i$ throughout this integral for the test on $D_i(x)$.
+The latter is justified by the power envelope and $R_m<24$.
+No bound by one is claimed for either full integral.
+
+\clearpage
+\sct{822\quad Exact cost of an adverse sign with a fixed prefix}
+
+\begin{theorem}[Sharp one-sided budget]\label{budget129}
+Fix one parity and the prefix through $p$, with $x_0\ge0$.
+Let $c$ be the constant term of its reserve in Section 776.
+In the class of finite real polynomial changes of the primitive
+above that prefix, preserving all jumps, the infimum of
+$\sum_{i\ge1}D_i(x)$ for a failure is $c^2$, with no minimizer.
+If $w_0\ge0$ the same holds for $\sum_{i\ge1}D_i(w)$.
+\end{theorem}
+
+\head{Proof.}
+A failure at $i$ means $x_i\le-R_{p+2i}<-c$.
+Theorem~\ref{adverse129} gives both strict lower bounds.
+For the reverse inequality write $z=x$ or $w$ and
+$A_j=R_{p+2j}$ or $R_{p+2j}+u_j$, respectively.
+Then $A_j\to c$ by the power estimate on the cut.
+Fix $j>0$, put $P_l=\prod_{i=l+1}^j r_i$ and choose
+\[
+ z_l-r_l z_{l-1}
+ =-(A_j+P_0z_0)\frac{(1-r_l^2)P_l}{1-P_0^2}
+ \qquad (1\le l\le j).
+\]
+Since $\sum_{l=1}^j(1-r_l^2)P_l^2=1-P_0^2$,
+this gives $z_j=-A_j$ at cost
+$(A_j+P_0 z_0)^2/(1-P_0^2)$.
+Set $z_l=0$ up to a larger cutoff after $j$ and then restore
+the original tail. The first step to zero is free. The return
+at the cutoff costs $O(l^{-21})$, since $1/(1-r_l^2)=O(l)$
+and both original sequences decay at least as $l^{-11}$.
+The rest is a summable tail. These changes are realized by
+the corresponding finite variations of $y_m/k$.
+First let the cutoff tend to infinity, then $j$ to infinity.
+The harmonic series gives $P_0\to0$.\hfill$\square$
+
+The sharpness class fixes the jumps and the head. It does
+not impose the stationary equations or preserve a prescribed
+outer bound. The phase information in the actual angular
+differences can therefore still matter.
+
+\clearpage
+\sct{823\quad A limitation even with the angular estimates}
+
+The next comparison retains the actual endpoint multipliers,
+the full signed head and the numerical bounds of the new
+continuation. It tests what one can deduce from those data
+without enforcing the stationary equations.
+
+\begin{theorem}[A comparison within the angular bounds]\label{obstruction129}
+Fix the physical germ through degree 271. For any integer
+$272\le j\le 2^{159}n_*$ one can change just coefficient $j$
+of $f$ to either $1$ or $-1$, preserving its two log multipliers,
+the directional and endpoint bounds in Theorem~\ref{wider129}
+and the two angular bounds in Theorem~\ref{lens129}.
+Thus these bounds alone permit a failure at any one of
+these orders $n=j+1$.
+\end{theorem}
+
+\head{Proof.}
+Two slack estimates for the original germ suffice.
+In the directional sum of Theorem~\ref{wider129} start
+at $l=n_*/8$ instead. This changes no high-line index.
+The seed comparison still works since the second term is at
+most $448(1+2^{200})P^{-87019}<S^{-2.9}/8$.
+With $C_0=2^{200}S$, $e_0=d^2/4$ the directional price
+in \texttt{CollarReview129.md} is now
+\[
+ 64e^{70}S^3\left[(l+C_0)e^{4(l+C_0)}
+ +e^{4(C_0+1)}(4/e_0^2+2(C_0+1)/e_0)\right]<e^{n_*}.
+\]
+Also the analytic term there costs less than $e^{100Y}$.
+Indeed the initial circle costs at most
+$e^{70}M^{10}Y e^{2AY}$ with the majorant $M$ of that
+calculation and $\log(M^{10}Y)<Y$, $2A<40$. The first
+moment costs a polynomial in $M,Y$ of the same smaller order
+times $e^{1.1AdY}$. The remaining geometric sums have
+rates at least $2^{-59}$ in the analytic index and
+$2^{-77}$ in physical height. See Parts 5--6 of that review.
+
+\clearpage
+\sct{824\quad What remains between the two computations}
+
+\head{Proof continued.}
+The entire circle of radius $1-2\delta$ is in the directional
+region. By Cauchy,
+\[
+ |[x^j]f|\le e^{n_*}(1-2\delta)^{-j}\le e^{4n_*}
+\]
+since $-\log(1-2\delta)<3\delta$. Thus the required
+monomial change has modulus at most $2e^{5n_*}$ on
+$|x|\le1+\delta$. This fits the original directional
+bound with room. On either whole endpoint disk the change
+is below
+\[
+ 2\exp(4n_*+jd)\le 2\exp(4n_*+128Y)<e^{130Y}.
+\]
+The sum with the original analytic term fits $e^{200Y}$.
+The log terms and their jumps are identical. Apply the
+rectangle proof anew and then Bessel to recover the angular
+bounds.\hfill$\square$
+
+The range is within a factor 128 of the upper threshold
+in Theorem~\ref{lens129}. In this comparison class even
+the order of magnitude of a guaranteed tail cannot be
+improved arbitrarily using those bounds. This assertion
+does not hold out the modified functions as physical solutions.
+The physical series is constrained by the full return equations.
+
+\head{Remaining target.}
+One route is to evaluate the adverse difference sums on the
+actual normalized trace, for each parity, beginning after
+a portion of the certified head. The sign criterion needs
+only the negative part. A large change in the positive
+direction consumes no budget. The tail of the sum is controlled,
+but the required intermediate-frequency estimate is open.
+In particular no assertion of permanent onset at 230 is made.

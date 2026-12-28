@@ -1,0 +1,5 @@
+PASS pencil and choice of parameter, abs(det C) > .01, .01 < zeta prime < 100
+PASS cycle determinant > 1e-4 in modulus, 1 < W < 16, 1 < ell < 2
+PASS multiplier, 1.8 < sigma(0) < 1.95
+PASS all 64 even and regularized odd coefficient denominators through degree 65
+PASS depth inequality for the analytic size budget

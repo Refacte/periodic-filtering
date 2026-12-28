@@ -1,0 +1,351 @@
+\clearpage
+\sct{776\quad Dividing by the sign margin}
+
+Return to $m\ge249$, $n=m+2$. Transfer the entire term
+$g_m=w_n G_n/b$ from the residual into the reserve. Set
+\[
+ R_m=C_m+g_m,\quad y_m=d_m-g_m,\qquad
+ a_m=y_m/R_m,\quad v_m=1+a_m .
+\]
+Then $R_mv_m=w_nx_n/b$. We need $v_m>0$ on both parities.
+With the endpoint inputs of Section 560, $y_m=O(m^{-11})$.
+For each parity $R_m=c+\sum_{j=1}^{10}c_j/(m)_j$ with
+positive numerators and falling factorials. We have $1<R_m<24$.
+
+\begin{theorem}[Exact inward radial filter]\label{radial128}
+Fix $p=249$ or 250, $F(z)=\sum_{n\ge0}y_{p+2n}z^n$.
+A real signed measure of variation below 2.70 on $[0,1]$
+gives
+\[
+ \int F(rz)\dd\mu(r)=\sum_{n\ge0}a_{p+2n}z^n .
+\]
+The operator contracts the Hardy square norm. Absolute multiplier
+error $\epsilon$ uniformly over all modes needs only
+$O(\log^2(1/\epsilon))$ interior evaluations and one boundary
+evaluation, with uniformly bounded total variation.
+\end{theorem}
+
+\head{Proof.}
+Put $q(x)=(x)_{10}$ and
+$D(x)=cq(x)+\sum c_j(x-j)_{10-j}$.
+The ten simple poles $\lambda$ of $q/D$ satisfy
+$p-\Re\lambda>110$. For $A_\lambda=q(\lambda)/D'(\lambda)$,
+$\sum |A_\lambda|<650$ and
+$\sum |A_\lambda|/(p-\Re\lambda)<1.70$.
+For these assertions \texttt{radial128.py} uses ten disjoint
+disks of radius $.02$. On each disk the linear Taylor term
+of $D$ dominates the sum of the other terms on the boundary.
+See Part 2 of \texttt{RelativeAngle128.md} for the centers
+and interval bounds. Partial fractions give the operator
+\[
+ F(z)/c+\int_0^\infty\sum_\lambda
+ A_\lambda e^{-(p-\lambda)t}F(e^{-2t}z)\dd t .
+\]
+
+\clearpage
+\sct{777\quad A finite formula with an error budget}
+
+\head{Proof continued.}
+Conjugate residues pair to real weights and integration gives
+the variation bound. The multipliers $1/R_m$ give contraction.
+Substitute $t=e^u$ and use nodes $u=jh$, $-L\le j\le U$,
+multiplying by $he^{jh}$. For $110e^{Uh}\ge1$ the error
+at every index is at most
+\[
+ \frac8{\exp(\pi/h)-1}+650e^{-Lh}
+               +\frac{650}{110}\exp(-110e^{Uh}).
+\]
+Indeed for mode $n$ the integrand after substitution is
+$\sum A_\lambda e^u\exp(-(p+2n-\lambda)e^u)$.
+On the lines of imaginary part $\pm.5$ its absolute integral
+is below four by replacing each decay rate by
+$(p-\Re\lambda)\cos(.5)-|\Im\lambda|\sin(.5)>30$
+in the residue sum, verified in the same checker.
+Periodize with period $h$. Shifting the contour for nonzero
+Fourier index $l$ costs at most $4e^{-\pi |l|/h}/h$.
+The two ends decay uniformly throughout the strip. Sum at
+zero, then use a geometric left tail and decreasing integral
+right tail. Applying the same argument to the absolute
+exponential envelopes gives variation below
+$2.70+8/(\exp(\pi/h)-1)$.
+
+For $\epsilon\le10^{-6}$ positive take
+\[
+ h=\frac{\pi}{\log(1+24/\epsilon)},\quad
+ L=\left\lceil\frac{\log(1950/\epsilon)}h\right\rceil,\quad
+ U=\left\lceil\frac{\log(\log(18/\epsilon)/110)}h\right\rceil .
+\]
+This proves the count and the tolerance.\hfill$\square$
+
+At $10^{-6},10^{-12},10^{-18}$ this uses respectively
+107, 335 and 686 interior nodes per parity. These are
+exact-weight counts. For total multiplier error $e<1/24$
+including any rounding, $\|\widetilde a\|_2<1-24e$ suffices,
+since $|\widetilde a_m|\ge(1-24e)|a_m|$.
+
+\clearpage
+\sct{778\quad An obstruction even to signed dilations}
+
+\begin{theorem}[Instability of the unshifted reciprocal]\label{obstruction128}
+On each parity there is no finite signed measure on $[0,1]$
+with moments $1/C_{p+2n}$ for all $n\ge0$.
+Uniform approximation by finite signed atoms is possible,
+but total variation must tend to infinity as error tends to zero.
+\end{theorem}
+
+\head{Proof.}
+Subtract the measure in Section 776. The difference would
+have strictly positive moments
+\[
+ d_n'=g_{p+2n}/(C_{p+2n}R_{p+2n}),\qquad
+ (d_n')^{1/n}\longrightarrow0
+\]
+by the factorial. Its Cauchy transform agrees outside the unit
+disk with $\sum d_n'z^{-n-1}$, holomorphic off zero and real
+on the positive axis. Continue in the upper half-plane.
+The imaginary part tends uniformly to zero on compact intervals
+of that axis. On the other hand its negative divided by $\pi$
+at height $\eta$ is the convolution of the measure with
+$\eta/(\pi(x^2+\eta^2))$. Testing against continuous functions
+compactly supported on the positive axis recovers the measure
+there by uniform approximation as $\eta$ decreases to zero.
+This includes the point 1. Support at zero contradicts $d_1'>0$.
+
+For approximation truncate the difference sequence and
+approximate coordinate $j$ by the moments
+\[
+ (j!h^j)^{-1}\sum_{l=0}^j(-1)^{j-l}\binom jl(lh)^n .
+\]
+Use the atom at zero for $j=0$. For $j>0$ finite differences
+give the exact values through $j$, and $jh<1$ bounds every
+higher entry by $2^jj^{j+1}h/j!$. Combine with Section 777.
+A subsequence of bounded total variations would yield a
+bounded linear functional on polynomials in the uniform norm,
+hence a representing measure by density and the representation
+theorem on the compact interval. This contradicts the first
+assertion.\hfill$\square$
+
+The change of input in Section 776 therefore has a conditioning
+benefit even though the entire term is small.
+
+\clearpage
+\sct{779\quad An exact count and a polynomial test}
+
+Renumber the residuals from 1. For the next results use any
+real sequence with $\sum_i a_i^2<\infty$ and $v_i=1+a_i$.
+
+\begin{theorem}[Number of bad signs]\label{loss128}
+Over all finitely supported real sequences $b$,
+\[
+ \inf_b\sum_i\big(v_i(1+b_i)^2-1\big)^2
+       =\sum_i{\bf1}_{v_i\le0}.
+\]
+In particular all $v_i>0$ exactly when some such cost is below one.
+\end{theorem}
+
+\head{Proof.}
+Each bad sign costs at least one. On a growing prefix use
+$b_i=-1$ at a bad sign and $b_i=1/\sqrt{v_i}-1$ otherwise.
+Outside it the original square tail tends to zero.
+The indicator sum is finite by comparison with $a_i^2$.
+This also proves the strict test.\hfill$\square$
+
+For real polynomials write
+$\mathcal E(P)=\sum_i a_i^2P(v_i)^2$ and $M_j=\sum_i a_i^2v_i^j$.
+The next criterion avoids individual sign choices.
+
+\begin{theorem}[Automatic polynomial test]\label{detector128}
+Fix $M>0$ with $M\ge\sup_i v_i$. One can take $M=2+M_0$.
+All $v_i>0$ exactly when some $P_N(x)=(1-x/M)^N$,
+$N\ge0$ integral, has $\mathcal E(P_N)<1$.
+If $0<\delta\le v_i$ for all $i$, the cost is at most
+$M_0(1-\delta/M)^{2N}$.
+\end{theorem}
+
+\head{Proof.}
+A bad entry contributes at least one, using only $M>0$.
+Positive entries have a common positive lower bound since
+$v_i\to1$. The estimate follows termwise. The proposed
+upper bound uses $a_i\le1+a_i^2$.\hfill$\square$
+
+More generally a single successful polynomial with $P(0)=1$
+and only positive real roots suffices, since $P(x)\ge1$
+for $x\le0$. The two preceding theorems have abstract proofs in
+\texttt{Angular128.lean} and \texttt{Detector128.lean}.
+
+\clearpage
+\sct{780\quad Two simultaneous Hankel tests}
+
+Let $H_d=(M_{i+j})_{0\le i,j\le d}$ and
+$u_d(z)=(1,z,\ldots,z^d)^{\mathsf T}$. The moments are
+angular quantities. For the interleaved trace with Fourier
+coefficients $a_i$ at $i\ge1$ and zero elsewhere, its
+$j$-fold normalized circular convolution at angle zero equals
+$\sum_i a_i^j$ for $j\ge2$ by Parseval and absolute summability
+of the products. Expand $(1+a_i)^j$ to obtain $M_j$.
+
+\begin{theorem}[Finite sign decision from angular moments]\label{hankel128}
+All $v_i>0$ if and only if for some integer $d\ge1$
+\[
+ (M_{i+j+1})_{0\le i,j<d}\succeq0,\qquad
+ H_d-u_d(0)u_d(0)^{\mathsf T}\not\succeq0 .
+\]
+A negative $v_i$ exists exactly when the first test fails
+at some degree.
+\end{theorem}
+
+\head{Proof.}
+Write $\mu=\sum a_i^2\delta_{v_i}$. The second test says
+$\min_{\deg P\le d,\ P(0)=1}\int P^2\dd\mu<1$.
+Indeed a negative direction must have nonzero constant.
+The minimum exists by finite-dimensional projection.
+A zero $v_i$ is already excluded.
+
+If $\int x^2|q|^2\dd\mu$ is singular through degree $d-1$,
+there are at most $d-1$ distinct nonzero support points.
+Lagrange isolation at a negative one violates the first test.
+Otherwise for a root $\lambda$ of a minimizing $P$ take
+$q=\overline{P(x)/(x-\lambda)}$ on the real axis. Stationarity
+in all directions divisible by $x$ gives
+\[
+ 0<\int x^2|q|^2\dd\mu=\lambda\int x|q|^2\dd\mu .
+\]
+The last integral is nonnegative by the first test, so every
+root is positive. Apply Section 779, which also proves necessity.
+For the last assertion uniformly approximate a continuous
+function supported near a negative atom and vanishing on the
+nonnegative axis. Its squared integral against $x\dd\mu$
+is strictly negative if its value there is nonzero.\hfill$\square$
+
+\clearpage
+\sct{781\quad A lower enclosure from subtracting one atom}
+
+The second form in isolation would falsely certify
+$v_1=-1,\ v_i=1$ for $i>1$, by $P(x)=1+x$.
+There is also a direct way to enclose the worst sign.
+
+\begin{theorem}[Nested margin bounds]\label{bracket128}
+Put $\lambda=\inf_i v_i$ and
+\[
+ \begin{split}
+ L_d&=\min\{z\le1:H_d-(1-z)^2u_d(z)u_d(z)^{\mathsf T}\succeq0\},\\
+ U_d&=\min\left(1,\inf_{\deg P\le d,\ \mathcal E(P)>0}
+          \frac{\int xP^2\dd\mu}{\mathcal E(P)}\right).
+ \end{split}
+\]
+Use 1 if the quotient set is empty. Then $L_d$ increases
+weakly to $\lambda$ and $U_d$ decreases weakly to $\lambda$.
+\end{theorem}
+
+\head{Proof.}
+The lower feasible set is closed, contains 1 and is bounded
+below by $1-\sqrt{M_0}$. Each $v_i\le1$ is feasible by
+subtracting its own atom. The upper bound is a weighted mean
+test. Nestedness follows by inclusion of polynomial spaces.
+
+For $z_0<\lambda$ let $M>1$ exceed $\sup v_i$. Use
+$P(x)=((M-x)/(M-z_0))^d$. It is at least one at every
+$z\le z_0$ but $\mathcal E(P)\to0$ by uniform geometric decay
+on the support. This excludes all such $z$ eventually.
+If $\lambda=1$ the upper bound is already exact.
+Otherwise $\lambda$ is attained and isolated since $v_i\to1$.
+A continuous bump supported near this atom gives quotient
+$\lambda$. Polynomial approximation on the compact support
+gives the same infimum.\hfill$\square$
+
+These two sequences require no known lower gap. In particular
+a finite positive $L_d$ certifies every sign and a negative
+$U_d$ disproves positivity. Exact zero may prevent finite
+termination. Testing only a determinant without checking the
+form can give spurious feasible points.
+
+\clearpage
+\sct{782\quad Fast closure of the abstract brackets}
+
+\begin{theorem}[Two rates at the limiting margin]\label{rate128}
+Suppose $|a_i|\le K i^{-p}$, $p>1/2$. If $\lambda<1$ then
+for a sequence-dependent $D>0$,
+\[
+ \lambda-L_d=O(D^d/(d!)^p),\qquad
+ U_d-\lambda=O(D^{2d}/(d!)^{2p}).
+\]
+If $\lambda=1$, $1-L_d=O(d^{-p-2}\log^2 d)$.
+In Section 776 we may use $p=11$.
+\end{theorem}
+
+\head{Proof.}
+Take $K>0$. In the first case let $\gamma>0$ separate
+$\lambda$ from all other values. Put
+$Q(x)=\prod_{j<d,\ v_j>\lambda}(x-v_j)$.
+For $i\ge d$, $z\le\lambda$,
+\[
+ \left|Q(v_i)/Q(z)\right|
+ \le\prod_{j<d,\ v_j>\lambda}2Kj^{-p}/\gamma
+ =O(D^d/(d!)^p)
+\]
+since only a fixed finite set is omitted. In the upper
+quotient use $Q$. The excess numerator vanishes through
+$d-1$ and the denominator includes
+$(1-\lambda)^2 Q(\lambda)^2$ for large $d$.
+In the lower form at $z=L_d$ use $(x-\lambda)Q(x)$.
+Its energy is at most $(2K)^2M_0 Q(z)^2$ times the squared
+product. Cancel $Q(z)^2$ and use $1-z\ge1-\lambda$.
+
+When $\lambda=1$ put $l=\lfloor d/2\rfloor$, $k=d-l$,
+$R=K(l+1)^{-p}$. Test with
+\[
+ T_k(1-2(x-1)/R)\prod_{j\le l}(x-\max(v_j,1+R))
+\]
+using the Chebyshev polynomial. Only $[1,1+R]$ survives.
+Each product factor there costs at most its modulus at
+$z\le1-\eta$. Feasibility would imply
+$\eta\cosh(k\,{\rm arcosh}(1+2\eta/R))\le\sqrt{M_0}$.
+Take $\eta=R(p+4)^2\log^2(d+1)/k^2$.
+Since $\cosh t\le1+t^2$ on $[0,1]$, the left side is at
+least $\eta(d+1)^{p+4}/2$ eventually, impossible.\hfill$\square$
+
+\clearpage
+\sct{783\quad What the angular calculation still needs}
+
+The ten modes in Section 770 illustrate the effect of the
+normalization. Use the stronger transfer assumptions of
+Section 761 and retain $m=249,\ldots,258$.
+All ten normalized entries satisfy $1<v_m<1.031$.
+In \texttt{angular128.py} the outward estimates give
+\[
+\begin{array}{c|r}
+ P(x)&\text{upper bound on }\displaystyle\sum_{m=249}^{258}
+                  a_m^2P(v_m)^2\\ \hline
+ 1&.00625\\
+ 1-x&4.05\cdot10^{-6}\\
+ 1-x/1.026&3.8\cdot10^{-8}\\
+ (1-x/1.023)(1-x/1.028)&6\cdot10^{-13}
+\end{array}
+\]
+For the final row, set $H(x)=xP(1+x)$. Replace its positive
+powers by circular convolution powers of the interleaved trace.
+By Parseval its squared norm is the desired cost.
+A remaining norm at most $.9999999999996$ from $m=259$
+would suffice. The measured part is inexpensive, but large
+positive unmeasured errors could be amplified.
+
+\head{Validation.}
+For a rigorous approximation to the trace with error at most
+$\epsilon$ in normalized square norm, let $B$ be the approximate
+norm plus $\epsilon$. Each coefficient error is at most
+$\epsilon$. The error in the filtered norm is at most
+\[
+ \epsilon\sup_{|z|\le B}|H'(z)|.
+\]
+Apply the mean value bound coefficient by coefficient, then
+the triangle inequality. The same test permits a polynomial
+chosen from approximate data. Its factor signs and the final
+inequality must be verified.
+
+\head{Open question.}
+Obtain an upper bound on the actual filtered trace or on the
+mean of Section 773 from the stationary equations. Neither
+finitely many readings nor the complete local jumps alone
+can do this. The new moment bounds have sequence-dependent
+constants. The convergence theorem supplies no numerical
+stopping degree for this physical instance.

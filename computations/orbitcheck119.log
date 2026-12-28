@@ -1,0 +1,8 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS 170 independent disk, inverse frame, gain and refined 269 truncation
+PASS L 951 m 2400000 chart [0.14846344 +/- 9.27e-10] far [9.249674e-1526 +/- 4.25e-1533] transported [4.168287e-742 +/- 1.70e-749]
+PASS L 2001 m 21000 chart [0.13057319 +/- 4.99e-9] far [2.540487e-988 +/- 3.19e-995] transported [7.325850e-744 +/- 2.91e-751]
+PASS L 4001 m 13100 chart [0.088183139 +/- 1.72e-11] far [3.099959e-936 +/- 9.51e-944] transported [1.798545e-745 +/- 5.42e-753]
+PASS finite fold and readout stability for the exact cutoff comparison
+PASS 768-node alias [8.518785e-1001 +/- 2.83e-1008] and tolerance only, no samples computed

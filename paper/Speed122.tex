@@ -1,0 +1,39 @@
+\clearpage
+\sct{658\quad Computing a representative without nested shooting}
+
+The following implementation is certified by the final residual test of
+Section 654. It may use a different starting trajectory, scaling and
+precision sequence from Section 655. No iteration count is inferred from
+a successful residual test.
+
+At $M$ take $W=.00724$, and the raw coefficients rescaled by $1/64$ in
+Section 629. Denote a raw coefficient by $c_i$, the cycle exponent by
+$\beta$ and the regular scale by $\ell$. To either output row add
+\[
+ t_{i,0}=c_i(64\ell W)^i,\qquad
+ t_{i,k}=-\frac{W^2}{h}\left(1+\frac{i\beta-1}{k}\right)t_{i,k-1}
+\]
+in degree $i+2k\le2001$. This is the binomial theorem in the truncated
+ring. Both rows use the same multiplier. The calculation takes
+$1000^2$ paired updates after initialization. It avoids a tree of
+long products near the leaves. The raw and composed stages can use
+different precisions since every radius survives the change.
+
+Store a full low precision proposal, including the current position.
+Write the linearized correction at site $i$ as $b_i+p_i\Delta Y$.
+If a regular row with current and signed delayed blocks $C_i,H_i$
+has residual $r_i$, solve
+\[
+ C_i b_i=-r_i-H_i b_{i+1},\qquad C_i p_i=-H_i p_{i+1}.
+\]
+At $M$ use the chart mismatch and position derivative. Two fold
+equations then determine $\Delta Y,\Delta T$. The substitution is
+unique when all pivots are invertible. The next proposal adds the
+correction at \emph{every} site. For the two second-row values at
+one site, reuse the same exponentials. In the notation of the code
+$f_+=f_-+4b$, where $b=(e^{\alpha(T+w)}-e^{\alpha(T-w)})/(2w)$.
+
+Finally recompute the terminal midpoint at the updated position and
+all residuals with outward arithmetic on the actual proposed points.
+The guard, fold and projected-error charges are those of Section 654.
+See \texttt{triangle122.py} and \texttt{fast122.py}.

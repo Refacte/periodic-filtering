@@ -1,0 +1,25 @@
+# The two singularities and the coefficient law
+
+This review records the estimates available at stage 111. See the [proof guide](README.md) and [latest finite comparison](Progress132.md) for subsequent results.
+
+## Result for scrutiny
+
+Write \(A=2\pi^2\). After the exact logarithmic subtraction in Section 420, the derivative Borel transform of the physical series has two logarithmic singularities on \(|t|=A\). Theorem 136 gives
+\[
+ \frac{A^k B_{k+1}}{(k-1)!}=K-(-1)^k L+O(1/k)
+\]
+where \(K=241.725963176696733517\) within \(10^{-18}\) and \(L=4503064022.2138559861\) within \(10^{-10}\). This gives eventual positive even and negative odd \(B_n\). The proof supplies neither a starting order nor validated values of the effective remainder constants. The displayed interval bounds refer to amplitudes, not to the error for any finite coefficient.
+
+## What was reviewed
+
+Theorems 129–132 survive the line review subject to the inherited gauge, analytic branch and simple stationary collision assumptions. The active proof keeps the determinant gauge. Arbitrarily rescaling the transverse direction by a unit can lose the exact estimate in Theorem 131. The spatial argument uses the common base radius. Varying a subtree radius requires recalculating the enclosing diameter. For the left derivative in Negative110 Part 4, the sine argument in the imaginary derivative has a minus sign as recorded in LeftAudit111 Part I. The maxima and log branch used by the proof are unchanged. These clarifications and the all-orders weight recursion are in [Check111](Check111.md). The 110 text and its historical status are preserved.
+
+## Dependencies and attempted failures
+
+1. [TreeAudit111](TreeAudit111.md) Parts 1–6 examine every operation of the finite contour inverse. Oversized products are estimated in separate admitted domains. The short-length case uses no near-pole cap estimate. The primitive is taken before estimating the shifted endpoint. [GeoAudit111](GeoAudit111.md) Parts 1–3 give the analytic divisions, variational flow identity and domain checks. The construction proves the lower bound without any information about the negative endpoint.
+2. Page 534, Theorem 133. Read [Negative110](Negative110.md), then [LeftAudit111](LeftAudit111.md) Part I. The signed time is fixed by a zero mean at left infinity. Shifting the base in the composition before taking this limit yields the constant \(+i\pi |c_1|^2 e^{-i\pi Q'}\). The period is \(Q'=2\pi i(1/h+\sigma(h))\). The upper left radial ray runs outward. Omitting the mean, changing the period, reversing the character or reversing the radial orientation substantially changes the amplitude. [Interval propagation](../computations/endpoint111.log) starts from the full balls of the independent reconstruction. It does not test the infinite analytic continuation by numerical sampling.
+3. Page 539, Theorem 134. The main proof uses the nonnegative Laurent projection, weighted polynomial and two translated cuts in TreeAudit111 Parts 7–9. Use the projection at order \(j+1\) for the consecutive estimate. Cycle divisibility only needs to be checked at roots within the polydisk. The [vertical strip proof](LeftAudit111.md) instead uses the actual periodic left limit on a strip and recovers incoming time by the cotangent kernel. The [growing Hermite method](GeoAudit111.md) gives a third check on the normalization. They share the fixed chart and strip inputs. The techniques are complementary and do not amount to independent verification of all prerequisites.
+4. In every method the absolute errors with rate \(\kappa>Ap\) belong to the original degree \(m\) for the sides, means and stationary transverse residual. The smaller polynomial order is used at the projection boundaries only, where the kernel supplies its own exponential. At a moving horizontal interval choose one even integer from its starting point and let the real offset range in \([0,4]\). The product of the continued opposite harmonics is \(L_n(h) U_n(h)\). A complex modulus squared could only be used at zero.
+5. Page 543, Theorem 135. The main proof integrates each analytic increment starting at its actual cutoff \(Y_j\). After separating \(E_1\), the multiplier of the remaining exponential in \(E_{k+1}\) is \(\sum_{l<k}(-x)^l(k-l-1)!/k!\), bounded by \(e^{|x|}\) for every \(k\). This gives both uniformly normal sums. Compare LeftAudit111 Part V for a proof by a local Laplace integral. Page 544, Theorem 136 uses the slit jumps. LeftAudit111 Part VI also gives an independent indentation calculation after subtracting local analytic Taylor terms. For the parity check use a common smaller positive exponent permitted by both sectors. The normalized parity limits differ from the unconditioned even and odd weighted contributions by a factor of two.
+
+These are research proofs. The new assertions, in particular the uniform normalized error in Theorem 134, need another independent read with their stated analytic inputs. No claim of external review or formal proof of the entire expansion is made.

@@ -1,0 +1,49 @@
+\clearpage
+\sct{673\quad The physical sign change}
+
+\begin{theorem}[Physical signs through order 247]\label{result122}
+Under the physical selection and analytic premises of
+Theorem~\ref{window122}, the certified observations give
+\[
+ (-1)^n B_n<0\quad(3\le n\le229),\qquad
+ (-1)^n B_n>0\quad(230\le n\le247).
+\]
+In particular $B_{229}$ and $B_{230}$ are both positive.
+The least index of permanent strict alternation is either
+230 or at least 249. In particular it cannot be 234.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+Use the 215 files of \texttt{circle122} from Section 658 and
+conjugation. The largest sum of chart radii was below
+$1.89\cdot10^{-1191}$. Every path passed the time, branch,
+proximity, local residual, fold and serialization tests.
+The two previously computed values overlap and four repeats
+at tighter tolerances give nested enclosures.
+
+Section 672 and \texttt{allorders122.py} give the signs from
+4 through 247. Orders 4 through 25 overlap the earlier calculation,
+which also supplies order 3. The folded estimates in
+\texttt{signs122.py} agree in every common slot. In the scale of
+Section 659 some outward bounds are
+\[
+\begin{array}{c|rr}
+ n&\text{lower}&\text{upper}\\\hline
+ 229&-7.84342&-7.84341\\
+ 230&17.21734&17.21735\\
+ 233&33.43670&33.43671\\
+ 246&29.997&29.999\\
+ 247&24.9&35.1
+\end{array}
+\]
+Equivalently $-181.919<S_{225}<-181.918$ and
+$-76.671<S_{226}<-76.670$ for the two critical tests of
+Section 569. A failure at 229 rules out every earlier start,
+and a start in $231,\ldots,248$ could be moved back to 230.
+This proves the stated alternative.\hfill$\square$
+
+For all six inputs of Section 669 the calculation gives
+$.85<d_m<1.12$. Thus only the contour hypotheses of that test
+remain. Alternatively $\mathcal D_{246,4.21}<24.2469$ would
+suffice by Section 671. Both routes still require a bound on
+the physical tail starting at order 248.

@@ -1,0 +1,16 @@
+PASS alternative terminal majorant [293937.576298 +/- 9.06e-9] [1056.24895094 +/- 2.48e-9]
+PASS fixed point reverse response above 15626115715
+PASS revised anchors
+PASS single adverse moment and crossing starts
+PASS published ordered remainder thresholds
+PASS ten unknown nodes, 419 small and four large fixed [0.993238593 +/- 2.02e-10] [2.07554013e-62 +/- 1.98e-71] [38.2640349 +/- 4.37e-8]
+PASS normalized direct 0 271 [11.07201 +/- 7.45e-6]
+PASS normalized direct .5 267 [9.60026 +/- 7.86e-6]
+PASS normalized direct 1 261 [7.76003 +/- 5.60e-6]
+PASS normalized direct 1.2 257 [6.69672 +/- 6.35e-6]
+PASS normalized direct 1.3 251 [5.73643 +/- 6.67e-6]
+PASS normalized direct 1.4 249 [2.3164 +/- 2.08e-5]
+PASS endpoint step 0 6.48 249 [1.2 +/- 0.0570]
+PASS endpoint step .1 2.99 249 [0.6 +/- 0.0571]
+PASS endpoint step .15 1.24 249 [0.6 +/- 0.0696]
+PASS tail budgets

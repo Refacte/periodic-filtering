@@ -1,0 +1,68 @@
+\clearpage
+\sct{457\quad Continuing the centered orbit in the Borel plane}
+The critical determinant controls more than a disk. Write $\mathcal B$ for the derivative Borel transform of Section 444 and use the mesh variable $\epsilon$ throughout. The full proof of the continuation estimates follows the same notation in \texttt{StripOrbit107.md}.
+
+\begin{theorem}[Strip and transfer to the physical coefficients]\label{continue107}
+Each $\mathcal B S_{\cdot,k}$ is single-valued and holomorphic on $|\Im t|<A_f$. Along every path from zero in this strip, analytic continuation of $\mathcal B v$ is equivalent to analytic continuation of $\mathcal B\mathcal H$. The same equivalence holds with $\mathcal B(\Lambda v)$ in place of $\mathcal B v$.
+
+In the intersection of the strip with $|t|<30$ one can use instead the vector of coefficients $\widetilde v_n$ from the single chain of terminal degree $12n$ at each $n$. Evaluate its delayed pair at the chain's own fold series truncated just before degree $n$ and take degree $n$.
+\end{theorem}
+
+\head{Proof.}
+We explain the continuation, including why an inverse at a positive weight is sufficient. Fix $|\nu|=1$, $T>0$ and
+\[
+             |\Im\nu|/(2\pi)<\theta<a/T,\qquad
+             \ell(t)=\theta\Re(\bar\nu t).
+\]
+On a narrow wedge about $\nu$ up to length $T$ we claim
+\[
+ \|\mathcal B S_{\cdot,k}(t)\|\le C |t|^{-1/2} e^{x\ell(t)},\qquad x=1+k.
+\]
+First use the proposal in Section 452 with an argument polynomial of degree $N=\lfloor c x\rfloor$ common to all $j\le N$. In $v'=x\epsilon$ take as compact set the union of a small closed disk about zero and the disk $\Re(\nu/v')\ge\theta_0$ including zero, where $|\Im\nu|/(2\pi)<\theta_0<\theta$. It avoids the nonzero multiples of $2\pi i$. It has a simply connected thickening with the same property. Thus the chart and continued logarithm still work with sufficiently small $\gamma,c$.
+
+\clearpage
+\sct{458\quad Starting and extending a narrow wedge}
+On the boundary of this set $\Re(t/v')\le\ell(t)-\eta |t|$ for some $\eta>0$ on the narrow wedge. Integrate the proposal against $x e^{xt/v'}\dd v'/(2\pi i (v')^2)$. This gives its derivative Borel transform, bounded in weighted norm by $C\sqrt x\, e^{-\eta x|t|}$. As in Section 453 the low-degree discrepancies before transformation are at most $C x^j e^{-\tau x}$ for $j\le N$. Their transforms cost at most $Cx e^{-(\tau-|t|)x}$. For $j>N$ both sets of coefficients are bounded by $(Cj)^j$ since $x<j/c$. This proves the estimate for short lengths, by decreasing the length after choosing the constants.
+
+\head{Linear inverse.}
+For weight $e^{\beta x}$ with $\beta$ in a compact subinterval of $(0,a)$, the equations of Section 454 on the infinite ray have a unique bounded solution in this weight. Sum the determinant equation from infinity. It converges normally since $r e^\beta<1$. This gives the perpendicular component. Fix the tangent component by the row at zero and sum forward as there. The inverse is bounded uniformly in these weights. It preserves componentwise holomorphy for locally uniform estimates with $\beta=\ell(t)$, by the same normal convergence.
+
+\head{Continuation.}
+After the Borel transform the nonlinear terms are convolutions of the state transforms and the constant $1$ for the mesh. A term in $p$ slots uses arguments $s_i t$ for $s_i\ge0$, $\sum s_i=1$, with the factor $t^{p-1}$ in the simplex integral. The weights multiply exactly by linearity of $\ell$. If the bound in Section 457 holds with constant $M\ge1$ enlarged to include the mesh, the weighted bound per order is
+\[
+ C_0(C_1 M)^p |t|^{p/2-1}
+             \Gamma(1/2)^p/\Gamma(p/2)
+\]
+by the simplex beta integral. A single spatial shift costs $e^{\ell(t)}$. Hence the sums converge locally uniformly and remain holomorphic.
+
+\clearpage
+\sct{459\quad A continuation step of fixed positive length}
+Suppose the bound holds to radius $R$ at least half the initial radius. Choose a small fixed $d>0$ and put $q=1-2d/R>1/2$. On the simplex where all $s_i\le q$ the integrand is known for $|t|<R+d$. Otherwise just one slot exceeds $q$. Integrating all other slots first gives the linear integral
+\[
+              \int_{qt}^t K(t-s)W(s)\dd s ,
+\]
+where $W$ includes the constant mesh slot. The weighted kernel is bounded by $C|t-s|^{-1/2}$ from the simplex estimate on the initial wedge, since $(1-q)(R+d)<3d$. This constant is independent of the bound attained on the longer wedge.
+
+Put $t_*=(R-d)\nu$ and work on $t=t_*+w$ with $w$ in the same wedge and $0<|w|<2d$. Integrate first to $t_*$, then to $t$. On the first segment $s$ is known and $t-s$ remains in the short wedge by convexity. On the second segment the unknown enters linearly. Applying the inverse with $\beta=\ell(t)$ costs a fixed factor since the lengths are bounded away from zero and $\theta(T+3d)<a$. The Lipschitz constant in the weighted supremum norm is at most $C'\sqrt d$. Choose $d$ small enough for contraction. The formula is holomorphic on the patch by integrable domination. Equality with the previous solution on the central overlap follows by the same contraction there. Narrow the wedge to include radius $R+d/2$. The original radial equations persist by analytic uniqueness. Finitely many steps suffice. The wedges glue through the original germ, giving the full open strip.
+
+\head{Transfer.}
+Inside the strip $\mathcal Bv=\mathcal BS_{\cdot,0}-t_0\mathcal B\Omega$ and $\Lambda t_0=1/2$. Multiplication by an analytic unit gives a nonzero constant multiple plus convolution with an entire kernel. This continues along the path by integration and has the same property for the reciprocal unit. Integration and differentiation account for the simple mesh factor in Section 420, with constant terms handled separately. This proves the continuation equivalence.
+
+\clearpage
+\sct{460\quad A vector test using finite chains only}
+For $m=12n$, let $D^{(m)}$ be the finite delayed input and $\Omega^{(m)}$ the stationary position. Write $t_0^{(m)}$ for its spatial derivative, meaning $\partial_yD^{(m)}(0,\Omega^{(m)}(0))$. The exact difference between the full and truncated inputs in degree $n$ is $t_0^{(m)}\Omega_n^{(m)}$. Moreover
+\[
+ \|t_0^{(m)}-t_0\|=O(e^{-.49m})
+\]
+by summing the degree-zero increments on fixed spatial disks and using Cauchy on smaller ones. This estimate includes the difference in constant positions. Section 443 therefore gives
+\[
+ \|\widetilde v_n-v_n\|\le C n!30^{-n}
+                    + C e^{-5.88n}|\Omega_n|=O(n!30^{-n}),
+\]
+using Section 442 and the gauge, which give $|\Omega_n|\le C n!$. Hence the two vector transforms differ by a function holomorphic on $|t|<30$. Finitely many small chains may be assigned arbitrary finite coefficients if the prescribed analytic branch is unavailable there.\hfill$\square$
+
+\head{An implication for the unresolved physical series.}
+With the stated terminal rule, a singularity obstructing continuation of $\mathcal B\widetilde v$ on the intersection in Theorem~\ref{continue107} would force ordinary divergence of the physical series. An ordinarily convergent power series has an entire derivative Borel transform of exponential type. Conversely a continuation on just this intersection would not guarantee convergence.
+
+The additional strip matters for tests on the real Borel axis, where a disk estimate alone stops at $A_f$. The constants of the continuation proof may deteriorate with the length of the ray. No Laplace reconstruction of the physical series is asserted. The singularities proved in Section 444 belong only to the scalar comparison. We have neither exhibited an obstruction for the physical vector nor established the global bounds that would prove ordinary convergence.
+

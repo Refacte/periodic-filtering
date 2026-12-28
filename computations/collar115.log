@@ -1,0 +1,37 @@
+PASS pi, parity, Delta, doublings, mixed scale and finite scale derivative
+PASS all 33 parity envelopes, simple rational filters and asymptotic obstruction
+PASS base and ratio data for the two infinite tails
+n, floor(10^5 v_n), floor(10^6 t_m |v_n|)
+229 -805858 1002046
+230 1697576 1000483
+231 2717546 1000124
+232 3106123 1001660
+233 3227969 1001405
+234 3238421 1000558
+235 3203321 1000217
+236 3150419 1000123
+237 3091332 1000099
+238 3030870 1000089
+239 2970988 1000080
+240 2912451 1000073
+241 2855529 1000068
+242 2800289 1000065
+243 2746719 1000064
+PASS strict signs of the fixed comparison and all multiplier margins
+PASS geometric relative radius identity .02017 .02018
+PASS geometric relative radius square108 .15953 .15954
+PASS geometric relative radius fifth115 .15638 .15639
+PASS geometric relative radius corrected138 .17377 .17378
+PASS geometric relative radius tuned .17535 .17536
+The physical distance is not evaluated by these comparisons.
+PASS 34-term correction after multiplying by k is below 1e15 from n=236
+PASS scaled 11-term comparison, millions 229 -46050 -46048
+PASS scaled 11-term comparison, millions 230 67222 67224
+PASS scaled 11-term comparison, millions 231 113660 113663
+PASS scaled 11-term comparison, millions 233 137570 137574
+PASS lower floor b and increasing margins after falling-factorial scaling
+PASS sufficient contour budgets at 11/10 total < 43 billion
+PASS sufficient contour budgets at 5/4 total < 43 billion
+PASS exact model omitted terms < 9.761 billion, geometric sensitivity 17% plus 1.7 billion
+Physical error and contour inputs remain unknown.
+PASS exact eleven-term margin for the interior grid criterion

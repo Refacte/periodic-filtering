@@ -1,0 +1,3 @@
+true first residual row in exact constant frame [14770.1017484 +/- 4.96e-8] [-143.524109345 +/- 2.18e-10]
+PASS true moving row |a_J| > 78000 and |b_J / a_J| < .016
+PASS critical transfer error and forward cone

@@ -1,0 +1,284 @@
+
+\clearpage
+\sct{569\quad What has to cancel at order 229}
+
+Keep the exact eleven terms of Theorem~\ref{jets115} and its hypotheses. Write
+\[
+ D=227\cdot226,\quad a=n-4,\quad s_n=(a+2)(a+1)/D,\quad
+ v_n=c_n^*/b,\quad h_a=[z^a]H=s_n(w_nx_n/b-v_n).
+\]
+Here $D$ is a scalar. We use $H$ from Section 568. The signed variable for the original expansion is $Z=-\epsilon$, distinct from the Borel variable $z$.
+In the decomposition of Section 420 let $q_n$ be the coefficient of $Z^n$ in the analytic gauge $\log(\ell_*/\ell)+b(h)\log(h/\epsilon)$. The remaining part of $x_n$ is the coefficient of $Z^n$ in $-h\Omega_*(h)/2$, with $h=-\log(1+Z)$. Write $R_0$ for the exact positive critical value of the cycle used in Section 420, and $R_g=.202895118378028313<R_0$ for the fixed geometric radius. Use $G_n=.0485R_g^{-n}n^{-3/2}$.
+
+\begin{theorem}[Sign and size of the analytic part]\label{gauge116}
+For $n\ge1$, $q_n$ is negative exactly at $1,3$ and positive otherwise.
+From $n=4$, $n^{3/2}R_0^nq_n$ increases strictly to a number in
+$(.15443108731,.15443108733)$. On $a\ge225$ put
+\[
+ V_a=s_n w_nq_n/b,\qquad \Gamma_a=s_n w_n G_n/b,\qquad
+ S_a=s_n\{w_n(x_n-q_n)-U_n^*\}/b.
+\]
+Extend by zero below 225. Then $H=S+V+\Gamma$ and
+\[
+\begin{array}{c|cc}
+ &\|\cdot\|_2&\|(\cdot)'\|_2\\ \hline
+ V &154.19435\text{ to }154.19436&34728.18398\text{ to }34728.18400\\
+ V+\Gamma &203.84786\text{ to }203.84788&45911.31657\text{ to }45911.31660
+\end{array}
+\]
+\end{theorem}
+
+\head{Consequences.}
+The first two entries of $V$ lie in $(139.408447,139.408448)$ and $(59.627509,59.627510)$. Onset at 230 requires
+\[
+ s_{229}w_{229}(x_{229}-q_{229})/b<-139.408447,\qquad
+ s_{230}w_{230}(x_{230}-q_{230})/b>-59.627510.
+\]
+The exact sign tests at these orders are $S_{225}\le -V_{225}-s_{229}U_{229}^*/b$ and $S_{226}>-V_{226}-s_{230}U_{230}^*/b$.
+The boundaries lie within $.00002$ of $-174.07552$ and $-93.88756$ respectively. Thus $\|S'\|_2>39166$ is necessary.
+Passing the stronger norm test $\|H\|_2<10.22$ would require
+$193.62786<\|S\|_2<214.06788$. These are necessary cancellations. The stationary series remains to be bounded.
+
+\clearpage
+\sct{570\quad From a cubic coefficient to an infinite sign law}
+
+\head{Proof of Theorem~\ref{gauge116}.}
+Use $Z=R_0 u(2-u)$, $u=(201t/200)^2$, $\zeta=-\sqrt{1+Z}$, $h_e=\log(1+Z)/Z$. In the chart of \texttt{signs104.py}, let $T=\epsilon C_3$ for the center coefficient at spatial degree three. With $\beta=\beta(Z)=b(h)$ and $\ell_*^2=\beta/(h_e T)$, the gauge up to an additive constant equals
+\[
+ Q(u)=\tfrac12\log(2\beta)-\tfrac12\log T+(\beta-\tfrac12)\log h_e.
+\]
+We give the calculation and error controls in \texttt{GaugeReview116.md} and \texttt{gauge116.py}. In the two-row solve the determinant is $\Delta(x)=d_0+d_1x+d_2x^2$, with $\Delta(\zeta)=0$. Thus
+$\Delta(\zeta^3)/\epsilon=-\zeta(d_1+d_2(\zeta+\zeta^3))$.
+This avoids dividing by a zero constant. The inverses are certified in the unit Wiener algebra. For each logarithm let $\|v-p\|\le E$, $\|v^{-1}\|\le F$, $FE<.01$. The logarithm of $p$ differs from that of $v$ by at most $2FE$ by the log series. Integrating the residual $(p'-pP')/p$ bounds the remaining error by $2F\|p'-pP'\|$ plus the constant error. Positive constants fix the branches. The even projection gives a weighted coefficient error below $1.71\cdot10^{-23}$ at $\eta=(201/200)^2$. For its $k$th falling moment use $(j)_k(\eta-1)^k\le k!\eta^j$.
+
+Set $c_n=\binom{2n}n/(4^n(2n-1))$. Lagrange inversion gives
+\[
+ R_0^n q_n=c_nD_n,\quad D_n=\sum_{j=1}^n jQ_j W_{n,j},\quad
+ W_{n,1}=1,\quad W_{n,j+1}/W_{n,j}=2(n-j)/(2n-j-1)\quad(j<n).
+\]
+Here $Q_j=[u^j]Q$. Extend the weights by zero above $n$. They increase weakly to one at each fixed index. Subtraction gives
+\[
+ (2n-5)(2n-3)(D_n-D_{n-1})
+ =\sum_{j\ge3}(j)_3 Q_j W_{n-2,j-2}\quad(n\ge3).
+\]
+The finite check runs through 1000. For $n\ge1001$ use weights at 999 on positive representatives and one on negative ones, then debit the entire third moment error. The right side exceeds 6. Hence $D_n-D_{n-1}>1.5/n^2$ and $D_n\to Q'(1)<.548$. The ratio $\lambda$ of successive $n^{3/2}c_n$ satisfies $1-\lambda<1-\lambda^2=(3n-4)/(4(n-1)^3)<1/n^2$ here. This proves strict increase. Stirling gives the limit $Q'(1)/(2\sqrt{\pi})$.
+
+The norm sums run to $n=320$. Beyond this, bound $V_a+\Gamma_a$ by
+$.204 A^{n-1}/(a!\,bD R_g^n n^{3/2})$. Its first value is below $10^{-36}$ and the ratio even after multiplication by $a$ is below $1/3$. This also certifies the sample tails.\hfill$\square$
+
+\clearpage
+\sct{571\quad Sharp derivative energy budgets}
+
+Replace $.0485$ temporarily by $C\in[.0485,.056]$ throughout the residual. Write $g_n=w_n R_g^{-n}n^{-3/2}/b$, $p_n=a s_n$, $v_n(C)=U_n^*/b-Cg_n$, and $T_a(C)=p_n|v_n(C)|$. Omit $C$ at the original amplitude.
+
+\begin{theorem}[The first four energy constraints]\label{margins116}
+The four smallest $T_a(C)$ occur at $n=229,230$ in either order, then $231$, then $310$. An open derivative ball guaranteeing the signs has sharp radius
+\[
+ M(C)=\min\{-225v_{229}(C),228v_{230}(C)\}.
+\]
+At $.0485$ the four margins are enclosed respectively by
+\[
+ (2300.8854,2300.8870),\quad (3403.6627,3403.6643),\quad
+ (5831.315,5832),\quad (6127.716,6127.72).
+\]
+The maximum radius is in $(3072.2886,3072.2902)$ and $C=.0522039044$ already gives a radius above $3072.2886$.
+\end{theorem}
+
+\head{Proof.}
+Set $u_a=a h_a$. Onset at 230 means $u_{225}\le T_{225}$ and $u_a>-T_a$ for every $a\ge226$, with the matching amplitude throughout. Parseval gives $\sum u_a^2=\|H'\|_2^2$. A single adverse monomial proves sharpness in the unrestricted comparison class, taking a strict excess if required at 225.
+
+For the ordering use the lower bounds $\alpha_j$ for the normalized positive numerators in \texttt{derivative116.py}, valid on both parities. For $m\ge238$, $m Cg_n<2^{238-m}$ by the ratio $A/(R_g m)<1/2$ and the initial check. Thus for $d\ge 2^{238-m}$,
+\[
+ p_n v_n(C)\ge E_d(m)=\frac{(m)_3}D
+ \left(1-\frac d m+\sum_{j=1}^{10}\frac{\alpha_j}{(m)_j}\right).
+\]
+The rational checks give the first three signs and ordering relative to the later indices, then a margin above 6200 through $m=267$ starting at $n=232$, using $d=1$ from $m=238$. For $m\ge268$ take $d=2^{-30}$. The cubic, quadratic and reciprocal products make $E_d$ strictly convex. At 307 and 309 it exceeds $6127.85$. At 308 it exceeds $6127.716$ and the actual margin is below $6127.72$. Increasing forward differences settle the tail. The two active lines meet at $C\in(.0522038993,.0522039095)$, giving the maximum. See \texttt{Derivative116.md} for the rational intervals and the cost of moving the center.\hfill$\square$
+
+The earlier synthetic allowance 1954 would suffice by itself for an error at that scale. Changing the amplitude also changes the norm to be measured.
+
+\clearpage
+\sct{572\quad The outer joins and a sharp collar}
+
+\head{Regularity in Theorem~\ref{collar115}.}
+At the two outer joins, bounded one-sided neighborhoods suffice to make the connector integrals vanish. We have made this explicit in Section 566. Separate traces alone can give the wrong answer. Indeed set
+\[
+ \rho=1.10,\qquad W=(\rho+z)/(\rho-z),\qquad
+ D_*(z)=z^{227}\exp(30W-W^4).
+\]
+This analytic comparison has zero jump and $E\le\rho^{227}$ because $W$ is imaginary on the circle. Both the circular and radial traces tend to zero at $\rho$, yet $[z^{227}]D_*=e^{29}>46.050\cdot10^9$ reverses the required sign. The interior approach $W=t e^{i\pi/4}$ explains the failure. The small physical collar has the stronger regularity. This example imposes no stationary recurrence.
+
+\begin{theorem}[Sharp outer radius for the first margin]\label{critical116}
+Under the contour hypotheses of Theorem~\ref{collar115}, set $M=|c_{229}^*|$. Then
+\[
+ \rho^{-227}E+J<M\quad\Longrightarrow\quad N_{\rm alt}=230
+\]
+holds universally for analytic comparisons exactly when
+$\rho\ge\rho_c=(M/c_{464}^*)^{1/235}$, where
+$1.00368728<\rho_c<1.00368729$. Above $\rho_c$ the closed budget suffices.
+\end{theorem}
+
+\head{Proof.}
+Put $A_m=|c_{m+2}^*|$, $r_m=(227)_{11}/(m)_{11}$. Section 567 gives the coefficient bound $\rho^{-m}E+r_mJ$ and the parity increases give $A_m\ge r_m M$, strictly for $m>227$. It remains to compare $\rho^{m-227}A_m$ with $M$.
+
+Take $r=1.00368728$. The checks in \texttt{critical116.py} settle $228\le m\le267$ strictly at $r$. From $m=268$ use the minorant
+\[
+ F(m)=r^{m-227}D E_{2^{-30}}(m)/(m)_3\le r^{m-227} A_m/b.
+\]
+This is log-convex by the positive reciprocal products and Cauchy--Schwarz. The values at 461 and 463 exceed $M/b$, while even $r^{235}A_{462}<M$. Hence every other integer in this range passes by monotonicity of ratios. At $1.00368729$ even the minorant passes at 462. This proves the radius and the strict inequalities for $m>227$ above it. Equality at 227 permits a zero there. Conversely $-c_{464}^*z^{462}$ gives a zero at order 464, with zero jump and cost $\rho^{235}c_{464}^*$. This also excludes a closed budget at $\rho_c$.\hfill$\square$
+
+\clearpage
+\sct{573\quad Exactly what an interior grid determines}
+
+Use the original amplitude. Suppose the coefficients are real and the low polynomial through degree 224 is free. Take the normalized DFT $d_j$ of Section 568, with $N>225$, $0<r<1$. Assume real DFT data, as required by conjugate symmetry. For $225\le j<N$ set
+\[
+ y_j=j r^{-j} d_j,\qquad k_{j+\ell N}=\frac{j r^{\ell N}}{j+\ell N}
+ \quad(\ell\ge0),\qquad
+ L_j=1+\eta_j^2=\sum_{\ell\ge0} k_{j+\ell N}^2 .
+\]
+These weights act on $u_a=a h_a$. The observed equations are $y_j=\sum_{\ell\ge0}k_{j+\ell N}u_{j+\ell N}$.
+
+\begin{theorem}[Exact recovery intervals]\label{recovery116}
+With derivative budget $B\ge0$ the data are compatible with the unrestricted real coefficient ball exactly when
+\[
+ P=\sum_{j=225}^{N-1} y_j^2/L_j\le B^2.
+\]
+In this case the possible values at each $a\ge225$, $j=a\bmod N$, are precisely
+\[
+ \begin{cases}
+ k_a y_j/L_j \ \pm\sqrt{B^2-P}\sqrt{1-k_a^2/L_j},&j\ge225,\\
+ 0\ \pm\sqrt{B^2-P},&j<225 .
+ \end{cases}
+\]
+Here $\pm$ denotes a closed interval. The data force onset at 230 exactly when the upper endpoint for 225 is at most $T_{225}$ and every later lower endpoint exceeds $-T_a$. Only finitely many comparisons are needed.
+\end{theorem}
+
+\head{Proof.}
+Absolute convergence follows from Cauchy--Schwarz with weights $a$. Rows are orthogonal by disjoint supports. The least-norm solution $p$ is their sum with multipliers $y_j/L_j$, of squared norm $P$. Every remaining freedom is a vector in the orthogonal complement of norm at most $\sqrt{B^2-P}$. The coordinate functional there has norm given by projecting the corresponding unit vector off the rows. This yields the two formulas. Taking multiples of that projection attains the whole interval, including both endpoints. If it vanishes the interval is a singleton. Low bins can be fitted afterwards by one polynomial coefficient per bin, since $r>0$. Marginal intervals need not be jointly attainable. A failure at one coordinate suffices. Since $v_n>1$ from 230, $T_a>a^3/D$ for $a\ge226$, so indices with $a^3\ge DB$ there pass automatically.\hfill$\square$
+
+Even the extremizers extend analytically across the circle by the exponential decay in each row. The result describes the information supplied by the data and the derivative norm alone. Additional recurrence equations can reduce these intervals.
+
+\clearpage
+\sct{574\quad Worst errors a sampled circle can hide}
+
+\begin{theorem}[Sharp centered tolerance]\label{box116}
+Suppose $B>T_{225}$ and $T_a>B$ for $a\ge N$. Let $\delta_N(r)$ be the infimum of $\max_{225\le j<N}|d_j|$ over inputs in the derivative ball that fail the signs. Then
+\[
+ \boxed{\displaystyle
+ \delta_N(r)=\min_{\substack{225\le a<N\\ T_a\le B}}
+ \frac{r^a}{a}\left[T_a-\eta_a\sqrt{B^2-T_a^2}\right]_+ .}
+\]
+When positive, the closed box at this value forces the signs exactly when 225 is the unique minimizer.
+\end{theorem}
+
+\head{Proof.}
+A failing coordinate has size $t\ge T_a$ with strict inequality at 225. The other coordinates in that residue can cancel at most $\eta_a\sqrt{B^2-t^2}$ of its contribution to $y_a$. Every cancellation up to that value is possible by a multiple of the alias row. The positive part of the residual increases strictly once positive. Take all other rows zero and take $t=T_a$, or approach it from above at 225. This proves the formula and the boundary statement. A zero infimum can allow a wrong sign even at zero data. Finite truncations of the cancelling vector preserve the central coefficient, decrease energy and approximate the same infimum for polynomial tests.\hfill$\square$
+
+\begin{theorem}[The optimal circle for 2048 readings]\label{finite116}
+For $N=2048$ and $B=224381$ the unique maximizing $q=r^N$ lies in $(.040155,.040156)$. Its tolerance lies in $(4.3981,4.3984)$. Only bins 225 and 2047 bind. At $B=224382$ even zero observations can hide a failure at order 2052 on every interior circle.
+\end{theorem}
+
+\head{Proof.}
+The interval checks use \texttt{oracle116.py}. They verify the margins through $a=2300$, then $a^3/D$ suffices. The first hidden margin $T_{2048}$ is between $224381$ and $224382$, smaller than all subsequent margins. A negative coefficient at its boundary is invisible after changing the low constant.
+
+Write $x=a/N$, $C_a=\eta_a\sqrt{B^2-T_a^2}$. The sign of the derivative of the unclipped expression is that of $x(T_a-C_a)-q C_a'$. From the power series,
+$C_a\le q C_a'\le C_a/(1-q^2)^2$ by retaining the first term in the denominator and bounding the numerator by the geometric derivative. Thus bin 225 decreases while positive above the left endpoint, and 2047 increases up to the right endpoint, by the two endpoint tests. Their order reverses inside. All other retained rows exceed $4.3984$ throughout the bracket by using the smaller radius in the prefactor and larger in the alias. For $\eta_a^2$ sum 12 terms and charge $q^{26}/(1-q^2)$. This proves global optimality.\hfill$\square$
+
+\clearpage
+\sct{575\quad A sharp large-budget sampling law}
+
+Let $S_0=T_{225}/225\in(10.22615,10.22617)$. It uniquely minimizes $T_a/a$. This follows through $a=2300$ by \texttt{oracle116.py}, and afterwards from $a^2/D$.
+
+\begin{theorem}[Critical sampling scale]\label{scale116}
+For fixed $\tau\ge0$ and large $N$, set $L=\log N$, $\gamma=1-\tau/L$, $X=\gamma^{1/3}$ and $B=\gamma N^3/D$. Uniformly for $C=N^2r^N$ in compact subsets of $(0,\infty)$,
+\[
+ \delta_N(r)=
+ \left[\min\left\{S_0-\gamma C/D,\ X^2 C^X N^{2(1-X)}/D\right\}\right]_+
+ +O(L/N).
+\]
+The optimum tends to $S_0/(1+e^{-2\tau/3})$. Every asymptotically maximizing sequence has $N^2r^N\to DS_0/(1+e^{2\tau/3})$.
+\end{theorem}
+
+\head{Proof.}
+The tail is safe by the strict cubic inequality. Put $x=a/N$, $q=C/N^2$. In the tolerance formula the alias debit is at most
+\[
+ \frac{r^a B q}{(N+a)\sqrt{1-q^2}}\le
+ \frac{r^a\gamma C}{D\sqrt{1-q^2}}.
+\]
+For fixed $a$ it is $\gamma C/D+O(L/N)$ by the first alias and the geometric upper bound. If $a\to\infty$ with $x\le1/2$, $r^a T_a/a$ diverges uniformly since
+$\log a-x\log N=(1-x)\log a+x\log x$.
+Thus only a bounded set can minimize there and 225 gives the first expression before clipping.
+
+For $x\ge1/2$ the debit is $O(1/N)$. Threatened indices satisfy $x\le X$. The leading term is bounded below by $x^2 C^x N^{2(1-x)}/D$, decreasing on $[1/2,X]$ for large $N$. For odd $a$,
+$DT_a=a^3+(3+c_1)a^2+O(a)$ with $577<c_1<578$ from the odd first numerator. Choose the largest odd $a\le NX-1000$. It is threatened for large $N$, since $DT_a\le(a+200)^3$. It attains the endpoint expression to $O(L/N)$ by the logarithmic derivative. This proves the uniform estimate.
+
+As $2L(1-X)\to 2\tau/3$, balance the two limiting terms. Escape to $C\to\infty$ gives zero by the first alias at 225. Escape to $C\to0$ gives zero by the chosen odd index, dropping the debit and bounding $C$ by any fixed positive constant. This proves the assertions.\hfill$\square$
+
+If $B\ge(1+\varepsilon)N^3/D$ for fixed $\varepsilon>0$, the odd one of $N,N+1$ eventually fails at zero readings by a low polynomial adjustment. Thus the leading sampling cost $(DB)^{1/3}$ is sharp for positive centered tolerance in this grid model.
+
+\clearpage
+\sct{576\quad A test for the remaining stationary term}
+
+The derivative of the full residual can be small through cancellation. The next test also allows the much larger derivative of the stationary series $S$ alone. Write $d_j(F)$ for the normalized DFT on the specified circle of $F$ with any added polynomial of degree at most 224.
+
+\begin{theorem}[A grid with a separate stationary input]\label{practical116}
+Take $N=2048$, $q=r^N=.041$, $B=224381$. Write $P_N$ for projection onto degrees $a\ge N$. Either derivative hypothesis suffices as input.
+\[
+ \|(P_N H)'\|_2\le B,\qquad\text{or}\qquad \|(P_N S)'\|_2\le B .
+\]
+Using $d_j=d_j(H)=d_j(S)+d_j(V+\Gamma)$, it suffices for onset at 230 that
+\[
+ d_{225}\le4.34,\qquad d_j\ge-4.34\quad(226\le j<N).
+\]
+More generally use $d_{225}<A_{225}$ and $d_j>-A_j$ at later bins, where
+\[
+ A_j=r^j\left(\frac{T_j}j-\frac{Bq}{(N+j)\sqrt{1-q^2}}-10^{-35}\right).
+\]
+\end{theorem}
+
+\head{Proof.}
+All aliases have degree at least $N$. For either input, Cauchy--Schwarz applied to its aliases after division by $r^j$ costs at most the middle debit. For the second input add the known aliases from $V+\Gamma$. They cost less than $10^{-35}$ even without radial damping by Section 570. Hence the measured one-sided inequalities imply the coefficient signs through $a=N-1$. From $a=N$ every margin exceeds $B$. Under the second hypothesis the additional coefficients of $V+\Gamma$ are positive, which can only help the required lower bounds. The finite checks of $A_j>4.34$ use the exact-jet enclosures. In particular $A_{225}>4.3477$ and $A_{226}>7.7404$.\hfill$\square$
+
+\head{What can be run now.}
+The tuned array in \texttt{gauge116-samples.json} encloses all 2048 values of $V+\Gamma$. The outer array encloses $V$ at the original radius of Section 568. The routine \texttt{certify} in \texttt{oracle116.py} accepts outward enclosures on the tuned circle, in increasing order of angle from zero, and an independent derivative bound on the tail from degree 2048. In stationary mode it adds the tuned array before the DFT. It accepts a favorable head far above the total derivative budget and rejects two wrong-sign examples and the hidden-mode budget. The passing cancellation example is synthetic.
+
+Neither an enclosure of the remaining stationary samples nor a useful physical derivative bound of this size has been proved. Section 568's explicit large-scale allowance in \texttt{Grid115.md} does not close this gap. The current lower and upper bounds on the actual onset remain those of Theorem~\ref{prefix114} and Theorem 139.
+
+\clearpage
+\sct{577\quad How much of the analytic remainder is enough?}
+
+\begin{theorem}[A remote tail in place of total energy]\label{tail116}
+Continue to take $N=2048$. A sufficient input to Theorem~\ref{practical116} is
+\[
+ \frac{|w_nx_n-U_n^*|}{b}\ \le\ .11\left(\frac{2048}{n-4}\right)^{11}
+ \qquad(n\ge2052).
+\]
+Alternatively, under the contour hypotheses of Theorem~\ref{collar115} either of the following pairs of bounds suffices for the derivative input.
+\[
+ \begin{array}{c|cc}
+ \rho&E\text{ at most}&Q(u)\text{ at most for all }u\\ \hline
+ 1.006&5\cdot10^{13}&1.7\cdot10^{38}\\
+ 1.10&10^{93}&1.7\cdot10^{38}
+ \end{array}
+\]
+In both versions the grid inequalities are still needed.
+\end{theorem}
+
+\head{Proof.}
+Under the coefficient assumption the derivative of the tail of $H-\Gamma$ has norm at most
+\[
+ .11\frac{N(N+1)(N+2)}{D}
+ \left(\sum_{a\ge N}(N/a)^{16}\right)^{1/2}
+ \le .11\frac{N(N+1)(N+2)}D\sqrt{1+N/15}<216316 .
+\]
+The cubic factor grows at most as $(a/N)^3$ times its initial value. The bound for $\Gamma$ in Section 570 costs less than one even after differentiation on this tail.
+
+For the contour version apply Section 567 to $D_*$ itself. Bound the jump directly by the beta integral. For $m=a+2$,
+\[
+ \frac{|w_n x_n-c_n^*|}{b}
+ \le \frac{\rho^{-a-2} E}{b}
+     +\frac{10!\sup Q}{b(a+2)_{11}} .
+\]
+Each contribution at $a=N$ is below $.055$ by the rational checks in \texttt{oracle116.py}. The outer bound decays at least as $(N/a)^{11}$ because $\rho>(1+1/N)^{11}$. The same holds for the second bound because $(a+2)_{11}/a^{11}$ increases. Pair the factors with offsets $\pm1,\pm2$ and observe that the remaining negative offsets give increasing factors. The same square sum now applies directly to $H$.\hfill$\square$
+
+\head{Scope.}
+The jump allowance here exceeds that in the numerical example of Section 566 by a factor above $4\cdot10^8$. The narrower radius in the first row is still larger than the proved microscopic collar. The new work separates a tail estimate from a finite set of physical readings. Neither the existence of the asymptotic series nor a fitted geometric term supplies those readings.

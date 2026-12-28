@@ -1,0 +1,8 @@
+PASS chart, trial, gauge identities through 62 and independent scaled chart bounds
+PASS altered row 49 still positive, rejected by gauge identity
+PASS corrected derivative estimates, finite Hessian and sign conversion
+PASS bridge 131072 mismatch [1.436115e-150 +/- 1.86e-157] W [1.969894e-310 +/- 2.65e-317] H(M) [6.355106e-128 +/- 1.51e-135]
+PASS bridge 39000 mismatch [8.059060e-119 +/- 4.99e-126] W [1.694353e-244 +/- 2.12e-251] H(M) [3.832460e-112 +/- 2.73e-119]
+PASS finite regular, paired and stationary perturbation tests
+PASS 229 bound [6.8840914e+1316 +/- 2.69e+1308]
+PASS 230 bound [2.5218998e+1322 +/- 3.15e+1314]

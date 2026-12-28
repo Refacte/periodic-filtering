@@ -1,0 +1,165 @@
+\clearpage
+\sct{708\quad The next four physical jump coefficients}
+
+Use $A=2\pi^2,\ b=L-K$ of the endpoint calculation and
+$F=2(246)_{10}$, with falling factorials. Write $q$ for the real
+oriented sum of the jumps of $D_*$ divided as in Section 669,
+with the factor $u^{10}$ removed. Always fix the parity of $n=m+2$.
+At the origin put
+\[
+ q_s=[u^s]q(u)=\frac{A^{11+s}h^*_{n,11+s}}{\pi(10+s)!},
+ \qquad A_s^{\rm loc}=\frac{(10+s)!q_s}{bF}.
+\]
+This convention follows by differentiating the logarithmic factor
+in Section 540. Indeed integration of $u^{10+s}$ against the full
+kernel gives $(10+s)!/(m)_{11+s}$. The entire geometric correction
+has zero jump. Below we abbreviate $A_s^{\rm loc}$ to $a_s$.
+
+\begin{theorem}[Physical jets]\label{jets125}
+With the critical, selection and numerical inputs of Section 560
+and the interval computations specified below, on each parity
+\[
+ 6\cdot10^{28}<10^{-s}q_s<10^{29}\quad(0\le s\le3).
+\]
+In particular
+\[
+ 37<a_0<38,\quad 5340.947<a_1<5340.949,\quad
+ 0<a_2<740000,\quad 0<a_3<10^8.
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the order-14 algebra with weight $r=2^{-24}$ at length 5000
+and weight $5000r/l$ for $l\ge5000$. The spatial chart now ends
+at degree 221. The coefficient sums and derivative checks
+in \texttt{jump125.py} retain the .23 and .15 disk bounds
+of \texttt{MultiAudit115.md}. The defect through spatial degree
+221 vanishes identically at each mesh. Its norm times the time
+weight $R_j^{3/2}$ is bounded by
+$2\cdot10^5 R_j^{3/2}(5.025/\sqrt{R_j})^{222}$.
+The sum costs below $10^{-27}$. The same current inverse and
+fast contraction estimates therefore apply.
+
+\clearpage
+\sct{709\quad Return, join and projection}
+
+At either end use $W_l=(5.5/\sqrt l)^{222}$. The comparison
+$4^{-l/10+4}<W_l$ holds at 5000 and persists by logarithmic
+differentiation. On doubling the length the displacement price is
+$10^{26}l^{5/2}W_l$. Fixed-order comparison with the high graph
+costs $O(l^{-111})$ before conversion of the inlet or outlet,
+each costing $O(l^{3/2})$, and removal of the weight. It vanishes
+through order fourteen. Project the periodic limit at height 68.
+Removing the smaller weight gives the total dyadic price
+\[
+ \frac{e^{68\pi}10^{26}5000^{5/2}W_{5000}(2/r)^{14}}
+ {1-2^{-94.5}}<1.45\cdot10^{-13}.
+\]
+For twelve samples the first aliases have indices 13 and $-11$.
+The lower and upper clearances are 12 and 19. Hence the alias price is
+\[
+ e^{68\pi}r^{-14}\left(\frac{e^{-156\pi}}{1-e^{-144\pi}}+
+ \frac{e^{-209\pi}}{1-e^{-228\pi}}\right)<1.21\cdot10^{-19}.
+\]
+At each of the twelve offsets check the branch at every site
+and the residuals in 10000 solves. The weighted forcing is below
+$4\cdot10^{-220}$ and the join discrepancy below $10^{-225}$.
+Their projected cost at order fourteen is below $1.15\cdot10^{-20}$.
+Inflate each projected coordinate by $10^{-11}$ in unscaled units.
+Retain the extra reciprocal coefficient when forming
+$1/\epsilon-1/h$.
+
+The arithmetic and identification details are in \texttt{Jets125.md}.
+The interval calculation in \texttt{coeff125.py} uses both
+endpoint terms, even at order fourteen where the smaller term
+alone overlaps zero. It gives
+\[
+ 6.3263<10^{-28}q_0<6.3265,\quad
+ 8.1257<10^{-29}q_1<8.1259
+\]
+and the stated bounds. The old decimal model supplies only a
+cross-check.\hfill$\square$
+
+\clearpage
+\sct{710\quad A physical interval with a bounded rise}
+
+\begin{theorem}[Local excursion]\label{local125}
+Under the same inputs and the analytic identifications of
+Sections 539--540 the normalized physical jump on either parity
+is positive on $[0,h_0]$, $h_0=10^{-180000}$. There
+\[
+ 8.1256\cdot10^{29}<q'(u)<8.126\cdot10^{29}.
+\]
+In particular the largest upward excursion is below
+$8.126\cdot10^{29}h_0$.
+\end{theorem}
+
+\head{Proof.}
+We require an absolute coefficient estimate independent of the
+large angular starting index. The details of this construction
+are in \texttt{Gevrey125.md}, Parts 1--5. In the zero cubic gauge
+the spatial coefficients obey
+\[
+ |f_j(h)|_\infty\le 100 D^{j-1}\sqrt{j!},\qquad
+ D=10^{50},\quad |h|\le 10^{-14}/j .
+\]
+On the boundary the two determinant factors have normalized
+moduli at least $10^{-14}/8$ and .9 for $j\ge2$. The inverse
+costs below $10^{22}$. Removability at zero follows from the
+normalization. On $|s|=.01/\sqrt j$ the shift ratio costs
+$\exp(|h|/2+4|s|^2)$. Thus the off-diagonal sum relative to the
+majorant costs at most $2v^2/(1-v)$, $v=200/D$, by oddness
+and $k!/j!\le(e/j)^{j-k}$. The nonlinear cost after inversion,
+including the linear shift, is below
+\[
+ 10^{28}\left(2v^2/(1-v)+32(12800/D)/(1-12800/D)\right)<1 .
+\]
+Use the square-root factorial convolution bound of the original
+gauge argument. This closes the induction by the maximum principle.
+
+Take even lengths $l=10^{400}j$ and degrees $d=2j+1000$, $j\ge1$.
+Work first on $|\epsilon|\le10^{-3500}/l$. In the middle use
+the degree-60 chart. At both ends use the full chart at the
+actual translated time. Its residual and change to the next
+degree at a common end are below $\Delta_j=10^{-130d}$.
+
+\clearpage
+\sct{711\quad Passing to the actual coefficients}
+
+The degree-60 defect remains bounded by
+$(4\cdot10^{-25}+10^{3200}|h|)(5|s|)^{61}$ by Schwarz on .2.
+Sum with the time weights as for Section 709. At the last
+$l/20$ steps the long chart requires a shrinking argument disk.
+On $|s|\le3/\sqrt l$ its difference from the short chart is
+at most $10^{3120}l^{-61/2}$. Cauchy gives the two derivative
+bounds on $2/\sqrt l$. The fast contraction is still at most
+$1/4$ and the unforced final fast error is below $10\Delta_j$.
+
+Extend the shorter solution by its incoming and translated
+outgoing charts. The weighted forcing is below
+$10^{15}l^{5/2}\Delta_j$ with response cost below $10^{20}$.
+For the real position carry the incoming data through site 100
+and restrict to $|\epsilon|\le10^{-35000}/j$.
+The regular steps and simple stationary solve cost at most
+$10^{5000}$ and $10^{200}$ respectively. With harmonic projection
+and the elementary amplitude factors the successive holomorphic
+approximants differ by at most $10^{-100000-200j}$ on the
+smaller disk. They cost below $10^{300}$ individually.
+
+For each fixed order $k$, compare with a fixed spatial truncation
+of degree $2k+221$. Removal of the mesh weight costs $O_k(l^k)$,
+absorbed by the spatial remainder and the fixed-order comparison
+on the high lines. Translate by two sites before projecting the
+periodic limit. On the real branch use dyadic lengths in $j$ and
+the fixed-truncation cutoff estimate of \texttt{InfinityCheck114.md}.
+This identifies the limits with the two physical amplitudes.
+
+Sum the Cauchy estimates using $x^k\le k!e^x$. This gives
+\[
+ |[\epsilon^k]J_{\pm A}|\le10^{350+35001k}k!,
+ \qquad |q_s|\le10^{350+35003(s+11)} .
+\]
+Beyond the cubic the derivative costs at most $10^{526001}u^3$
+on the stated interval. Apply Theorem~\ref{jets125}.\hfill$\square$
+
+The estimate is local. Its constants do not cover $u=.10$.

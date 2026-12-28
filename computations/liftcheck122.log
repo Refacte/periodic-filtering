@@ -1,0 +1,20 @@
+time [3.695754e-99 +/- 2.20e-106] [0.01626457 +/- 2.71e-9]
+s [0.02023004 +/- 9.09e-10]
+radius power 17 terminal residual [1.606584e-82 +/- 3.57e-89] slope [8.636142e-6 +/- 1.49e-13]
+props [138265.7 +/- 0.0483] [9.778941e+7 +/- 1.13] [0.08756566 +/- 1.16e-9] [8.018703e-81 +/- 2.77e-88] [6.120966e-81 +/- 4.84e-88]
+all states, terminal gain, uniform forcing gain [138265.7 +/- 0.0483] [9.778941e+7 +/- 1.13]
+max residual [8.018703e-81 +/- 2.77e-88] max slope [0.08756566 +/- 1.16e-9] last [6.120966e-81 +/- 4.84e-88]
+fold residual [3.134901e-80 +/- 2.32e-87] inverse [7.876471 +/- 3.78e-7] response [9.367954 +/- 1.74e-7]
+PASS small-circle transfer [559.920932 +/- 9.16e-8] physical forcing 62334720
+PASS reference, terminal change, initial error [4.01685189e-80 +/- 2.98e-89] [2.73456822e-79 +/- 1.64e-88] [4.70438011e-69 +/- 5.99e-79]
+PASS expanded inverse action 2.80506240e+18 < 3e18
+PASS expanded inverse action 2.80506240e+21 < 3e21
+PASS expanded inverse action 9.61500000e+23 < 1e24
+PASS simultaneous 127 0 predictor [3.10000160e-109 +/- 3e-122] error [3.10000160e-109 +/- 3e-122]
+PASS simultaneous 197 0 predictor [3.10000000e-179 +/- 2e-192] error [3.10000000e-179 +/- 2e-192]
+PASS simultaneous 336 0 predictor [3.10000000e-318 +/- 1e-331] error [3.10000000e-318 +/- 1e-331]
+PASS simultaneous 614 0 predictor [3.10000000e-596 +/- 3e-609] error [3.10000000e-596 +/- 3e-609]
+PASS simultaneous 1168 0 predictor [3.10000000e-1150 +/- 3e-1163] error [3.10000000e-1150 +/- 3e-1163]
+PASS simultaneous 130 175 predictor [3.10160000e-112 +/- 3e-125] error [3.19614960e-157 +/- 3e-170]
+PASS simultaneous 300 480 predictor [3.10000000e-282 +/- 1.64e-292] error [3.07149977e-417 +/- 4.24e-426]
+PASS simultaneous 835 1168 predictor [1.50948873e-812 +/- 2.29e-822] error [3.10000000e-1150 +/- 3e-1163]

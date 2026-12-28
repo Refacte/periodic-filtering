@@ -1,0 +1,120 @@
+\clearpage
+\sct{690\quad Recovering the last proposed positions}
+
+In this section assume the recorded executions of the writer in
+Section 658 with the midpoint operations of python-flint 0.9.0
+and FLINT 3.6.0. The release routines, rounding bounds and
+source references in \texttt{MidReview124.md} form part of the
+proof. These are assumptions about the arithmetic actually run.
+A list of decimal intervals by itself would not suffice.
+
+\begin{theorem}[Four further differences]\label{decimal124}
+Under this execution model and the physical premises of
+Theorem~\ref{result122}, the midpoint condition of
+Theorem~\ref{center123} holds. All 215 proposed positions can
+be recovered exactly. In particular the first permanent index
+is 230 or at least 252. Furthermore
+\[
+ 26.58<X_{250}<31.07,\qquad
+ -2<u_m<0\quad(245\le m\le247),\qquad
+ -244<u_{248}<242 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Use $z=\epsilon$, $h=-\log(1-z)$, $q=h(Y-y(z))/(2z)$
+for the exact expression at the last dyadic $Y$ and the held
+polynomial $y$. Write $c$ for the decimal center pair. The
+old coarse content test gives $|q|<4.5\cdot10^{-80}$ and
+$|Y-y|<3\cdot10^{-79}$. At node zero $h(Y-y)>2\cdot10^{-85}$.
+All nonzero components of $c$ have magnitudes between
+$6\cdot10^{-88}$ and $3\cdot10^{-80}$.
+
+The last proposal has 3910 bits, the Horner evaluation 3990
+and the readout 3923. In Horner slot $i$ rescale by $4096^{-i}$.
+The error of the midpoint recurrence at its input midpoint is
+at most $.027$ times the previous error plus $6\cdot10^{-1200}$.
+Indeed the coefficient sum at $1/4096$ is below two. The
+absolute derivative sum at $10^{-5}$ is below .277.
+Including the node error gives a final error below
+$6\cdot10^{-1191}$.
+
+\clearpage
+\sct{691\quad Division and printing}
+
+Continue Theorem~\ref{decimal124}. The numerator midpoint
+error is below $10^{-1195}$ and the denominator error below
+$10^{-1184}$. Both denominators exceed $10^{-5}$ in modulus.
+By the quotient identity, before the final division rounding
+the error is below $2\cdot10^{-1190}$.
+
+At the nonreal nodes both denominator components are nonzero,
+and its squared modulus $4|z|^2$ is not dyadic. Thus the
+division uses the inexact complex inverse. Its midpoint uses
+a sum of squares at 3926 bits and two floating divisions at
+3923 bits. Multiplication by the numerator contributes one
+more rounding. The relative error costs below $10\cdot10^{-1180}$.
+At the real node use instead the propagated radius of the real
+numerator, below $10^{-1191}$. Even the accuracy-dependent
+division retains at least 3702 bits. The complete quotient
+midpoint differs from $q$ by less than $3\cdot10^{-1190}$.
+
+The padding has zero center. The extra-digits flag retains
+1114 significant digits in the conversion. The integer power
+of ten used in scaling has exponent at least 1192, checked
+from the last printed places. Including any power error, the
+scaled product has relative error below $2^{-3726}$.
+This charge, integer conversion and final decimal rounding
+together cost less than $2\cdot10^{-1190}$ per component.
+Thus $|q_s-c_s|<10^{-1189}$ in either real coordinate.
+
+For the recovery, evaluate $y+2z(c+\Delta)/h$ with those
+coordinate errors for $\Delta$. Each nonzero coordinate
+occupies a single binary exponent interval
+$[2^{e-1},2^e)$ in magnitude. The allowed multiples of
+$2^{e-3910}$ in its enclosure consist of a single value.
+The least spacing is above $1.39\cdot10^{-1185}$. The real
+node has zero imaginary part. The program \texttt{mid124.py}
+reproduces \texttt{positions124.csv} and transforms the
+mathematical values at these proposals independently.
+We must still pay for the full physical error.
+
+\clearpage
+\sct{692\quad Repricing the inverse on the sampling circle}
+
+Conclude Theorem~\ref{decimal124}. In Section 687 the actual
+constant frame uses two dyadic midpoints in its second row.
+Both \texttt{mid124.py} and \texttt{reachcheck124.py} use
+these entries. The change of frame costs below 1.361197,
+so the bound 1.4 still holds.
+
+Write $t=2048|z|$. A polynomial with coefficient sum $B$
+at $2r$ and constant norm $A_0$ costs at most $A_0+tB$
+here. By direct evaluation of all 2449 constant matrices
+in Section 639 their preconditioners cost below 50 at zero,
+so use $50+3000t<90$ on the circle. The stripped terminal
+row has constant norm below 58733 by \texttt{larger119.log}.
+Thus for its projected polynomial use $58733+88000t<60000$.
+
+For the product with $h_e/2$ the tail beyond degree 229
+costs at most $1.4\cdot10^{10}2^{-229}$ per unit right side.
+The whole output row is consequently bounded by $78000000$
+using Section 641. Apply this row itself to the inverse
+correction. The tail and correction together cost below
+\[
+ 1.4\cdot10^{10}2^{-229}+78000000/(10^9-1)<.08 .
+\]
+Keep $d_J,d_F$ of Section 687, put $d_O=90\cdot10^{-1130}$
+and let $d$ be their maximum. We obtain the complex error
+\[
+  77000000d_O+60000d_J+4.008d_F+.08d
+       +2\cdot10^{-1121}<3.40\cdot10^{-1119}.
+\]
+Rotation preserves this bound. Use it once in the Fourier
+mean, with the phase error charged separately.
+The calculation \texttt{price124.py} now gives the displayed
+inequalities and $29.1055<X_{249}<29.1060$. Theorem~\ref{center123}
+supplies the onset alternative.\hfill$\square$
+
+The estimate at order 251 still crosses zero. The arithmetic
+argument does not regenerate the original trajectories.

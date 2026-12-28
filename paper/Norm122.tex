@@ -1,0 +1,43 @@
+\clearpage
+\sct{671\quad A sharp alternative on the unit circle}
+
+This test does not assume continuation to any specified larger
+circle. Keep $C_m,d_m$ from Section 669 and the endpoint hypotheses
+of Section 560. With $j=245$ or $246$ and $0\le t<10.5$, put
+\[
+ \mathcal D_{j,t}^2=\sum_{m\ge j}(m/j)^{2t}|d_m|^2.
+\]
+This is finite since $d_m=O(m^{-11})$. By Parseval it is a
+weighted boundary norm after removing all the lower modes.
+
+\begin{theorem}[First active frequency]\label{critical122}
+In the comparison class of real residual sequences with this
+decay, the inequality $\mathcal D_{j,t}<C_j$ forces
+$C_m+d_m>0$ for all $m\ge j$ exactly when
+\[
+ t\ge t_j=\frac{\log(C_j/C_{j+1})}{\log(1+1/j)}.
+\]
+For $j=245$ we have $4.2081<t_j<4.2084$ and
+$24.6661<C_j<24.6662$. For $j=246$ we have
+$4.1832<t_j<4.1836$ and $24.2469<C_j<24.2470$.
+The strict inequality on the norm is necessary for this universal
+implication at radius $C_j$.
+\end{theorem}
+
+\head{Proof.}
+Every failing mode $m$ costs at least $(m/j)^t C_m$ in norm,
+attained by changing just that residual to $-C_m$ and setting all
+other residuals in the tail to zero. All lower readings are free
+to remain fixed. Thus the exponent threshold is the supremum of
+$\log(C_j/C_m)/\log(m/j)$ over $m>j$.
+
+With the intervals of Section 560, \texttt{endpointtest122.py}
+checks positivity through 599. The ratios for $j+2\le m<600$ are
+smaller than the first by more than .011. For $m\ge600$ the
+geometric term divided by $b$ costs below .01 as in Section 670.
+Thus $(m/j)^4 C_m>.99(600/j)^4>C_j$. This proves the claimed
+thresholds, including the equality obstruction at $m=j$.\hfill$\square$
+
+In particular $t=4.21$ works for both starts. The actual weighted
+norm remains to be enclosed. A failing comparison sequence need
+not satisfy the stationary equations.

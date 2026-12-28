@@ -1,0 +1,6 @@
+PASS 1331 exact h-moment identities, all amplitude monomials and endpoint powers
+PASS return estimates, projected dyadic tail [2.87113394e-19 +/- 1.85e-28] alias [8.45497472e-16 +/- 1.24e-25]
+PASS direct h moments agree with 22 printed amplitudes, both parity envelopes and growth
+PASS 229 ratio [0.772211555 +/- 6.68e-10]
+PASS 230 ratio [1.78441535 +/- 2.65e-9]
+PASS 231 ratio [4.14226324 +/- 3.72e-9]

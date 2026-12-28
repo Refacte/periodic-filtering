@@ -1,0 +1,158 @@
+\clearpage
+\sct{712\quad A criterion using just the adverse part}
+
+Return to the regular continuation and connector hypotheses
+of Section 566 at $\rho=1.10$ and the finite data of Theorem 230.
+On $(0,.10)$ use the probability law proportional to
+$u^{10}(1+u)^{-m-1}\dd u$, writing $\mathbb E_m$ for expectation,
+$t=10u$ and $M_{m,d}=\mathbb E_m t^d$.
+Let $p_m$ be the fraction of the full beta integral retained.
+Use $\eta_m=\phi_m\rho^{-m}/b,\ S_0=10!/(bF)$, and $h_m$ for
+the real angular coefficient before division by $b$.
+
+\begin{theorem}[One negative moment]\label{adverse125}
+If $h_m\ge-10^{21}$ from $m=249$ and $q\ge-W$ on each parity
+with $W$ nonnegative, increasing in the weak sense and
+$\mathbb E_{249}W\le2.737\cdot10^{30}$, onset is 230.
+In particular it suffices under the angular condition that each
+jump extend holomorphically to $|u|<.10$ with modulus at most
+$3.66\cdot10^{31}$, given Theorem~\ref{jets125}.
+\end{theorem}
+
+\head{Proof.}
+The signed test is positivity of
+$\phi_m C_m+\eta_m h_m+S_0p_m\mathbb E_m q$.
+The first term exceeds 3117 on both parities and the angular loss
+is below 1481.515. The law tilts towards zero as $m$ increases,
+so the last loss is bounded by $S_0\mathbb E_{249}W$.
+Their sum is below 3117 by \texttt{radius125.py}.
+
+For a disk map $f$ with $d$ initial nonnegative real coefficients,
+$\Re f(t)\ge-t^d$. Symmetrize to make all coefficients real.
+For $c=f(0)\in[0,1)$ the disk map
+$g=(f-c)/(z(1-cf))$ has $d-1$ such coefficients by geometric
+expansion. Now $f(t)\ge tg(t)$, so induct from $d=0$.
+The case $c=1$ is constant. Apply this with $d=4$ after scaling.
+Use $M_{249,4}<.074596$.\hfill$\square$
+
+\clearpage
+\sct{713\quad Two comparisons for continuous laws}
+
+\begin{theorem}[Common mass and excess]\label{excess125}
+Let $g,p,q$ be positive measures on a measurable space,
+$p,q$ finite of the same mass $D>0$. Let $f$ be real and
+integrable for each measure. If for $p$-almost every $x$,
+for $q$-almost every $y$, $f(y)-f(x)\le V$, then
+\[
+ \int f\dd(g+p)-\int f\dd(g+q)\ge-VD .
+\]
+\end{theorem}
+
+\head{Proof.}
+First integrate in $y$ and divide by $D$, then integrate in $x$.
+Cancel the common integral.\hfill$\square$
+
+For two conditional densities with a single crossing use the
+pointwise minimum for $g$. The excess on the earlier part of
+the interval is $p$, that on the later part is $q$. Thus only
+the largest rise enters, multiplied by the excess mass.
+For the next comparison one can do better by using the shape
+of a remainder after the cubic.
+
+\begin{theorem}[Propagation by a secant]\label{secant125}
+Let $\mu$ be a positive measure, $a,b>0$, $x>0$ almost everywhere
+and $f,f/x,fx$ integrable real functions. Suppose
+\[
+ f(x-a)(x-b)\le0\quad\text{almost everywhere},\qquad
+ \int f\dd\mu=0,\qquad\int f/x\dd\mu>0,
+\]
+where the first expression is a product of three functions.
+Then $\int fx\dd\mu<0$.
+\end{theorem}
+
+\head{Proof.}
+Divide the product inequality by $x$ to get
+$ab(f/x)\le(a+b)f-fx$. Integrate and use strict positivity
+on the left.\hfill$\square$
+
+Both comparisons hold for arbitrary measures with the displayed
+integrability and mass conditions. Their full proofs are in
+\texttt{Cross125.lean} and \texttt{Secant125.lean}.
+
+\clearpage
+\sct{714\quad An upper test after the cubic}
+
+Use the hypotheses preceding Theorem~\ref{adverse125} and
+Theorem~\ref{jets125}. For each parity define the real $f$ by
+\[
+ q(.10t)=\sum_{j=0}^3 c_j t^j+t^4 f(t),\qquad c_j=10^{-j}q_j .
+\]
+Let $E$ be the angular norm after subtracting a polynomial of
+degree at most 246 as in \texttt{Rise124.md}.
+
+\begin{theorem}[Ordered remainder]\label{harnack125}
+Assume $f$ integrable for the conditional laws and
+$(B-f(t))(1+t)/(1-t)$ nonnegative and nondecreasing.
+For $E\le10^{21},\, B=2.88\cdot10^{32}$ onset is 230.
+For $E\le10^{20},\, B=1.30\cdot10^{32}$ one even has
+$u_m\ge-407$ from 245.
+\end{theorem}
+
+\head{Proof.}
+Set $g=t^4(1-t)/(1+t)$, strictly increasing then strictly
+decreasing by its logarithmic derivative.
+For $i=247,248$ one has
+$\mathbb E_i g-\mathbb E_{i+2}g>.00021$.
+Indeed for $m=i+2$ put $\Delta_j=M_{i,j}-M_{m,j}$.
+Bound the difference below by
+$(\Delta_4-\Delta_5-\int t^4(\dd\nu_m-\dd\nu_i)_+)/2$
+using $2g=t^4(1-t)+t^4(1-t)^2/(1+t)$.
+Here $\nu_l$ denotes the conditional law. Integrate to the unique
+crossing for the last term.
+
+With $x=(1+.10t)^{-2}$ take $F=g-\mathbb E_m g$.
+Under $\nu_m$ the mean of $F$ is zero and that of $F/x$
+is positive by tilting back. The two zeros of $F$ define
+two positive $x$-values with the product sign of
+Theorem~\ref{secant125}. Thus $\mathbb E_m(Fx)<0$,
+giving the next comparison. This proves strict decrease at every
+two-step shift on either parity.
+
+\clearpage
+\sct{715\quad Combining a tilted density with late readings}
+
+For any later $m$ of the same parity as $i\ge247$ the signed
+measure $g(\dd\nu_i-\dd\nu_m)$ has positive mass and is negative
+then positive. Multiply by the nonnegative increasing factor
+in the theorem and compare it with its value at the crossing.
+The resulting integral is nonnegative. Consequently
+\[
+ \mathbb E_i q-\mathbb E_m q\le
+ H_{im}=10^{29}\sum_{j=1}^3\Delta_j+B\Delta_4 .
+\]
+For the signed test use $i=247,248$ with the matching parity,
+$z_{247}=90,\ z_{248}=-153$. It suffices that
+\[
+ z_i/p_i+\phi_m C_m/p_m >
+ E\sqrt{(\eta_i/p_i)^2+(\eta_m/p_m)^2}+S_0 H_{im}.
+\]
+For the difference test take $i=m-2,\ r=p_m/p_i$ and
+$k=\lfloor(m-249)/2\rfloor$. Induction from the same readings gives
+\[
+ -u_m\le(153+407k)(r-1)
+     +E\sqrt{\eta_m^2+r^2\eta_i^2}+S_0p_m H_{im}.
+\]
+These follow by Bessel's inequality as in Section 699.
+Solving for $B$ through 599 gives limiting rows 265 and 249
+with allowances above $2.8855\cdot10^{32}$ and $1.3048\cdot10^{32}$.
+For $m\ge600$ use $.99\phi_{600}-154$ for the first left
+side. For the second bound the first two terms cost below one
+together, $\Delta_4<.00205$ and $\sum_{j=1}^3\Delta_j<.235$.
+See \texttt{RadiusReview125.md}, Part 6.\hfill$\square$
+
+A harmonic extension of $f$ to the unit disk bounded above by $B$
+suffices for the order hypothesis. Compare the two Poisson kernels
+for $B-f$ at positive abscissae. Their ratio is minimized at angle
+$\pi$ for the later over the earlier kernel. Let the circle increase
+to the unit circle. The required continuation and bounds for the
+physical problem at 1.10 are open.

@@ -1,0 +1,26 @@
+PASS common scaled harmonic radius [7.1436712e-113 +/- 4.51e-122]
+PASS b [4503063780.4878928094474115591138586188632605039803986697931017357 +/- 4.87e-56]
+odd numerators [577.39927704662215476193727821463043844619240488654407679034571 +/- 2.92e-60] [206023.67392313910725022034963590204397981769504136386499140747 +/- 2.15e-57]
+kappa [11292565130734167556778052681891166501.1217905112263777695734 +/- 2.64e-23]
+PASS unique even minimizer 11292565130734167556778052681891166502
+PASS rays, analytic reciprocal-degree remainder and signed shift
+PASS price excess over one [1.02261845800677439178141559621285806086704661502958896155268e-34 +/- 6.22e-94]
+PASS neighboring gap -2 [1.7991616157592333205e-108 +/- 2.07e-128]
+PASS neighboring gap 2 [1.4084989906624264428e-108 +/- 1.01e-128]
+PASS real and integer scale counts 232 183 123 85 66 35 27 17 11
+PASS exact attenuation a,h,runner-up [0.9566252218307723717 +/- 1.49e-20] [0.00105196485522950090 +/- 1.10e-21] 581 [0.00105196409889273862 +/- 6.86e-22]
+PASS infinite tail and rounded parameters [0.956620 +/- 1e-11] [0.00105200 +/- 3e-13]
+PASS bank integral I, squared negative tail [0.08568623242181 +/- 3.86e-15] [1.74075161056e-1457 +/- 2.15e-1469] [1.74097174987e-1457 +/- 2.51e-1470]
+conditional m, d interval endpoints 249 [0.66422241951 +/- 2.64e-12] [0.66422302586 +/- 1.59e-12]
+conditional m, d interval endpoints 250 [0.63141290478 +/- 2.06e-12] [0.63160518106 +/- 4.64e-12]
+conditional m, d interval endpoints 251 [0.56945147753 +/- 4.10e-12] [0.63166898696 +/- 1.86e-12]
+conditional unmodeled squared lower, cover lower [1.1641486639 +/- 2.50e-11] [1.1558514448 +/- 3.23e-12]
+conditional rounded lower, attenuated squared upper, fitted upper [1.1424876196 +/- 5.90e-12] [0.0024382441280 +/- 3.71e-14] [0.0010695204286 +/- 2.81e-14]
+PASS starting m = 249 minimax fixed point, optimum [1.106934282097415712012 +/- 5.04e-22]
+PASS positive dual coefficients after leading one [1.221895559 +/- 2.27e-10] [0.2422506462 +/- 1.88e-11] [0.02145699750 +/- 3.29e-12] [0.001409880739 +/- 2.64e-13]
+PASS all margins through 27999, infinite tail and rounded implementation
+PASS starting m = 253 minimax fixed point, optimum [1.096950985128395777909 +/- 4.46e-22]
+PASS positive dual coefficients after leading one [1.225522043 +/- 2.05e-10] [0.2474415260 +/- 6.59e-12] [0.02336273235 +/- 2.70e-12] [0.001820704134 +/- 1.45e-13]
+PASS all margins through 27999, infinite tail and rounded implementation
+conditional rounded three-trace cost upper [0.002439173307 +/- 4.87e-13]
+PASS L1 moment, fourth-reading compatibility and spectral bounds [8.508008854198e-697 +/- 1.46e-710] [4.736743050212e-693 +/- 4.99e-706]

@@ -1,0 +1,124 @@
+\clearpage
+\sct{705\quad How accurately can the old circle be read?}
+
+\begin{theorem}[Componentwise transport]\label{native125}
+Under Theorem 230's assumptions the charge per observation can
+be reduced to $6.33\cdot10^{-1120}$. In particular
+\[
+ 28.4069<X_{250}<29.2419,\qquad -46.220<u_{248}<44.150.
+\]
+Onset at 230 follows if $u_m\ge-454.75$ for $m\ge249$,
+or if the negative parts on that range have $\ell^2$ norm at most 1665.
+\end{theorem}
+
+\head{Proof.}
+Keep the dyadic proposals themselves. The direct lattice check
+in \texttt{native125.py} even permits coordinate error $10^{-1186}$
+in their midpoint reconstructions. At fixed proposed position use
+$a=\rho$ of Section 690, $J=2450$, $M=21000$ and
+\[
+ b_j=((j-32)(2-E((j+32)a/(1-a))))^{-1},\quad E(t)=(e^t-1)/t.
+\]
+Then $|s_j|^2\le b_j<.0205^2$. The two paths and the intervening
+segment stay in the previously proved tube.
+By Section 626, using $.02a+4\cdot10^{-11}$ for the current
+state change, $.013a+.0001/J$ for the shift change and 2.23
+for the delayed derivative, the averaged transfer differs from
+its critical value by less than $\delta=9.4\cdot10^{-6}$.
+The relative block error before inversion costs below .0002.
+The detailed substitution is in \texttt{NativeReview125.md}.
+
+Bound the four critical entries separately using 32 Taylor
+coefficients on .0205, adding
+$10^{16}(.1025)^{32}/(1-.1025)$. The first row has no linear
+term by the frame identities. In units $10^{-1130}$ start both
+components at $4\cdot10^{-20}$ and propagate backwards by
+\[
+ \binom{v_j}{w_j}=
+ \begin{pmatrix}1+1.526b_j+\delta&.722b_j+\delta\\
+ .0035+\delta&.023+\delta\end{pmatrix}
+ \binom{v_{j+1}}{w_{j+1}}+1.087\binom11 .
+\]
+Here $1.086/.9998<1.087$ prices the raw forcing after inversion.
+This gives $v_J<294000,\ w_J<1100$.
+
+\clearpage
+\sct{706\quad The loss in the last two coefficients}
+
+At .0205 the fixed frame conversion costs below 1.359.
+Set $t=2048a$. The ordinary rows cost at most
+$2.86+.01t+3000t^2<3.38$. Remove the constant spending from
+the projected sums before multiplying the rest by $t$. This gives
+\[
+ 58733+t(88000-58732)<59120,\qquad
+ 3.939+t(4.008-3.938)<3.94 .
+\]
+The earlier coarse estimate puts the entire lower segment within
+$6\cdot10^{-69}$ of the trial. Section 641 now gives
+$\|DB-I\|<2\cdot10^{-42}$ for mean derivative $D$ and polynomial
+inverse $B$. Apply the output row to $B$ before multiplying by
+$(I+(DB-I))^{-1}$. With the projected tail the extra cost is below
+$10^{-30}$ per unit. Hence in units $10^{-1120}$ the total is below
+\[
+ (77000000\cdot3.38+59120\cdot1.359\cdot294000)10^{-10}
+       +3.94+2\cdot10^{-30}<6.33 .
+\]
+Transform the conjugate pairs directly as in Section 692, keeping
+the alias and cutoff charges separate. The same check gives
+$Z_{247}>90.8171,\ Z_{248}>45.1246$. Even with $39.2714$
+for the second lower bound the minima in Section 689 exceed
+$454.7515,464.4254$ for the uniform test and $1665.3768,1694.7995$
+for the square test. Compare through 599 and then use the increasing
+lower bound $.99\phi_m/m$. This proves the theorem.\hfill$\square$
+
+\head{Lost information.}
+Order 251 still spans zero. Could a sharper treatment of independent
+residuals suffice? The next test allows perturbations at the
+original tolerances. It leaves all lower Taylor coefficients
+unchanged. It concerns the finite equations, with the remaining
+contributions to the readout fixed. Its two witnesses need not
+arise as outputs of the same arithmetic algorithm.
+
+\clearpage
+\sct{707\quad An obstruction with fixed lower data}
+
+\begin{theorem}[Residual sensitivity]\label{obstruct125}
+Allow additive analytic errors of modulus below $10^{-1130}$
+in each raw regular row from $J$ through $M-1$ and $10^{-1120}$
+in the first fold row on the sampling circle. With all other
+data fixed there are opposite shifts of magnitude above 4542
+in the signed readout at 251 and above 510000 in $u_{249}$,
+preserving the lower jets.
+\end{theorem}
+
+\head{Proof.}
+Use .99999 times each tolerance times $(z/\rho)^{250}$
+with real signs. On $|z|\le2^{-12}$ the power costs below
+$10^{396}$. Section 627 with zero terminal discrepancy bounds
+the upper state change by $6\cdot10^{-718}$ uniformly on the
+position ball. On its inner half Cauchy's estimate and Section
+641 preserve the lower contraction with gain below $10^{-8}$.
+The resulting real holomorphic solution agrees through degree 249.
+At 250 only the constant inverse acts.
+
+The direct fold response exceeds 3.938. At $J$ the absolute slow
+row entry is at least $A_J=78000$, and the fast to slow ratio
+at most $\beta_J=.016$, by the constant projected row and the
+moving frame. Transport the row towards $M$. At zero mesh
+$1/(j+32)\le s_j^2\le1/(j-32)$. Retain the sign of the quadratic
+term in the first entry. Reverse and direct triangle inequalities give
+\[
+ g_j=1+1.474/(j+32)-3\cdot10^{-9}-.003501\beta_j,
+ \quad A_{j+1}=A_jg_j ,
+\]
+\[
+ \beta_{j+1}=(.722/(j-32)+3\cdot10^{-9}+.02301\beta_j)/g_j .
+\]
+The raw row norms sum to at least
+$\sum_{j=J}^{M-1} A_j(1.02-.56\beta_j)>1.56261\cdot10^{10}$.
+Choose signs to add, then reverse them all. The stripped response
+exceeds $5.50\cdot10^{-1120}\rho^{-250}$ in each direction.
+Multiply by $(2\pi^2)^{250}/(247!\,226\cdot227\,b)$, then
+by $\phi_{249}226\cdot227/(249\cdot248)$ for the difference.
+The constant rows and recursions are checked in
+\texttt{native125.py}.\hfill$\square$

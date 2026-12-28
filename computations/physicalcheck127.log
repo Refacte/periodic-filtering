@@ -1,0 +1,7 @@
+PASS short chart and projected low norm [0.10925537 +/- 1.97e-10]
+PASS 251 end budgets and mixed Cauchy
+PASS lifted short chart tail and weighted complex defect [4.4416768e-34 +/- 3.70e-42] [8.4061968e-29 +/- 1.86e-37]
+PASS all-order shifted recurrence and long-chart ratios
+PASS finite chain, bridge, all-order charges
+PASS collar remainder, both parity orientations [8.0886427e+18 +/- 5.01e+10]
+PASS 1e-110 derivative and density, 1e-170 density derivative

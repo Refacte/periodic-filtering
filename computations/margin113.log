@@ -1,0 +1,4 @@
+PASS extra pole defeats both tests at k=100 without full segment conditions
+PASS revised 1/8 collar and strong graph membership condition
+PASS width exponent 160 and normalized contour allowance 32768
+PASS width exponent 116 and normalized contour allowance 256

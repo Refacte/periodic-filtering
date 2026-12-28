@@ -1,0 +1,413 @@
+\clearpage
+\sct{602\quad What information is missing at infinity?}
+
+\head{Review of Theorems 168--177.}
+The short-slit result uses an open budget and a freely adjustable analytic remainder. The sharp endpoint of the initial interval refers to the class with only the leading logarithms fixed. The proof of optimality of the constant also works with the ten additional logarithmic coefficients. The two sharpness assertions have different scopes. The calculation in Section 591 must retain signed raw slots before taking absolute values. The factor lost in each odd division is supplied by an exact algebraic identity.
+
+In Section 593 the identification of the selected orbit uses a smaller auxiliary disk on which the transfer allowance is $1+8/j$. Use $1+33/j$ at the working radius. In the dyadic argument $320-8=312$ exceeds $230$, giving the uniform remainder as well as convergence through degree 229. The frame conversion at the original radius permits a direct comparison below $8.75\cdot10^{-61}$ with the exact chart through spatial degree 269.
+
+Sections 594--597 use the free terminal term, the signed delayed columns and the eliminated fold inverse. One more slot in the logarithm is essential. For the remainder estimates the complex rate perturbation must change the hyperbolic tangent too. Neither the forward nor the transposed numerical calculation establishes selection at infinity. Their agreement tests the differential calculation.
+
+The statements of Sections 598--601 survive. In the last argument one must first keep the whole terminal perturbation in the contraction estimate. Separate it only in the projected output. The low-order agreement in the original comparison is internal to the example. Section 610 below strengthens it to agreement with the actual physical terminal law through degree 227.
+
+\head{Where to look next.}
+Sections 605--606 remove the infinite tail at a quantified cost. Sections 607--608 enlarge the certified radius of the stationary position. Sections 613--616 recover signed coefficients at distant sites. The order of these arguments matters. A spatial truncation adequate for individual signs need not be adequate for transporting their values through the fold.
+
+The line reviews are in \texttt{SlitsReview119.md}, \texttt{OrbitReview119.md} and \texttt{FiniteReview119.md}. The two numerical proofs are expanded in \texttt{Rebase119.md} and \texttt{Terminal119.md}.
+
+\clearpage
+\sct{603\quad Exact joint budgets at fixed slit width}
+
+Use the free comparison class and notation of Section 590. Fix $0<\delta\le.0000485$, $t=\log(1+\delta)$ and $B>0$. Replace the old uniform observation tolerance by arbitrary finite real upper bounds $\sigma_jd_j(H)\le\tau_j$ in the oriented rows. Set
+\[
+ W(t)=\max_{\substack{k\ge2052\\k\ {\rm even}}} kt e^{-kt},\qquad
+ M_j=m_j+\sigma_j(G_j-C_j)-r^{-j}\tau_j .
+\]
+
+\begin{theorem}[Exact open budget for the free comparison class]\label{budget119}
+Under $p+c<B$, every admissible completion has onset 230 if and only if
+\[
+ BW(t)\le1,\qquad BY_j(t)\le M_j\quad(225\le j<2048).
+\]
+At the tolerance in Theorem~\ref{short118} and $B=\mathrm e$, the critical width satisfies
+\[
+ .000048421184<\delta_*<.000048421186 .
+\]
+\end{theorem}
+
+\head{Proof.}
+For $x=kt$ substitute $u=e^v-1$ in the cut integral and use $e^v-1\le\delta v/t$ on $[0,t]$. Its cost per unit of $p$ is at most
+\[
+ \frac{1-(1+x)e^{-x}}x<\frac13.
+\]
+Indeed $(3-x)e^x-3(1+x)\le-x+x^2/2-x^4/24<0$. The nearest even integer to $1/t$ gives $W(t)>(1-3\cdot10^{-9})/\mathrm e$. Thus $W(t)>1/3$. The outer allowance divided by the leading comparison in an odd frequency is smaller than $W(t)$ since $2K/b>10^{-7}$. This proves the tail test. If it fails, kill a maximizing even coefficient by adding the monomial with coefficient $b/k$. Its cost is $1/W(t)<B$.
+
+For each retained row the cut cost per unit is below $Y_j(t)$ by Section 590. Finite polynomials with the adverse Fourier coefficients approach the latter norm with $p=0$. The head can be fitted freely. Taking the open budget into account proves necessity and sufficiency, including the equality cases. For the endpoint use the degree-six forward differences of $((a+1)(a+2)(a+3))^2$ on each alias progression to sum the squared row exactly. See \texttt{slitscheck119.py} for the two strict brackets.\hfill$\square$
+
+\clearpage
+\sct{604\quad Accounting for a moving mesh norm}
+
+Let $j$ increase toward the infinite end. An error measured using a different norm at each $j$ has two sources of growth on returning toward the fold. The local inverse contributes a factor $1+p/j$. Reembedding the next jet at the current radius contributes $(1+1/j)^K$.
+
+\begin{theorem}[Finite transport with changing weights]\label{cutoff119}
+Let $p,K,J,m$ be nonnegative integers with $1\le J\le m$. For nonnegative $a_i$ satisfying
+\[
+ a_i\le(1+p/i)(1+1/i)^K a_{i+1}\quad (J\le i<m)
+\]
+one has
+\[
+ a_J\le (m/J)^{p+K}a_m .
+\]
+\end{theorem}
+
+\head{Proof.}
+Bernoulli's inequality gives $1+p/i\le(1+1/i)^p$. Multiply by $i^{p+K}$ and use successive comparisons of the weighted values. Division by $J^{p+K}$ gives the result, including $m=J$.\hfill$\square$
+
+The general weighted comparison and the displayed estimate are checked in \texttt{Cutoff119.lean}. Use $p=33$, $K=229$ below.
+
+\head{An inhomogeneous comparison.}
+Suppose in addition that the original inequality has a nonnegative additive term at most $.0006 W_i/i$, where $W_i$ is a fixed positive multiple of $i^{-b}$ with $b\ge320$. Then
+\[
+ (1+33/i)(1+1/i)^{229}W_{i+1}\le(1-10/i)W_i
+ \qquad(i\ge2450)
+\]
+by Section 593. Subtract $10^{-4}W_i$ before taking positive parts. The spare debit $.001W_i/i$ absorbs the forcing. Thus the positive parts satisfy the homogeneous inequality. If $a_m=O(m^{-320})$, the bound from the remote boundary tends to zero even when $b$ is much larger than 320. It follows that $a_J\le10^{-4}W_J$. The known decay of the true error supplies the boundary condition. Decay merely to zero without a rate would be insufficient.
+
+\clearpage
+\sct{605\quad A finite substitute for the infinite orbit}
+
+Keep $r=2^{-12}$, $J=2450$, mesh degree 229 and the hypotheses of Theorem~\ref{end118}. Use the same position throughout. At site $m$ start with the exact jet $F_L(s_m)$ and descend to $J$ on the selected regular branches. Denote the resulting law by $\widehat x_J$. Here $D,S$ are the mesh and spatial radii of a chart bound $C$, and $b$ is an independent spatial disk for the residual.
+
+\begin{theorem}[Effective replacement at three cutoffs]\label{far119}
+For each row of the following table the moving-frame error at $J$ is at most $\eta$, uniformly for $\|y\|_r\le3$.
+\[
+\begin{array}{rrccccc}
+ L&m&D&S&C&b&\text{upper bound on }\eta\\ \hline
+ 951&2400000&.006&.032&.149&.0318&4.17\cdot10^{-742}\\
+ 2001&21000&.003&.026&.131&.0259&7.33\cdot10^{-744}\\
+ 4001&13100&.0015&.018&.089&.0179&1.80\cdot10^{-745}
+\end{array}
+\]
+With the finite assumptions of Theorem~\ref{readout118}, the change in either stationary readout after solving the modified system is less than $2\cdot10^{-58}$.
+\end{theorem}
+
+\head{Proof.}
+For $j\ge m$ the chart bound is $C/(1-a_j/D)<.22$, $a_j=rJ/j$. The degree-951 input is from Section 591. For the other rows use the same signed initialization with the individual determinant bounds, all above .003. The shift maps the $b$ disk inside $S$ since $\|w-1\|\le.003$. At the actual current and delayed arguments the extra terms beyond spatial degree 641 cost at most
+\[
+ .22(.61\sqrt{m/j})^{642}<10^{-40}/j.
+\]
+Thus the transfer comparison still holds along the common segments. The selected trajectory differs from $F_L$ in the moving frame by $O_m(j^{-320})$, using the full exponent in the preceding estimate. The analytic residual vanishes through $L$. Apply Section 604 with
+\[
+ W_j^*=10^9 j(1.187/(b\sqrt j))^{L+1}.
+\]
+This gives error at most $10^{-4}W_m^*$ at the new cutoff.
+
+\clearpage
+\sct{606\quad Transport to the fold and an alias estimate}
+
+Since $W_m^*<W_m/100$ and the older tube has the same spare factor from Section 604, the replacement is inside the original tube at $m$. Continue to $J$ and use Theorem~\ref{cutoff119} to obtain
+\[
+ \|P(s_J)^{-1}(\widehat x_J-x_J)\|_r
+ \le \eta=(m/J)^{262}W_m^* .
+\]
+The bound even permits a holomorphic input error of $10^{-3}W_m^*$ in the moving frame at $m$. Both laws still meet the comparison required in Section 596.
+
+At fixed fold displacement the terminal comparison costs at most $9\eta$ in the finite frame. The state solve gives a difference bounded by $190000\cdot9\eta/(1-3\cdot10^{-29})<1.8\cdot10^6\eta$. Both trajectories remain in half the state ball. Cauchy applied to the nonlinear fold remainder gives Lipschitz constant below $10^{-23}$ there. Thus the change of either stationary variable costs at most
+\[
+ 8\cdot11\cdot1.8\cdot10^6\eta/(1-.00033)<2\cdot10^8\eta.
+\]
+After multiplication by $.501(1.2\cdot10^{674})$ this gives the stated readout error. See \texttt{OrbitReview119.md} and \texttt{orbitcheck119.py} for the full comparisons and arithmetic.\hfill$\square$
+
+\head{One possible construction of the input.}
+For $m=21000$ sample the regular spatial coefficients at the 768 equally spaced nodes on $|\epsilon|=.00015$. Reconstruct each coefficient through order 229 before substituting the position and time jets. The geometric alias error at $a_m$ summed over the spatial weights is at most
+\[
+ \frac{.131(1/20)^{768}}
+ {(1-(1/20)^{768})(1-a_m/.003)}<10^{-999}.
+\]
+Only 385 distinct samples are needed up to conjugation. An error below $10^{-995}$ per chart in the summed spatial norm still fits the indicated reserve. This is a sufficient tolerance. The sample enclosures and propagation with rounding at that accuracy have not been performed. The theorem bounds the difference between the exact solutions of two problems.
+
+\clearpage
+\sct{607\quad A larger stationary position disk}
+
+\begin{theorem}[Enlarged coefficient norm at the fold]\label{rebase119}
+Under the hypotheses of Section 596 let $Y$ be the true position through degree 229 and $y$ the recorded trial position through degree 62. At $R=2^{-11}$,
+\[
+ \|Y-y\|_R<10^{-36},\qquad
+ |S_{225}|<8.3\cdot10^{559},\quad |S_{226}|<1.5\cdot10^{562}.
+\]
+\end{theorem}
+
+\head{Proof.}
+For $\|Y\|_R\le3$ its restriction to the $r=R/2$ norm also costs at most three. The moving error relative to $F_{641}$ at $J$ in the latter norm costs below $W_J/1000$ by Section 604. Change to physical coordinates and pay $2^{229}$ once on this difference. The error at $R$ is thus below $3(1.11\cdot10^{-116})2^{229}/1000$. The important point is to keep spatial terms 270 to 641 until after changing the norm.
+
+For the time equation at $R$, the proof in Section 592 works at $J$ with $t=.612$, $\|s_J\|<.029$ and gain below .002. In the new calculation the original time residual including the omitted parameter costs below $2\cdot10^{-80}$. The log ratio now has a direct norm check below 10. It identifies the computed center with the selected time at a shifted input. The spatial argument there costs below .02660. By Cauchy it costs below .02661 at all displacements of radius $d=10^{-36}$ from the trial position.
+
+The spatial omission now costs at most
+\[
+ \frac{.207}{1-R/.007}(.02661/.040)^{270}<3.58\cdot10^{-49}.
+\]
+The omitted chart mesh slots through spatial degree 269 cost less than $4\cdot10^{-74}$. The time and slope errors cost below $10^{-76}$ apart from a quadratic charge $5d^2$. Combining all these errors including the earlier norm change and allowing a factor three for the finite inverse frame gives $E=1.3\cdot10^{-48}$.
+
+\clearpage
+\sct{608\quad Contractions in common neighborhoods}
+
+With $V=d=10^{-36}$, use the regular and fold charges
+\[
+ A=10^9V^2+10^{-69},\quad L=2\cdot10^9V+10^{-60},
+ \quad A_0=10^{20}(3V+d)^2+10^{-69}.
+\]
+The larger mesh rate tail is below $6\cdot10^{-83}$. The same state derivative bounds hold on the additional rate disks. New terminal and cumulative gains are bounded by $270000$ and $1.66\cdot10^8$ using the original block algorithm. The smaller allowance 250000 fails. The affine state intercepts cost below $2.1\cdot10^{-41}$ and the slopes below .09. With $\rho=4\cdot10^{-43}$,
+\[
+ 270000 E+1.66\cdot10^8 A<\rho,\qquad
+ 1.66\cdot10^8 L<4\cdot10^{-19}.
+\]
+This ball about the affine states lies in the $V$-ball. The eliminated fold map costs below
+\[
+ 8(14\cdot10^{-80}+10\rho+A_0)<3.21\cdot10^{-41}
+\]
+and contracts on the half ball with gain below .000065.
+
+At the old radius use the same larger neighborhoods. The original solution belongs to these, since its position and state remainders are much smaller and the change between the two terminal time centers costs below $10^{-75}$ in the affine model. The enlarged solution restricts into the same balls. Uniqueness identifies them. This avoids assuming membership of the new solution in the much smaller old position ball.
+
+The summed projected gain costs less than $7.7\cdot10^7$ and the terminal row less than 88000. Thus the stripped uncertainty is at most
+\[
+ 7.7\cdot10^7 A+88000 E+.501\cdot8 A_0<1.15\cdot10^{-43}.
+\]
+The two multiplier magnitudes are below $7.2\cdot10^{602}$ and $1.28\cdot10^{605}$. The affine outputs cost below $10^{440}$ and the comparison below 40, giving the result.\hfill$\square$
+
+The proof with all parameter and frame allowances is in \texttt{Rebase119.md}. The two scripts are \texttt{larger119.py} and \texttt{ledger119.py}. The final scalar implications are checked in \texttt{Readout119.lean}.
+
+\clearpage
+\sct{609\quad Exact linearity at the unresolved orders}
+
+Return to the norm at $r=2^{-12}$, $\epsilon=r\xi$. Add a position-independent forcing $Pq$ to the true terminal law at $J$, using the constant finite frame. Write $D(q)=h_eY(q)/2$ for the stripped output. Let $R_J$ be the computed affine row of Section 597.
+
+\begin{theorem}[True response on the upper half of the jet]\label{upper119}
+The selected solve is holomorphic on $\|q\|<10^{-59}$, continuous on the closed ball and has invertible full Jacobian at zero forcing. Its response $T=D'(0)$ is linear over the jet ring and
+\[
+ \|T-R_J\|_{\rm op}<10^{-21},\qquad
+ D(q)-D(0)=Tq\quad\text{if }q\in(\xi^{115})^2
+\]
+in that ball, including its boundary.
+\end{theorem}
+
+\head{Proof.}
+In the proof of Section 596 use $d=V=6\cdot10^{-52}$, $E=1.07\cdot10^{-59}$ and $\rho=2.1\cdot10^{-54}$. The smaller unforced terminal estimate is $6.6\cdot10^{-61}$ in the finite frame. Both contractions close, with gains below $2\cdot10^{-34}$ and .57. The two fixed point derivatives give invertibility of the state block and the fold Schur complement after invertible preconditioning. Ring multilinearity of the derivatives passes from the finite cutoff substitutions by uniform convergence and Cauchy on smaller balls.
+
+Subtract the terminal remainder at the trial position before differentiating. Its change across the displacement disk costs less than $10^{-101}$ by the position derivative bound in Part 6 of \texttt{FiniteReview119.md}. Thus the error after subtracting the affine output, that constant terminal contribution and $R_Jq$ is bounded by
+\[
+ 7\cdot10^7 A+70000\cdot10^{-101}+.501\cdot8 A_0<10^{-80}.
+\]
+Cauchy in $q$ gives the operator bound. For an increment in $(\xi^{115})$ every second differential evaluated twice on it vanishes since $\xi^{230}=0$. Integration along the segment proves the identity.\hfill$\square$
+
+\clearpage
+\sct{610\quad Holding every lower physical coefficient fixed}
+
+\begin{theorem}[Ambiguity with an exact physical prefix]\label{amb119}
+In the class of Section 600 one may require the terminal law at every position to agree with the actual law through degree 227. The attainable outputs still contain
+\[
+ [-4.9\cdot10^{616},4.9\cdot10^{616}]
+ \times[-1.7\cdot10^{619},1.7\cdot10^{619}].
+\]
+\end{theorem}
+
+\head{Proof.}
+Theorem~\ref{upper119} applied to constant inputs of the maximizing signs gives
+\[
+ 58732.857<\|T_0\|_1<58732.863,\qquad \|T_1\|_1<11268.
+\]
+For the second bound use the total absolute row budget of 70000 for $R_J$, subtract its constant contribution and add the individual slot error. Take a sign vector $v$ with $a=T_0v=\|T_0\|_1$ and put $b=T_1v$. For $|x|,|y|\le1$ choose
+\[
+ q=v(hx\xi^{228}+ky\xi^{229}),\qquad
+ h=3.6\cdot10^{-60},\quad k=4.6\cdot10^{-60}.
+\]
+At both original radii the moving discrepancy from the chart costs at most $12(h+k)+8.75\cdot10^{-61}<10^{-58}$. The terminal law and the entire finite solution agree with the physical ones through degree 227. Only the equations above $J$ have been relaxed.
+
+With $\lambda_j$ the positive multiplier magnitudes at the original radius, the changes of the two outputs are exactly
+\[
+ \lambda_{228}ahx,\qquad -\lambda_{229}(aky+bhx).
+\]
+Choose $x$ first. For every such $x$ the second change ranges over an interval containing the centered interval of radius $\lambda_{229}(ak-|b|h)$. Use $\lambda_{228}>3\cdot10^{671}$, $\lambda_{229}>10^{674}$ and subtract the bounds in Theorem~\ref{rebase119} to recenter at zero. The resulting half-widths exceed those stated.\hfill$\square$
+
+These competing laws need not arise from the selected infinite orbit. The theorem concerns the stated terminal information only.
+
+\clearpage
+\sct{611\quad A verified cubic solve without symmetry}
+
+\begin{theorem}[Filtered cubic equation]\label{graded119}
+Let $F_i$ be descending subgroups of an additive abelian group with $F_i=0$ for $i\ge4$. Let $a\in F_1$, let $B,C$ be biadditive and triadditive maps into the group, and suppose
+\[
+ B(F_i,F_j)\subseteq F_{i+j},\qquad
+ C(F_i,F_j,F_k)\subseteq F_{i+j+k}.
+\]
+For $b=B(a,a)$ the unique solution in $F_1$ of
+\[
+ x=a+B(x,x)+C(x,x,x)
+\]
+is $a+b+B(a,b)+B(b,a)+C(a,a,a)$.
+\end{theorem}
+
+\head{Proof.}
+The map on the right preserves $F_1$. In the difference at two inputs expand one difference slot at a time. If the increment belongs to $F_i$, then the bilinear change belongs to $F_{i+1}$ and the cubic change belongs to $F_{i+2}$. Apply Theorem~\ref{layers118}. In the third iterate one may discard the cubic term of the second iterate because its effect lies in $F_4$. In the remaining expansion the only quadratic terms are $B(a,a),B(a,b),B(b,a)$ and the only cubic term is $C(a,a,a)$.\hfill$\square$
+
+The proof in \texttt{Cubic119.lean} imports the three-step theorem. The application in Section 599 uses the full preconditioned derivatives and $F_i=(\epsilon^{63i})$ componentwise.
+
+\head{The Jacobian hypothesis in Section 599.}
+Theorem~\ref{upper119} supplies the exact inverse at the selected solution. The derivative and inverse are linear over the jet ring and reduce to inverse matrices modulo $\epsilon$. Replacing the solution by its exact lower polynomial leaves the constant matrix unchanged by Taylor substitution. This discharges the invertibility condition for the physical application. The lower entries still have to be enclosed. In particular the stored dyadic proposals cannot be used as exact lower coefficients.
+
+\clearpage
+\sct{612\quad A coefficient test for the time equation}
+
+A box of formal series may be mapped into itself even if interval evaluation does not contract in the full coefficient norm. In a triangular equation only one scalar coefficient at a time needs to be isolated.
+
+\begin{theorem}[Triangular interval inclusion]\label{slot119}
+Let $N$ be nonnegative, $l,u,a,x$ real sequences and $b_i$ real functions of sequences. Assume $l_0\le x_0\le u_0$ and for $1\le i\le N$
+\[
+ a_i<1,\qquad x_i=a_i x_i+b_i(x).
+\]
+For each such $i$ and every $z$ satisfying $l_k\le z_k\le u_k$ for $k<i$, suppose
+\[
+ l_i\le a_i l_i+b_i(z),\qquad a_i u_i+b_i(z)\le u_i.
+\]
+Then $l_i\le x_i\le u_i$ for every $0\le i\le N$.
+\end{theorem}
+
+\head{Proof.}
+By strong induction the earlier slots of $x$ are enclosed. Use $z=x$. Place $(1-a_i)x_i=b_i(x)$ between $(1-a_i)l_i$ and $(1-a_i)u_i$ and divide by the positive factor.\hfill$\square$
+
+In \texttt{Triangular119.lean} the inequalities are proved without assuming a nonnegative slope. For the application the function $b_i$ depends only on earlier slots. Inclusion of the whole interval image implies both endpoint inequalities. The scalar constant is selected separately.
+
+\head{The change of scale.}
+For a terminal site $m$ put $t=m\epsilon/(2\pi)$. Let $X_m=(A_m,T_m)$ be the selected state at the actual stationary position, with the width recorded as excess. Define the two-component vector
+\[
+ Z_{m,k}=(-1)^m\sqrt m\,[t^k]X_m((2\pi/m)t).
+\]
+The site index on the state is distinct from the spatial degree of a chart coefficient. The goal in the next sections is to determine both signs of $Z_{m,k}$. They are different observables from the two stationary readouts.
+
+\clearpage
+\sct{613\quad Two signed terminal tables}
+
+\begin{theorem}[Recovery at two finite cutoffs]\label{tables119}
+Under the physical identifications of Theorem~\ref{rebase119}, the coefficients of $X_m$ in $t$ through degree 229 lie in the balls of \texttt{recover119.log}. The componentwise radii are below $2\cdot10^{-27}$ at $m=21000$ and $10^{-13}$ at $m=13100$. In particular the last two rows at each site have the following values to within $10^{-12}$.
+\[
+ \begin{array}{rrcc}
+ m&k&[t^k]A_m&[t^k]T_m\\ \hline
+ 21000&228&-.0000393972412&-.0000544722844\\
+ 21000&229&-.0012198941929&-.0008984773680\\
+ 13100&228&-.0000806474418&-.0001039747300\\
+ 13100&229&-.0016347536757&-.0011970509320
+ \end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+We give the analytic comparison for all $m\ge13100$. Let $Y$ be the degree-229 true position polynomial. At radius $a_m=2450/(4096m)$ the physical state differs from the exact 641 chart by at most $3W_m$. Thus its effect on the normalized coefficients $Z_{m,k}$ is at most
+\[
+ 3\sqrt m W_m(2\pi\,4096/2450)^{229}<3.02\cdot10^{-113}.
+\]
+
+Use a separate scalar comparison on $|\epsilon|\le5/m$ for the finite chart only. With $V=v/m$, $z=mhV$ and $E(z)=(e^z-1)/z$ the time equation is
+\[
+ V=1+\frac{Y+\sigma(\log m+\log V+\log E(-z))}m,
+ \quad s=(-1)^m(mVE(z))^{-1/2}.
+\]
+For $|V-1|\le.005$ we have $|z|<5.04$, $|1/E(z)|<8$ and $|\log E(-z)|<16$. For the reciprocal split at $|\Re z|=1$ and use the hyperbolic sine factorization in the middle strip. For the logarithm integrate $(1/E(z)-1)/z$ from radius one after bounding the inner series. The time ball is invariant with gain below .002 and $|s|<.025$.
+
+\clearpage
+\sct{614\quad A scalar comparison before extracting coefficients}
+
+Continue the proof of Theorem~\ref{tables119}. Write $\rho=5/m$. The position discrepancy on this disk is at most $d=10^{-36}$ by Section 607. For $m=21000$ one may use $1.61\cdot10^{-50}$ by Section 597. Replacing the position by the trial and $\sigma$ by its mesh polynomial through 62 moves $v$ by at most
+\[
+ \Delta_m=\frac{d+2(100\rho)^{63}(\log m-\log(.995)+16)/(1-100\rho)}{.998}.
+\]
+Here $|ds/dv|<.002$ and $\sqrt m|ds/dv|<.15$. At the true argument discard spatial degrees beyond 269 and mesh slots above 62 in the retained chart. The two omissions together cost at most
+\[
+ \frac{.207}{1-\rho/.007}
+ \left\{(|s|/.040)^{270}+(|s|/.040)(\rho/.007)^{63}\right\}.
+\]
+The second spatial factor is available because the two chart fields have no constant term. The derivative of the retained polynomial costs below 500 on .025. Add $500(.002)\Delta_m$ and use Cauchy with the factor $(2\pi/5)^{229}$. The independent moving tube is added separately. With $\sqrt m$ included use the stronger derivative estimate. Since $|s|\le .025\sqrt{13100/m}$, the total normalized error is below $10^{-11}$ uniformly. The endpoint comparison for $\Delta_m$ uses decrease of $m^{-63}(\log m-\log(.995)+16)$.
+
+For the tables enclose the scalar fixed point first. Newton substitution in the retained time equation doubles the order of the error at each step. Eight steps suffice since $2^8>229$. In the quotient $(e^{mhV}-1)/(mh)$ the exact common power is stripped after one extra slot. The interval program \texttt{recover119.py} evaluates both chart fields and checks all the serialized balls. The detailed derivation and the distinct norm conversions are in \texttt{Terminal119.md}.\hfill$\square$
+
+These enclosures determine terminal signs. They are much wider than the error tolerance for transporting the terminal values to a decision at the stationary fold.
+
+\clearpage
+\sct{615\quad A four-step sign pattern for every even site}
+
+\begin{theorem}[Uniform signs at even terminal sites]\label{family119}
+For every even $m\ge13100$, both components of $Z_{m,0}$ are positive. For $1\le k\le229$ both components satisfy
+\[
+ (-1)^{\lfloor k/2\rfloor+1} Z_{m,k}>9\cdot10^{-6}.
+\]
+The rule fails for general odd sites, even with the factor $(-1)^m$ in the definition of $Z$.
+\end{theorem}
+
+\head{Proof.}
+Set $q=1/m$. Cover $0\le\sqrt{13100 q}\le1$ by eight closed equal intervals. Use interval enclosures for $q,\sqrt q,-q\log q$, with the continuous value at zero. Write
+\[
+ L(w)=\log E(2\pi w)-2\pi w,\qquad
+ D(w)=E(2\pi w)^{-1/2},\quad
+ e=\sum_{i=1}^{229}(2\pi q)^{i-1}t^i/i.
+\]
+In Section 613 use the retained time inputs of Section 614 and $\log E(-z)=L(eV)$. The coefficient boxes in \texttt{family119.py} contain their full images. At zero mesh the selected constant lies in the invariant interval by contraction. Each higher slot of the map depends affinely on itself with slope equal to the constant scalar derivative. Theorem~\ref{slot119} applies.
+
+Use $V^{-1/2}D(eV)$ as the normalized spatial argument and multiply it by $\sqrt q$ for the remaining spatial powers. In this way the first power is extracted without dividing by a quantity that vanishes at $q=0$. Both oriented component estimates exceed $10^{-5}$ throughout the eight intervals. Section 614 bounds the remaining error by $10^{-11}$.
+
+For odd sites the remaining powers use $-\sqrt q$. The second normalized component at order 228 is below $-.002$ at 13101, above $.00027$ at 131001 and below $-.00036$ at 131000001. These signs include the same error allowance.\hfill$\square$
+
+The calculation uses one interval image test per final box. The number of exploratory iterations used to obtain each box has no logical role.
+
+\clearpage
+\sct{616\quad Why four signs repeat in the limit}
+
+Write $c$ for the two first spatial coefficients of the regular chart at zero mesh. Both are positive by the degree-one formula in Section 583 and positivity of the scale.
+
+\begin{theorem}[Remote-site limit and all coefficients of its kernel]\label{kernel119}
+For each fixed $0\le k\le229$ and either site parity,
+\[
+ \lim_{m\to\infty} Z_{m,k}=c[t^k]D(t),\qquad
+ D(t)=\left(\frac{2\pi t}{e^{2\pi t}-1}\right)^{1/2}.
+\]
+The coefficients of this kernel at every positive degree $k$ have sign $(-1)^{\lfloor k/2\rfloor+1}$.
+\end{theorem}
+
+\head{Proof.}
+The physical tube error in Section 613 tends to zero. In the exact finite chart the scalar time map on $|t|\le5/(2\pi)$ gives $V=1+O((1+\log m)/m)$ uniformly. The position polynomial is bounded there and $mh\to2\pi t$. Thus $(-1)^m\sqrt m\,s\to D(t)$ uniformly. All higher spatial powers vanish after normalization, and the analytic first coefficient tends to $c$. Apply Cauchy on a smaller circle. This limit uses the exact chart before numerical truncation.
+
+To prove the coefficient signs put $u=\pi x/2$. With the branches at zero,
+\[
+ D(ix)=e^{-iu}\sqrt{2u/\sin(2u)}
+      =\sqrt{u\cot u}-iu\sqrt{\tan u/u}.
+\]
+Set $H=1-u\cot u$. Then $uH'=u^2-H+H^2$ and $H(0)=0$. Consequently every even coefficient of positive degree in $H$ is strictly positive, starting with $1/3$ at degree two. Every such coefficient of $\sqrt{1-H}$ is strictly negative and every coefficient in even degree of $(1-H)^{-1/2}$ is strictly positive. Comparing the powers of $i$ gives the claimed rule.\hfill$\square$
+
+This proves all kernel signs without extrapolating a finite test. The explicit physical-site assertion of Section 615 still has a degree cutoff. Neither statement is an alternation theorem for the stationary coefficients.
+
+\clearpage
+\sct{617\quad A signed two-coordinate sum from infinity}
+
+Fix the position jet at $J=2450$ in the original ball. Write
+\[
+ X_j=P(s_j)^{-1}(x_j-F_{641}(s_j)),\qquad
+ l_j=\pi_{<228}X_j,\qquad h_j=X_j-l_j .
+\]
+Here $X_j$ denotes the framed error, distinct from the physical state used in Sections 612--616. In the framed site equations substitute the exact lower polynomials $l_j,l_{j+1}$. Denote the residual by $f_j$ and the current and delayed matrices of first derivatives by $Q_j,V_j$. Set $z_j=-Q_j^{-1}f_j$, $U_j=-Q_j^{-1}V_j$ and $\Phi_{J,i}=U_J\cdots U_{i-1}$, with empty product the identity.
+
+\begin{theorem}[Signed terminal pair from exact lower data]\label{pair119}
+With these exact inputs in the degree-229 algebra,
+\[
+ h_J=\sum_{i=J}^\infty\Phi_{J,i} z_i,\qquad
+ \left\|h_J-\sum_{i=J}^{m-1}\Phi_{J,i} z_i\right\|_r
+ \le 27W_J(J/m)^{84}.
+\]
+The series converges absolutely.
+\end{theorem}
+
+\head{Proof.}
+The high increments square to zero, so $h_j=z_j+U_jh_{j+1}$ exactly. Only the constant and first coefficients of the transfer act on the two slots. In each component weight the last slot by a further $\theta=1/27$. The resulting transfer costs at most
+\[
+ (1-\theta)(1+6/j)+\theta(1+33/j)=1+7/j .
+\]
+Here the first bound is the zero-mesh estimate of Part 8 of \texttt{FiniteReview119.md}. Reembedding costs $(1+1/j)^{229}$. Theorem~\ref{cutoff119} gives a product bound $(m/J)^{236}$ before paying 27 once to restore the ordinary norm. Use $\|h_m\|_{a_m}\le W_m=W_J(J/m)^{320}$. Similarly the weighted source costs at most $2W_i$, so the transported terms are absolutely summable.\hfill$\square$
+
+The formula retains the signs of the sources. Errors from supplying the lower polynomials, the time and the chart must still be enclosed for a numerical decision.

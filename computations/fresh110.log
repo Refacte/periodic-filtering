@@ -1,0 +1,15 @@
+PASS independent critical chart through degree 60 using obstructions at 3, 5 and each odd degree through 61
+alpha, linear center, rho [0.95750402407726874 +/- 6.77e-19] [1.5607920404509901 +/- 4.76e-17] [1.8809412699961461 +/- 3.60e-17]
+PASS direct endpoint formulas, two determinants for fast column, tangent, and both residuals through degree 549
+PASS coordinate, adjacent gain, tail and nonlinear budget
+PASS shift 0 /2 with 9424 interior residuals <1e-106 and two joins <1e-85
+PASS shift 1 /2 with 9424 interior residuals <1e-106 and two joins <1e-85
+PASS shift 2 /2 with 9424 interior residuals <1e-106 and two joins <1e-85
+PASS shift 3 /2 with 9424 interior residuals <1e-106 and two joins <1e-85
+force, total error, midpoint [1.226602e-76 +/- 3.74e-83] [3.398731e-23 +/- 7.98e-31] [0.10609434544431647127917 +/- 1.39e-24] + [0.026090720406098828742883 +/- 4.71e-25]j
+first harmonic [0.1060943454443164712792 +/- 6.27e-23] + [0.0260907204060988287429 +/- 5.06e-23]j
+PASS independent real-axis negative-determinant continuation and stationary bracket radius 1e-26
+phase coefficient C [-0.0379652233884380802160 +/- 3.55e-23] + [-0.0392788208798047860720 +/- 5.84e-23]j
+scaled -lambda [241.725963176696733517 +/- 4.10e-19]
+PASS sign and scale of the junction coefficient
+PASS both Fourier coordinates within 7e-23 and scaled magnitude within 1e-18

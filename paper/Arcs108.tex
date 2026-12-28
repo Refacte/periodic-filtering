@@ -1,0 +1,73 @@
+\clearpage
+\sct{481\quad Two terminal distances on one contour}
+\begin{theorem}[Finite reconstruction on the physical ray]\label{laplace108}
+The physical derivative Borel transform extends holomorphically to a neighborhood of $[0,15]$. On the selected positive-mesh branch, for $0<T\le15$,
+\[
+ \boxed{\quad \mathcal H(\epsilon)=\int_0^T
+          e^{-t/\epsilon}\mathcal B\mathcal H(t)\dd t+
+                        O_T(e^{-T/\epsilon}) .\quad}
+\]
+Here $\mathcal H(0)=0$. This recovers the branch to the stated accuracy without assuming ordinary convergence.
+\end{theorem}
+
+\head{Proof.}
+Put $\gamma=.2$, $\beta=\sqrt{1-\gamma^2}$, $z=u/|u|$ and $p=\Re z$. For the short arc $p<\gamma$ use $P_m^0=P_m$ of Section 480. On the right arc $p\ge\gamma$ use $P_m^1$ with the same chart but terminal distance $\lfloor10m/D\rfloor$. Use $|u|\le c/m$ on the indicated sectors with $c<D$ close to $D$. We verify this longer construction. The scaled chart bound is $\eta\Re I\le .174$ since
+\[
+ \Re I\le 1+2\sum_{j\ge1}2^{-j}/(2j+1)<1.5
+\]
+by summing ten terms with the geometric remainder. At any intermediate distance $sm/D+O(1)$, $\rho\le s\le10$, put $v=mh(u)$, where $h(u)=-\log(1-u)$. In the right sector, the coordinate estimate for bounded $s$ remains uniform. Indeed $v=Dwz+o(1)$ for $w=m|u|/D\in[0,1]$, and along these radial segments
+\[
+       \frac{w}{|e^{swz}-1|}\le\frac1{s\gamma}
+\]
+with the removable limit at zero. The continued log and its derivatives are bounded on a fixed thickening of the scaled compact set for the zero-free quotient. This justifies the same contraction as in Section 442.
+
+\clearpage
+\sct{482\quad Comparing the two lengths at their junctions}
+Thus the limiting upper bound on $m|\xi|^2/|G(v)|^2$ along the extra block is $e^{.174}/(\rho\gamma)<1.27<\mathrm e$. The two proposals differ by $O(e^{-\kappa m})$ throughout the right sector by summing the degree-$m$ defects and transporting back. To detail the domain check, the entire finite path has $x|h|$ bounded, $|\xi|=O(x^{-1/2})$ and $|\dot\xi|\asymp x^{-3/2}$ by the zero-free coordinate and its derivative. The full-disk tube argument of Section 430 applies with fixed enlarged constants. The degree-$m$ polynomial on the extra block is inside by the fixed-prefix bound of Section 479. Polynomial losses over $O(m)$ steps preserve a strict exponential margin. Comparison to the short chain on the common block then places the stationary solve in the same fixed neighborhood. These arguments hold on slight open enlargements by strictness.
+
+On $p=\gamma$, at full scaled radius, $|e^{sz}-1|\ge2.32$ for $\rho\le s\le10$. Indeed for $s\le6.4$ put $u_0=(2\pi-s\beta)/2\in[0,.84]$. Use $\sin u_0\ge.88u_0$, $e^{.2s}\ge.664(s-1)$ by the tangent at 6, and $e^{.2s}>2.56$. Thus
+\[
+ |e^{sz}-1|^2\ge(.664s-1.664)^2+1.9(6.28-.98s)^2>2.32^2
+\]
+by quadratic minimization. Above $6.4$ use $e^{1.28}-1>2.32$. On the outer right arc use $e^{10p}-1>e^{10p-.15}$.
+
+For $|u|=c/(m+1)$ the resulting exponents for the consecutive differences on the two arcs, and for the jump $P_m^1-P_m^0$ at either junction throughout $c/(m+1)\le|u|\le c/m$, are respectively
+\[
+    .445+\rho p_+/2,\qquad .338+5p,\qquad (.826+\log 2.32)/2.
+\]
+An exponent $\lambda$ means a bound $C_\delta e^{-m(\lambda-\delta)}$ with arbitrarily small fixed loss by choosing $c,c_*$ close to their limits. For the jump use the junction estimate at \emph{every} extra step.
+
+\clearpage
+\sct{483\quad The annular terms and the physical residue}
+Each exponent strictly exceeds $15 p_+/D$ on its assigned piece. In particular $D(.826+\log 2.32)/(2\gamma)>15$. Define
+\[
+ I_m(t)=\frac1{2\pi i}\int_{|u|=c/m}
+             P_m^{\rm arc}(u)e^{t/u}\frac{\dd u}{u^2}
+\]
+counterclockwise with the specified piecewise values. In $I_{m+1}-I_m$ move the old arcs to the inner radius, including the radial edges of each sector. Write $O,I$ for old outer and inner arcs, both counterclockwise, and $J$ for the positive sector sides. Since $O-I+J=0$ here, take the inner arc differences plus $J$. Their transformed integrals are $O((m+1)e^{-\kappa' m})$ uniformly on an open neighborhood of $[0,15]$ by the strict margins. At each fixed Taylor order the right-arc replacement costs exponentially little times a fixed power of $m$ by Section 482. Thus the normal limit agrees with the physical germ. All bounds hold uniformly for $c$ in a small closed interval below $D$.
+
+Choose $c_0$ interior to this interval and $M=\lfloor c_0/\epsilon\rfloor$. Use $c=(M+1/2)\epsilon$ throughout the telescoping sum, starting at a fixed late index. Integration in $t$ with kernel $e^{-t/\epsilon}$ replaces $e^{t/u}/u^2$ by
+\[
+              \frac{\epsilon}{u(u-\epsilon)}
+                      (1-e^{-T/\epsilon+T/u}).
+\]
+On the differences and radial jumps the second term costs in total $O_T(e^{-T/\epsilon})$. Indeed $\epsilon/|u-\epsilon|$ costs at most $2(m+1)$ on the circles and a constant on the junctions. Include also the fixed starting arcs.
+
+For the first term, reassemble each annulus. The integral of this rational kernel times the old proposal over outer arcs minus inner arcs plus positively oriented radial sides equals the residue $P_M^1(\epsilon)$ for $m=M$ and zero otherwise. Thus in the sum of the inner differences and these sides the raw arc integrals telescope, with that residue added once. The last raw integral tends to zero as $m\to\infty$ at fixed $\epsilon$, since $P_m^{\rm arc}(u)=O(1/m)$ by the gauge and bounded stationary positions.
+
+\clearpage
+\sct{484\quad From the residue to the selected branch}
+It remains to compare $P_M^1(\epsilon)$ with the physical branch itself. At $x_0=10M/D+O(1)$ and beyond, uniformly at bounded height on the positive mesh,
+\[
+ |\xi|^2=(1+o(1))T_h(x),\qquad T_h(x)=\frac{h}{e^{hx}-1}.
+\]
+Indeed $hx_0$ is bounded away from zero, so the relative error of the leading coordinate is $O(h\log(1/h))$ as in the final argument of \texttt{Critical110.md}. At the initial terminal point the squared ratio is bounded by
+\[
+      \frac{c_0}{(e^{10c_0/D}-1)c_*^2 |G(c_0)|^2}+o(1).
+\]
+By the outer right-arc estimate at $p=1$ take the ratio below $e^{-\lambda}$ with $\lambda c_0>15$. At each later step retain the additional factor $\sqrt{T_h(x)/T_h(x_0)}$ using the same strict margin. In the defect of order $M+1$, one power of $T_h(x)/T_h(x_0)$ pays for the exponential derivative growth. The remaining powers sum against polynomial transfer as in Section 422. The strict margin proves $\mathcal H-P_M^1=O(e^{-15/\epsilon})$. Combining the two comparisons proves the theorem.\hfill$\square$
+
+\head{A consequence if the series converges.}
+If the ordinary Taylor sum exists, its derivative Borel transform is entire of exponential type and its infinite Laplace integral equals that sum at sufficiently small positive mesh, by absolute summation. The integral from $15$ to infinity is $O(\epsilon e^{-15/\epsilon})$. Thus the actual branch and that Taylor sum must agree to $O(e^{-15/\epsilon})$. This is necessary for convergence. A more slowly decaying nonzero discrepancy from a proposed analytic sum would exclude that proposal.
+
+An independent solution of the same formal problem can differ from a sectorial branch by an exponentially small term. Consequently this finite reconstruction cannot by itself decide whether the formal series converges.

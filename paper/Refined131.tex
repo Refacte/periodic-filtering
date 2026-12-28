@@ -1,0 +1,216 @@
+\clearpage
+\sct{858\quad A smaller error for the remote replacement}
+
+We now test the beginning of the first block in Section 856.
+Keep the physical, branch and analytic hypotheses of
+Sections 788--793. The changes here affect estimates at the
+upper end, auxiliary comparisons and the recorded readings.
+We use no assumption on the subsequent signs.
+
+\begin{theorem}[A replacement through slot 279]\label{disk131}
+Theorem~\ref{slot129} holds for $228\le k\le279$ with
+$.02768$ in place of $.02678$.
+\end{theorem}
+
+\head{Proof.}
+In the coefficient construction of Section 592
+use mesh radius $.0028$ and spatial radius $.0277$ through
+degree 2001. With the same first 45 coefficients the bound
+on the sum is below $.154$ by \texttt{disk131.py}.
+At $j\ge M=21000$ the mesh argument costs at most
+$x=2450/(4096M)$. Set $h_0=x/(1-x)$,
+$D=(1-2\log(.999))/(1-2h_0)$ and $b_0=.02768$.
+Then
+\[
+ (b_0^2+h_0)D e^{h_0D}<.001,\qquad
+ (b_0^2+h_0)\frac{2e^{h_0D}}{.999(1-2h_0)}<.002.
+\]
+Since $b_0/\sqrt{.999}<.0277$, the chart sum for either
+argument is at most $.154/(1-x/.0028)<.16$.
+Thus the independent spatial residual estimate still uses
+a bound of 100 by the exponential integral with state
+components below $.22$. Cauchy gives a tail starting at
+2002, with ratio $1.155/(b_0\sqrt j)<.30$.
+The new disk is used only for this step.
+
+For the actual transfer, write $a_j=2450/(4096j)$.
+The frame bounds in Part 3 of \texttt{Orbit118.md} give
+\[
+ \frac{1+5(1.187)^2/j+1.1(3a_j+.01/j)}
+      {1-1.1(28a_j+.04/j)} < 1+28/j .
+\]
+Indeed the excess times $j$ is below $27.77$ using
+$ja_j<.6$ and $j\ge2450$.
+
+\clearpage
+\sct{859\quad Retaining the actual branch and splitting the aliases}
+
+\head{Proof continued.}
+Since $320-k-28\ge13$, $13(2450-10)>24500$ and
+$k+1<312$, the original tube comparison still applies.
+The discrepancy at infinity is $O_M(j^{-320})$ before
+the homogeneous transfer. The new barrier
+$2j(1.155/(b_0\sqrt j))^{2002}$ has relative factor at most
+$(1+693/j)^{-1}\le1-600/j$, as $1000-k-28\ge693$.
+The free charge exceeds $200/.70$ in units of the new
+spatial power. From $M$ down to $J$ keep the power $k+5$
+of Section 789. The whole fixed point uses
+$2(k+1)(1.5\cdot10^{10})/.81<1.04\cdot10^{13}$.
+The two tube tests still hold with this change, and
+projection onto the last coefficient uses the same
+factor as before.\hfill$\square$
+
+\begin{theorem}[Three terminal problems for one transform]\label{triple131}
+Put $J=2450$, $L=18000$ and $M=21000$.
+Let $P_m$ be the stripped position correction to the held
+polynomial in Section 638, terminating at $m$. Use the
+degree-641 chart at $J,L$ and the original degree-2001
+chart at $M$. In normalized mesh coordinates the following
+holomorphic bounds hold.
+\[
+\begin{array}{c|cc}
+ &\text{radius}&\text{bound}\\ \hline
+ P_J &1.51&10^{-48}\\
+ P_L-P_J&1.22&7\cdot10^{-120}\\
+ P_M-P_L&.977&6\cdot10^{-187}
+\end{array}
+\]
+The composite alias charge at all $228\le k\le277$ is
+less than $1.44\cdot10^{-59}$ in the units of $X_{k+1}$.
+\end{theorem}
+
+\head{Proof.}
+Use the three disks separately. All interval comparisons
+are detailed in \texttt{Alias130.md} and \texttt{alias130.py}.
+
+\clearpage
+\sct{860\quad Transport only the differences}
+
+\head{Proof continued.}
+Write $x=g/4096$ at normalized radius $g$, and
+$h_0=x/(1-x)$. On the time disk of radius 32 around $j$
+the logarithm after removing $\log j$ costs at most
+\[
+ C_j=-\log(1-32/J)+t_j/2-\log(\sin(t_j/2)/(t_j/2)),
+ \qquad t_j=(j+32)h_0 .
+\]
+Here $t_j<2\pi$. The time displacement is below 32 with
+gain below $.0015$. At the fixed point the real displacement
+is at least $1.88\log J-.001\log M-1.89C_j-3>0$,
+and above 10 through site 3000 on the middle disk.
+Consequently
+\[
+ |s_j|^2\le\max\{h_0/(1-e^{-h_0 l}),h_0/d\}
+\]
+with $l=j$ or $j+10$ respectively. Use $d=1,.78,.988$
+on the three disks in descending order. On the first arc
+use the increasing bound in $|h|$ of Section 791.
+On the second arc the middle disk uses $-\sin t_L$.
+On the small disk with $u=|\Re(hv)|\ge2$ the cosine
+is nonpositive. For smaller $u$ in $[p,p+.05]$ minimize
+$1+q^2-2q\cos\sqrt{t_M^2-p^2}$ over $q\ge e^{-(p+.05)}$.
+The 40 minima exceed $.988^2$.
+
+Only the two smaller disks use regular upper steps.
+The argument stays below $.02395$ on the middle disk
+and $.0236$ on the small disk. The delayed argument stays
+below $.024$ with shift displacement $2.16/J$ and gain
+$4.34/J$. Use the six derivative tests up to rate
+increment $.00037$. Thus the transfer bound of Section 626
+is $1+2.4|s_j|^2+1.75x+.05/J$. Multiplying on the
+partitions of \texttt{Alias130.md} costs less than
+$7.01\cdot10^{11}$ and $1.384\cdot10^9$, respectively.
+In each interval use the argument bound at its left edge.
+
+\clearpage
+\sct{861\quad Why the shortest problem can use the largest disk}
+
+\head{Proof continued.}
+On the middle disk take the residual
+$100(|s_j|/.038)^{642}$ at each upper site and transport
+it by the partial product through that site. This uses
+the scalar spatial maximum principle after division
+by the vanishing power. The sum times six, covering
+the current inverse and frame, is below
+$H=2.352\cdot10^{-125}$. The terminal defect is zero.
+The same bound inside the trajectory permits the
+continuation of Section 627.
+
+On the small disk compare at a common position. From
+$L$ to $M$ the argument is bounded by $s_*=.015554$.
+Below $L$ there is no further forcing in the difference.
+As in Section 791 the constant-frame charge is at most
+\[
+ \begin{split}
+ 9(1.384\cdot10^9)\big\{&
+ .7(s_*/.032)^{642}+.6(s_*/.026)^{952}\\
+ &+2(M-L)200000(s_*/.038)^{642}\big\}.
+ \end{split}
+\]
+The interval calculation uses the unrounded product.
+
+For the problem at $J$ one needs only the chart value,
+at an argument below $.0252$. The reference solve in
+Sections 639--641 at $g=1.51$ has right defect below
+$10^{-5}$ on the $10^{-36}$ ball, with extra output
+charge below 80000 times the largest residual. This gives
+the first cap. At $g=1.22$ the problem starting at $L$
+has right defect below $10^{-9}$ and extra factor 8.
+Both maps contract there on their respective solution
+balls. To compare adjacent problems insert the shorter
+solution into the longer system. Only the terminal
+residual remains. Its projected factor $88008$ applied
+to $3H$ and to the small-disk charge gives the last
+two caps. These evaluations keep the position fixed
+until the projected inverse is applied.
+
+Finally use the sum of the three alias bounds of Section
+790 with the indicated radii and caps. All exceed the
+sampling radius in normalized units. Only the longest
+problem needs to be sampled.\hfill$\square$
+
+\clearpage
+\sct{862\quad The first six new stationary differences}
+
+\begin{theorem}[A longer interval of zero centered debit]\label{freesix131}
+With the physical and analytic hypotheses of Section 858
+and the validated site computations in \texttt{circle131},
+\[
+ X_{229}<0,\qquad X_n>0\quad(230\le n\le278),
+ \qquad \sum_{k=252}^{277}e_k=0 .
+\]
+Thus permanent onset is either 230 or at least 280.
+\end{theorem}
+
+\head{Proof.}
+Recompute all 215 independent positions. After the 1246-digit
+proposal use 1290 digits for the proof, with time residual
+below $10^{-1240}$ and component radii $2\cdot10^{-1240}$.
+As in Section 793 take the full terminal ball before
+recentering. The evidence and dyadic checks in
+\texttt{evidence131.py} and \texttt{witness131.py} give
+$\bar E<9.10\cdot10^{-1235}$ with the same three weights.
+
+Apply the two preceding theorems to the direct transform
+at the new centers. Keep the analytic addition and held
+allowance. For example at $k=277$ the charges are below
+$1.17\cdot10^{-14}$ for replacement, $1.44\cdot10^{-59}$
+for aliases and $.074544$ for the readings.
+The outward calculations in \texttt{read131.log} give
+\[
+ 24.01208<X_{273}<24.01210,\qquad
+ 23.20389<X_{278}<23.35298 .
+\]
+The full table gives the stated signs. With $z$ from
+Section 855 every $z_k-r_kz_{k-2}$ for $252\le k\le277$
+exceeds $.8237$. Alternatively for strict positivity
+use the integer endpoints of \texttt{sample131.log} and
+\texttt{Readings131.lean}. After scaling by $10^6$, use
+$1000001$ as an upper bound for the scaled $c$ and clear
+the positive denominators. The interval implication and
+these integer comparisons are checked in Lean.\hfill$\square$
+
+The first six terms in the block starting at 272 therefore
+consume no centered budget. The bound at 279 still includes
+zero. Neither later coefficients nor the full block are
+certified by this calculation.

@@ -1,0 +1,91 @@
+\clearpage
+\sct{444\quad Summation on a ray and failure in a sector}
+We return to the scalar comparison of Sections 424--425 and 432--433 only. Fix $a>0$, $r=e^{-a}$ and $A=2\pi a$. Let $G_h(Y(h))=1$ and $\mathcal L=\tfrac12\log(h/\epsilon)-h\widehat Y(h)/2$ with $h=-\log(1-\epsilon)$. Put $d=G'_0(Y_0)<0$, $e=G''_0(Y_0)>0$ and $c_1=-1/(2(1-r))$. Use
+$\mathcal B f(t)=\sum_{n\ge1}f_n t^{n-1}/(n-1)!$. Summation on the ray means analytic continuation on a strip about it with exponential growth on smaller strips, then Laplace integration with the constant term restored. Sectorial summation would require continuation in an open sector containing that ray out to infinity.
+
+\begin{theorem}[Boundary singularities and the mesh tie]\label{strip107}
+Both $\widehat Y(h)$ and $\mathcal L(\epsilon)$ are summable on the positive ray to the corresponding functions. Neither admits sectorial summation there. For $k\in\mathbb Z$, $\sigma=\pm1$ set
+\[
+ \zeta=4\pi^2 k+\sigma i A,\qquad \alpha=a-\sigma 2\pi i k,\qquad R_\zeta=\exp(\alpha Y_0).
+\]
+As $t=(1-u)\zeta$ with real $u\downarrow0$,
+\[
+ \begin{aligned}
+ \mathcal B\widehat Y(t)&=-\frac{R_\zeta}{d(t-\zeta)}+
+ \frac{c_1R_\zeta}{d^2}(\alpha-e/d)\log u+O_\zeta(1),\\
+ \mathcal B\mathcal L(t)&=\frac{R_\zeta e^{\zeta/2}}{2d}\log u+O_\zeta(1).
+ \end{aligned}
+\]
+Write $D=(c_1/d)(a-e/d)-1/2$. Then $D>1/2$ and
+\[
+ [\epsilon^{n+1}]\mathcal L=-\frac{e^{aY_0}}{2d}(n-1)!
+ \sum_{\lambda=\pm iA}\lambda^{-n}e^{\lambda/2}
+ \left(1+\frac{\lambda^2/12-D\lambda}{n-1}\right)+O(A^{-n}(n-3)!).
+\]
+This gives the leading asymptotic on each parity even if $2a$ is an integer.
+\end{theorem}
+
+\head{Proof.}
+Retain the spatial circle of Section 432. To verify the normalization of Section 433, set $w=y+j$. Laplace integration of $\sin(wt/(2\pi m))/(\pi m)$ gives $2wh^2/((2\pi m)^2+w^2h^2)$. Summing over $m$ and adding $-h/2$ gives $h/(e^{hw}-1)-1/w$ by the partial fractions for $\coth$. The sine estimate of Section 433 justifies integration for small positive $h$ uniformly on the circle.
+
+In $K_y$ the $m=1$ contribution is
+\[
+ \frac{1}{2\pi i}\left(
+ \frac{e^{iyt/(2\pi)}}{1-r e^{it/(2\pi)}}-
+ \frac{e^{-iyt/(2\pi)}}{1-r e^{-it/(2\pi)}}\right).
+\]
+The second fraction supplies the singularity for $\sigma=1$ and the first for $\sigma=-1$. In either case the residue is $e^{\alpha y}$. All $m\ge2$ together are analytic for $|\Im t|<2A$ by the same sine estimate. The linear term in the contour for $\mathcal B\widehat Y$ is $-K_{Y_0}/d$.
+
+\clearpage
+\sct{445\quad Passing a boundary singularity through the mesh}
+In the $p$-fold convolution on the segment to $t=(1-u)\zeta$, write the arguments as $s_jt$, $s_j\ge0$, $\sum s_j=1$. At most one $s_j$ exceeds $1/2$. The other factors are bounded and that one costs $C/(1-(1-u)s_j)$. Including the circle factors, the term for $p\ge2$ costs at most
+\[
+ \frac{C_\zeta^p}{(p-2)!}\int_0^1
+ \frac{(1-s)^{p-2}}{1-(1-u)s}\dd s .
+\]
+Indeed one can sum over all $p$ choices, cancelling $1/p$. The terms $p\ge3$ therefore stay bounded in total.
+
+For $p=2$, symmetry gives
+\[
+ (K_y*K_y)(t)=2\int_0^{t/2}K_y(v)K_y(t-v)\dd v
+ =2c_1e^{\alpha y}\log u+O_\zeta(1).
+\]
+To see this, replace the factors by $c_1$ and $e^{\alpha y}/(t-v-\zeta)$. The error is bounded since $|v|\le|t-v-\zeta|$ on this segment, and the integral of $1/(t-v-\zeta)$ is $\log(2u/(1+u))$. Taking the spatial residue after division by $2F^2$, $F=G_0-1$, gives the first radial estimate. Its logarithmic coefficient never vanishes, so the simple pole term alone does not describe this singularity.
+
+\head{Transfer.}
+Put $z=\epsilon$, $\phi=h/z$, $\psi=1/h-1/z=-1/2-z/12+O(z^2)$, $P=\mathcal B\widehat Y$. Write $I$ for integration from zero and
+\[
+ C_j(t)=[z^j]\phi(z)e^{-t\psi(z)},\quad
+ C_0(t)=e^{t/2},\quad C_1(t)=e^{t/2}(1/2+t/12).
+\]
+The derivative Borel transform of $\phi(z)(\widehat Y(h(z))-Y_0)$ is
+\[
+ S(t)=\sum_{j\ge0} I^j(C_jP)(t).
+\]
+Indeed multiplication by $z$ gives $I$, and the formal Laplace kernel changes by $e^{-t/h}=e^{-t/z}e^{-t\psi}$. This can be checked termwise on $P=t^l/l!$ by the binomial series. Each output degree involves finitely many input degrees.
+
+Cauchy on $|z|=\rho$ small gives $|C_j(t)|\le C\rho^{-j}e^{C|t|}$. On smaller closed strips within $|\Im t|<A$ the iterates gain $|t|^j/j!$ in an exponential bound. Laplace integration for small positive $z$ thus sums $S$ to $\phi(z)(Y(h(z))-Y_0)$ by Section 433. The remaining terms of $\mathcal L$ are convergent series with entire transforms of exponential type. Consequently $\mathcal B\mathcal L$ equals $-IS/2$ plus such a transform. The $j=0$ term integrates the first radial estimate to the stated logarithm. The rest stays bounded since $I^{j+1}$ contributes a factor $(1-s)^j/j!$ in the segment integral, absorbing the possible simple pole. As $k\to+\infty$ these singular directions approach the positive ray from both sides.
+
+\clearpage
+\sct{446\quad When the first mesh coefficient cancels}
+Put $N=n-1$, $H=e^{aY_0}/d$ and $\beta=D+1/2$. Section 432 gives
+\[
+ [t^N]P=H\sum_{\lambda=\pm iA}\lambda^{-N-1}
+ \left(1-\frac{\beta\lambda}{N}\right)+O(A^{-N-1}N^{-2}).
+\]
+For every fixed entire $C(t)$ of exponential type, multiplication replaces each term in this sum by that term times $C(\lambda)$ with the same error order. Indeed $|[t^l]C|\le C_* M^l/l!$ by Cauchy with growing radius. In the convolution up to $l\le N/2$, replacing $1/(N-l)$ by $1/N$ costs at most $2l/N^2$. The other terms are negligible by the factorial tail and the global bound $|[t^q]P|\le C_* A^{-q-1}$.
+
+For the infinite sum in Section 445, Cauchy in $z$ gives
+\[
+ |[t^l]C_j|\le C_*\rho^{-j}M^l/l!,\qquad
+ |[t^N]I^j(C_jP)|\le C' A^{-N-1}
+ \left(\frac{A}{\rho}\right)^j\frac{(N-j)!}{N!}
+ \quad (0\le j\le N).
+\]
+The terms $j\ge2$ sum to $O(A^{-N-1}N^{-2})$ since $(N-j)!/(N-2)!\le1/(j-2)!$. The $j=1$ term uses degree $N-1$ divided by $N$, adding $\lambda C_1(\lambda)/N$ to the factor $C_0(\lambda)(1-\beta\lambda/N)$. Since $\mathcal L/z$ equals $-\phi(\widehat Y(h)-Y_0)/2$ plus a convergent series, multiplication by $-N!/2$ gives the formula in Section 444.
+
+\head{Nonvanishing.}
+With $x_j=(Y_0+j)^{-1}$ one has $\sum r^jx_j=1$, $\sum r^jx_j^2=-d$ and $\sum r^jx_j^3=e/2$. Cauchy--Schwarz gives $e/2\ge d^2$, hence $\beta>1/(1-r)>1$. If the leading conjugate sum vanishes, its summands are nonzero and purely imaginary. The $\lambda^2$ terms cancel as well, but the $-D\lambda$ terms add with the same nonzero real sign. This proves the assertion.\hfill$\square$
+
+\head{Scope.}
+These singularities come from summing an explicit exponential tail. The original filter has no such reduction here. Its ordinary regular series remains a separate question.

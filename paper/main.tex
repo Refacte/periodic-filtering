@@ -1,5 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.90in,headheight=15pt]{geometry}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,xcolor,microtype,fancyhdr,booktabs,titlesec}
 \definecolor{teal}{HTML}{006760}
@@ -16,7 +17,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{ink}OPTIMAL RECOVERY\quad / \quad PERIODIC FILTERS}
 \fancyhead[R]{\footnotesize\sffamily\color{ink}H. SHIN}
-\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research preprint\quad / \quad Version 2.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research preprint\quad / \quad Version 3.0.0}
 \fancyfoot[R]{\footnotesize\sffamily\thepage}
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{2em}
@@ -27,10 +28,10 @@
 \begin{document}
 \noindent{\sffamily\bfseries\LARGE\color{ink}Sharp relative bounds for recursive\\[3pt]low-pass filtering on periodic grids}
 \par\vspace{7pt}
-\noindent Henry Shin\quad{\small\color{teal}Preprint 2.0.0\quad / \quad 26 December 2026}
+\noindent Henry Shin\quad{\small\color{teal}Preprint 3.0.0\quad / \quad 28 December 2026}
 
-{\small\head{Summary.}
-A positive bank of analog first-order filters is to be emulated at a fixed sampling phase. Past observations can be irregular within a period. Each can have arbitrary bounded error. We give a finite design whose excess over the unavoidable noise level is at most $1+39/B$ times the smallest possible excess, for a window length $B\ge12$. The factor is independent of the rate ratios, number and spacing of phases and noise width. The order $1/B$ is necessary for this independent-window design. A matched construction with overlapping targets achieves a uniform $1+O(B^{-2})$ ratio and uses one recursive state per pole (Theorem~\ref{quad}). Rational approximation preserves both affine moments. The certificate uses $O(nk^2)$ age bins for the integer design. For one pole on the integer grid stride one is optimal at every lag budget in the worst case (Theorems~\ref{all89} and \ref{boost90}). At fixed rates the large-budget winner changes from stride one to two (Theorem~\ref{phase90}). At the threshold the winner alternates with the parity of the budget (Theorem~\ref{tie91}). We find the full second displacement, certify four finite crossings and price independent feedback (Theorems~\ref{quart93}--\ref{double94}). We characterize the quadratic exponents by a density condition, calibrate the free cost by a singular value and certify 64 modes at all subcritical rates. We give a short input estimate, sharp costs on certified intervals, an effective joint sign test and positive transition profiles. We bound the second-order constant, prove alternation and sharp growth of the log terms and give uniform Gevrey bounds (Theorems~\ref{sheet95}--\ref{ray106}).\par}
+{\linespread{1.04}\small\head{Summary.}
+A positive bank of analog first-order filters is to be emulated at a fixed sampling phase. Past observations can be irregular within a period. Each can have arbitrary bounded error. We give a finite design whose excess over the unavoidable noise level is at most $1+39/B$ times the smallest possible excess, for a window length $B\ge12$. The factor is independent of the rate ratios, number and spacing of phases and noise width. The order $1/B$ is necessary for this independent-window design. A matched construction with overlapping targets achieves a uniform $1+O(B^{-2})$ ratio and uses one recursive state per pole (Theorem~\ref{quad}). Rational approximation preserves both affine moments. The certificate uses $O(nk^2)$ age bins for the integer design. For one pole on the integer grid stride one is optimal at every lag budget in the worst case (Theorems~\ref{all89} and \ref{boost90}). At fixed rates the large-budget winner changes from stride one to two (Theorem~\ref{phase90}). At the threshold the winner alternates with the parity of the budget (Theorem~\ref{tie91}). We find the full second displacement, certify four finite crossings and price independent feedback (Theorems~\ref{quart93}--\ref{double94}). We characterize the quadratic exponents by a density condition, calibrate the free cost by a singular value and certify 64 modes at all subcritical rates. We give a short input estimate, sharp costs on certified intervals, an effective joint sign test and positive transition profiles. We bound the second-order constant and prove alternation and sharp growth of the log terms. The regular series has exact Gevrey order one and Borel radius $2\pi^2$. The two endpoint logarithms give effective alternation (Theorems~\ref{sheet95}--\ref{finite112}). A signed response estimate controls remote errors. We certify the sign through order 308 under the stated hypotheses. Permanent onset at 230 is open.\par}
 
 \head{Units and model.}
 Take the period as time unit. Divide signal amplitudes by the physical derivative Lipschitz bound times the squared period. In lag coordinates at the query, let $\operatorname{Lip}(f')\le1$ on $[0,\infty)$. Observe $f(j+a)+e_{j,a}$ for all integers $j\ge0$ and
@@ -489,4 +490,103 @@ This research preprint has not been peer reviewed. OpenAI Codex assisted with ma
 \input{Alternation104}
 \input{Regular105}
 \input{Rates106}
+\input{Upgrade103}
+\input{Linear107}
+\input{Upgrade104}
+\input{Upgrade106}
+\input{Centered107}
+\input{Continuation107}
+\input{SharpOrbit107}
+\input{Zeros107}
+\input{Transverse107}
+\input{Location107}
+\input{Sensitivity107}
+\input{Physical108}
+\input{Arcs108}
+\input{Weights108}
+\input{Cone108}
+\input{Tie108}
+\input{Terminal108}
+\input{Samples108}
+\input{Return109}
+\input{Disk110}
+\input{Endpoints111}
+\input{Revised113}
+\input{Bounds113}
+\input{Onset114}
+\input{FurtherReviewed116}
+\input{Energy116}
+\input{StationaryReviewed118}
+\input{Review118}
+\input{Slopes118}
+\input{Research118}
+\input{Far119}
+\input{Odd120}
+\input{Kernel120}
+\input{Descent120}
+\input{Band121}
+\input{Transfer121}
+\input{Newton121}
+\input{Germ121}
+\input{Solve121}
+\input{Sampling121}
+\input{Lift122}
+\input{Speed122}
+\input{Window122}
+\input{Pick122}
+\input{Phase122}
+\input{Turns122}
+\input{Sharper122}
+\input{Project122}
+\input{Norm122}
+\input{Readout122}
+\input{Result122}
+\input{Recover123}
+\input{Reach123}
+\input{Euler123}
+\input{Walk123}
+\input{Energy123}
+\input{Center123}
+\input{Decimal124}
+\input{Optimal124}
+\input{Tilt124}
+\input{Distant124}
+\input{Read125}
+\input{Jets125}
+\input{Excursion125}
+\input{Remote125}
+\input{Moments125}
+\input{Edge126}
+\input{Local126}
+\input{Signed126}
+\input{Cone126}
+\input{Observ126}
+\input{Checks127}
+\input{Collar127}
+\input{Chord127}
+\input{Balance127}
+\input{Verified128}
+\input{Tilt128}
+\input{Prices128}
+\input{Mean128}
+\input{RelativeAngle128}
+\input{Rate128}
+\input{Return129}
+\input{Collar129}
+\input{Price129}
+\input{Moment129}
+\input{Lens129}
+\input{Forms129}
+\input{Shift129}
+\input{Arc129}
+\input{Information129}
+\input{Station130}
+\input{Data130}
+\input{Info130}
+\input{Moment130}
+\input{Restart130}
+\input{Refined131}
+\input{Response132}
+\input{Uniform132}
+\input{Evidence132}
 \end{document}

@@ -1,0 +1,4 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS .003 mesh .0268 spatial degree 2001 [0.1382719390 +/- 2.72e-11]
+PASS moving remote disk and forcing estimates through slot 272

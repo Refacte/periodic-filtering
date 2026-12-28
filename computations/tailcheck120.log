@@ -1,0 +1,18 @@
+PASS slit endpoints, weighted comparison, zero-mesh gain
+PASS all three strict replacement bounds
+PASS critical transfer [2.347466 +/- 1.65e-7] and rate derivative [0.4781649 +/- 5.29e-9]
+PASS time, shift, chart and enlarged rate disk bounds
+PASS fixed radius [0.0002441406 +/- 2.50e-11] terminal argument [0.02397172 +/- 2.27e-10] gain [4.670270e+10 +/- 4.45e+3] converted [4.670270e+10 +/- 4.45e+3]
+  rule .000375 864 1e-753 readout [6.524996e-60 +/- 2.98e-67]
+  rule .00015 640 1e-802 readout [1.709850e-60 +/- 3.50e-67]
+PASS fixed radius [0.0002100000 +/- 1e-15] terminal argument [0.01889114 +/- 4.51e-9] gain [8.187488e+8 +/- 4.35] converted [7.843395e+23 +/- 1.54e+16]
+  rule .000375 864 1e-766 readout [8.661630e-60 +/- 3.75e-68]
+PASS fixed radius [0.0001800000 +/- 1e-15] terminal argument [0.01602667 +/- 9.71e-10] gain [4.717159e+7 +/- 1.39] converted [9.679408e+37 +/- 4.85e+30]
+  rule .000375 864 1e-780 readout [9.389413e-60 +/- 4.99e-67]
+PASS fixed radius [0.0001150000 +/- 3e-15] terminal argument [0.01181647 +/- 8.34e-10] gain [301030.4 +/- 0.0206] converted [2.230370e+80 +/- 2.84e+73]
+  rule .00015 640 1e-823 readout [4.685452e-60 +/- 4.68e-67]
+PASS full analytic descent, framed error from 641 chart [6.392172e-13 +/- 4.79e-20]
+PASS trajectory samples .000075 1536 1e-876 readout [9.567094e-61 +/- 9.80e-69]
+PASS trajectory samples .0001 2048 1e-848 readout [3.377307e-61 +/- 3.21e-68]
+PASS trajectory samples .000115 2304 1e-834 readout [4.390321e-61 +/- 4.04e-68]
+PASS trajectory samples .00015 3584 1e-808 readout [2.689839e-61 +/- 4.32e-68]

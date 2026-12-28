@@ -1,0 +1,14 @@
+PASS 213 zero exits and digests, two pilot identities, 215 exact positions and raw residuals
+PASS 645 negative controls
+incoming max index 103 max and weighted mean in 1e-1185 ceiling 20912298168964 3253174307752
+fold max index 141 max and weighted mean in 1e-1185 ceiling 12207160022 3898426388
+Original mean bound does not meet the test for 261
+PASS 27 separate refinements, exact dyadic shift test and 81 negative controls
+refined residual, fold ceilings in 1e-1210 and squared position shift in 1e-2360 2601703147086103850 49489361284 75023770612498045634463609
+effective mean ceiling in 1e-1185 1419955515974
+PASS exact mean test with additional terminal premise, charge ceiling in 1e-1170 34281938
+PASS complete integer input to Lean regenerated from all recorded decimal endpoints and dyadic shifts
+262 comparison, original cutoff and alias [12.19957971 +/- 4.63e-9] [55.03092094 +/- 1.79e-9]
+262 with stronger 124 assumptions, cutoff and alias [8.984199260e-12 +/- 3.56e-22] [9.970750445e-10 +/- 7.48e-21]
+262 with additional data, charge and lower bound [3.420690004e-1167 +/- 3e-1181] [0.1712114353 +/- 8.27e-12]
+PASS 27 refined log inputs meet these comparisons, 188 unverified

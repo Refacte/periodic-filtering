@@ -1,0 +1,193 @@
+\clearpage
+\sct{850\quad Relative spacing for the signed Jensen polynomial}
+
+Return to the exact information problem in Section 827.
+We improve the polynomial factor in the translation error
+by separating signs before applying the derivative operators.
+
+\begin{theorem}[Relative separation and translation]\label{spacing130}
+For $N\ge3$ take the first $N-2$ entries of a real list.
+The nonzero roots of
+$J=\prod_{i\le N-2}(1+a_i\partial_x)x^N$ are simple, and
+any two satisfy
+\[
+ |X-Y|\ge(\sqrt3/N)\max(|X|,|Y|).
+\]
+The order $1/N$ is sharp for this spacing. For any real
+absolutely summable list the estimator of
+Theorem~\ref{gauge129} satisfies
+\[
+ |g_N-S_1|\le\tfrac32 N^2\sum_{i>N-2}|a_i|.
+\]
+\end{theorem}
+
+\head{Proof.}
+First apply the $m$ negative entries. For $m\ge2$ start
+with all of them equal to $-1$. With $\alpha=N-m$ the
+nonzero roots belong to
+\[
+ L=x^{-\alpha}(1-\partial_x)^m x^N,\qquad
+ xL''+(\alpha+1-x)L'+mL=0.
+\]
+The equation follows by expansion. The rank-one formula
+of Section 827 gives real roots. They are positive by the
+alternating coefficients and simple by the equation.
+At a root $\lambda$, put $u=\lambda-\alpha-1$.
+Then $\lambda L''/L'=u$. Differentiate the equation once
+to obtain $\lambda^2L'''/L'=u(u-1)-(m-1)\lambda$ there.
+
+\clearpage
+\sct{851\quad A dilation that survives polarization}
+
+\head{Proof continued.}
+Expanding at $\lambda$ and summing over the other roots,
+\[
+ \begin{split}
+ \sum_{\mu\ne\lambda}\frac{\lambda^2}{(\lambda-\mu)^2}
+ &=\lambda^2\left[\left(\frac{L''}{2L'}\right)^2
+                         -\frac{L'''}{3L'}\right](\lambda)\\
+ &=\frac{-u^2+4u+4(m-1)\lambda}{12}\\
+ &\le\frac{m(N+1)-(\alpha+1)}3<\frac{N^2}3 .
+ \end{split}
+\]
+The maximum of the quadratic occurs at $\alpha+1+2m$.
+Using each endpoint gives the asserted separation for $L$.
+
+For arbitrary negative entries $-b_i$ with $b_i>0$, map
+a polynomial of degree at most $m$ to its symmetric
+multi-affine polarization at $(x/b_1,\ldots,x/b_m)$
+times $\prod_i b_i$. This preserves real roots by
+Section 829, and commutes with positive dilations.
+It takes $\binom mj x^{m-j}$ to $e_j(b)x^{m-j}$, so
+the image $Q$ of $L$ is precisely the new polynomial
+after dividing by $x^\alpha$. Its roots are positive.
+
+Take $1<H<(1-\sqrt3/N)^{-1}$. The roots of $L(Hx)$
+strictly interlace those of $L(x)$. Every nonzero real
+linear combination is real-rooted, as follows also
+from the positive residues of $L(Hx)/L(x)$.
+This property passes to the images. Consequently
+$Q(Hz)/Q(z)$ has no real value in the upper half-plane,
+by linear independence. Its imaginary part there is
+negative, since the coefficient of $1/z$ at infinity is
+$H^m(1-1/H)$ times the positive root sum of $Q$.
+
+\clearpage
+\sct{852\quad Adding entries with the opposite sign}
+
+\head{Proof continued.}
+For generic $H$ the poles cannot cancel, so they are
+simple with positive residues by Section 830.
+If consecutive roots of $Q$ had ratio below the allowed
+upper limit for $H$, choosing $H$ just above their ratio
+would give a negative residue at the smaller root.
+This proves the ratio bound. For $m=1$ the single positive
+root is simple, and for $m=0$ there are no positive roots.
+
+Apply the other nontrivial operators one at a time.
+Immediately before $1+c\partial_x$, $c>0$, let the
+positive roots be $0<\lambda_1<\cdots<\lambda_m$
+and put $\lambda_0=0$. A zero root persists throughout.
+The new positive roots $\mu_j\in(\lambda_{j-1},\lambda_j)$
+are the unique solutions there of
+\[
+ F(x)=\sum_\lambda\frac1{x-\lambda}=-1/c,
+\]
+summing over all current roots with multiplicity.
+These solutions are simple. There is none beyond the last root.
+
+For $j<m$ it suffices to consider $H\mu_j>\lambda_j$.
+Then $H\mu_j<H\lambda_j\le\lambda_{j+1}$.
+For $1\le i<m$ the denominators in
+\[
+ \frac1{H\mu_j-\lambda_{i+1}}
+ \ge\frac1{H\mu_j-H\lambda_i}
+\]
+have the same sign. The unpaired new term at $\lambda_1$
+is positive, the omitted old term at $\lambda_m$ negative.
+Each nonpositive pole gives the same comparison against
+its own dilation. Thus $F(H\mu_j)\ge F(\mu_j)/H>-1/c$.
+Strict decrease gives $\mu_{j+1}>H\mu_j$.
+Take the limit in $H$. Reflect the entire list to handle
+negative roots. Opposite signs already give the bound.
+
+\clearpage
+\sct{853\quad Sharp spacing order and a smaller tail factor}
+
+\head{Proof continued.}
+Take $m=N-2$ in the example with equal negative entries.
+The quadratic in Section 851 must be nonnegative, hence
+every root of $L$ is below
+$\alpha+1+2m+2N<4N$. Their sum is $mN$.
+At least $m/7$ roots lie between $N/2$ and $4N$.
+For large $N$ some consecutive pair in this interval has
+bounded absolute gap, giving relative gap $O(1/N)$.
+
+Now compare the ordered roots of $J$ to those of the
+full Jensen polynomial before translation.
+Each extra operator with entry $a_i$ moves every ordered
+root by a displacement between $0$ and $-Na_i$ by the
+rank-one formula. The summed displacements thus lie in a
+common interval containing zero of length
+\[
+ E=N\sum_{i>N-2}|a_i|.
+\]
+This comparison passes to the limit by absolute summability.
+The truncated polynomial has at least two zero roots.
+Their consecutive positions give a full gap at most $E$.
+So any closest pair in the full polynomial corresponds
+to a truncated gap at most $2E$. Both truncated roots
+have modulus at most $2NE/\sqrt3$, by the spacing just
+proved or immediately if one is zero.
+Restoring the tail and translating by $S_1$ gives
+\[
+ |g_N-S_1|\le (1+2N/\sqrt3)E\le\tfrac32 N E .
+\]
+This proves the theorem.\hfill$\square$
+
+In Sections 831--832 one may now use
+$B_N(A)=\tfrac32 N^2 AC\sum_{i>N-2}i q^i=O(A N^3 q^N)$.
+This improves the finite error bound and retains both
+terms of the weighted logarithmic rate. The sharpness
+argument above concerns separation. It does not prove
+optimality of the factor $N^2$ for estimating $S_1$.
+
+\clearpage
+\sct{854\quad How many nonzero entries allow exact translation?}
+
+\begin{theorem}[Sharp support threshold for the first sum]\label{rank130}
+Fix $N\ge3$. Among real lists with at most $m$ nonzero entries,
+$S_2,\ldots,S_N$ determine $S_1$ for all lists exactly when
+$m\le N-2$. In any uniform recovery inequality of the form
+in Theorem~\ref{gauge129}, the factor multiplying the absolute
+tail must be at least one, even for a different estimator.
+\end{theorem}
+
+\head{Proof.}
+The preceding theorem gives sufficiency. Fix $N-2$ distinct
+positive numbers $a_i(0)$ and add an entry $t$.
+Vary the others analytically as $a_i(t)$ to keep
+$S_2,\ldots,S_{N-1}$ constant near zero. This is possible
+by the implicit function theorem, since the Jacobian has
+entries $j a_i(0)^{j-1}$ for $2\le j\le N-1$ and is a
+Vandermonde matrix up to invertible diagonal factors.
+Also $a_i'(0)=0$.
+
+At each $t$ one has
+$\sum_i a_i'(t)P(a_i(t))+P(t)=0$ for every polynomial
+of degree at most $N-2$ with zero constant term.
+Choose $P(X)=X^{N-1}-X\prod_i(X-a_i(t))$ at that point.
+It follows that
+\[
+ S_N'(t)=Nt\prod_i(t-a_i(t)).
+\]
+Thus $S_N$ has a nondegenerate extremum at zero.
+Writing $S_N(t)-S_N(0)=ct^2(1+O(t))$, $c\ne0$,
+the level $S_N(0)+c\epsilon^2$ has solutions
+$t_\pm=\pm\epsilon+O(\epsilon^2)$.
+Their data agree and each list has $N-1$ nonzero entries.
+Since $S_1'(0)=1$, their first sums differ by
+$2\epsilon+O(\epsilon^2)$.
+At least one estimate errs by half that distance, while
+each absolute tail is $\epsilon+O(\epsilon^2)$.
+Letting $\epsilon$ decrease to zero proves the claim.\hfill$\square$

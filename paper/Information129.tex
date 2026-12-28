@@ -1,0 +1,128 @@
+\clearpage
+\sct{835\quad How much angular data would be enough?}
+
+Use the inputs of Section 833. Consider all real-coefficient
+germs with the physical head through degree 271, the same
+continuation domain and log multipliers, directional and
+endpoint bounds of Theorem~\ref{wider129}, and
+$b\|V\|_\infty\le e^{1.75n_*}$. Impose no stationary equation.
+The unknown comparisons are $R_{k-1}+y_{k-1}>0$ from $k=272$.
+One reading is a real linear functional of the germ, with
+known offsets allowed. A complex reading costs two unless
+one component is determined by the other data.
+
+\begin{theorem}[Linear information for an onset certificate]\label{information129}
+Put
+\[
+ T=2^{159}n_*,\quad L=(7/4-d)T,\quad N=(7/4+d)T,\quad M=4Ld .
+\]
+To certify all remaining inequalities at the physical germ
+from these bounds, any deterministic procedure valid on
+this class needs at least
+\[
+ L-271-2M>(1-10d)(N-272)
+\]
+exact readings, even if adaptive. This is a requirement on
+a positive certificate if one exists. The $N-272$ Taylor
+readings at $272\le k<N$ suffice for a decision on the class.
+\end{theorem}
+
+\head{Proof.}
+All four counts are integers. For $k\ge N$,
+$sN>(1.75+.99d)n_*$ by $s\ge\delta-\delta^2/2$.
+The angular bound and the nonnegative cut imply
+\[
+ y_{k-1}\ge -k e^{1.75n_*-sk}/b>-e^{-.98d n_*}.
+\]
+Indeed $t e^{-st}$ decreases from $N$ and
+$\log N<.01d n_*$. Thus the reserve alone suffices.
+At smaller indices the known subtractions convert Taylor
+readings of $f$ directly into the missing comparisons.
+
+\clearpage
+\sct{836\quad A perturbation invisible to an adaptive procedure}
+
+\head{Proof continued.}
+Take any proposed successful transcript at the physical germ
+using $q<L-271-2M$ readings. On the $L-271$ dimensional
+space of polynomials supported in $272,\ldots,L$ impose zero
+readings at the $q$ functionals selected on this transcript,
+and zeros of order at least $M$ at both endpoints.
+There is a nonzero polynomial $p$. Normalize it by
+\[
+ \max_j R^j |[x^j]p|=B=\exp((1.75-d/2)n_*).
+\]
+At a maximizing index $j$ choose the overall sign to decrease
+$R_{j-1}+y_{j-1}$. This decreases it by $j B R^{-j}/b$,
+since reflection and sign affect only the orientation.
+For the true germ the absolute value before the change,
+in units of $j R^{-j}/b$, is at most
+\[
+ e^{1.74 n_*}+ bR^j(24/j+J_j)<B.
+\]
+Use the slack in Section 834, $J_j<1$ and
+$sL\le(1.75-d)n_*$, with $\log(25b)<d n_*/4$.
+Thus the changed coefficient fails strictly.
+
+On $|x|\le R$ the perturbation is at most $(L+1)B$.
+This fits the directional bound by Section 833 and the
+angular bound by the $.01 n_*$ slack, using
+$\log(2(L+1))<d n_*/2$. The angular comparison here is for
+$bV$, so there is no factor $j$. The log multipliers, head
+and reserves are unchanged.
+
+On each endpoint disk the first $M$ Taylor terms vanish.
+The binomial expansion therefore bounds the modulus by
+\[
+ (L+1)B\sum_{i=M}^\infty\frac{(Ld)^i}{i!}
+ \le 2(L+1)B(e/4)^M<1,
+\]
+since $M=4Ld>100n_*$. This leaves the required endpoint
+bounds. The new germ gives the very same transcript by
+induction on the readings. The procedure cannot certify
+positivity on it. The numerical count follows by expansion,
+since $T\ge2000$.\hfill$\square$
+
+\clearpage
+\sct{837\quad A Fourier version with an absolute error budget}
+
+Let $W$ be the inner analytic function with outer trace $V$
+of Section 812, including the normalization by $b$. In the
+unit disk put $Z(z)=zW'(z)$, so $[z^k]Z=y_{k-1}$ for $k\ge250$.
+For $r=e^{-1/N}$ and $\omega=e^{2\pi i/N}$, take readings
+$t_j$ of $Z(r\omega^j)$ with
+\[
+ \left(N^{-1}\sum_{j=0}^{N-1}|t_j-Z(r\omega^j)|^2\right)^{1/2}
+ \le\epsilon .
+\]
+Conjugacy requires at most $N$ real numbers. Paired samples
+count twice in this complex mean. Compute
+\[
+ \widetilde y_{k-1}
+ =r^{-k}\Re\left(N^{-1}\sum_{j=0}^{N-1}t_j\omega^{-jk}\right).
+\]
+Then for $272\le k<N$,
+\[
+ |\widetilde y_{k-1}-y_{k-1}|
+ \le e\epsilon+10^{31}N^{-11}+e^{-.98d n_*}.
+\]
+The noise term is Cauchy--Schwarz and $r^{-k}<e$.
+With exact samples the aliases are
+$\sum_{l\ge1}e^{-l}y_{k+lN-1}$. The outer contribution
+is bounded in modulus as in Section 835. The cut contribution
+at $h=k+lN$ satisfies
+\[
+ 0\le hJ_h\le
+ \frac{10^{30}\,11!}{11b(h-1)\cdots(h-11)}
+ <10^{31}h^{-11}.
+\]
+Indeed $G(u)\le10^{30}u^{11}/11$ and the positive majorant
+can be integrated to infinity. Sum using $1/(e-1)<1$.
+
+If each observed reserve plus reading exceeds this error
+including any further evaluation error, the signs follow.
+This is a sufficient margin test. The exact decision uses
+Taylor readings and has no margin condition. The counts
+are enormous. The lower bound concerns the specified class
+and gives no lower bound for an algorithm exploiting the
+physical equations or a nonlinear observation.

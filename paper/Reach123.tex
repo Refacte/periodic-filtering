@@ -1,0 +1,116 @@
+\clearpage
+\sct{676\quad Using the finite equations beyond the disk model}
+
+Set $\gamma=1.033$, $r=2^{-12}$, $R=2r$ and $r_1=\gamma r$.
+Keep the analytic and selection assumptions of Section 659. The
+correction $P$ below is the scalar function of Section 650.
+
+\begin{theorem}[Recovery past the disk obstruction]\label{reach123}
+The finite $P$ extends holomorphically to $|w|\le\gamma$ with
+$|P|<10^{-55}$. On the same 429 sites, coordinate errors at most
+$1.02\cdot10^{-1148}$ suffice for errors below $.00018$ in
+every $X_n$, $229\le n\le256$, under exact processing as in
+Section 659.
+\end{theorem}
+
+\head{Proof.}
+First bound $s_j$ for $J\le j\le M$ and scalar
+$|\epsilon|\le r_1$. For $|v-j|\le32$ put
+$t=(j+32)r_1/(1-r_1)$, so $|hv|\le t\le t_M<5.306$.
+The logarithmic sum of Section 621 gives time displacement below
+$31.70$. To bound $1/E$ use the maximum modulus principle on
+$|\zeta|=t$, where $E(\zeta)=(e^\zeta-1)/\zeta$. At
+$x=|\Re\zeta|$, $y=|\Im\zeta|$, the smaller squared denominator
+$|e^\zeta-1|^2$ occurs at $-x$ and equals
+\[
+ 2e^{-x}(\cosh x-\cos y).
+\]
+For $y\le\pi$ its derivative along the circle in increasing $x$
+has the sign of $\cos y-x\sin(y)/y-e^{-x}\le0$, since
+$\cos y\le\sin(y)/y$ and $1-x\le e^{-x}$. Thus the denominator
+in modulus is at least $1-e^{-t}$. For $y>\pi$, minimize
+$|1-u e^{iy}|$ over $u\ge0$ using $\cos y\le\cos t_M$, giving
+at least $-\sin t_M>.82$. Hence
+\[
+ |s_j|^2\le\frac{t}{j-32}
+       \max\{(1-e^{-t})^{-1},1/.82\}.
+\]
+The right side decreases with $j$. Thus $|s_j|<.0236$ and
+$|s_M|<.0176$, with time gain at most $2(.0236)^2$.
+
+\clearpage
+\sct{677\quad A larger radius for the finite correction}
+
+Continue Theorem~\ref{reach123}. On $r_1$ the rate variation
+is below $.00031$ and the nonconstant chart part through spatial
+degree 269 costs below $.02r_1$ at .024. Use the retained slots
+and geometric tails at .01 and .007, respectively. Section 626
+applies with $|s|\le.0237$ and $d=.00031$. In particular the
+shifted arguments fit .024. The product is bounded by
+\[
+ G=(1+2.4(.0237)^2+1.75r_1+.05/J)^{M-J}<10^{16}.
+\]
+The homotopy in Section 627 with terminal argument .0176 now
+costs below $10^{-82}$ in physical coordinates. Hence the
+terminal change in Section 639 costs below $10^{-62}$.
+The rate change contributes below $10^{-88}$.
+
+Put $x=r_1/R$ and $v=x^{230}/(1-x)$. The right defect and output
+estimates in Section 641 still hold with $v$ replacing $2^{-229}$.
+For a smaller step at zero, let $U_i$ be the raw ordinary reference
+residual there and $[\,\cdot\,]$ denote projection through 229.
+At $R$, $[U_i]=[C_i P_0[Q_i U_i]]$, where $P_0$ denotes the
+constant frame of Section 638. Thus $\|[U_i]\|_R$ costs at most
+$3000(3.5\cdot10^{-48})$ by the derivative integrals and Section 640.
+At $4r$ the held states have norm below 1.01, the retained rate
+varies by less than .002 and $|U_i|<1000$ by the same integrals.
+The part of $Q_iU_i$ above degree 229 on $r_1$ therefore costs
+\[
+ 3000\left(3000(3.5\cdot10^{-48})x^{230}
+     +1000\frac{(x/2)^{230}}{1-x/2}\right)<10^{-96}.
+\]
+The first term is the product tail of two polynomials at $R$.
+Only the raw residual uses the larger disk.
+
+\clearpage
+\sct{678\quad Paying for the first missing aliases}
+
+Conclude Theorem~\ref{reach123}. At zero correction use
+Sections 597 and 643 for the low reference slots, paying
+$\gamma^{229}$ once. At $R$ the terminal reference row costs
+below ten by Section 639. Thus with $h_0=4\cdot10^{-66}\gamma^{229}$
+the three residual costs are bounded by
+\[
+ \begin{aligned}
+ d_O&=9(2\cdot10^{-68})\gamma^{229}+10^{-96}+10^{-88},\\
+ d_J&=h_0+10v+10^{-62},\\
+ d_F&=h_0+10^6v+10^{-88}.
+ \end{aligned}
+\]
+These allow the same frozen contraction. Its solution continues
+the original one by uniqueness. The projected row of Section 641
+gives the asserted cap.
+
+For the physical comparison use the moving norms of Section 659
+at the original $r$. In the transfer estimate of Section 626
+substitute $a_j=rJ/j$ for the radius and $j$ for $J$ in the
+local charges. The state and shift estimates are exactly those of
+Sections 592--593. The rate derivative bound uses the signed
+difference at the same spatial input. This gives
+\[
+  1+2.4(1.187)^2/j+1.75a_j+.05/j<1+5/j.
+\]
+Keep the old tubes. In the homogeneous transport of the cutoff
+difference use $K+5$ in place of $K+33$. The two remote
+conditions still hold since $255+33<320$ and $256<312$.
+
+With $a$ as in Section 661, $\eta'_k$ its cutoff factor from
+Section 660 using exponent $k+5$ and spatial constant 1.156
+as in Section 667, the total cost for $228\le k\le255$ is
+\[
+ m_k\left(9L_k(88008)\eta'_k+
+ \frac{10^{-55}a^{429}}{\gamma^{k+429}(1-(a/\gamma)^{429})}
+ +\frac{4(1.02)10^{-1148}}{\pi a^k}\right)<.00018.
+\]
+See \texttt{jetcheck123.py} and \texttt{JetReview123.md}.
+The stronger data have not been computed.\hfill$\square$

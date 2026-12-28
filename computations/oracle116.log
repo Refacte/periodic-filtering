@@ -1,0 +1,18 @@
+PASS binary64 underflow attack, old and true lower [3.00137e-358 +/- 1.10e-364] [1.92994e-326 +/- 3.93e-332]
+PASS orientation, cutoff, opposite alias and arbitrary low mode
+radius [0.9984415558656059 +/- 4.57e-17]
+index 229 combined [184.301684802 +/- 2.73e-11] S sign boundary [-174.07552 +/- 7.45e-6]
+index 230 combined [78.8271055885 +/- 4.73e-12] S sign boundary [-93.88756 +/- 7.00e-6]
+PASS unique unweighted minimum at 229
+B 167438 limiting test bin 2047 conservative tolerance [4.426398 +/- 4.73e-7]
+signed bin 225 budget [5.07146 +/- 7.11e-6]
+signed bin 226 budget [8.46272 +/- 3.67e-6]
+B 224381 limiting test bin 225 conservative tolerance [4.34772 +/- 3.31e-6]
+signed bin 225 budget [4.34772 +/- 3.31e-6]
+signed bin 226 budget [7.74042 +/- 3.65e-6]
+invisible index 2052 threshold [224381.60 +/- 9.55e-3]
+PASS optimal box q in (.040155,.040156), tolerance (4.3981,4.3984), active bins 225 and 2047
+PASS large low mode, stationary cancellation fixture, two wrong signs, hidden mode guard
+PASS tail-only bound, favorable head exceeds total derivative budget
+PASS contour to normalized tail .11, projected derivative below 216316
+No physical stationary sample or small derivative bound supplied.

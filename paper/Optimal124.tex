@@ -1,0 +1,115 @@
+\clearpage
+\sct{693\quad The exact radius for the weighted test}
+
+Use the two anchors $z_j=Z_j$, $j=243,244$, of Section 683.
+On each parity write $w_{ji}=w_{j+2i}$ as in Section 685 and
+reindex increments starting with $i=1$. On the real Hilbert
+space of the two square summable sequences put
+\[
+ (Lu)_{ji}=\sqrt{w_{ji}}\sum_{k=1}^i u_{jk},\qquad
+ c_{ji}=\sqrt{w_{ji}}z_j,\quad H=L^*L,\quad b_0=L^*c .
+\]
+Set $\tau=24.2469$. The cost in question is $\|Lu+c\|$.
+
+\begin{theorem}[Unique closest failure of the weighted test]\label{radius124}
+Let $R_*$ be the sharp open radius in Theorem~\ref{energy123}
+for the target $\tau$. For $\lambda>\|H\|$ put
+$v_\lambda=(\lambda I-H)^{-1}b_0$. There is a unique $\lambda_*$
+with $\|Lv_{\lambda_*}+c\|=\tau$. Then
+\[
+ R_*=\|v_{\lambda_*}\|,\qquad
+ R_*^2=\max_{\lambda>\|H\|}
+ \frac{\tau^2-\|c\|^2-\langle b_0,v_\lambda\rangle}{\lambda}.
+\]
+The closest failure is unique, has positive increments, satisfies
+the original order-247 interval and gives $d_m=O(m^{-11})$.
+\end{theorem}
+
+\head{Proof.}
+The sums $\sum i^2w_{ji}$ are finite. Thus $L$ is
+Hilbert--Schmidt, $H$ compact and $L^*$ maps into $\ell^1$
+by summing the absolute column contributions. Every coordinate
+of $b_0$ is positive, including the first odd one despite its
+zero output weight. The Neumann series gives positive
+$v_\lambda$, strictly decreasing in each coordinate as
+$\lambda$ increases. Also $\lambda v_\lambda=L^*(Lv_\lambda+c)$
+so each parity has bounded partial sums, as required for the decay.
+
+\clearpage
+\sct{694\quad Attainment and a finite boundary problem}
+
+Conclude Theorem~\ref{radius124}. The limiting cost at infinity is
+$\|c\|<\tau$. At the other end a unit eigenvector for the
+top eigenvalue may be taken nonnegative, since absolute values
+cannot reduce the maximal Rayleigh quotient. Its pairing with
+$b_0$ is positive. Thus the component of $v_\lambda$ along
+it tends to infinity, forcing the same limit for the cost.
+Continuity and strict decrease give the asserted root.
+
+For $v=v_\lambda$ expansion gives
+\[
+\begin{split}
+ \|Lu+c\|^2={}&\|c\|^2+\langle b_0,v\rangle+\lambda\|u\|^2\\
+ &-\langle(\lambda I-H)(u-v),u-v\rangle .
+\end{split}
+\]
+Apply this first at $\lambda_*$ and then to the extremal input
+at any other $\lambda$. This proves both formulas and uniqueness.
+The checker \texttt{walkcheck124.py} gives each weight mass
+below .001 and $\|H\|>.004$ by testing 18 equal even increments
+of total energy one. Thus $v_{\lambda_*,243,1}<
+\sqrt{.001}\tau/.004<192$. This gives $28<X_{247}<33$,
+inside the original interval. The additional narrower observations
+are outside this comparison problem.\hfill$\square$
+
+\head{A linear recurrence.}
+Retain $N=1926$ inputs and outputs per parity. With $P_N=1$
+and $q_{N+1}=0$, work backwards separately on each chain by
+\[
+ q_i=q_{i+1}+w_{ji}P_i,\qquad P_{i-1}=P_i-q_i/\lambda .
+\]
+If all $P_i>0$, the states $z_jP_i/P_0$ and increments
+$z_j q_i/(\lambda P_0)$ solve the finite resolvent equation.
+Pairing with a nonnegative top eigenvector gives
+$\lambda>\|H_N\|$. The constant term in the square identity
+is $S_\lambda=\sum_j z_j^2 q_{j1}/P_{j0}$.
+
+\clearpage
+\sct{695\quad A certified truncation and sharper radii}
+
+\begin{theorem}[Effective determination of the radius]\label{solve124}
+With the original anchors,
+\[
+ 289.870153<R_*<289.893857,\qquad
+ 0\le R_N-R_*<4\cdot10^{-11},
+\]
+where $R_N$ is the finite radius of Section 694. Using the
+additional information of Theorem~\ref{decimal124} on the same
+anchors narrows the interval to $(289.88679,289.88714)$.
+\end{theorem}
+
+\head{Proof.}
+For $\|u\|\le290$ and $M=4095,4096$ bound the state after
+$k$ more steps by $Z_{M+2k}^2\le2z_j^2+2(N+k)\|u_j\|^2$.
+With $s,t$ the maxima of the two remaining masses and first
+moments in Section 685, the missing squared cost is at most
+\[
+ \Delta=2(2\cdot94^2s+(Ns+t)290^2)<8\cdot10^{-11}.
+\]
+Use $\lambda=.00610924757$ at the upper anchor corner.
+The finite upper estimate plus $\Delta$ is below $\tau^2$
+at the lower radius displayed. At the lower corner the
+increments for $\lambda=.0061088715168$ already exceed the
+target below the displayed upper radius. Positivity transfers
+this witness. Apply the finite square identity at its optimal
+multiplier to the truncated infinite optimizer. Thus
+$0\le R_N^2-R_*^2\le\Delta/.004$, giving the second estimate.
+
+For $\lambda=.006109$ put $r^2=(\tau^2-S_\lambda)/\lambda$.
+Then $r\le R_N<r+3\cdot10^{-6}$. Indeed scale the finite
+resolvent input to the latter length. The square loss is below
+$76(.101/289)^2<2\lambda\cdot289\cdot3\cdot10^{-6}$.
+The directed integer checks, parameters and proof are in
+\texttt{WalkReview124.md}, Sections 7--8. Substituting the
+sharper anchors in \texttt{price124.py} proves the last
+claim.\hfill$\square$

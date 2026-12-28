@@ -1,0 +1,4 @@
+difference from simple price, before truncation term [4.69128110245e-765 +/- 4.03e-777] [4.78129856682e-765 +/- 2.25e-777]
+PASS curvature, root interval, truncation and Toeplitz slack
+refined difference [4.715433748e-765 +/- 3.04e-775] [4.716627500e-765 +/- 2.27e-775]
+PASS conservative correction 4.715e-765 to 4.717e-765

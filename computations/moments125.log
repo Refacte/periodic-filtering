@@ -1,0 +1,4 @@
+PASS parity moment normalization, integration and signed reciprocal
+PASS distinct W and derivative radii
+PASS outer and endpoint slacks, beta and difference budgets
+PASS growing moment window, scaled coefficient and outer costs

@@ -1,0 +1,9 @@
+PASS both endpoint components at orders zero through ten
+PASS rejection by added component guard zero positive side
+PASS rejection by added component guard reverse positive phase
+PASS rejection by added component guard conjugate positive harmonic
+PASS rejection by original guard reverse positive sign
+PASS rejection by original guard reverse projection
+PASS rejection by original guard reverse negative gauge
+PASS rejection by original guard reverse mean
+PASS rejection by original guard omit conjugation

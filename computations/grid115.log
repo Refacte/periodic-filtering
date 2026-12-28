@@ -1,0 +1,4 @@
+SYNTHETIC omitted terms, direct energy norm (7.3664,7.3665)
+grid 2048 observed [7.31350973 +/- 9.99e-10] certified upper [8.76963871 +/- 3.89e-9]
+PASS invisible mode, observed < 1e-100, corrected upper > 11
+PASS no physical samples or physical energy bounds used

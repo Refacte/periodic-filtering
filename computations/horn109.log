@@ -1,0 +1,8 @@
+PASS transformed degree 60 input and frame norms
+PASS inverse norm below 5/2 and scaled first row excess below 5
+PASS defect below 4e-25 times (5 abs(xi))^61
+PASS tangent-fast frame, determinant >6, entries <7, delayed fast column after inversion <1/6
+PASS character 1 8000 internal residuals < 1e-112, two joins < 1e-85
+PASS character -1 8000 internal residuals < 1e-112, two joins < 1e-85
+PASS rounded shift difference times exp(44 pi)/2 in (.1060943,.1060944) + i (.0260907,.0260908)
+PASS tails, forcing, discarded odd harmonics, Im of upper jump coefficient in (-.03928,-.03927)

@@ -1,0 +1,29 @@
+# The signed response and the comparison through order 308
+
+[Proof guide](README.md) · [Latest finite comparison](Progress132.md) · [Formal scope](../lean/README.md)
+
+I found no counterexample to 311–323 with their stated hypotheses. The following readings preserve the distinctions needed for that conclusion. The detailed notes follow the lines of the individual TeX files. The most important qualification is that a conditional estimate on the stationary inputs is still conditional, even when all its algebra checks out.
+
+| Claim | Stress test and result |
+| --- | --- |
+| [311](StationReview132.md) | The telescope uses signed differences before taking the positive part. Both zeros and a signed starting value were tested. For the latter retain the positive part in the exact cost formula. |
+| [312](StationReview132.md) | The substituted width has two derivatives of opposite sign with respect to the center and delayed data. The solved second equation uses the second **preconditioned** residual. Replacing it by the raw second equation changes the nonlinear multipliers. Agreement only through order K−2 can already spoil the last coefficient of a doubled block. The exact prefix through K−1 suffices. |
+| [313](StationReview132.md) | The enlarged ball works in the complex coefficient algebra. One must move the terminal point too. The Cauchy circle for the center can be held inside the permitted ball. Retaining the number of contributing pairs gives an independent bound below \(9\cdot10^{-75}\) through order 521. This is an error about the stationary prediction. |
+| [314](StationReview132.md) | The binomial suppression, Stirling-number sum and Young inequality close if both all-order size estimates and the debit hypothesis hold. None is a consequence of 313. |
+| [315–316](MomentReview132.md) | Error disks and the larger linear-information class have different admissible perturbations. A cancellation against an unknown common analytic term cannot be forced by the data alone. The adversaries need not be stationary solutions. |
+| [317–318](MomentReview132.md) | The double zero and nonzero simple roots play different roles. Real-rootedness matters. The sharp support threshold is an exact-data statement. The supplement gives a linear loss estimate and treats the extremal separation separately. See [exact tests](../computations/spacing132.log). |
+| [319](BlockReview132.md) | Restore the geometric contribution, use \(m=k-1\) and keep the same parity constant two sites back. The comparison works for the **negative part**. The favorable reserve gives strict slack even at the cutoff. An absolute difference comparison fails. |
+| [320](BlockReview132.md) | The first incoming values and both boundary crossings matter. The invariant must be strict when the prefix product equals its critical value. Propagate the unused parity for free until restoring both in a fresh late block. The threshold is sharp for the infinite comparison class preserving jumps. Every prescribed finite horizon from positive data has a strictly larger critical price. This supplies no stationary counterexample. |
+| [321–322](RefinedReview132.md) | The spatial disk of a free residual is distinct from the derivative tube. Charge the whole fixed point before projecting its last coefficient. Use the largest mesh radius only at the shortest terminal. The new effective radii are checked independently in [RadiiReview132](RadiiReview132.md). |
+| [323](RefinedReview132.md) | Reconstructed the 215 dyadic values, checked the negative Fourier phase and the sign of the gauge, repeated the held-polynomial calculation and challenged the adverse margin using the rounded table. Even the table gives a lower margin above .8237763 at the worst entry. The former uncertainty at 279 was genuine in the recorded error class. A new run with separate evidence supersedes it. |
+
+## Which result would close the sign problem
+
+The permanent assertion calls for a bound on **the physical output**, uniformly through a very large remaining interval. Section 866 reduces this to first residuals on strips with actual incoming coefficients. The bound \(1/36\) per block and parity there would suffice. Sections 867–873 give a different test, in terms of signed tails of the residuals. All frequencies share the same probability weights. It suffices to prove the two energy bounds .49 and 5 for that test. The exact terminal comparison uses the prescribed position on both sides. Changing to the true position at just the missing order leaves a nonzero boundary term in general.
+
+The following proofs support the new steps.
+
+- [Physical tangent](TangentReview132.md) and [coefficient bounds](../computations/velocity132.py) give increasing adjoint weights after removing the alternating cubic term. Discarding this term makes the proposed monotonicity false at alternating large indices. For rounding the coefficients one must use the full \(31\eta\) error and its decay. The weaker \(v^{-3}\) comparison alone does not pay the \(10^{-14}t^4\) allowance.
+- [Fixed chart trials](TrialReview132.md) give the actual boundary identification and a signed adjoint formula through an entire doubling block. A bound at fixed order with an order-dependent constant does not control the sum over orders.
+- [Uniform estimate](Uniform132.md) explains the boundary inverse in spatial degree, the larger disks and the uniform tail beyond six times the order. Its estimate is asymptotic. The fixed-order result uses a separate effective proof. The sampling theorem bounds sample counts for given node errors. It does not bound the work needed for each accurate node.
+- [Certified grid](Progress132.md) reports the new finite range. It is independent of the new asymptotic estimate, the proposed input thresholds and the minimax result.

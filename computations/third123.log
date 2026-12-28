@@ -1,0 +1,15 @@
+PASS standard and narrow erosion. Positive losses: standard 429 narrow 7
+PASS orders 3-25 by earlier signed interval prefix
+PASS all 215 node file digests and 430 back-parsed coordinate rectangles
+PASS 63 dyadics and integer 429th root, error below 1e-1210
+26 scaled outward thousandths -1237984568549706 -126130740202046
+228 scaled outward thousandths -391147 -58372
+229 amplitude endpoints in 1e-15 159082212894437 159082212894438
+229 scaled outward thousandths -8610 -4305
+230 amplitude endpoints in 1e-15 107132104572872 107132104572873
+230 scaled outward thousandths 16881 18725
+231 scaled outward thousandths 27550 28336
+246 scaled outward thousandths 29997 29999
+247 scaled outward thousandths 25390 33994
+PASS outward padded printer hypothesis gives 29.5470<X247<29.8373 and .690<d245<.940
+PASS 26-229 negative, 230-247 positive with no gauge coefficient reconstruction

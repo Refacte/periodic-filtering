@@ -1,0 +1,71 @@
+\clearpage
+\sct{644\quad A complex domain for the infinite germ}
+
+\begin{theorem}[Complex germ comparison]\label{cap121}
+Under the hypotheses of Section 627 let $|\epsilon|\le .00015$ and $\Re\epsilon\ge g\,10^{-6}$. For any prescribed position polynomial of norm at most three on $r=2^{-12}$, the analytic germ of Section 632 continues along the remote orbit. At $J=2450$ either physical component differs from the exact finite substitute starting at $M=21000$ by less than $10^{-p}$, with the following choices.
+\[
+\begin{array}{r|rrrrrr}
+g&6&12&45&47&50&150\\ \hline
+p&38&78&824&854&897&1979
+\end{array}
+\]
+Here continuation uses the selected spatial normalization and the small regular branches. The position need not solve the fold equations.
+\end{theorem}
+
+\head{Proof.}
+Put $h=-\log(1-\epsilon)$, $H=.000150012$, $a=g\,10^{-6}-1.2\cdot10^{-8}$. The logarithm series gives $|h|<H$ and $\Re h>a$. With $W_0=.02375$, the shift in Section 632 has $|w-1|\le .00082$, gain below .002 and $|D-1|<.002$ on $|s|\le W_0$. Use a new variable $z$ with
+\[
+ s(z)=\sqrt h\,z/\sqrt{1-z^2},\qquad Z(z)=-z\exp(-hD/2).
+\]
+On any disk $|z|^2\le t<1$ with $W=\sqrt{Ht/(1-t)}\le W_0$, this gives $|s(z)|\le W|z|/\sqrt t$ and $|Z(z)|<|z|$ off zero. In fact
+\[
+ w=\frac{e^{hD}-z^2}{1-z^2},\qquad X(s(z))=s(Z(z)).
+\]
+The second identity follows by squaring and using the sign at zero, where $D=1$. The new coordinate has uniform contraction even when the shift rotates the spatial argument.
+
+\clearpage
+\sct{645\quad The weighted lift and the remote time}
+
+Continue the proof of Theorem~\ref{cap121}. Use the weight
+\[
+ L(z)=\left(\frac{W |z|}{.0259\sqrt t}\right)^{2002}.
+\]
+The normalized defect at $F_{2001}$ costs at most $2\cdot10^5L(z)$ by the independent residual disk of Section 605. The inverse and transfer bounds of Section 626 are two and 1.002 since both arguments cost below .024. The framed chart difference from $F_{641}$ is below $4(.15)(W_0/.026)^{642}<10^{-20}$. For the delayed correction the gain in the divided norm is at most
+\[
+ k=1.002\exp\{-1001(a-.002H)\}<.997.
+\]
+Thus $4\cdot10^5+k(2\cdot10^8)<2\cdot10^8$. The continuation and averaged inverse argument of Section 633 now constructs a unique analytic germ with the prescribed jet, with framed correction bounded by $2\cdot10^8L(z)$. The ball lies inside the derivative tube. The coordinate $s(z)$ is locally invertible at zero.
+
+For real $j\ge M$, solve
+\[
+ v=j+y+\sigma\{\log(1-e^{-hv})-\log h\},\qquad |v-j|\le32 .
+\]
+On the ball $\Re(hv)> .12$. Both logs are principal. The log difference has real part between zero and $\log(2/a)$ and imaginary part of modulus below $\pi$. The displacement is below 30, with gain at most $2H/(e^{.12}-1)<.003$.
+
+At integer sites take $z_j=(-1)^j e^{-hv_j/2}$. At $M$ this gives the time and spatial argument of Section 627 by continuity from positive real mesh and zero position. Both signs can be followed for continuous site values. Where $|s|\le W_0$, adding $D$ to $v_j$ gives $v_{j+1}$. Indeed the log increment is $\log w-hD$ by exponentiation and the principal argument bounds. The candidate stays inside the next ball. Thus the signed shift is exactly $Z$.
+
+\clearpage
+\sct{646\quad Bridging the first rotation}
+
+Conclude the proof of Theorem~\ref{cap121}. Take $n=M$ for $g\ge12$ and $n=40200$ for $g=6$. Set
+\[
+ t=\exp(-na+32H),\qquad W=\sqrt{Ht/(1-t)} .
+\]
+In each case $W<W_0$ and $|z_j|^2\le t$ for $j\ge n$. At $g=6$ it suffices to treat $\Re\epsilon\le .000012$ since the rest has the stronger estimate. We need $|s|\le W_0$ also between $M$ and $n$.
+
+Write $hv=x+ib$ in this interval. If $|\Im h|\le .000020$, then
+\[
+ |s|^2\le\sqrt{(.000012+1.2\cdot10^{-8})^2+.000020^2}/(e^{.12}-1)<W_0^2 .
+\]
+Otherwise $.415<|b|<6.036$, so $|\sin(b/2)|>.12$. The identity
+\[
+ |e^{hv}-1|^2=(e^x-1)^2+4e^x\sin^2(b/2)
+\]
+gives $|s|^2=|h|/|e^{hv}-1|<W_0^2$. Continue from the disk at $n$ by the same implicit lift one unit at a time along both signed curves. Every lift charges at most $4\cdot10^5(W_0/.0259)^{2002}$ plus 1.002 times the delayed error. Hence a uniform framed bound through $M$ is
+\[
+ E=\begin{cases}
+ 2\cdot10^8(W/.0259)^{2002},&n=M,\\
+ 4\cdot10^8(1.002)^{n-M}(W_0/.0259)^{2002},&n>M .
+ \end{cases}
+\]
+The geometric sum covers all partial intervals. The estimates in \texttt{germcheck121.py} give $GE<10^{-12}$ and $3GE<10^{-p}$ for $G=4.68\cdot10^{10}$. This prevents exit throughout, including the descent of Section 627, and proves the physical comparison. See \texttt{GermReview121.md} for the continuation details.\hfill$\square$

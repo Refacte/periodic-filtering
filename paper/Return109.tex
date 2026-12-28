@@ -1,0 +1,303 @@
+\clearpage
+\sct{504\quad Divergence of the regular physical expansion}
+We return to the physical series of Section 420. After removal of the \emph{whole} logarithmic term write
+\[
+ \mathcal H(\epsilon)\sim\sum_{n\ge1} B_n\epsilon^n,\qquad
+ B_\epsilon(t)=\sum_{k\ge0}\frac{B_{k+1}}{k!}t^k,\qquad A=2\pi^2.
+\]
+The symbol $B_\epsilon$ denotes the derivative Borel transform. We use $h=-\log(1-\epsilon)$ and put $F(h)=\mathcal H(1-e^{-h})$. The next result resolves the ordinary radius question left open in Section 503.
+
+\begin{theorem}[Physical divergence]\label{divergence109}
+The germ $B_\epsilon$ continues along $[0,A)$ and has a logarithmic singularity at $A$. There are real $\lambda,\ell_0$ with $241<-\lambda<242$ such that, as $d\downarrow0$,
+\[
+ \begin{aligned}
+ B_\epsilon(A-d)&=\lambda\log d+\ell_0+O(\sqrt d),\\
+ B_\epsilon'(A-d)&=-\lambda/d+O(1/\sqrt d).
+ \end{aligned}
+\]
+In particular
+\[
+ \boxed{\quad \limsup_{k\to\infty}
+            \frac{k A^k B_{k+1}}{k!}\ \ge -\lambda>241 .\quad}
+\]
+The physical expansion has ordinary radius zero and exact Gevrey order one. Its derivative Borel radius $H_*$ satisfies $.445(23\pi/20)\le H_*\le A$.
+\end{theorem}
+
+\head{Proof strategy.}
+A first return in the complex spatial coordinate exchanges the two signs of the chart. The odd Fourier coefficient of the resulting translation determines the first exponential at a junction of the parameter contour. The imaginary part survives the reflected junction and produces the logarithm. A real coefficient there would give no such conclusion. We first compute the translation with certified errors, then prove that it reaches the physical fold. Sections 512--513 complete the proof. The final sections give a sharp finite reconstruction error at the singular endpoint.
+
+\clearpage
+\sct{505\quad Rechecking the two previous tests}
+See \texttt{InspectArcs109.md}, \texttt{InspectWeights109.md} and \texttt{InspectSamples109.md}. We record which parts of those arguments matter here.
+
+\head{The annuli.}
+In Sections 481--484 the inequality at the junction holds \emph{throughout} the extra interval of steps. The smallest slack needed there is positive since
+\[
+  \frac{23\pi}{20}\frac{.826+\log(2.32)}{2(.2)}>15.
+\]
+Writing $O,I$ for the old arcs and $J$ for the oriented sides, the identity is $O-I+J=0$ for the exponential kernel. For the rational kernel it is the positive residue on the one annulus containing the mesh. The last raw integral vanishes. A further infinite-tail comparison is needed to identify the branch in Section 484. In the new construction we use the actual branch on the right arc, so the residue will already be its value.
+
+\head{Observations and terminal errors.}
+In the moving scalar argument of Sections 492--493, impose $\lambda<c_*\inf(x/n)$ as well as the displayed smallness condition whenever applying the strip comparison through $\lfloor\lambda n\rfloor$. Here $c_*$ is the admissible degree fraction in that comparison. In \texttt{OtherScales108.md} exact radius preservation under a fixed analytic change requires analytic recovery. A constant map can discard all the coefficients. In Section 498 the norm concerns the terminal pair alone. Evaluating a translated proposal only charges transverse errors for the long transport. We use the same distinction below.
+
+\head{The sampling obstruction.}
+For Theorem~\ref{samples108} a single tolerance applies to the entire observation interval at each requested order. In the two opposite witnesses all terms after the rational substitution have sign $(-1)^n$ before choosing the overall sign. Their Gevrey constants are common at every order, by the Cauchy estimate with $\lambda(\log 11+2/D)<1/2$. The witnesses may vary with $n$. This lower bound for recovery over the class cannot establish divergence of the one prescribed physical series. The positive samples of Section 503 now have infinite ordinary root limsup by Theorem~\ref{divergence109} and their additive error estimate.
+
+\clearpage
+\sct{506\quad Translation across the critical orbit}
+Use the width excess and center equations $\mathcal C(Z_j)+\mathcal B(Z_{j+1})=0$ at zero mesh, dividing the second row by $\alpha^2$. Use the exact degree-60 prefix $f$ in the gauge of Section 420 and $e_f=(1,\chi-2\alpha)^t$. For $\Im Y\le-27$ write
+\[
+ u=Y+\sigma(0)\log u,\quad t_s(Y)=s u^{-1/2},\qquad s=\pm1.
+\]
+The log is principal and the solution has $\Im u\le-26$ by contraction. Write the physical continuation from the right at criticality in the form
+\[
+ Z_j=f(t_{s(-1)^j}(Y+j+d_j))+e_f b_j,\qquad
+ r_j=\max(26,|Y+j|/2).
+\]
+Here continuation from the right means use of the local inverse with $d_j,r_j^{3/2}b_j\to0$ as $j\to+\infty$.
+
+\begin{theorem}[Critical translation]\label{horn109}
+This solution exists. The limit $D_s(Y)=\lim_{j\to-\infty}d_j$ satisfies
+\[
+ D_s(Y)=\sum_{l\ge1}s^l c_l e^{-i\pi l Y}\qquad(\Im Y<-27).
+\]
+With $\omega$ the critical fold position and $C=-c_1 e^{-i\pi\omega}/2$,
+\[
+ -.03928<\Im C<-.03927,\qquad 241<-e^{\pi^2}\Im C/\pi<242 .
+\]
+\end{theorem}
+
+\head{Proof.}
+The full estimates are in \texttt{Horn109.md}. Let $X$ be the signed coordinate step, $t=t_{s(-1)^j}(Y+j+d_{j+1})$ and $L=\mathcal C'(f(t))[f'(t),e_f]$. On $|t|\le1/5$ the interval checks give
+\[
+ \|L^{-1}\|_\infty<3,\qquad
+ \|L^{-1}\mathcal B'(f(X(t)))e_f\|_\infty<1/6.
+\]
+The defect is bounded by $4\cdot10^{-25}(5|t|)^{61}$. The order comes from the triangular equations. For the bounds sum the absolute coefficients through 419 and charge the Cauchy tail on radius $1/4$.
+
+\clearpage
+\sct{507\quad Certifying a small difference of translations}
+Allow a prescribed row residual $g_j$, with $G=\sum_j r_j^{3/2}\|g_j\|_\infty\le10^{-18}$. At each backward step change $t$ by $\delta_j$. The local contraction gives
+\[
+ \begin{split}
+ \max(|\delta_j|,|b_j|)&\le |b_{j+1}|/4+
+ 4\big(4\cdot10^{-25}(25/r_j)^{30}+\|g_j\|_\infty\big),\\
+ |d_j-d_{j+1}|&\le100 r_j^{3/2}|\delta_j|.
+ \end{split}
+\]
+The adjacent weight ratios are below $1.04$. Summing from a zero terminal gives total time variation below $2\cdot10^{-15}$. The same calculation on a slightly enlarged terminal polydisk gives uniform Lipschitz control by Cauchy. Summability then proves convergence from the right and the left limit. At zero forcing the limit is holomorphic, tends to zero at negative imaginary infinity and satisfies $D_{-s}(Y+1)=D_s(Y)$. This proves the expansion with $|c_l|\le e^{27\pi l}$.
+
+At $Y=-44i$ the program \texttt{horn109.py} proposes dyadic states on $[-4000,4000]$ for each sign, using the exact chart on the right and a translated chart on the left. It checks all internal residuals below $10^{-112}$ and both joins per sign below $10^{-85}$. The two infinite tails are included in $G<2\cdot10^{-74}$. Uniqueness in the local inverse identifies the proposals as the orbit with this forcing. Cauchy in a scalar multiplying $g$ bounds the change of either limit by $10^5G$.
+
+For the proposed translations $d_s^*$ the total error is bounded by
+\[
+ \left|c_1-\frac{e^{44\pi}}2(d_+^*-d_-^*)\right|
+ \le 10^5G e^{44\pi}+\frac{e^{-7\pi}}{1-e^{-34\pi}}<10^{-8}.
+\]
+The odd difference removes the second harmonic. The midpoint is within $5\cdot10^{-8}$ in each coordinate of $.10609435+.02609075i$. Combine with $|\omega-1.82134305|<10^{-8}$ and interval arithmetic. The shifted test \texttt{shift109.py} at $1/4-46i$ also checks the final scaled bounds.\hfill$\square$
+
+\clearpage
+\sct{508\quad The first return at nonzero mesh}
+Use the short proposal $P_m(h)$ of Section 480 expressed in $h$, with $N=\lfloor\rho m/D\rfloor+O(1)$ steps to the terminal site including any fixed collar. Here $D=23\pi/20$, $\rho=3\pi/2$. Put
+\[
+ z=p+i\beta,\quad\beta=\sqrt{1-p^2},\quad h=z/y,\qquad Q=2\pi i/h .
+\]
+
+\begin{theorem}[Signed junction]\label{passage109}
+For all sufficiently small fixed $p>0$, $c<D$ sufficiently close to $D$ and $m/c\le y\le(m+1)/c$,
+\[
+ F(h)-P_m(h)=h e^{-A/h}\big(C+O_p(y^{-1/2})\big).
+\]
+The error is uniform on compact intervals of such $c$. The lower junction is the complex conjugate.
+\end{theorem}
+
+\head{Proof.}
+See \texttt{Passage109.md} for details. Take $p<.001$ and use the spatial strip $\Re Y\ge4.6y$, $-y\le\Im Y\le\Im Q-27$. Write $Z=Y-Q=x-it$, $P=(1-e^{-hZ})/h$ and
+\[
+ V=\exp\big(h\sigma(h)\log U/(1+h\sigma(h))\big),\quad
+ U=P+(V-1)/h,\quad \xi_s(Y)=s e^{-hY/2} U^{-1/2}.
+\]
+The derivative of $\Im P$ in $x$ is $-e^{-(p x+\beta t)/y}\sin((\beta x-p t)/y)$. The phase starts above $-\pi$. At every maximum $\Im P\le-\beta y(1-e^{-t/(\beta y)})<-26.9$ for large $y$. For bounded $Z$ use critical contraction. For large $P$ use a disk of radius $O(\log |P|)$ with a local log. The correction equals $\sigma(0)\log U+o(1)$, keeping $\Im U<-26$ and selecting the principal log.
+
+At bounded heights of $Y$ this is the sector coordinate of Section 421. Near the return the formula in $Z$ is exact with sign $-s$, since $P$ is unchanged and $e^{-hQ/2}=-1$. No logarithmic change of time remains.
+
+\clearpage
+\sct{509\quad Passing through a growing spatial interval}
+Track the actual orbit in the fixed chart $f_{60,h}(\xi_s(Y+d))+e_f b$. Put $W=|U|/|\xi_s|$. The identity
+\[
+       \xi_s'/\xi_s=-V/(2((1+h\sigma)U-\sigma V))
+\]
+gives inverse derivative cost at most $3W$. Adjacent weight ratios are below $1.12$. With $Y_j=Y+j$, the correct successive signs and $\xi$ at the delayed translation, the perturbed version of Section 507 is
+\[
+ \max(|\delta_j|,|b_j|)\le |b_{j+1}|/3+5E_j,\quad
+ |d_j-d_{j+1}|\le100 W_j|\delta_j|,\quad E_j=5\cdot10^{-25}(5|\xi|)^{61}.
+\]
+Analytic division by $\xi^{61}$ gives the uniform defect at this fixed degree. For $|Z+j|\le2y$ the weighted defects are $O((1+|Z+j|)^{-29})$. Else $x+j>1.7y$, $|P|\asymp_p y$ and the sum is $O_p(y^{-28})$ from the exponential in $\xi$. Thus the compact critical limit bounds the whole sum by $10^{-18}$ for large $y$. As in Section 507 one obtains the solution from infinity. At bounded heights the sector solution has chart discrepancy $O_h(|\xi|^2)$ at the right, which vanishes after weighting. This identifies the physical solution by local uniqueness.
+
+On the upper edge with $4.6y\le\Re Y\le4.8y$, the resulting time equals
+\[
+                   D_{-s}(Y-Q)+O_p(y^{-1/2}).
+\]
+Indeed cut at $|\Re(Z+j)|\le L=y^{1/4}$. The discarded weighted sums are $O_p(L^{-28}+y^{-28})$. The incoming error has bounded transmission by Cauchy in the two scaled terminal data. At the left cut also charge the fast coordinate there, using its geometric contraction over the preceding half window. Inside the cut freeze $Z+j$ after the sign exchange. The finite solution with zero terminal corrections is holomorphic and bounded for complex mesh $|h'|\le c_0/L^2$ since $P-(Z+j)=O(c_0)$ there. Cauchy gives change $O(L^2/y)$ from zero mesh. Parity at either cut is covered by $D_{-s}(Z+1)=D_s(Z)$.
+
+\clearpage
+\sct{510\quad Where the high chart can be used}
+Restrict now to $4.6y\le\Re Y\le4.8y$ and to the entire bottom ray to the right. On this union $|e^{hY}-1|>1.2$. On the slab $4.598<\Im(hY)<4.802$ and $\Re(hY)\ge-.002$. On the bottom $\Re(hY)\ge\beta$. Hence with $G$ from Section 478,
+\[
+ \frac{m|\xi|^2}{|G(mh)|^2}\le e^{.348}/1.2+o(1)<1.2 .
+\]
+Take $c_*^2=2$ in Section 479. The difference from the degree-60 chart is $O(|\xi|^{61})$ on this region. Use the individual bounds through 100 and $(1-3\eta)101>61$ for the rest. The defect in the degree-$m$ chart is bounded by
+\[
+               K e^{-\kappa_0 y}(\sqrt m|\xi|)^4
+\]
+for an exponent independent of small $p$ and admissible $c$, retaining four powers of the Schwarz bound.
+
+Project the same actual states onto $f_{m,h}(\xi_s(Y+d_s^m))+e_f b_s^m$. The time changes by $O(W|\xi|^{61})=O(y^{-29})$ since the transverse projection is regular. The new step has fast factor at most $1/2$ by the derivative convergence to the equilibrium frame. At $|\Re Y-N|\le10$, at least $.03y$ subsequent sites still lie inside the slab. Iterating the fast inequality and then using the time estimate once gives
+\[
+ |b_s^m(Y)|+|d_s^m(Y)-d_{-s}^m(Y+1)|\le K_p e^{-\kappa y}
+\]
+with $\kappa>0$ still independent of small $p$. The time on the bottom is $O_p(e^{-\kappa y})$ by summing weighted defects from infinity. Indeed there $W=O(y^{3/2}e^{\Re(hY)/2})$ and $\sqrt m|\xi|=O(e^{-\Re(hY)/2})$. On the top the estimate in Section 509 survives the change of chart. We have used no high-degree estimate inside the return region.
+
+
+\clearpage
+\sct{511\quad Selecting the mode and reaching the fold}
+Fix $p>0$ with $Ap<\kappa$. For $Y_0=N+\Omega'$ with $\Omega'$ in a small complex disk about $\omega$, integrate $d_s^m(Y)$ times
+\[
+       K(Y)=\frac{\pi}{2}\left(\cot\frac{\pi(Y-Y_0)}2+i\right)
+\]
+around the rectangle of width two centered horizontally at $Y_0$, with the top and bottom of Section 508. Divide by $2\pi i$. The pole gives $d_s^m(Y_0)$. By two successive shifts the sides cancel up to $O_p(y e^{-\kappa y})$. The bottom is exponentially small. On top,
+\[
+                 K(Y)=-\pi i\sum_{l\ge1}e^{i\pi l(Y-Y_0)}.
+\]
+Hence replacing the time there by $D_{-s}(Y-Q)$ costs $O_p(y^{-1/2}|e^{-A/h}|)$. The top runs from right to left. Integrating the uniformly convergent kernel series against the continuous boundary values picks out each Fourier coefficient with multiplier $(-2)(-\pi i)/(2\pi i)=1$. Since $e^{i\pi Q}=e^{-A/h}$ we get
+\[
+ d_s^m(Y_0)=e^{-A/h}\big(-s c_1e^{-i\pi Y_0}+O_p(y^{-1/2})\big).
+\]
+The higher harmonics are exponentially smaller. The added $i$ removes the constant term of the kernel at the top.
+
+At $Y_0=N+\Omega_*(h)$ take $s=(-1)^N$. The terminal data equal the short data at $Y_0+d_s^m(Y_0)$ up to the transverse error alone. The backward chain is autonomous. Thus only that last error pays the polynomial return factor of Section 430. The eliminated stationary residual of the short chain has a uniformly invertible analytic factor times $\Omega'-\Omega_m$. The delayed input is held fixed in the center derivative. Consequently
+\[
+ \Omega_*-\Omega_m=-d_s^m(Y_0)+O_p(m^K e^{-\kappa y}).
+\]
+Use $\Omega_*=\omega+O_p(h)$, $s e^{-i\pi N}=1$ and $F-P_m=-h(\Omega_*-\Omega_m)/2$. This proves the signed junction theorem.\hfill$\square$
+
+\clearpage
+\sct{512\quad The two oriented junctions}
+Return to Theorem~\ref{divergence109}. Use $E_h(h)=h$ and $E_\epsilon(h)=1-e^{-h}$. For $b=h,\epsilon$ put $F_b(v)=F(E_b^{-1}(v))$, $B_b=\mathcal B F_b$, and
+\[
+ K_b(t,h)=\frac{E_b'(h)}{E_b(h)^2}e^{t/E_b(h)}
+         =h^{-2}e^{t/h}A_b(t,h),\qquad
+ A_h=1,\quad A_\epsilon(t,h)=e^{t/2}+O(h).
+\]
+The multiplier is analytic across zero. Put $a_b=A_b(A,0)$.
+
+On $|h|=c/m$ use $F$ on $\Re(h/|h|)\ge p$ and $P_m$ on its complement. Integrate these values times $K_b\dd h/(2\pi i)$. In each fixed Taylor order the right replacement costs a quantity tending to zero. Indeed on this arc $F-P_m=O_{j,p}(m^{-j})$ for each fixed $j$. Use Theorem~\ref{regular105} for $F$. For $P_m$ use Cauchy on the increments with a larger constant $c'<D$. The degree-$j$ remainder from step $k<m$ costs at most a constant times $e^{-\nu k}((k+1)/m)^j$, and missing lower coefficients are exponentially small.
+
+Telescope as in Section 483. For $q=\Re(h/|h|)\le p$ the limiting short-arc margin on $0\le t\le A$ is bounded below by
+\[
+                   R_*-(A-L_*)p>0
+\]
+after choosing $p$ sufficiently small. It persists for $c$ close to $D$ on a neighborhood of this closed segment. The starting integral and short-arc increments give a function $L_b(t)$ analytic there. There are no right-arc increments. On the upper radial side $h=z/y$ runs inward, with $\dd h/h^2=-\dd y/z$. Thus with $Y=m_0/c$,
+\[
+ B_b(t)=L_b(t)+J_b(t)+\overline{J_b(\bar t)},\qquad
+ J_b(t)=-\frac1{2\pi i}\int_Y^\infty
+  e^{-(A-t)y/z}(C+r(y))A_b(t,z/y)\frac{\dd y}{y},
+\]
+where $r(y)=O_p(y^{-1/2})$. Normal convergence holds near every point of $[0,A)$. This identifies the germ and its continuation.
+
+\clearpage
+\sct{513\quad A logarithm with a nonzero sign}
+For $d=A-t$ in any closed subsector $|\arg d|\le\theta<\arcsin p$ both radial exponentials decay at least as fast as $e^{-c_\theta|d|y}$. In $J_b'$ the leading integral contains
+\[
+                 z^{-1}\int_Y^\infty e^{-d y/z}\dd y=e^{-dY/z}/d.
+\]
+The error due to $r$ costs $O(|d|^{-1/2})$. The multiplier error and derivatives cost $O(1+|\log|d||)$. Adding the reflected derivative and integrating the remainder gives
+\[
+ B_b'(A-d)=-\lambda_b/d+O(|d|^{-1/2}),\qquad
+ B_b(A-d)=\lambda_b\log d+\ell_b+O(|d|^{1/2}),\qquad
+ \lambda_b=\frac{a_b\Im C}{\pi}.
+\]
+The finite limit after subtraction is common throughout the subsector by integration along short circular arcs. See \texttt{Jump109.md}. In particular $\lambda=\lambda_\epsilon<0$. This excludes $H_*>A$ and, with Section 478, bounds the radius.
+
+\head{Extracting a signed subsequence.}
+Write $B_\epsilon(Ax)=\sum b_k x^k$. If its radius is one, an eventual upper bound $k b_k\le M<-\lambda$ contradicts the logarithmic limit by comparison with $-M\log(1-x)$. If its radius is $R<1$, any eventual finite upper bound would make
+\[
+                 -M\log(1-x)-B_\epsilon(Ax)
+\]
+a nonnegative-coefficient series after polynomial adjustment. Its radius would be $R$ and it would continue through $R$. This is impossible. Indeed monotone convergence gives every derivative at $R$ as the sum of the differentiated series. Evaluating the Taylor series there at a small positive increment and interchanging nonnegative sums gives convergence beyond $R$. The same reasoning applies to $-b_k$ in this case.
+
+Thus $\limsup k b_k\ge-\lambda>241$. This excludes every geometric majorant and every Gevrey order below one. The upper order is Theorem~\ref{regular105}.\hfill$\square$
+
+\clearpage
+\sct{514\quad Consequences for the displaced variables}
+A logarithmic singularity for the regular scalar gives a stronger radial singularity for the displacement. Use the notation of Sections 459 and 485. The centered strip contains $[0,A]$ since $A< A_f=2\pi(4\alpha)$. Thus
+\[
+         H_*\le A<A_f\le R_0,\qquad D_0=H_* .
+\]
+For every fixed nonzero real row and every $b>0$ the omitted array therefore has radius $\min(2\pi b,H_*)$ in the norm of Theorem~\ref{allweights108}. At its threshold $b=H_*/(2\pi)$ only the two locations $0,1/b$ occur in Theorem~\ref{joint108}. This removes the interior alternative for the omitted array even if the centered radius is exactly the determinant threshold.
+
+\head{Radial limits.}
+Express the displacement in the physical parameter. If $J$ denotes the analytic terms of Section 420, then
+\[
+ \Omega_* = 2\frac{\epsilon}{h}\frac{J-\mathcal H}{\epsilon}.
+\]
+Division by $\epsilon$ before taking the derivative Borel transform differentiates that transform. The constant term in the product rule of Section 477 contributes an entire function. Convolution of the pole bound with an entire kernel costs only $O(1+|\log d|)$ along the positive path. Hence
+\[
+ \lim_{d\downarrow0}d\,\mathcal B_\epsilon\Omega_*(A-d)
+       =2\lambda_\epsilon .
+\]
+For the omitted series at any fixed site, the centered subtraction $V_k=S_k-t_k\Delta$ gives limit $-2\lambda_\epsilon t_k$ after the same scaling, since $\Delta$ removes only the constant part of the displacement. For any real row not killing $t_k$ this is nonzero. These limits give no meromorphic continuation assertion around the singularity.
+
+\head{Limits of the conclusion.}
+A closer nonreal or negative singularity is consistent with this proof. The signed subsequence need not give the sign at each large order. The lower bound refers to the logarithm after removal of the exact analytic logarithmic coefficient, with the normalization of Section 420.
+
+\clearpage
+\sct{515\quad Finite integration through the singular endpoint}
+\begin{theorem}[Sharp finite reconstruction]\label{endpoint109}
+For each $b=h,\epsilon$ and fixed $0<T<A$,
+\[
+ F_b(v)=\int_0^T e^{-t/v}B_b(t)\dd t+O_T(v e^{-T/v}),\qquad v\downarrow0.
+\]
+At $T=A$ the improper integral is absolutely convergent. Its signed error is
+\[
+ \begin{aligned}
+ F_b(v)-\int_0^A e^{-t/v}B_b(t)\dd t
+  =v e^{-A/v}\big(&\lambda_b\log v+\ell_b-\gamma_E\lambda_b\\
+                  &+a_b\Re C+O(\sqrt v)\big).
+ \end{aligned}
+\]
+Here $\gamma_E$ is Euler's constant. In particular the physical error divided by $v\log(1/v)e^{-A/v}$ tends to $-\lambda_\epsilon>241$.
+\end{theorem}
+
+\head{Proof.}
+Write $\mathcal S$ for the sum of starting, increment and oriented side integrals of Section 512 acting on a kernel. Thus $B_b(t)=\mathcal S[K_b(t,\cdot)]$. On each side the exponential is bounded by $e^{-(A-t)py}$. Integrating in $t$ up to $A$ gains $1/(py)$, sufficient for absolute summation with $\dd y/y$. Write $u=E_b^{-1}(v)$, $M=\lfloor c_0/u\rfloor$ and $c=(M+1/2)u$ with $c_0$ interior to the admissible interval. Integrating the kernel gives
+\[
+ \frac{v E_b'}{E_b(E_b-v)}-e^{-T/v}M_v K_b(T,h),
+                 \qquad M_v=\frac{v E_b}{E_b-v}.
+\]
+The first sum equals $F_b(v)$ by the positive residue of Section 483 on the actual right sector. The last raw contour tends to zero at fixed $v$. The error therefore equals $e^{-T/v}\mathcal S[M_v K_b(T,\cdot)]$. The half-integer separation gives $|M_v|\le K v(1+j)$ on circle $j$. On the sides $|M_v|\le K\min(v,1/y)$. This proves the first estimate and justifies splitting at $T=A$.
+
+\clearpage
+\sct{516\quad The finite part of the signed error}
+Divide the endpoint error by $v e^{-A/v}$. The starting and short-arc terms now give $L_b(A)+O(v)$, since $|M_v/v-1|\le K v j(1+j)$ on circle $j$ and the increments have strict exponential slack. On the upper side the leading coefficient is $D_b=-a_b C/(2\pi i)$. The remainder in the integrand after removing this coefficient costs $O(y^{-1/2})$ against $\dd y/y$. Its integral changes by $O(\sqrt v)$ when inserting $M_v/v$, by integrating $y^{-3/2}\min(vy,1)$.
+
+In the leading term replace $M_v/v$ by $(1-vy/z)^{-1}$. The difference is at most $K v/(1+vy)^2$, so the error is $O(v\log(1/v))$. The integral is
+\[
+ \int_Y^\infty\frac{\dd y}{y(1-vy/z)}
+       =-\log v-\log Y+\log z-i\pi+O(v).
+\]
+Indeed $1-vy/z$ is in the upper half-plane and $\arg(-1/z)=\pi-\arg z$. In contrast the leading integral in $B_b(A-d)$ equals
+\[
+ \int_Y^\infty e^{-d y/z}\frac{\dd y}{y}
+       =-\log d-\gamma_E-\log Y+\log z+O(d).
+\]
+The remaining terms have the same limiting values by dominated convergence. Subtract the finite part, and combine the two conjugate sides. Since $-2\Re D_b=\lambda_b$, the extra constant is
+\[
+                   2\Re(D_b(\gamma_E-i\pi))
+                          =-\gamma_E\lambda_b+a_b\Re C.
+\]
+The dependence on $c$ cancels since the finite part belongs to the same continued germ. See \texttt{Endpoint109.md} for the uniform estimates.\hfill$\square$
+
+\head{Control with a real jump.}
+For $F(h)=C h e^{-A/h}$ with real $C$ and zero short proposal, every formal coefficient vanishes. The two leading logarithms cancel and the endpoint formula returns exactly the correct leading flat term. This check separates the information carried by the real and imaginary parts of the junction.
+

@@ -1,0 +1,3 @@
+PASS site 21000 460 two-method overlaps
+PASS site 13100 460 two-method overlaps
+PASS forced failed interval closure returns False for subdivision

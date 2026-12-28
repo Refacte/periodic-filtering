@@ -1,0 +1,65 @@
+\clearpage
+\sct{467\quad Counting zeros of the physical orbit transforms}
+The large-position conclusion has a local form, even for one observable. Use any fixed real linear row $L$ with $L f_1(0)\ne0$, extended complex linearly, and put $Y_k=L U_k$. Either coordinate suffices since the critical pencil kernel is spanned by $(1,\chi)^t$ with $\chi>0$.
+
+\begin{theorem}[Zeros on the scale of the delay]\label{zeros107}
+On the open strip $|\Im t|<2\pi a$ one has
+\[
+ \frac1{1+k}\log|Y_k(t)|\ \longrightarrow\ \frac{|\Im t|}{2\pi}
+                     \qquad \text{in }L^1_{\rm loc}.
+\]
+Consequently the number of complex zeros, counted with multiplicity, in any fixed rectangle $[u,v]+i[-d,d]$ with $u<v$ and $0<d<2\pi a$ is
+\[
+                 \frac{(1+k)(v-u)}{2\pi^2}+o(1+k).
+\]
+For a compact set in the strip disjoint from the real line the count is $o(1+k)$.
+\end{theorem}
+
+\head{Proof.}
+We give an independent lower bound for $P$ on the imaginary axis. Put $f(v)=g(v)^{-1/2}$ and $w=z/4$. Then
+\[
+ f(iz)=e^{-iw}\sqrt{2w/\sin(2w)},\qquad
+ \frac{f(iz)-f(-iz)}{2}=-i w\sqrt{\tan w/w}.
+\]
+By the Euler product for the sine, using $\tan w/w=(\sin w/w)^2/(\sin(2w)/(2w))$,
+\[
+ \log\sqrt{\tan w/w}=
+ \sum_{m\ge1}\frac{(1-2/4^m)\zeta(2m)}{2m}
+                         \left(\frac z{2\pi}\right)^{2m}.
+\]
+Each coefficient multiplying $(\tau z)^{2m}$ is at least $1/(4m)$, and exponentiation preserves this lower bound. Hence the odd part has imaginary coefficients of one sign. The even part has real coefficients.
+
+\clearpage
+\sct{468\quad From an angular deficit to local mass}
+The derivative Borel transform of $f(i\,\cdot)$ at real $R$ is $iP(iR)$. Taking one term in its imaginary part for $R>0$ gives
+\[
+ |P(iR)|\ge\frac{(\tau R)^{2m}}{16m(2m)!}
+          \ \ge\ c e^{\tau R} R^{-3/2}
+\]
+for large $R$ and $2m$ nearest $\tau R$, by Stirling. In particular $Y_k$ is not identically zero for sufficiently large $k$, also clear from the nonzero linear coefficient of $f$ in the rescaling at zero.
+
+Apply Sections 461--465 to $\log |Y_k|$ along any subsequence of positions. The upper estimates persist with the norm of $L$ incorporated. If the disk assertion had a strict deficit on that subsequence, the last argument of Section 465, now at $w=iT\log x$ alone, would give a strictly smaller exponential rate there for $|P(iT\log x)|$, since $L f_1(0)\ne0$. This contradicts the lower bound even if the subsequence grows arbitrarily quickly.
+
+Write $h(t)=\tau|\Im t|$ and $p_k=x^{-1}\log |Y_k|$. On every compact disk the positive part of $p_k-h$ tends uniformly to zero, and on every smaller open disk $\sup(p_k-h)\to0$. To deduce the asserted integral convergence, cover a fixed compact set by $O(r_0^{-2})$ disks of radius $r_0$ whose concentric triples are still in a fixed compact subset of the strip. In the inner half of each disk choose a point where $p_k\ge h-o(1)$, the error being uniform for the finite cover at fixed $r_0$. The area mean inequality on radius $2r_0$ about that point and the Lipschitz bound for $h$ bound the integral of $(h-p_k)_+$ on the original disk by
+\[
+                 4\pi r_0^2\big(2\tau r_0+o(1)\big).
+\]
+Indeed the enlarged disk contains the original disk and the opposite positive part is uniformly small throughout. Sum, let $k\to\infty$, then $r_0\downarrow0$. This argument does not require boundedness of the logarithm near its zeros.
+
+\clearpage
+\sct{469\quad The limiting measure and its scope}
+In distributions,
+\[
+   \frac{1}{x}\sum_{Y_k(t)=0} m_k(t)\,\delta_t
+       =\frac{\Delta p_k}{2\pi}
+       \ \longrightarrow\
+       \frac{\Delta h}{2\pi}
+       =\frac{1}{2\pi^2}\,du\otimes\delta_0(dy),\qquad t=u+iy.
+\]
+Here $m_k(t)$ is multiplicity. The first equality follows locally by factoring out the zeros and using $\Delta\log|t|=2\pi\delta_0$. The remaining logarithm is harmonic. The last equality follows by two integrations by parts in $y$. All measures are positive, so smooth inner and outer cutoffs give the rectangle statement since the limiting boundary mass vanishes. An outer cutoff away from the real line proves the remaining assertion.\hfill$\square$
+
+\head{Interpretation.}
+The limiting density per unit delay and per unit real length is $1/(2\pi^2)$. For example the number inside $[-\pi^2,\pi^2]+i[-1,1]$ is asymptotic to $1+k$. The conclusion concerns zeros of the derivative Borel transforms at increasing positions. It does not put every zero on the real axis, give individual spacing, or imply any singularity there.
+
+In particular zeros of an analytic transform and singularities that prevent continuation have different consequences. Even a family of entire functions can have such a limiting zero measure. The explicit control in Section 466 illustrates the issue. The outstanding problem is to prove or exclude an obstruction for the displacement, which is absent from the fully centered recurrence.
+

@@ -1,0 +1,7 @@
+PASS scalar residual and initial error [1.0011631e-60 +/- 2.70e-68] [1.5017447e-50 +/- 9.62e-59]
+PASS Newton step 1 power 100 correction [2.0000000e-50 +/- 3e-62] error [4.8000000e-79 +/- 4.51e-87]
+PASS Newton step 2 power 160 correction [4.8000000e-79 +/- 4.51e-87] error [2.7648001e-136 +/- 4.82e-144]
+PASS Newton step 3 power 270 correction [2.7648001e-136 +/- 4.82e-144] error [9.1729477e-251 +/- 7.74e-260]
+PASS Newton step 4 power 500 correction [9.1729477e-251 +/- 7.74e-260] error [1.0097157e-479 +/- 2.27e-487]
+PASS Newton step 5 power 940 correction [1.0097157e-479 +/- 2.27e-487] error [4.5000000e-927 +/- 1.24e-937]
+PASS final raw residual [9.0000000e-919 +/- 2.6e-929]

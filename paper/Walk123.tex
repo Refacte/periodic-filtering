@@ -1,0 +1,128 @@
+\clearpage
+\sct{682\quad Sharp error budgets for cumulative observations}
+
+Keep real observations and orient every margin towards the
+desired strict sign. The significance of a difference error
+depends on the number of times it enters later observations.
+
+\begin{theorem}[Sharp prefix test]\label{walk123}
+Let $a_n>0$ for integers $n\ge1$, and $B>0$.
+The simultaneous inequalities
+\[
+           a_n+\sum_{i=0}^{n-1}v_i>0\qquad(n\ge1)
+\]
+hold for every real sequence $v$ with $\sum_{i\ge0}v_i^2<B^2$
+if and only if $nB^2\le a_n^2$ for every $n\ge1$.
+Failure has a finite witness attaining zero in a prefix.
+\end{theorem}
+
+\head{Proof.}
+The squared sum over the prefix is at most $n$ times its
+energy, by Cauchy--Schwarz. For necessity, use $v_i=-a_n/n$
+on that prefix and zero afterwards. The energy is $a_n^2/n$.
+This proves both directions, including the case of equality
+in the sufficient inequalities.\hfill$\square$
+
+The full abstract equivalence and the witness are proved in
+\texttt{Walk123.lean}. For a closed energy ball each individual
+margin comparison must instead be strict. An infimum over all
+frequencies need not be attained.
+
+\head{One-sided information.}
+The sufficient direction holds with only the negative parts
+charged. The same witnesses give sharpness. With a bound on
+the supremum of the negative parts, the cost of reaching zero
+at prefix $n$ is $a_n/n$. This follows by summing the individual
+bounds and using the same flat prefix.
+
+These tests allow arbitrary positive increments. That freedom
+is useful when an estimate of total squared variation is too
+expensive. We next give the exact active lengths for the
+physical margins in the comparison class.
+
+\clearpage
+\sct{683\quad Removing the first omitted logarithmic contribution}
+
+Use $C_m,d_m$ from Section 669. Put
+\[
+ F=2(246)_{10},\quad \phi_m=(m)_{11}/F,\quad
+ Z_m=\phi_m d_m,\qquad u_m=Z_m-Z_{m-2}\quad(m\ge245).
+\]
+Retain the two values $Z_{243},Z_{244}$ of Section 673. By the
+all-orders expansion in Section 540, on each parity
+$Z_m=A_0+A_1/m+O(m^{-2})$, with possibly different constants.
+The geometric term is smaller than every fixed inverse power.
+Hence $u_m=O(m^{-2})$. The difference kills the constant on
+each parity. For $\theta=z\,d/dz$, these are precisely the
+coefficients from degree 245 of
+\[
+             \frac{(1-z^2)(\theta)_{11}}{bF} D_*(z).
+\]
+The falling factorial is applied before multiplication.
+
+\begin{theorem}[Two exact active lengths]\label{cost123}
+In the real residual class $d_m=O(m^{-11})$ with those two
+fixed values, the sharp open radii guaranteeing
+$C_m+d_m>0$ for all $m\ge245$ are as follows. The costs are
+computed on $u_m^-=\max(0,-u_m)$ for $m\ge245$.
+\[
+\begin{array}{c|c|c|c}
+\text{cost}&\text{radius}&\text{active }m&\text{length}\\\hline
+\|u^-\|_2 &(1491.807,1491.809)&261&9\\
+\|u^-\|_\infty &(407.884,407.886)&279&18
+\end{array}
+\]
+The radii are unchanged for the corresponding two-sided norms.
+In particular either $\|u^-\|_2\le1491$ or
+$\|u^-\|_\infty\le407$ suffices for onset at 230 under the
+premises of Theorem~\ref{result122}.
+\end{theorem}
+
+\head{Proof.}
+At $m=j+2n$, $j=243,244$ and $n\ge1$, the signed quantity
+multiplied by $\phi_m$ equals
+\[
+    a_{j,n}+\sum_{i=1}^n u_{j+2i},\qquad
+    a_{j,n}=\phi_m C_m+Z_j.
+\]
+All these margins are positive. Apply Section 682 on each parity.
+
+\clearpage
+\sct{684\quad The active indices and their meaning}
+
+Conclude Theorem~\ref{cost123}. Minimize $a_{j,n}/\sqrt n$
+and $a_{j,n}/n$ separately. Through $m=599$ the checker
+\texttt{green123.py} uses Sections 560 and 673 with all
+interval errors included. On the odd parity the displayed
+minima are strict. On the even parity they occur at 262 and
+280 and are in $(1533,1534)$ and $(419,420)$ respectively.
+From 600 onward $C_m>.99$ by the positive terms and the
+geometric ratio in Section 670. Both costs are larger than
+$.99\phi_{600}/600>1534$ since $n<m$ and $\phi_m/m$
+increases. Use the witness of Section 682 on one parity
+and set the remaining increments to zero. On each parity
+the resulting $Z_m$ is eventually constant, so the required
+decay holds.\hfill$\square$
+
+\head{Scope.}
+Only the two anchors are fixed in this optimality statement.
+Additional numerical information at $m=245$ or a restriction
+to the physical equations could raise the radii.
+Sufficiency uses the certified signs through $n=246$ and the
+new test from $n=247$. No assumption on the sign of the
+increments is needed. The 16 measured differences from $229$
+through $244$, using the same formula, all belong to $(-10,0)$.
+This comparison does not bound future differences.
+
+\head{An integral version.}
+Let $U$ be the projection of the analytic function in Section
+683 onto orders at least 245. The normalized boundary $L^1$
+norm of $U$, or of $U$ minus any polynomial through degree
+244, bounds each $|u_m|$ by Fourier inversion. Thus a bound
+of 407 suffices. Parseval gives the second route with an
+$L^2$ budget of 1491. Absolute convergence of the differenced
+series justifies both boundary evaluations.
+
+In the next test we instead seek a bound on the original
+weighted norm. A positive excursion can violate this test
+while preserving every required sign.

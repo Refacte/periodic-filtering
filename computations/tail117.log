@@ -1,0 +1,12 @@
+PASS 151, direct scan through degree 999 and cubic tail
+PASS 152, unique competing order 464
+PASS 157, all 1823 one-sided budgets and hidden threshold
+PASS 158, derivative-only envelope threshold approximately [0.1143194281 +/- 5.51e-11]
+PASS sharp hidden amplitude [1.338122190 +/- 4.51e-10]
+PASS decay 0 and signed tolerance [3.8100 +/- 1e-9]
+PASS decay 4 and signed tolerance [4.4400 +/- 1e-9]
+PASS decay 11 and signed tolerance [4.4900 +/- 3e-9]
+PASS unique critical exponent in (3.15495,3.15499), retained tolerance 4.34
+PASS contour pairs including radius 1.00155 with Q up to 2.1e39
+PASS leading slope alone, three collars, outer polynomial cutoff 2050
+No stationary coefficient or physical tail bound supplied.

@@ -1,0 +1,97 @@
+\clearpage
+\sct{634\quad Curvature behind the exceptional bands}
+
+Use Theorem~\ref{oddsign120} and its hypotheses. Put $u=\sqrt{13100/m}$ and $x=(64u-35)/29$. For $0<u\le1$ use the negative spatial argument of Section 618 with the \emph{exact} position polynomial through degree 229, exact time inputs and exact regular chart through spatial degree 641. Write $f_k(x)$ for either oriented coefficient, normalized with $-\sqrt m$. This definition extends the finite chart to real $m$. The physical coefficients are used only at odd integers.
+
+\begin{theorem}[Curvature at odd sites]\label{band121}
+For $1\le k\le229$ we have $f_k''(x)>10^{-4}$, and $f_0''(x)<-10^{-4}$, on $0<u\le1$. The corresponding physical sequences are strictly convex and strictly concave, respectively, in the coordinate $x$ for all odd $m\ge13101$. Across the 460 chart rows there are exactly 94 simple zeros here, two for each exceptional degree of the center and none elsewhere.
+\end{theorem}
+
+\head{Proof.}
+First take $3/32\le u\le1$. Use $r=1.8$, $H=(2\pi/5.4)^{229}$, $W=110H$. The ellipse estimate of Section 618 applies to both the retained and the exact finite chart. Indeed the position norm is below three on the $2^{-11}$ disk, the exact $\sigma$ costs below two, and Section 591 bounds the exact chart by $.207$ on the $.040$ spatial disk. Both normalized families are bounded by $W$ coefficientwise on the ellipse. Their pointwise real discrepancy is below $E=10^{-15}$ by the scalar part of Section 619.
+
+Use $n=148$ and interpolate the retained rows at $x_i=\cos(i\pi/n)$, $0\le i\le n$, including both endpoints. Write $P$ for a resulting polynomial. Each higher Chebyshev mode aliases to one mode of degree at most $n$, by reducing its index modulo $2n$ and reflecting. Each coefficient of the interpolant changes by at most $2E$ upon switching to exact nodal values, by cosine orthogonality with half weights at both endpoints. With $j=0,2$ put
+\[
+ R_j=4W\sum_{i>n}i^{2j}r^{-i}.
+\]
+Using $|T_i'|\le i^2$ twice gives $|T_i''|\le i^4$, since $T_i'$ has nonnegative Chebyshev coefficients summing to $i^2$ by the finite sine quotient. Consequently
+\[
+ |f_k-P|\le E+R_0,\qquad
+ |f_k''-P''|\le R_2+2E\sum_{i=1}^n i^4<.000030.
+\]
+For values, compare first with the retained function. For derivatives, interpolate the exact function first.
+
+\clearpage
+\sct{635\quad Curvature at the logarithmic end}
+
+Continue the proof of Theorem~\ref{band121}. For the preceding interval \texttt{bandcheck121.py} differentiates the Chebyshev coefficients twice. The signed constant of $P''$ minus the absolute sum of its remaining coefficients clears $10^{-4}$ plus the derivative debit, with sign reversed at $k=0$. It tests the four odd integers $a_k-2,a_k,b_k,b_k+2$ in each exceptional row. Strict convexity gives exactly two simple crossings in the indicated gaps by monotonicity of secants. The remaining 413 rows exceed $3\cdot10^{-6}$ by bisection with derivative bound given by the absolute coefficient sum of $P'$.
+
+For $0<u\le3/32$ put $M=13100$, $q=u^2/M$, $z=-q\log q$, $\beta=1/(-\log q-3)$. Here primes on the inputs refer to $u$. For a retained row $g$ in the coordinate $u$, evaluate the triple
+\[
+ (g,g',\beta g'').
+\]
+Use $q'=2u/M$, $\beta q''=2\beta/M$, $z'=2u(-\log q-1)/M$ and $\beta z''=2/M$. The three inputs $q,z,z'$ increase from zero. In the product rule the cross term is $2\beta g'h'$, and in composition with $F$ the extra term is $\beta F''(g)(g')^2$. Keep $2/M$ fixed in the last input for $z$. The resulting third field is affine in a formal parameter replacing $\beta$, since the lower two fields are independent of this parameter.
+
+For $V$ first enclose its values by Section 615. For each derivative take that unknown field zero in the time map, keep all earlier fields, then divide the output field by
+\[
+ 1-q\bar\sigma\{1/V+eL'(eV)\}.
+\]
+Indeed this is one minus the coefficient of the missing field, invertible by its constant term. This uses $L,e$ of Section 615. On each of six equal subintervals, \texttt{smallband121.py} tests the affine field at zero and the maximum $b$ of $\beta$ there. With the same curvature signs the lower bounds are $10^{-7}$ and $.0002$, respectively. Thus the signed second derivative exceeds $.0002/b>.002$ since $0<\beta\le b<.1$. All retained rows themselves exceed $10^{-5}$ here.
+
+\clearpage
+\sct{636\quad Returning from the chart to the physical sites}
+
+Continue the proof of Theorem~\ref{band121}. Compare the two finite charts on the circle $|w-u|=u/2$ in the small interval, replacing $u$ by $w$ and using $\log M-2\log w$. With $a=|w|<1$,
+\[
+ a^2(\log M-2\log a+\pi)<22,\qquad
+ a^{126}(\log M-2\log a+\pi-\log(.991)+24)<38
+\]
+by monotonicity. These are the bounds needed for the logarithms in the time ball and the mesh tail, respectively. Thus the Section 619 comparison applies on the disk with 76 in place of 68. It even gives
+\[
+ |f_k((64w-35)/29)-g(w)|<10^{-15}a^2 .
+\]
+Indeed the normalized spatial and mesh omissions carry factors $a^{269}$ and $a^{126}$, respectively. The normalized derivative with respect to the unscaled time carries $a^2$, since
+\[
+ \frac{\sqrt M}{|w|}\left|\frac{ds}{dv}\right|
+ =\frac{\sqrt M}{|w|}|s|\frac{|q|\,|e^{hv}|}{2|VE(hv)|}
+ <.4a^2.
+\]
+The moving tube has no role in this comparison. Cauchy's derivative estimate gives a debit at most $2(3u/2)^2\,10^{-15}/(u/2)^2=1.8\cdot10^{-14}$ in the $u$ coordinate. Multiplication by $(29/64)^2$ converts the resulting signed second derivative to the $x$ coordinate and leaves more than $10^{-4}$.
+
+Finally take consecutive odd sites $m,m+2,m+4$. Each absolute spacing in $x$ exceeds
+\[
+ (64/29)\sqrt M/(m+4)^{3/2}>10^{-4}(M/m)^{3/2}.
+\]
+After reversing sign at degree zero, the chord gap at the middle point exceeds $10^{-4}$ times half the product of the two spacings, by subtraction of the quadratic $10^{-4}x^2/2$. Section 613 charges at most $3.02\cdot10^{-113}(M/m)^{319.5}$ per value. Twice this error is smaller than the gap. Thus every consecutive pair of secant slopes is strictly ordered. This proves the physical claim and completes the argument.\hfill$\square$
+
+\clearpage
+\sct{637\quad The first logarithmic correction}
+
+Use the notation and hypotheses of Theorem~\ref{correction120}. Write $D_k=[t^k]D(t)$ and $\sigma_0=\sigma(0)$.
+
+\begin{theorem}[Signed logarithmic term]\label{logband121}
+Uniformly through $0\le k\le229$,
+\[
+ Z_{m,k}=cD_k+\frac{(-1)^m}{\sqrt m}\,c_2[t^k]D(t)^2
+     +c\,\sigma_0(k-\tfrac12)D_k\frac{\log m}{m}+O(1/m).
+\]
+Here $1.88094<\sigma_0<1.88095$. After orientation the logarithmic term is strictly positive in both components at every positive degree and negative at degree zero.
+\end{theorem}
+
+\head{Proof.}
+Use the exact finite chart as in Section 620. Uniformly on $|t|\le5/(2\pi)$ the time equation gives
+\[
+ V=1+\sigma_0\frac{\log m}{m}+O(1/m),
+\]
+since the position polynomial and both other logarithms stay bounded, and $\sigma-\sigma_0=O(1/m)$. With $e=mh/(2\pi)=t+O(1/m)$, the normalized spatial argument is
+\[
+ V^{-1/2}D(eV)=D(t)+
+ \left(tD'(t)-\tfrac12D(t)\right)\sigma_0\frac{\log m}{m}+O(1/m).
+\]
+The arguments stay in a fixed smaller disk of analyticity, and the quadratic remainder $O((\log m)^2/m^2)$ is absorbed. Replacing this expression by $D$ inside the second spatial term costs $O((\log m)/m^{3/2})$. All remaining terms, including the mesh dependence of the first two coefficients and the independent moving tube at the extracted slots, cost $O(1/m)$ as in Section 620. Cauchy's formula gives the claim. The chart input checked by \texttt{bandcheck121.py} bounds $\sigma_0$. The signs follow from Section 616.\hfill$\square$
+
+\head{Strict approach along all odd sites.}
+As odd $m$ increases from 13101, the oriented width at every positive degree through 229 and the oriented center at each odd degree from 3 through 229 decrease strictly to their limits. Both degree-zero coefficients increase strictly to their limits.
+
+Indeed, use $u$ in place of $x$, reversing the outputs at degree zero. For all these rows the secant slope from $u=0$ tends to zero as $u\downarrow0$, except for the reversed center constant where it tends to $\gamma/\sqrt{13100}>0$. By Theorem~\ref{band121} the interior secants increase strictly from left to right. Each dominates the limiting endpoint slope by taking limits of secants and inserting one more interior interval. This proves the assertions since $u$ decreases with $m$. At center degree one the oriented endpoint slope is $-\pi\gamma/\sqrt{13100}$, as $[t]D^2=-\pi$ and $\chi_1=-1$. The decreasing conclusion excludes this case.
+

@@ -1,0 +1,3 @@
+balanced index, shift [1.1292565e+37 +/- 6.96e+29] [-28.120 +/- 4.42e-4]
+PASS bracket at trial integer 11298437964171784919682360012382928896 excess upper [1.0226186473e-34 +/- 3.10e-45]
+PASS Cauchy price and neighboring-index uncertainty below 1e-18

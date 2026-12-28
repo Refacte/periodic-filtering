@@ -1,0 +1,8 @@
+certified 249 residues, variation, strip upper [621.0090248 +/- 3.66e-8] [1.664431077 +/- 4.29e-10] [2.890597282 +/- 2.25e-11]
+certified 250 residues, variation, strip upper [621.0088763 +/- 3.95e-8] [1.659340612 +/- 1.67e-10] [2.870174406 +/- 3.30e-10]
+absolute 1e-6 terms 107 -l -116 u -10 step [0.184869553 +/- 3.80e-10]
+absolute 1e-12 terms 335 -l -346 u -12 step [0.101969717 +/- 9.30e-12]
+absolute 1e-18 terms 686 -l -697 u -12 step [0.0704004893 +/- 1.62e-11]
+absolute 1e-30 terms 1755 -l -1763 u -9 step [0.0434788773 +/- 1.23e-11]
+absolute 1e-60 terms 6570 -l -6557 u 12 step [0.0222282773 +/- 3.87e-11]
+absolute 1e-100 terms 17730 -l -17673 u 56 step [0.0134580145 +/- 9.26e-12]

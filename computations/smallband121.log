@@ -1,0 +1,13 @@
+PASS second derivative debit, odd-site spacing and tube comparison
+PASS beta 0 460 rows on 0 0.0156250
+PASS beta upper 460 rows on 0 0.0156250
+PASS beta 0 460 rows on 0.0156250 0.0312500
+PASS beta upper 460 rows on 0.0156250 0.0312500
+PASS beta 0 460 rows on 0.0312500 0.0468750
+PASS beta upper 460 rows on 0.0312500 0.0468750
+PASS beta 0 460 rows on 0.0468750 0.0625000
+PASS beta upper 460 rows on 0.0468750 0.0625000
+PASS beta 0 460 rows on 0.0625000 0.0781250
+PASS beta upper 460 rows on 0.0625000 0.0781250
+PASS beta 0 460 rows on 0.0781250 0.0937500
+PASS beta upper 460 rows on 0.0781250 0.0937500

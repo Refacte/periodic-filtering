@@ -1,0 +1,5 @@
+PASS known multibin solution, hidden coefficient, alias, incompatible budget
+PASS zero data at 256 and B=3000 beyond derivative-only budget
+PASS zero data, sharp hidden-mode obstruction at 2048
+PASS all-row energy changes the decision for identical data
+Synthetic real data only. Full derivative norm required.

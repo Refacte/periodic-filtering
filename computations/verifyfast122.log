@@ -1,0 +1,3 @@
+PASS triangular substitutions overlap both power-series implementations on 850 coefficients
+PASS shared exponentials and delayed Jacobian on five complex or real test points
+PASS altered radius, node, component, coordinate width and duplicate marker rejected

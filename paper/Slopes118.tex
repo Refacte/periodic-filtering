@@ -1,0 +1,36 @@
+\clearpage
+\sct{590\quad A sharp test on a short slit}
+
+Use the grid, signed tolerance $4.34$, first-slope hypotheses and $E_0$ of Section 582, with the numerical bounds there replaced below. Set $\rho=1+\delta$, $t=\log\rho$, $P=P_++P_-$. In the comparison class fix the two leading log coefficients and use the same eleven-term weights to define the readings. Higher log coefficients and the analytic remainder may vary.
+
+\begin{theorem}[Short slits and the outer Fourier norm]\label{short118}
+There is a largest $\delta_*$ such that
+\[
+ 0<\delta\le\delta_*,\qquad
+ \frac{\delta P}{b}+\frac{E_0}{bt}<\mathrm e
+\]
+and the signed readings force onset at 230 in this class. It satisfies
+$.0000484<\delta_*<.0000485$. The budget constant $\mathrm e$ cannot be increased uniformly even with ten additional log coefficients fixed at each endpoint.
+\end{theorem}
+
+\head{Proof.}
+Write $k=a+3$, $p=\delta P/b$, $c=E_0/(bt)$. A tail discrepancy $w_{a+4}x_{a+4}/b-u_0(a)$ has cut contribution bounded by
+\[
+ \frac{P}b\int_0^\delta \frac{ku}{(1+u)^{k+1}}\,\dd u
+ \le p\min\{k\delta/2,1/\mathrm e\}.
+\]
+The integrand peaks at $1/k$. The outer contribution is $c kt e^{-kt}\xi_a$ with $\sum_{a\ge N}|\xi_a|^2\le1$ by Bessel. This proves all tail signs.
+
+For each retained $j$ sum over $a=j+\ell N$, $\ell\ge1$, with $F_a=q^\ell s(a)$. Set
+\[
+ C_j=\sum F_a J_a,\qquad Y_j(t)^2=\sum (F_a kt e^{-kt})^2.
+\]
+For $\delta\le.0000485$, $\sum F_a k\delta/2<Y_j(t)$ by the first term of the latter. Thus the adverse debit from these two sources is strictly below $\mathrm eY_j(t)$. The functions
+\[
+ r^j\{m_j+\sigma_j(G_j-C_j)-\mathrm eY_j(t)\}
+\]
+decrease. Only row 2047 reaches 4.34 in the bracket. Its crossing defines $\delta_*$. See \texttt{slopes118.py} and \texttt{RowsReview118.md} for the estimates.
+
+Above this crossing, locally, finite polynomials approaching the adverse Fourier row with $P=0$ defeat the test. For the budget constant, take even $k\to\infty$ and $t=1/k$. Kill the coefficient at $k$ and cancel other high positive Fourier modes to arbitrary accuracy by polynomials. The remaining negative modes cost $O(P\delta^{3/2})$. The head fits the readings freely. The detailed constructions are in the review.\hfill$\square$
+
+For example $\rho=1.000042$, $P\le1000b$ and $E_0\le500000$ suffice with the readings. These physical inputs are still unproved.

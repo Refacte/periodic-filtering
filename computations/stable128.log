@@ -1,0 +1,8 @@
+3 eta and xi upper in 1e-9, lower in 1e-6 270073361 481069879 -3618633
+5 eta and xi upper in 1e-9, lower in 1e-6 108385394 294438813 -1963896
+11 eta and xi upper in 1e-9, lower in 1e-6 10510340 135059088 -590984
+21 eta and xi upper in 1e-9, lower in 1e-6 926767 70870340 -67890
+29 eta and xi upper in 1e-9, lower in 1e-6 466928 51336433 88841
+39 eta and xi upper in 1e-9, lower in 1e-6 176583 38179340 194388
+55 eta and xi upper in 1e-9, lower in 1e-6 64851 27075292 283332
+PASS exact moment reconstructions and sign bounds 1575

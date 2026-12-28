@@ -1,0 +1,3 @@
+PASS finite time, omitted slots, parameter and slope charges
+PASS two sharper caps, forcing ball, projected derivative error below 1e-21
+PASS exact single-degree sensitivity intervals and physical-prefix rectangle

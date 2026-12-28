@@ -1,0 +1,140 @@
+\clearpage
+\sct{794\quad Matching the physical germ on a larger cut}
+
+Keep the critical and sector inputs of Sections 716--717. Write
+$f(x)=B_\epsilon(Ax)$, $A=2\pi^2$, $P=2^{2^{10^8}}$,
+$H=P^{10000}$, $S=H^3$. In this comparison only, set
+\[
+ n_*=P^{117020}=S^{5851/1500},\quad Y=2^{74}n_*,\quad D=2^{13}A n_*.
+\]
+Take $d=2^{-78},\ \delta=d^2/8$ and $R=1+\delta$.
+
+\begin{theorem}[Earlier angular bounds]\label{wider129}
+In the slit disk of radius $R$ one has the following estimates,
+including the outer limits. On $|x|\le R,\ |\Re x|\le1-d^2/4$
+one has $|f(x)|\le e^{6n_*}$. At either endpoint write
+\[
+ f(\pm(1+v))=U_\pm(v)+\Lambda_\pm(v)\log(-v).
+\]
+Both $U_\pm$ and $\Lambda_\pm$ are holomorphic on a neighborhood of $|v|\le d$ and
+\[
+ |U_\pm(v)|\le e^{200Y},\qquad
+ |\Lambda_\pm(v)|\le e^{350+D|v|}.
+\]
+After subtracting the logarithmic terms through degree ten,
+the outer modulus is at most $e^{202Y}$. The signed physical
+coefficients are positive from $1+2^{169}S^4$.
+
+With the additional chart and projection inputs of
+Theorem~\ref{wider128}, both oriented germs on $|u|\le\delta$
+satisfy
+\[
+ \|q-P_3\|<3\cdot10^{-70},\quad
+ \|W-P_W\|<3\cdot10^{-45},\quad \|W'-P_W'\|<6200 .
+\]
+The six real signs of that theorem persist to $\delta$.
+Also $|[v^j]\Lambda_\pm|<10^{40}$ for $1\le j\le3$.
+\end{theorem}
+
+\head{Proof.}
+The detailed estimates are in \texttt{CollarReview129.md}.
+Retain the weights of Section 716. There are at most $2S+3$
+central sites of weight at most $(2S)^{3/2}$. The uniform mesh
+cost is thus at most $10S^{5/2}P^{10}|h|$.
+This permits a data disk $S^{-2.6}$ up to site 100.
+On input radius $S^{-2.9}$ the full regular chain costs
+$S^{2.61}$ in variations per unit input. The delayed data
+then vary by less than $S^{-.29}$, inside the stationary
+budget $P^{-6000}$.
+The full response costs at most $S^3$.
+
+\clearpage
+\sct{795\quad Two different comparisons at the same seed}
+
+For cost $l\ge n_*$ and $|h|\le2c/l$, split the fixed seed
+comparison at $i_0=4096S$. Here $c=2^{-12}$.
+The seed preimage stays to the right of the obstacle on
+$|h|\le1/(8i_0)$. Its two tails and variation cost
+\[
+ 2P^{104}e^{-i_0}+16Pi_0|h|<S^{-2.9}/4 .
+\]
+At the two matching sites $\pm S$ use Cauchy on radius
+$S^{-2}$ to bound the change at the actual mesh by
+$2PS^2|h|$. With the common critical prefix this costs
+less than $S^{-1.9}$ in states. Even the $S^{3/2}$ conversion
+then fits the old budget. The last negative half gives fast
+error below $S^{-3.9}$. Freeze the full time as in Section 717
+before applying the outgoing inverse on the translated grid.
+
+On the high lines the old projection and identification
+apply. The analytic and normalized physical errors now use
+\[
+ \nu_a=3\cdot2^{-57},\qquad \nu_y=3\cdot2^{-75}.
+\]
+Indeed the respective rates before floors and losses are
+$2^{-55}$ and $2^{-73}$, using $r=2^{-18}$. At physical
+height $y\ge Y$ even the short cost $2^{-72}y-2$ exceeds $n_*$.
+The middle-line mean still needs the second small factor
+of Section 545.
+
+For the directional sum use $N=m+2^{200}S$ and $\xi=x/R$,
+so $|\xi|\le1$. The same projection gives separation
+$d^2/64$ from nonzero periods. The fixed hull price
+$2H+4S+40$ fits $(d^2/400)2^{200}S$. The comparison
+at $J=S$ from $m\ge n_*$ now costs at most
+\[
+ \frac{2e^{-\lambda S}}{1-e^{-\lambda}}
+       +\frac{56P(S+2^{200}S)}{m+2^{200}S}<S^{-2.9}/4 .
+\]
+The first contour costs at most a polynomial times
+$e^{4(n_*+2^{200}S)}$ and the remaining geometric sum
+has exponent at most $4(2^{200}S+1)$ apart from polynomial
+factors. This gives $e^{6n_*}$.
+
+\clearpage
+\sct{796\quad One exponential for each entire remainder}
+
+Write $c_0=(E_1+\log)(0)$ after removing the logarithm and
+$H_k=\sum_{j=1}^k1/j$. The recurrence of Section 539 gives
+\[
+ E_{k+1}(z)=\frac{(-z)^k}{k!}(c_0+H_k-\log z)
+        -\sum_{\substack{l\ge0\\ l\ne k}}
+              \frac{(-z)^l}{l!(l-k)} .
+\]
+At height $Y_j$ put $z=\zeta Y_j$ as in that section.
+After splitting the logarithm, each analytic coefficient costs
+at most $(12+k+\log Y_j)e^{\tau Y_j}$ on
+$|\zeta|\le\tau=1.1Ad$. The mesh ratio is $1/32$ and
+\[
+ \tau+2^{-77}<\min(\nu_y,r\nu_a).
+\]
+Thus the subsequent entire terms sum while the initial
+circle and first moment retain their physical lower limit
+$Y$. This gives $e^{200Y}$. Regroup only the log term
+at $n_*$ using $2^{13}Ad<\nu_a/2$.
+The outer logarithms cost below 200 in modulus.
+Cauchy on $1/D$ gives the derivative price $e^{351}De^{Du}$
+on the cut. With $k_0=2^{169}S^4$ one has
+$k_0\delta/4=256S^4>256Y$ and $32e^{351}D+64/\delta^2<k_0b$,
+so Section 541 applies.
+
+Finally in the chart comparison of Section 765 charge
+the whole finite doubling chain at its smallest mesh radius.
+For every $j$ the amplitude is bounded by
+\[
+ 10^{301+13j}+10^{-700+44j}+10^{-3500+44j}j!.
+\]
+Only the infinite comparison needs the factorial. Use this
+from $j=30$ and the old low orders through 29.
+The successive ratios at $\delta$ are below one half even
+after differentiation. Summation gives the stated errors,
+and $8\cdot10^{-22},2\cdot10^{27}$ for the first two
+derivatives of $q-P_3$. The low jets and positive
+average give the signs. The harmonics through order 14
+have norm below one at $10^{-5}$. The analytic factors
+of Section 765 thus give $10^{20+5j}$ for either amplitude
+in orders $j\le3$. Multiply by at most $20^j/(\pi j!)$
+for the log coefficient.\hfill$\square$
+
+The shortened interval still cannot be covered by the computed
+prefix. The regular part remains in the angular test.

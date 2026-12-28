@@ -1,0 +1,11 @@
+slot 300 margin above [0.1596427839 +/- 4.88e-11]
+slot 301 margin above [0.1509246073 +/- 3.16e-11]
+slot 302 margin above [0.1454085558 +/- 2.73e-11]
+slot 303 margin above [0.1443796343 +/- 4.83e-11]
+slot 304 margin above [0.1514441147 +/- 4.66e-11]
+slot 305 margin above [0.1433024178 +/- 4.57e-11]
+slot 306 margin above [0.1381830967 +/- 1.87e-11]
+slot 307 margin above [0.1109660167 +/- 3.05e-11]
+PASS all strips aligned at 252 through 307, margin at least [0.1109660167 +/- 3.05e-11]
+PASS overlap with all 52 preceding signed enclosures
+PASS with fixed center, at least 212 prices must change for sign and 215 for a free step

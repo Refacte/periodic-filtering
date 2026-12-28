@@ -1,0 +1,12 @@
+PASS same dyadic frames, conversion [1.361196807 +/- 4.13e-10]
+PASS reverse integer bound 5599209321 27882964418229 units 1e-7, error [7.62597677e-1119 +/- 4.49e-1128]
+PASS six partial derivatives at .00034
+PASS radius [1.0330 +/- 1e-9] time [31.699439 +/- 1.99e-7] G [3.6892745e+14 +/- 4.59e+6] terminal [8.904040e-63 +/- 4.80e-70]
+PASS residual and cap [3.049623e-64 +/- 1.50e-71] [1.570196e-62 +/- 2.12e-69] [2.104646e-60 +/- 4.37e-67] [2.488914e-56 +/- 8.38e-64]
+PASS radius [1.1020 +/- 1e-9] time [31.384155 +/- 1.92e-7] G [9.7214520e+14 +/- 2.46e+6] terminal [1.124476e-61 +/- 3.36e-68]
+PASS residual and cap [5.660227e-65 +/- 4.67e-72] [1.137543e-61 +/- 1.57e-68] [4.000000e-80 +/- 2.6e-90] [1.436966e-56 +/- 4.97e-63]
+PASS time and chart at 3r, held chart inputs and raw equations at 4r
+PASS remote radius .02598 and positive-part comparison, weighted charge 2j
+PASS 223 last charges [2.993046e-20 +/- 2.20e-27] [0.0001433928 +/- 3.94e-11] [3.110358e-5 +/- 1.84e-12]
+PASS proposed order 264, last charges [6.456463e-5 +/- 4.66e-12] [7.970231e-5 +/- 2.73e-12] [0.0001391555 +/- 3.32e-13]
+PASS disk-class obstructions [0.0006336070 +/- 1.43e-11] [0.0005953189 +/- 2.21e-11]

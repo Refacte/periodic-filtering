@@ -1,0 +1,77 @@
+\clearpage
+\sct{477\quad What the centered bounds do and do not see}
+We continue on the regular branch of Sections 420--423. The question is whether $\sum B_n\epsilon^n$ has positive ordinary radius. An interval of Borel continuation gives no upper bound on the exponential type at infinity. A large coefficient at a remote position may come from spatial scaling alone. We improve both tests below.
+
+\head{Clarifications for Sections 439--476.}
+See the line reviews in \texttt{Critical107.md}, \texttt{Critical110.md} and \texttt{Critical112.md}. The extension by $4m$ in Section 452 uses Section 431 with its ratio below $.51$ on small circular disks. Equivalently take the larger fixed integer of Section 448 throughout that comparison. No claim of a ratio below $.5$ from Section 431 is needed. The extraction in Section 460 uses the different lengths of Sections 442--443.
+
+For Section 459, if $F$ has a constant term and $A$ is an analytic unit, the complete formula is
+\[
+ \mathcal B(AF)=A(0)\mathcal BF+F(0)\mathcal BA+
+                          (\mathcal BA)*(\mathcal BF).
+\]
+The middle term is entire and must be included. Integrate the continued germ against the translated entire kernel along any continuation path, using a short segment in a continuation disk at the moving end. The reciprocal unit gives the converse.
+
+If the terminal degree satisfies $m/n\to\infty$, the difference in Section 460 has \emph{entire} derivative Borel transform. Indeed the tail after division by $n!$ has root bounded by $O((m/n)e^{-.49m/n})$ and the tangent error has the same limit zero. This removes the radius-30 restriction for that test within the strip. It does not imply an ordinary error of zero root limit.
+
+\head{Next steps in the argument.}
+We first exploit angular dependence in the parameter, then prove an exact law at every positive exponential spatial weight. Finally we determine which intermediate positions can attain the rate at a tie.
+
+\clearpage
+\sct{478\quad A larger domain for the physical transform}
+Set
+\[
+ D=23\pi/20,\quad \rho=3\pi/2,\quad R_*=.445D,\quad L_*=D\rho/2,
+ \quad T_*=L_*+R_*=10.12024\ldots .
+\]
+\begin{theorem}[Directional physical estimate]\label{angular108}
+The derivative Borel transforms of $\mathcal H,\Omega,v,\Lambda v$ are holomorphic on
+\[
+           {\cal U}=\{t:\operatorname{dist}(t,[0,L_*])<R_*\}.
+\]
+In particular $\mathfrak b(\mathcal H)\ge R_*=1.60771\ldots$. Every smaller positive rate is available in the optimal truncation estimate of Theorem~\ref{frozen107}.
+\end{theorem}
+
+\head{Proof.}
+The full estimates are in \texttt{Critical110.md}. Before inverting the rows of Section 440 use
+\[
+ \eta=.116,\quad P(v)=\frac{1-(v/D)^2/2}{1+(v/D)^2/2},
+ \quad I(v)=\int_0^1 P(sv)\dd s,\quad G(v)=\sqrt D e^{-\eta I(v)/2}.
+\]
+Multiply the normalized unknowns and equations of degree $j$ by $G(jh)^j$ on $|h|\le\min(\delta_0,D/j)$. The new fixed-gap symbol replaces $w$ by $Q(jh)w$ where $Q(v)=D e^{-\eta P(v)}$, since $(vI(v))'=P(v)$.
+
+On $|v|=D$, $|Q(v)|<\operatorname{dist}(v,2\pi i\mathbb Z)$. Indeed for $z=(\Re v/D)^2$, $\Re P(v)=3/(1+8z)$, and the squared distance to the nearer of $\pm2\pi i$ in units of $\pi^2$ is at least $.85^2+2.3z$. With $Z=6/23$ this suffices for $z\ge Z$. On $[0,Z]$ the log loss is at most $\log(23/17)(1-z/Z)$ by convexity. Its product with $1+8z$ is below $3\eta$ by the quadratic maximum. The fast condition follows from $D+\max |Q|<2a$.
+
+\clearpage
+\sct{479\quad Controlling the modified chart}
+The inverse symbol is thus uniformly bounded on a disk of radius strictly greater than one. The row multiplier ratio from $i$ to $k$ costs at most $D^{(k-i)/2}$ since $\Re P\ge1/3$. Increase the Cauchy circle constant in Section 440 accordingly. The fixed-gap cancellation and summable column bounds persist. In a nonlinear product each positive degree $i$ outside a largest slot costs at most $K^i$ extra, where $K=e^{3\eta/2}<\sqrt2$, by $\Re I\le3$. The bootstrap proceeds from $Kt/\sqrt2$ to $t$, up to $t=1$. This proves summability of the modified norms.
+
+On the degree-$m$ terminal circle $|\xi|=c_*|G(mh)|/\sqrt m$, $c_*<\sqrt{\mathrm e}$, use
+\[
+ |G(mh)/G(ih)|^2\le(m/i)^{3\eta}
+\]
+by integrating the logarithmic derivative using $\eta\Re(I-P)\le3\eta$. The $i$th term is bounded by
+\[
+       C i^{1/4}(c_*/\sqrt{\mathrm e})^i(i/m)^{(1-3\eta)i/2}.
+\]
+The first term uses the bounded linear coefficient separately. This gives $O(m^{-1/2})$ on the circle including the shifted chart by a slight enlargement. For the fixed tenth-degree comparison inside this circle use the individual bounds through degree 16 and $(1-3\eta)17>11$ for the rest. Schwarz's lemma supplies the defect power $m+1$.
+
+Take $A=\rho/D$, $N_m=\lfloor Am\rfloor$. At the terminal block the squared ratio before division by $c_*^2$ is
+\[
+         \frac{|v|}{|e^{Av}-1|\,|G(v)|^2}+o(1),\qquad v=mh .
+\]
+For $v=Dz$, $|z|=1$, the log of the leading quotient is bounded by $.11-\rho(\Re z)_+$. Indeed the rational check in \texttt{angles108.py} with the estimates in \texttt{Critical110.md} gives $.11$ on the left semicircle. Reflection to the right multiplies the denominator by $e^{\rho\Re z}$.
+
+\clearpage
+\sct{480\quad Keeping the directional gain}
+The uniform bound on the full disk follows by the maximum principle with the removable value at zero. On the infinite sector tail the upper ratio before division by $c_*^2$ is at most $(2/\rho)e^{3\eta}+o(1)<1$. Thus Sections 431 and 442 apply for $\lambda<.445$ close to $.445$ and $c<D$ close to $D$, giving the truncation estimate.
+
+Write $P_m$ for the finite regular part and $\Delta_m=P_{m+1}-P_m$. On $\epsilon=cz/(m+1)$, $|z|=1$, both scaled log meshes approach $cz$ uniformly. For any small $\delta>0$, with $c,c_*$ near their limits, the finite block comparison gives
+\[
+ |\Delta_m(\epsilon)|\le C_\delta
+         e^{-m(.445+\rho(\Re z)_+/2-\delta)} .
+\]
+Only the extra monomial, a bounded number of defects and polynomial transport enter. For $t$ in a compact subset of $\mathcal U$ we have $\Re(t/z)\le L_*(\Re z)_++R_*-\tau$ with $\tau>0$. Thus integrating $\Delta_m(u)e^{t/u}\dd u/(2\pi i u^2)$ on this circle costs $O((m+1)e^{-\kappa m})$ with $\kappa>0$. Normal summation and coefficientwise telescoping prove the result, using Section 477 and the centered strip for the other transforms.\hfill$\square$
+
+\head{The first gain on the positive ray.}
+For $0<T<T_*$ the proof in \texttt{Critical110.md} also recovers the actual positive-mesh branch by integration up to $T$ with error $O_T(e^{-T/\epsilon})$. An infinite tail estimate must be supplied separately from the contour estimate for increments. We give a stronger two-length construction next. Its contours use different terminal distances on different arcs and include integrals joining the arcs. Omitting these integrals would give the wrong Taylor coefficients.

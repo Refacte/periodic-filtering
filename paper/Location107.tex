@@ -1,0 +1,42 @@
+\clearpage
+\sct{472\quad Where the growth occurs}
+We now locate the coefficients responsible for the exact weighted radius. This gives a test for the physical problem which includes the endpoint weight and the possibility of tied radii. For an array $X_{n,k}$ write
+\[
+ M_n(X,b)=\sup_{k\ge0} e^{-b(1+k)}\|X_{n,k}\|/n!,
+ \qquad
+ R_X(b)=\big(\limsup_n M_n(X,b)^{1/n}\big)^{-1}.
+\]
+Write $V_{n,k}=V^{(n)}_{n,k}$, always omitting just the displacement of the current degree. The vector $v_n$ used earlier is $V_{n,0}$.
+
+\begin{theorem}[Location, endpoint and the physical threshold]\label{location107}
+For $0<b<a$, every sequence of entries of $S$ attaining the maximal exponential rate at $b$ has
+\[
+ \frac{1+k}{n}\longrightarrow \frac1b .
+\]
+More precisely the limsup of the weighted $n$-th roots restricted to $|(1+k)/n-1/b|\ge\eta$ is strictly below $1/(2\pi b)$ for every $\eta>0$. The same statements hold for each fixed nonzero real row. In both cases the weighted radius at $b=a$ is $2\pi a$ and a maximizing sequence with $(1+k)/n\to1/a$ exists there.
+
+For the two-component arrays and $0<b\le a$,
+\[
+ \boxed{\qquad R_V(b)=\min\{2\pi b,\mathfrak b(\mathcal H)\}.\qquad}
+\]
+If $\mathfrak b(\mathcal H)<2\pi b$, every sequence attaining the maximal exponential rate for $V$ has $(1+k)/n\to0$. If $\mathfrak b(\mathcal H)>2\pi b$ and $b<a$, every such sequence has $(1+k)/n\to1/b$.
+
+Here an attaining sequence has $n\to\infty$ and the individual weighted and factorial-normalized $n$-th roots tend to the reciprocal radius. No assertion of attainment at every large order is made.
+\end{theorem}
+
+\clearpage
+\sct{473\quad Comparing adjacent spatial weights}
+\head{Proof.}
+Write $x=1+k$. For $0<s<\min(b,a-b)$ and $x/n\ge1/b+\eta$, comparison with the weight $b-s$ gives the restricted upper rate
+\[
+       \frac{\exp(-s(1/b+\eta))}{2\pi(b-s)} .
+\]
+The log derivative at $s=0$ is $-\eta$. For $x/n\le1/b-\eta$ the analogous upper rate is $\exp(s(1/b-\eta))/(2\pi(b+s))$, again with log derivative $-\eta$. Theorems~\ref{weighted107} and \ref{transverse107} therefore imply the first assertions.
+
+At the endpoint the upper rate is at most $1/(2\pi a)$ by monotonicity from below. At every $b<a$ choose a sequence of entries attaining its rate. The same entries have rate $e^{-(a-b)/b}/(2\pi b)$ at $a$. A diagonal selection as $b\uparrow a$ proves equality and yields the claimed spatial location. It would require another argument to rule out additional locations at this endpoint.
+
+For the last assertions put $h_*=\mathfrak b(\mathcal H)$, allowing infinity. Section 456 gives the same radius for $\Omega$. The weighted rate of $t_k\Omega_n$ is $1/h_*$ by boundedness and $t_0\ne0$. On $x/n\ge\eta>0$ it is at most $e^{-b\eta}/h_*$. Thus in $V_{n,k}=S_{n,k}-t_k\Omega_n$ unequal rates give the larger rate by the triangle inequality in both directions. The location conclusions follow by the same comparisons on the excluded sets. At equality use a sequence of $S$ with $x/n\to1/b$, including the diagonal sequence at $a$. The subtracted term is exponentially smaller there, so cancellation cannot lower the rate. This proves the formula.\hfill$\square$
+
+\head{Decision still needed.}
+In particular ordinary convergence of the physical series requires $R_V(b)=2\pi b$ throughout $0<b\le a$. An earlier plateau would prove divergence and give the exact physical Borel radius. Equality throughout would leave open later singularities and even growth slower than factorial but faster than geometric. The proof identifies where the universal part of the weighted growth comes from. It does not certify an earlier plateau.
+

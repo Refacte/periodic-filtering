@@ -1,0 +1,245 @@
+\clearpage
+\sct{788\quad Two changes of scale for the finite grid}
+
+The preceding conclusions describe the older calculations.
+Here we keep their analytic and physical assumptions, but
+read the whole terminal ball at the new positions. There is
+no appeal to equality of a scalar replay with an earlier
+midpoint. The rate, branch and chart hypotheses, correct
+interval arithmetic and the identification with the physical
+series remain necessary. See \texttt{TransferReview129.md}.
+
+\begin{theorem}[One coefficient of the infinite replacement]\label{slot129}
+Let $228\le k\le272$, $r=1/4096$, $J=2450$, $M=21000$.
+In the variable $z/r$ the stripped output of Section 660
+has infinite replacement error in coefficient $k$ at most
+\[
+ \frac{18\cdot88008}{.81}\eta_k,\qquad
+ \eta_k=(M/J)^{k+5}\,2M
+ \left(\frac{1.155}{.02678\sqrt M}\right)^{2002}.
+\]
+\end{theorem}
+
+\head{Proof.}
+The coefficient majorant in \texttt{wide118.py}, with exactly
+the old initial 45 slots, gives a sum below $.139$ at mesh
+radius $.003$ and spatial radius $.0268$ through degree 2001.
+See \texttt{spatial129.py}. Use $a_j=rJ/j$ as in Section 667.
+For $j\ge M$ the time bound in Part 3.3 of
+\texttt{ReachReview124.md} gives $\|s_j\|\le1.155/\sqrt j$.
+Use an independent residual disk of radius $.02678$.
+On $|w-1|\le.001$ in the shift equation its displacement is
+below $.001$ and its gain below $.002$. In particular
+$.02678/\sqrt{.999}<.0268$ and the absolute chart price with
+the mesh sum is below $.15$. Thus the normalized rows cost
+less than 100 on this disk by the same integral estimates
+as before. They vanish through spatial degree 2001.
+Only the residual uses the new disk. At actual arguments the
+original trajectory and comparison tubes still apply.
+
+\clearpage
+\sct{789\quad Where the number of coefficients matters}
+
+\head{Proof continued.}
+Write $q_j=(1.155/(.02678\sqrt j))^{2002}$.
+In the moving frame the forcing costs at most
+$200q_j/(1-.30)$ and the barrier is $W_j=2j q_j$.
+Under homogeneous transfer it contracts relative to $W_j$ by
+\[
+ (1+33/j)(1+1/j)^{k-1000}
+ \le (1+695/j)^{-1}\le 1-600/j .
+\]
+The spare $1200q_j$ covers the forcing. The old remote
+datum $O_M(j^{-320})$ disappears because $320-k-33\ge15$.
+The original tube argument uses also $15(J-10)>10J$ and
+$k+1<312$. As in Section 678 the homogeneous bound
+on the common part uses $1+5/j$ before changing the norm.
+Thus the price at $J$ is $\eta_k$, or $9\eta_k$ in the
+constant frame.
+
+For the stationary fixed point of Sections 660--661 keep
+the whole jet. The old $10^{13}$ test becomes an equality
+at $k=269$. Replace it for this proof by
+\[
+ 2(k+1)(1.5\cdot10^{10})/.81<1.02\cdot10^{13}.
+\]
+Still $9\eta_k<10^{-56}$ and
+$18\eta_k(1.02\cdot10^{13})<10^{-600}$.
+This closes the same ball and identifies its stationary jets.
+
+Only now read a single coefficient. In either derivative column
+the coefficient of each mesh power after substitution is
+bounded by $88008/(1-.1)^2$. Indeed the two forcing series
+have absolute sums at most $10^{-56}$ against scalar radius
+$10^{-55}$. For a fixed output power, convolving the
+substituted powers with the mesh coefficients uses their
+supremum times the absolute sum of the powers. Equivalently
+for any fixed forcing monomial each contributing index
+selects only one mesh coefficient. Multiply once more by
+the forcing difference, of norm at most $9\eta_k$ per
+coordinate, sum the two columns and integrate on the segment.
+No sum over final output powers is needed.\hfill$\square$
+
+\clearpage
+\sct{790\quad Splitting the alias at a shorter upper trajectory}
+
+Let $P_M$ denote the finite stripped displacement from the held
+polynomial in Section 641. Keep $J$ and the lower problem
+unchanged. Define $P_N$ by terminating the upper trajectory
+instead at $N=19000$ on the degree-641 spatial chart,
+using the same analytic parameters. Put $a=4096\rho$ with
+$\rho=6381510/10^{12}$ and
+\[
+ \mathcal A_k(g,U)=\frac{U}{g^k((g/a)^{429}-1)} .
+\]
+
+\begin{theorem}[Two finite returns]\label{alias129}
+In the normalized variable $4096z$,
+\[
+ \sup_{|4096z|\le1.17}|P_N|<10^{-54},\qquad
+ \sup_{|4096z|\le1.033}|P_M-P_N|<10^{-112}.
+\]
+The alias in reading coefficient $0\le k<429$ of $P_M$
+costs at most
+$\mathcal A_k(1.17,10^{-54})+\mathcal A_k(1.033,10^{-112})$.
+\end{theorem}
+
+\head{Proof.}
+All scalar tests are in \texttt{bridge129.py}.
+Use Parts 3.1--3.2 of \texttt{ReachReview124.md} with
+$x=1.17/4096$. The rate increment is below $.00036$ and
+$|\sigma|<1.89$. The common time equation on radius 32
+has displacement below $30.4$ and
+$-\sin((N+32)x/(1-x))>.74$ with argument between
+$\pi$ and $2\pi$. On $J\le j\le3000$ even the bound on
+the radius-32 disk is below $19.04$, so we can use 21.
+For $t=(j+l)x/(1-x)$ use
+\[
+ |s_j|^2\le \frac{t}{j-l}
+           \max((1-e^{-t})^{-1},1/.74)
+\]
+from the two arcs of Section 676. The right side decreases
+on each piece with $l=21,32$ separately. This gives
+$|s_j|<.02396$ throughout, with $|s_N|<.0198$.
+
+\clearpage
+\sct{791\quad The auxiliary inverse and the common part}
+
+\head{Proof continued.}
+With $.02398$ for current argument use shift radius $2.12/J$
+and gain $4.26/J$. The delayed argument stays in $.024$.
+The critical comparison still costs $1.02x+12/J^2$ on the
+shift and $.013x+.0001/J$ on the spatial input. The six
+partial bounds are checked again at rate increment $.00036$.
+The surcharge in Section 626 is below $1.75x+.05/J$.
+The total transfer product $G$ is below $4.43\cdot10^{13}$.
+No terminal chart change is needed. Thus the physical
+homotopy price and converted comparison satisfy
+\[
+ \begin{split}
+ H&=3G\,2(N-J)\,2\cdot10^5(.024/.038)^{642}<7\cdot10^{-105},\\
+ c_J&=3\{H+.22(.02396/.04)^{270}
+           +.207(x/.007)^{63}/(1-x/.007)\}<5.31\cdot10^{-61}.
+ \end{split}
+\]
+This is a strict first-exit bound throughout the tube.
+Compare the same reference polynomials at radii $r,2r$ by
+H\"older with exponent $\log(1.17)/\log2$.
+The high ordinary, terminal and fold terms use exactly the
+products and reference equations on $2r,3r,4r$ of that review.
+No upper trajectory is evaluated at those larger radii.
+The resulting ordinary, converted terminal and fold residuals
+are below $1.97\cdot10^{-63},5.77\cdot10^{-61},5\cdot10^{-80}$.
+The uniform map change on the extra state ball is below
+$10^{-60}$. The right defect remains below $10^{-9}$, the
+step below $10^{-37}$ and the projected price below
+$2.02\cdot10^{-55}$.
+
+For the difference restore radius $1.033$. Evaluate the upper
+maps at the \emph{same} position, that of the auxiliary solution.
+The time branches agree by uniqueness. For $N\le j\le M$
+the spatial argument is below $.0177$ by the earlier two-arc
+test with $.82$. At $M$ switch from degree 641 to 2001,
+splitting at 951. Only on $N\le j<M$ is there a new
+degree-641 residual to pay.
+
+\clearpage
+\sct{792\quad What is transported and what is observed}
+
+\head{Proof continued.}
+Below $N$ both trajectories solve the very same equations.
+Carry the difference alone on that segment. With the
+Section 677 product $G_0<3.69\cdot10^{14}$ on the entire
+interval and $w=.0177$, the converted discrepancy is bounded by
+\[
+ 9G_0\left\{.7(w/.032)^{642}+.6(w/.026)^{952}
+ +2(M-N)\,2\cdot10^5(w/.038)^{642}\right\}
+ <2.07\cdot10^{-144}.
+\]
+Here the two restrictions of the chart have identical low
+coefficients. The initial comparison uses the two bounds
+$.175,.15$ and the factor four of the moving frame.
+The factor nine outside accounts for the exit from the
+moving frame and the change at $J$. As in the separate
+homotopies this strict bound prevents first exit. Evaluating
+the original stationary system at the auxiliary solution
+now leaves only a terminal right-hand side. Its averaged
+inverse has projected terminal bound $88008$, giving the
+second assertion. Apply ordinary Cauchy estimation at
+$k+429l$, $l\ge1$, separately to the two functions and
+sum the geometric series.\hfill$\square$
+
+\head{Interpretation.}
+Only the longer problem is sampled. The shorter one serves to
+bound aliases. Using the two separately solved stationary
+positions in the upper comparison, or using radius 1.17
+for the entire longer trajectory, would not justify these
+prices. Nor is the error of replacing infinity by the shorter
+trajectory charged in this calculation.
+
+\clearpage
+\sct{793\quad The full grid at the refined centers}
+
+Keep the assumptions stated at the start of this supplement
+and both preceding comparisons. Write $R_i,T_i,F_i$ for
+the raw incoming, terminal and fold bounds of Section 762,
+now evaluated at the new dyadics.
+
+\begin{theorem}[A longer signed prefix]\label{extended129}
+With the complete evidence in \texttt{circle129},
+$X_{229}<-4.30$, $X_{230}>16.88$ and $X_n>24.52$ for
+$231\le n\le261$. The signed coefficients are positive
+also for $262\le n\le272$. The permanent onset on these
+premises is either 230 or at least 274.
+\end{theorem}
+
+\head{Proof.}
+Use a full-ball terminal pass with time residual less than
+$10^{-1210}$ and radius $2\cdot10^{-1210}$ per real component
+at the new position. The entire evaluation is enclosed
+before resetting its midpoint. For this output define
+\[
+ E_i=23900000000 R_i+11500000 T_i+4F_i,\qquad
+ \bar E=(E_0+2\sum_{i=1}^{214} E_i)/429 .
+\]
+Verify the tubes pointwise as before. The rational reader
+\texttt{evidence129.py} tests the exact dyadics, complete
+runs, residuals and the new mean. Use the negative-phase
+Fourier average of $-Y_i\log(1-z_i)/(2z_i)$ at
+$z_i=\rho e^{2\pi\mathrm i i/429}$ with conjugate pairs.
+Here $Y_i$ is the new position. Retain the analytic addition
+and held-polynomial allowance of Section 762.
+
+With $k=n-1$ define
+$f_k=A^k/((k-3)!\,226\cdot227 b)$.
+To the center interval so obtained charge
+\[
+ f_k4096^k\left(
+ \frac{18\cdot88008}{.81}\eta_k
+ +\mathcal A_k(1.17,10^{-54})+\mathcal A_k(1.033,10^{-112})
+ +\frac{\bar E}{a^k}\right).
+\]
+The outward enclosures are in \texttt{readout129.log}.
+They test both signs at the transition separately.
+This gives the assertions by the positive normalization.
+\hfill$\square$

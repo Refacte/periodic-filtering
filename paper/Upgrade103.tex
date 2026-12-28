@@ -1,0 +1,91 @@
+\clearpage
+\sct{439\quad A larger Borel disk for the physical filter}
+In Section 430 taking absolute values of individual shifts loses cancellations. We can invert a whole series of shifts at the same parameter value before estimating their contribution. All statements here concern the physical regular part $\mathcal H$ and the coefficients $B_n$ of Section 420. We use the hypotheses and the selected branch of Theorem~\ref{uniform106}.
+
+\begin{theorem}[Cancellation within each parity]\label{frozen107}
+In the chart estimate of Section 430 replace $2/j$ by $\pi/j$. For every $0<t<\sqrt\pi$ and sufficiently small fixed $\delta_0>0$,
+\[
+ \sum_{j\ge1}(a_j+b_j)t^j<\infty.
+\]
+The physical Borel series $\sum_{n\ge1}B_n z^n/n!$ has radius at least
+\[
+ S=\frac{\pi}{2}(1-e^{-3\pi/2})>1.55.
+\]
+For each fixed $0<s<S$, $p=\lfloor s/|\epsilon|\rfloor$, and small nonzero $\epsilon$ with $|\arg\epsilon|\le\pi/6$,
+\[
+ \mathcal H(\epsilon)-\sum_{1\le n<p}B_n\epsilon^n
+ =O_s\big(|\epsilon|^{-3/2}e^{-s/|\epsilon|}\big).
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the analytic equilibrium eigenbasis $P_0$ of Section 430. Write $D=\operatorname{diag}(1/\mu,r\mu)$, $z=-\mu$, $d_j=\min(\delta_0,\pi/j)$ and
+\[
+ q_i=P_0^{-1}f_i/\sqrt{i!},\qquad
+ L_{k,i}={\bf1}_{k=i}I+D[\xi^k]X_h(\xi)^i\sqrt{i!/k!}.
+\]
+The chart equation at degree $k$ is $\sum_{i\le k}L_{k,i}q_i=H_k$, after multiplying by $P_0^{-1}C(0)^{-1}/\sqrt{k!}$, with $H_k$ the negated nonlinear part in these units. The equations start at degree one with $H_1=0$. The off-diagonal terms have even gaps.
+
+The slow diagonal has no new zero on these disks since $|(k-1)h|\le\pi$. The fast root stays beyond $10>e^{\pi/2}$. Removability at zero and uniform diagonal inversion on the large-index circles give a positive starting radius as in Sections 420--421.
+
+\clearpage
+\sct{440\quad Inverting a series of shifts at one parameter}
+Fix $t^2<R<\pi$ and a large $j$ with $|h|=\pi/j$. On $|w|\le R$ put
+\[
+ M_j(w)=I+D z^j e^{-w/2},\qquad M_j(w)^{-1}=\sum_{p\ge0}U_{j,p}w^p.
+\]
+The slow entry of $M_j$ is $1+(-1)^j\exp(-((j-1)h+w)/2)$. The modulus of $(j-1)h+w$ is uniformly between $0$ and $2\pi$ with strict margins for large $j$. This excludes both parity obstructions. The fast perturbation of $1$ has modulus at most $|r|\exp(((j+1)\pi/j+R)/2)$, eventually bounded strictly below one since $4\alpha_0>\pi$. Hence $\|U_{j,p}\|\le C_R R^{-p}$.
+
+For $0\le 2p<j$, multiply the equation at $k=j-2p$ by $U_{j,p}$ and sum, always at the same $h$. All lower-degree disks contain this circle. The coefficient of $q_{j-2l}$ becomes
+\[
+ E_{j,l}=\sum_{p=0}^l U_{j,p} L_{j-2p,j-2l}.
+\]
+Then $E_{j,0}=I$ and $\sup_{|h|=\pi/j}\|E_{j,l}\|\to0$ for each fixed $l\ge1$. Indeed for fixed $p\le l$,
+\[
+ L_{j-2p,j-2l}=[w^{l-p}]M_j(w)+o(1)
+\]
+uniformly by the fixed-gap expansion of Section 430 and $z^{-2l}\to1$. The leading sum is a coefficient of $M_j^{-1}M_j$.
+
+To control all gaps at once choose $b>\sqrt{\mathrm e R}$. Cauchy on $|\xi|=b/\sqrt k$ as in Section 421 yields $\|L_{k,i}\|\le C(\sqrt{\mathrm e}/b)^{k-i}$ for $i\le k$ on $|h|\le d_k$, with finitely many small rows absorbed into $C$. Thus $\|E_{j,l}\|\le C'R^{-l}$. The same bound holds for the shift alone in the corresponding gap variable.
+
+\clearpage
+\sct{441\quad Nonlinear terms and the full parameter disks}
+The maximum principle for $q_j$ and the boundary equations of Section 440 let us estimate $\sum_{j\le N}a_jt^j$. Each column $i$ of the transformed off-diagonal terms has cost
+\[
+ \sum_{l\ge1}t^{2l}\sup_{|h|=\pi/(i+2l)}\|E_{i+2l,l}\|\longrightarrow0
+\]
+as $i\to\infty$ by dominated convergence. Only transformed rows are included. Initial columns have bounded cost. The transformed nonlinear terms have total cost at most
+\[
+ \frac{C_R}{1-t^2/R}\sum_{k\le N} t^k\sup_{|h|\le d_k}\|H_k\|.
+\]
+The shift alone bounds the $b_j$ partial sums by a fixed multiple of the $a_j$ partial sums at the same weight. The largest-index argument in Section 430 now applies unchanged. Given summability at $t/\sqrt2$, the last display costs a bounded term plus an arbitrarily small multiple of the $a_j$ partial sums. Absorbing and iterating up to any fixed $t<\sqrt\pi$ proves the chart assertion.
+
+\head{The coordinate bound.}
+Let $\rho=3\pi/2$ and $L=\rho/(1-e^{-\rho})$. We claim
+\[
+ \min_{|v|\le\rho}\left|\frac{e^v-1}{v}\right|=1/L .
+\]
+Use the reciprocal maximum principle. On the circle write $v=x+iy$ with $y\ge0$. For $y\ge\pi$ we have $\cos y\le0$ and $|e^v-1|\ge1$. For $0<y<\pi$ the derivative of $|e^v-1|^2$ along the circle with respect to $x$ is
+\[
+ 2e^x(e^x-\cos y-xg),\qquad g=\sin y/y.
+\]
+Here $0\le g\le1$ and $1-\cos y\ge2(1-g)$ by $\tan(y/2)\ge y/2$. If $x\ge-2$ use $e^x\ge1+x$. If $x<-2$ use $-\cos y-xg\ge1$. Hence the minimum occurs at $x=-\rho$.
+
+\clearpage
+\sct{442\quad The longer disk and the exponential rate}
+For $x=\Re y$ large at bounded height and $|h|x\le\rho$, the coordinate in Section 421 uses the logarithm of $U$ continued from $h=0$. Indeed $p_0/x=(1-e^{-v})/v+O(1/x)$ with $v=h x$. The leading function has a holomorphic logarithm on $|v|<2\pi$. Use it with $\log x$ and the small relative correction for $U$ within $O(\log x)$ of $p_0$. The contraction has derivative $O(1/x)$ there. Consequently
+\[
+ u/x=(e^v-1)/v+O((1+\log x)/x),\quad
+ |\xi|^2\le(L+o(1))/x,\quad |\dot\xi|\asymp x^{-3/2}.
+\]
+The two characters and their shift identity continue from the real germ. A fixed enlargement of the full-disk tube in Section 430 covers the sector overlap since $\phi/x\ge1/L$. The derivative estimates still hold and the finite transport costs only a polynomial in the terminal distance.
+
+Set $A=L/\pi$ and $N_m=\lfloor Am\rfloor$. For $0<c<c_h<\rho/A=\pi(1-e^{-\rho})$ take $|h|\le c_h/m$. Then $x_i|h|\le\rho$ eventually on the finite chain and its bounded extra block. For any $a_*<\sqrt{\mathrm e\pi}$, choose $t<\sqrt\pi$ with $a_*<t\sqrt{\mathrm e}$. The Stirling and Schwarz argument of Section 431 applies with this $a_*$ on $|h|\le\pi/m$. The terminal ratio is at most
+\[
+ \frac{\sqrt{L/A}+o(1)}{a_*}=\frac{\sqrt\pi+o(1)}{a_*}.
+\]
+On the infinite sector tail use $|\xi|^2\le2T$ and $2<L$. Thus for every $\lambda<1/2$ sufficiently close to $1/2$, choosing $a_*$ sufficiently large gives errors $O(e^{-\lambda m})$ including polynomial losses. The translated terminal sign follows the alternating character for each $N_m$.
+
+Telescope to the stationary solve as in Section 431, then use $|\epsilon|\le c/m$. The same summation gives Borel radius at least $\lambda c$ and exponential accuracy for each $s<\lambda c$ by decreasing $\lambda$. Let $\lambda c$ approach $S$ from below.\hfill$\square$
+
+This improves the physical upper bounds on coefficient growth. Ordinary convergence still requires control without the factorial weight.

@@ -1,0 +1,3 @@
+PASS exact spacing comparisons for N=4..11 and large-N constants
+PASS finite derivative inequalities 196560
+PASS true translations 1170 excluded boundaries 2340

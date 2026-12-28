@@ -286,7 +286,7 @@ Indeed the analytic argument $\Omega$ gives the same coefficients below $n$. Sta
 For $L=O(\log Q)$, sum $[C_2(j+L+1)/Q]^j$ up to a small fixed multiple of $Q$ by successive ratios at most $1/2$. Above that cutoff use $A/j^2$. Hence $b\le C(1+L+A)/Q$. If $A/\sqrt Q\to0$ on a further subsequence, then $A(b+r^L)\to0$, so $\|v+t_0\Omega_n\|=o(\|v\|)$. This contradicts convergence since $t_0\ne0$ and $\|v\|^{1/n}\to\infty$.\hfill$\square$
 
 \head{A numerical stress test.}
-With jet degree 171 and 1,300 bits, \texttt{StressFold.py} gives alternating signs from 3 through 50 at lengths 122, 220, 335 and 510. At 60 the first two values are positive while the last two are about $-3.715\cdot10^{37}$. After substitution $\epsilon=4Rz/(1-z)^2$ the last two degree-60 values even differ in sign. The diagnostic discards radii. It does not verify any infinite sequence of records. Convergence of the physical series remains open.
+With jet degree 171 and 1,300 bits, \texttt{StressFold.py} gives alternating signs from 3 through 50 at lengths 122, 220, 335 and 510. At 60 the first two values are positive while the last two are about $-3.715\cdot10^{37}$. After substitution $\epsilon=4Rz/(1-z)^2$ the last two degree-60 values even differ in sign. The diagnostic discards radii. It does not verify any infinite sequence of records. This test leaves convergence open. The later contour argument proves divergence.
 
 \clearpage
 \sct{438\quad Relations to earlier results}
@@ -305,5 +305,5 @@ The spatial order $1/2$ for a suitable cubic parabolic problem is consistent wit
 \head{The comparison and coefficient analysis.}
 For positive $h$ the comparison sum equals $h\sum_{m\ge1}e^{-ymh}/(1-re^{-mh})$. For related Borel analysis of Euler--Maclaurin sums see \href{https://arxiv.org/abs/math/0703641}{Costin and Garoufalidis}. For implicit resurgent operations see \href{https://arxiv.org/abs/1212.4477}{Sauzin}. For factorial composition rules see \href{https://arxiv.org/abs/1603.01236}{Borinsky, Theorem 35}. The calculation here tracks both imaginary contributions explicitly. The singularity analysis of \href{https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf}{Flajolet and Odlyzko} is background for the square-root transfer. Section 427 optimizes the depth of one specified nested expansion over a weighted coefficient ball.
 
-\head{Scope of the preprint.}
+\head{Scope through Section 438.}
 The sign and convergence statements for the logarithmic coefficients, the physical regular remainder and the divergent scalar example have different hypotheses. Nothing in the comparison establishes physical divergence. The computational companion provides reproducible tests and the longer estimates, including the numerical limits of the diagnostics.

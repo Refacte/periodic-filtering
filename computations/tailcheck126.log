@@ -1,0 +1,5 @@
+PASS earlier indices, telescope, directional split and delayed outer budget
+PASS signed raw logarithms by exact finite differences, W and beta charges
+PASS interpolation and rescaled square estimates
+PASS Jacobi matrix and differential normal form by exact beta arithmetic
+PASS discrete gradient and triangular trial costs, Airy scaling factor

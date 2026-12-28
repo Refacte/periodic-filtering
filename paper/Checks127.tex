@@ -1,0 +1,206 @@
+\clearpage
+\sct{746\quad Integer certificates for the adverse floors}
+
+There is no need to infer a double root from nearly zero residuals.
+Here is the discrete assertion used by the new Lean replay.
+For a finite list of integer rows $(c_i,q_i,l_i,h_i)$, $0\le i\le d$,
+let $q_i\ge0$, $q_{-1}=q_{-2}=0$, and let $X$ be a natural number.
+Test $l_i\le h_i$, $q_{d-1}=q_d=0$, $c_d>0$ and
+\[
+ c_i=10^6q_{i-2}-2000Xq_{i-1}+X^2q_i .
+\]
+Test also, with $T=\sum_i\max(c_il_i,c_ih_i)$,
+\[
+ T<0,\qquad 100000^2T^2>100008^2\,10^{18}\sum_i c_i^2 .
+\]
+
+\begin{theorem}[Integer separation]\label{integer127}
+Passing lists have $\sum c_ix^i\ge0$ for all real $x\ge0$.
+For any real vector $v$ with $10^9v_i\in[l_i,h_i]$ whenever
+$c_i\ne0$ and $s^2=\sum c_i^2$, we have
+$c\cdot v<-1.00008s$. If also $s\ge0$ and
+$c\cdot v+c_d y=M+e$ with $M\ge0,\ e\ge-s$, then $y>0$.
+\end{theorem}
+
+\head{Proof.}
+The polynomial is $(1000x-X)^2\sum q_ix^i$ including the two
+top slots. The scalar product is at most $10^{-9}T$. Squaring
+the strictly positive lower bound on its negative gives the
+claim, also immediate for $s<0$. Use $c_d>0$ for the last step.
+See \texttt{Cert127.lean}.\hfill$\square$
+
+For Sections 740 and 742 choose $X=1091,1063,1082,1056$
+respectively in row order. The 290 lists in the four
+\texttt{Proof} modules pass by kernel reduction. Unused
+coefficients are zero. The external script \texttt{proofs127.py}
+reconstructs each row and checks the outward boxes. The passage
+from physical inputs to those boxes remains external to Lean.
+
+\clearpage
+\sct{747\quad Where to check the next four orders}
+
+The final residual at an exact proposed position is more useful
+than the number of digits requested from an arithmetic library.
+Keep the branch, tubes, exact positions, terminal evaluation and
+comparison assumptions of Sections 705--706. Retain the finite
+replacement proof through order 254 as detailed in
+\texttt{SampleReview127.md}. Here are sufficient tolerances,
+with all positions held at the recovered dyadics.
+
+\begin{theorem}[Final residual test]\label{final127}
+At each of the 215 independent nodes let the regular residuals
+in the final proof sweep be below $10^{-1148}$ and the two fold
+residuals below $10^{-1138}$ in the original raw coordinates.
+Keep the terminal allowance of Section 705. Then
+\[
+ X_{251}>28.54,\quad X_{252}>28.28,\quad
+ X_{253}>27.98,\quad X_{254}>14.90 .
+\]
+\end{theorem}
+
+\head{Proof.}
+In Section 705 use units $10^{-1147}$ on the incoming rows.
+The initial error is at most $.004$ in each component.
+On the first step the two row sums are below two, hence
+$2(.004)+.1(1.087)<1.087$. Thus after that step the old
+majorant applies without alteration. Use units $10^{-1137}$
+in Section 706. This keeps the debit below $6.33$ including
+the old dyadic reconstruction error. The ratio of the two units
+has not changed. The smaller residuals preserve the old tubes.
+
+The transform in \texttt{samplecheck127.py} gives the following
+outward bounds. The last column is the multiplier of this debit
+in absolute units, including the contour radius.
+\[
+\begin{array}{r|r|r|r}
+ n&\text{center above}&\text{fixed cost below}&\text{multiplier below}\\\hline
+251&28.55057&.000000358&8.27\cdot10^{1122}\\
+252&28.28403&.000117&1.031\cdot10^{1127}\\
+253&28.02452&.03805&1.281\cdot10^{1131}\\
+254&27.77181&12.765&1.584\cdot10^{1135}
+\end{array}
+\]
+Subtract both costs to conclude.\hfill$\square$
+
+The two replays at nodes 0 and 53 meet the new tolerances.
+This does not verify the other 213. At 255 the fixed charge
+alone already exceeds 5390 in this test.
+
+\clearpage
+\sct{748\quad Uniform rounding with an endpoint atom}
+
+In Sections 723--731 use $10^{-180000}\le h\le10^{-100}$,
+$m\ge K_*$, $T=mh,\ \sigma=T^{1/3}$, and
+\[
+ C(h)=a((2+h)(1+h)/4)^{1/3},\quad
+ J_m=T/2+C(h)\sigma-2-13h/2.
+\]
+Keep the common integral and long-cut estimates of Sections
+718--719. Suppose $5000<W<6000$ to $1000h$ and
+$h\,\mathrm{Lip}(\omega)\le\eta\le.01$ for
+$\omega(t)=W(u(t))/2$, extended constantly from that cutoff.
+Put $\tau=\eta+10^{-10000}$.
+
+\begin{theorem}[Uniform support and plateaus]\label{plateau127}
+For any $A\ge0$ let $N_m(A)$ be the greatest degree for which
+$(Z_{m+2j}-a_0+A)_{j=0}^N$ is representable on
+$[(1+h)^{-2},1]$. Then
+\[
+ \lfloor J_m-\tau\rfloor\le N_m(A)\le\lceil J_m+\tau\rceil-1 .
+\]
+The lower test gives interior membership. At fixed $A,h,\eta$
+on either parity the increment from $m$ to $m+2$ is zero or one.
+A complete plateau of length $s$ starting at $m$, with
+$m-2\ge K_*$, satisfies $|hs-1|\le2\tau+h+12/\sigma^2$.
+\end{theorem}
+
+\head{Proof.}
+Full estimates are in \texttt{JacobiReview127.md}, Parts 2--5.
+Use $t=1-x,\ L=1-(1+h)^{-2}$ and write $\mathcal Y_A$
+for the moment functional, $\mathcal Y=\mathcal Y_0$.
+Set $N=2d+1+\beta$. For inclusion use $\beta=0,1$ at odd
+and even degrees with $A=0$, then add the atom. For exclusion
+use $\beta=2,1$ respectively, adjusting $d$. Both tests now
+annihilate the atom. In all three cases use
+$\mu_{d,\beta}=\max\mathcal Y(t^{\beta+1}p^2)/
+\mathcal Y(t^\beta p^2)$ through degree $d$.
+
+\clearpage
+\sct{749\quad Why rounding alone would miss monotonicity}
+
+For $|N-J_m|\le2$ all the required Gram denominators have
+lower bound $e^{-8T}$ in the normalization of Section 724,
+including one extra polynomial degree. Replacing the integral by
+the extended density costs less than $e^{-190T}$ in the quotient.
+With $\alpha=(m-13)/2$, the adjacent Jacobi gap costs at most
+$100/\alpha$ even at $\beta=2$. Subtracting the weight at the
+mean as in Section 731 gives a charge $.96\eta$ after multiplication
+by $m$. The common turning parameter is $N+\alpha+2$.
+In the Airy coordinate $z$, the error of the potential from $z$
+is bounded by $1000(1+z^2)/\sigma^2$ on $[-6,\sigma]$.
+The Wronskian against the decaying solution gives slope error
+below $10^4/\sigma^2$ at 1. Propagation on $[-6,1]$ and
+bracketing the simple largest zero give
+\[
+ \left|m(\mu_{d,\beta}-L)-4(N-J_m)/(1+h)^3\right|
+ \le .96\eta+me^{-190T}+10^{82}/\sigma<\tau .
+\]
+This proves both tests by compression and the polynomial
+$t^\beta(L-t)p^2$.
+
+For $N=N_m(A)$ use $\beta=0,1$ as in the inclusion test.
+At the shift by two the functional becomes
+$f\mapsto\mathcal Y_A((1-t)f)$. For any nonzero $p$ through
+degree $d$, let $M_i=\mathcal Y_A(t^{\beta+i}p^2)$.
+Strict variance by the extra Gram degree gives
+\[
+ (M_1-M_2)/(M_0-M_1)<M_1/M_0\le L .
+\]
+Thus this degree survives. The rounding inequalities and
+$h\le J_{m+2}-J_m\le h(1+4/\sigma^2)$ exclude a jump of two.
+At a first occurrence of value $p$, the center lies between
+$p-\tau$ and $p+\tau+h(1+4/\sigma_{m-2}^2)$.
+Subtract at successive first occurrences to obtain the plateau
+bound.\hfill$\square$
+
+\clearpage
+\sct{750\quad The exact inverse inside the rounding band}
+
+\begin{theorem}[Endpoint mass threshold]\label{atom127}
+Under Section 748 let $|N-J_m|\le2$, $N=2d+1+\beta$ with
+$\beta=0,1$. Write $R_N(A)$ for the quotient maximum in
+Section 748 with $\mathcal Y_A$ in both forms. The smallest
+support width is $(1-R_N(A))^{-1/2}-1$, and at this width
+the measure is unique. Adding an arbitrary finite endpoint
+mass can buy at most one additional degree. It can do so only
+when the first failed degree at zero mass is odd.
+\end{theorem}
+
+\head{Proof.}
+Compression gives a measure up to the largest node, including
+equality. For even degree restore the mass at zero as in
+Section 731. At the minimal endpoint all measures live on the
+zeros of $t^\beta(R_N(A)-t)p^2$ at a maximizer. Vandermonde
+uniqueness then applies. At a smaller endpoint the test with
+that endpoint in place of $R_N(A)$ has negative integral.
+
+The even test ignores $A$. For odd $N$ the ratio decreases
+strictly to $\mu_{d-1,2}$. Indeed if a maximizer is $tq$,
+stationarity in direction $q$ gives $M_1M_3=M_2^2$ for
+$M_i=\mathcal Y_A(t^i q^2)$, violating strict variance.
+For the limit normalize by $\mathcal Y(p^2)=1$. The family
+is compact and $A p(0)^2$ stays bounded by testing against
+multiples of $t$. Thus every limiting maximizer vanishes
+at zero, giving the asserted limit.
+
+If the first failure is odd, a gain occurs precisely when
+$L>\mu_{d-1,2}$ and
+\[
+ A\ge (b^{\mathsf T}D^{-1}b-c)/L,\qquad
+ \big(\mathcal Y((L-t)t^{i+j})\big)_{0\le i,j\le d}
+ =\begin{pmatrix}c&b^{\mathsf T}\\ b&D\end{pmatrix}.
+\]
+Indeed $D$ is positive definite under the strict test.
+Complete squares after adding $LA$ to $c$. The next even
+degree already failed at zero mass and is unchanged.
+See Part 6 of the same review.\hfill$\square$

@@ -1,0 +1,48 @@
+PASS exact sample count 808 2899 142305849 delta 3.75e-679
+PASS exact sample count 850 1627 93340886 delta 3.75e-679
+PASS exact sample count 875 1290 72617264 delta 3.75e-679
+PASS exact sample count 940 838 37776341 delta 3.75e-679
+PASS exact sample count 1000 634 20714022 delta 3.75e-679
+PASS exact sample count 1117 429 6381510 delta 3.75e-679
+PASS exact sample count 1250 314 1678957 delta 3.75e-679
+PASS exact sample count 1450 230 247648 delta 3.75e-679
+PASS exact sample count 1117 341 3637049 delta 3.75e-623
+rate [1.340e-58 +/- 2.82e-62] free [3.190e-59 +/- 2.21e-63] inv [4.201 +/- 2.18e-4]
+PASS rate contraction [4.0753e-42 +/- 4.03e-47]
+cycle [3.658e-45 +/- 3.90e-49] [2.930e-45 +/- 3.96e-49] inv [5.377 +/- 3.05e-4]
+PASS cycle contraction [1.3314e-27 +/- 4.22e-32] [1.3358e-27 +/- 4.75e-32]
+log mult [1.279e-27 +/- 2.54e-31] inv [0.4209 +/- 2.82e-6]
+PASS multiplier contraction [4.7629e-23 +/- 1.65e-28]
+T3 [0.205248466538 +/- 1.78e-13] [0.4128246033 +/- 2.21e-11] [4.8122e-42 +/- 2.89e-47]
+norm [1.6861371 +/- 3.27e-8] budget [1.70978910e-23 +/- 2.09e-32]
+gauge leading amplitude [0.1544310873220 +/- 3.09e-14] third derivative at 1 [13.64985716 +/- 3.77e-9]
+PASS exceptions 1,3, positive from 4, increasing square-root normalization
+PASS original normalization, 11 independent low-order overlaps
+index 229 C_n [0.150608646449 +/- 3.40e-13] gauge [139.40844751 +/- 4.84e-9] model [44.893237297 +/- 1.96e-10]
+index 230 C_n [0.150624739933 +/- 2.34e-13] gauge [59.627509284 +/- 4.72e-10] model [19.199596305 +/- 2.39e-11]
+index 231 C_n [0.150640698375 +/- 2.71e-13] gauge [25.392107555 +/- 3.07e-10] model [8.1751958779 +/- 3.69e-11]
+index 233 C_n [0.150672216881 +/- 1.42e-14] gauge [4.5448510198 +/- 7.70e-12] model [1.4629457177 +/- 1.15e-11]
+index 250 C_n [0.150920345819 +/- 4.44e-13] gauge [1.0211815825e-6 +/- 2.42e-17] model [3.2816852151e-7 +/- 4.19e-18]
+index 300 C_n [0.151491073861 +/- 2.25e-13] gauge [4.3364867364e-29 +/- 4.87e-40] model [1.3883300274e-29 +/- 4.11e-40]
+derivative degree 0 plus geometric 0 norm [154.194354014 +/- 2.10e-10]
+derivative degree 0 plus geometric 1 norm [203.847867437 +/- 1.71e-10]
+derivative degree 1 plus geometric 0 norm [34728.1839874 +/- 2.21e-8]
+derivative degree 1 plus geometric 1 norm [45911.3165820 +/- 1.31e-8]
+PASS 2048 interior analytic-gauge samples including infinite tail
+gauge sample 0 [241.348565354 +/- 3.87e-10] + [+/- 3.51e-39]j
+gauge sample 512 [-50.1409883502 +/- 2.41e-11] + [117.074260819 +/- 5.41e-11]j
+gauge sample 1024 [-96.9386880373 +/- 2.85e-11] + [+/- 3.51e-39]j
+PASS tuned comparison grid of gauge plus geometric term at r^2048=.041
+PASS projected gauge only. Physical stationary time remains unknown.
+PASS slot 228 cutoff [1.18143e-64 +/- 4.18e-70] alias [6.38360e-63 +/- 5.00e-69] sample [4.55482e-74 +/- 2.28e-80]
+PASS slot 229 cutoff [3.63859e-61 +/- 1.29e-67] alias [2.28374e-60 +/- 3.14e-66] sample [6.23403e-70 +/- 5.42e-77]
+PASS slot 244 cutoff [4.59608e-9 +/- 3.35e-15] alias [2.73442e-22 +/- 1.58e-28] sample [4.10900e-8 +/- 1.01e-14]
+PASS slot 245 cutoff [1.32155e-5 +/- 2.60e-11] alias [9.13566e-20 +/- 2.82e-26] sample [0.000525203 +/- 2.94e-10]
+PASS representative 0 [2.213627448e-80 +/- 2.83e-90] + [+/- 1.02e-1106]j
+PASS representative 107 [2.213617973e-80 +/- 8.40e-91] + [9.509304622e-86 +/- 3.07e-96]j
+fixture 229 [500.000000000000 +/- 1.14e-15]
+fixture 230 [500.000000000000 +/- 1.14e-15]
+fixture 245 [-500.0000000 +/- 3.05e-8]
+fixture 246 [500.000 +/- 3.46e-4]
+PASS synthetic signed orders 229 to 246 including aliases, gauge and dyadic trial
+PASS incomplete samples rejected. No physical signs asserted.

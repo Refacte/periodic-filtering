@@ -1,0 +1,14 @@
+PASS projection, weighted forcing and alias budgets
+parity 0 j 11 q [6.3264063e+28 +/- 3.57e+20] a [37.8022696 +/- 6.22e-8]
+parity 0 j 12 q [8.1257763e+29 +/- 2.44e+21] a [5340.94790 +/- 4.46e-6]
+parity 0 j 13 q [9.3149962e+30 +/- 3.73e+22] a [734712.460 +/- 6.70e-4]
+parity 0 j 14 q [9.62722e+31 +/- 1.66e+25] a [9.87141e+7 +/- 55.1]
+parity 1 j 11 q [6.3264063e+28 +/- 3.57e+20] a [37.8022696 +/- 6.22e-8]
+parity 1 j 12 q [8.1257763e+29 +/- 2.44e+21] a [5340.94790 +/- 4.46e-6]
+parity 1 j 13 q [9.3149962e+30 +/- 3.73e+22] a [734712.460 +/- 6.70e-4]
+parity 1 j 14 q [9.62722e+31 +/- 1.66e+25] a [9.87141e+7 +/- 55.1]
+PASS unscaled convolution, paired transform and two endpoint orientations
+PASS pencil, majorant and central nonlinear budgets
+real terminal defect [3.32565788e-78 +/- 2.91e-87]
+real chart comparison [1.94261376e-63 +/- 2.73e-72]
+PASS 1e-820 excursion radius and 1e-1250 density derivative radius

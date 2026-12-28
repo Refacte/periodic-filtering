@@ -1,0 +1,16 @@
+PASS uniform bound on stripped scalar correction [2.000e-55 +/- 3e-63]
+PASS germ fold, micro 12 J error [3.509678e-79 +/- 1.15e-86] position charge [1.57936e-68 +/- 4.85e-74]
+PASS germ fold, micro 45 J error [1.120014e-825 +/- 1.68e-832] position charge [5.04006e-815 +/- 3.76e-821]
+PASS germ fold, micro 47 J error [2.993393e-855 +/- 4.63e-863] position charge [1.34703e-844 +/- 3.18e-850]
+PASS germ fold, micro 50 J error [2.983109e-898 +/- 4.86e-907] position charge [1.34240e-887 +/- 9.53e-894]
+PASS germ fold, micro 138 J error [2.880354e-1865 +/- 3.00e-1873] position charge [1.29616e-1854 +/- 6.87e-1861]
+PASS germ fold, micro 150 J error [1.835461e-1980 +/- 4.06e-1987] position charge [8.25957e-1970 +/- 2.68e-1976]
+PASS common tolerance 808 N 2899 rho*1e12 142305849 relative charge [0.967491198 +/- 3.75e-10] previous [1.00650082 +/- 1.79e-9]
+PASS common tolerance 850 N 1627 rho*1e12 93340886 relative charge [0.894045347 +/- 2.28e-10] previous [1.00671927 +/- 2.21e-9]
+PASS common tolerance 875 N 1290 rho*1e12 72617264 relative charge [0.857972678 +/- 7.01e-11] previous [1.03018315 +/- 1.11e-9]
+PASS common tolerance 940 N 838 rho*1e12 37776341 relative charge [0.916650469 +/- 1.81e-10] previous [1.36867269 +/- 2.35e-9]
+PASS common tolerance 1000 N 634 rho*1e12 20714022 relative charge [0.562346689 +/- 2.27e-10] previous [1.08299643 +/- 6.62e-10]
+PASS common tolerance 1117 N 429 rho*1e12 6381510 relative charge [0.792386579 +/- 2.74e-10] previous [2.82227350 +/- 9.41e-10]
+PASS common tolerance 1250 N 314 rho*1e12 1678957 relative charge [0.555161918 +/- 3.25e-10] previous [4.55132376 +/- 4.02e-9]
+PASS common tolerance 1450 N 230 rho*1e12 247648 relative charge [1.42116978e-10 +/- 1.51e-19] previous dimension obstruction
+PASS common tolerance 1550 N 230 rho*1e12 149958 relative charge [1.10589398e-60 +/- 4.15e-69] previous dimension obstruction

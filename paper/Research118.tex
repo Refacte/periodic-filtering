@@ -1,0 +1,329 @@
+\clearpage
+\sct{591\quad Recovering cancellation before taking norms}
+
+For the regular spatial coefficients of Section 420 write
+\[
+ B_M(D,s)=\sum_{i=1}^M s^i
+ \left(\sup_{|\epsilon|\le D}|A_i^{\rm reg}|+
+       \sup_{|\epsilon|\le D}|T_i^{\rm reg}|\right).
+\]
+Here $B_M(D,s)$ is a two-variable majorant, distinct from the physical coefficient $B_M$.
+
+\begin{theorem}[Spatial bounds from signed initialization]\label{chart118}
+Under the chart identifications of Section 420,
+\[
+ B_{641}(.007,.040)<.207,\quad B_{641}(.009,.036)<.191,
+ \qquad B_{951}(.006,.032)<.149 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Let $d_n=\lfloor(n-1)/2\rfloor$. Multiply the raw coefficients at spatial degree $n$ by $\epsilon^{d_n}$. Through degree 45 the scaled coefficients are regular on $|\epsilon|\le R=.027$. Indeed the pencil has no other zero there for $2\le n\le45$ by the factorization in Section 583. At zero only odd $n$ lose a power, and for any nonlinear product of $k$ positive degrees the pole order is at most $\lfloor(n-k)/2\rfloor$ before division. Degree one is explicit.
+
+On the outer circle run the positive recurrence with raw spatial weight $.001$ to bound each scaled coefficient by $W_n$. At the origin solve the signed recurrence for 128 mesh coefficients of each scaled slot. The compensation factor for a split $i,n-i$ is $1$ for $n$ even and $i$ odd and $\epsilon$ otherwise. Thus the odd residuals admit exact division. The precision after division is checked in each slot.
+
+At $u=D/R$ add $W_n u^{128}/(1-u)$ to the absolute weighted polynomial sum. Undo the scaling on the target circle. Initialize degrees through 45 with these bounds and continue with the positive recurrence, retaining the product arrays also at the initialized degrees. Compose and apply removability as in Section 583. The integer upper sums in units of $2^{-512}$ give the three bounds. The recurrences, circle tests and outward comparisons are detailed in \texttt{Wide118.md}, \texttt{ChartReview118.md} and \texttt{wide118.py}.\hfill$\square$
+
+\clearpage
+\sct{592\quad A larger radius at the infinite end}
+
+Work modulo $\epsilon^{230}$ with the coefficient sum norm at radius $a_j=rJ/j$, $J=2450$, $j\ge J$, $r=2^{-12}$ or $2^{-14}$. For pairs use the maximum norm. Let $F_l$ be the exact regular chart through spatial degree $l$, and $P(s)$ the critical frame.
+
+\begin{theorem}[Terminal state at degree 229]\label{end118}
+On $\|y\|_r\le3$ the selected terminal jet $x_J(y)$ of Section 550 satisfies
+\[
+ \|P(s_J)^{-1}(x_J(y)-F_{269}(s_J))\|_r<10^{-58}
+\]
+and depends holomorphically on position in the interior. Here $s_J$ uses the exact time at $y$.
+\end{theorem}
+
+\head{Proof.}
+Set $a=a_j$, $h=-\log(1-\epsilon)$, $E(z)=(e^z-1)/z$ with $E(0)=1$. Use the equivalent time equation
+\[
+ v=j+y+\sigma\log(vE(-hv)),\quad u=vE(hv),\quad
+ s_j=(-1)^ju^{-1/2}.
+\]
+Then $j\|h\|<.599$ and $\|\sigma\|<2$. For $\|v-j\|\le.02j$, put $t=.611/2$, $c=2-\sinh(t)/t$. Factoring $E(z)=e^{z/2}\sinh(z/2)/(z/2)$ gives displacement at most
+\[
+ 3+2(\log j-\log(.98)+t-\log c)<.02j,\qquad
+ \|s_j\|\le(e^t/(.98jc))^{1/2}<1.187/\sqrt j .
+\]
+The derivative is $\sigma/u$, of norm below $.0012$. This selects the analytic large root. To evaluate the next argument in the current norm put
+\[
+ D=(1+\sigma\log w)/(1+h\sigma),\quad
+ w=1+(h+s^2)D E(hD),\qquad X_h(s)=-sw^{-1/2}.
+\]
+The ball $\|w-1\|\le2.02/j$ maps inside itself with gain below $4.1/j$. Comparing at the same $s=s_j$ gives
+\[
+ \|w_h-w_0\|\le1.02a+12/j^2,\qquad
+ \|X_h-X_0\|\le.013a+.0001/j .
+\]
+Both spatial inputs cost less than $.024$. This comparison keeps the mesh norm fixed until the delayed error is transported.
+
+\clearpage
+\sct{593\quad Transport of the terminal error}
+
+Continue the proof of Theorem~\ref{end118}. Set
+\[
+ b_j=(1.187/(.038\sqrt j))^{642},\qquad W_j=10^9 j b_j .
+\]
+On the independent spatial disk $.038$, the shift has $\|w-1\|<.01$. Its output lies in $.040$. Theorem~\ref{chart118} bounds the chart there by $.207/(1-a/.007)$. Exact spatial cancellation through degree 641 and Cauchy's bounds on the normalized equations give residual below $2\cdot10^5 b_j$ at $s_j$.
+
+Let $Q,V$ be the current and delayed derivatives in the moving frames and use subscript $c$ for the critical polynomial of degree 60 at $s_j,X_0(s_j)$. The critical bounds and their perturbations are
+\[
+ \|Q_c^{-1}\|<1.1,\quad \|Q_c^{-1}V_c\|\le1+5\|s_j\|^2,
+ \qquad
+ \begin{aligned}
+ \|Q-Q_c\|&\le28a+.04/j,\\
+ \|V-V_c\|&\le3a+.01/j .
+ \end{aligned}
+\]
+For details see \texttt{Orbit118.md} and \texttt{local118.py}. They use the six partial derivatives on state balls of radius $.054$, rate increment at most $1.24a$, and state differences below $.052a+.001/j$ before adding the error tubes. Thus $\|Q^{-1}\|<2$ and $\|Q^{-1}V\|<1+33/j$.
+
+With a cutoff at any later site start on $F_{641}$. The change of radius costs $(1+1/j)^{229}$. Since $W_j$ is proportional to $j^{-320}$,
+\[
+ (1+33/j)(1+1/j)^{229} W_{j+1}\le(1-10/j)W_j .
+\]
+The residual charge is below $.0006 W_j/j$. Continuation along the delayed error and residual segment therefore stays strictly inside the tube. The same transfer between two cutoffs gives a Cauchy sequence at each fixed site, uniformly in position. The dyadic identification of Section 550 applies since $320-8-229>0$. This step uses the independent real branch argument, on a smaller disk if necessary.
+
+At $J$, $W_J<2\cdot10^{-116}$. Discarding spatial degrees above 269 at the same argument costs at most
+\[
+ \frac{.207}{1-r/.007}\left(\frac{1.187}{.040\sqrt J}\right)^{270}
+ <2.19\cdot10^{-61}.
+\]
+Allowing a factor four for the inverse frame proves the claim.\hfill$\square$
+
+\clearpage
+\sct{594\quad Transporting the requested output}
+
+Solving for every coefficient and taking a single norm at every step can discard cancellation long before the final readout. Fix the output first. The following identity tracks its response to every local defect and to a free terminal error.
+
+Let $E,F$ be real normed spaces. Take linear maps $U_i:E\to E$ and $L:E\to F$, and define
+\[
+ R_0^L=L,\qquad R_{i+1}^L=R_i^L U_i .
+\]
+Composition acts first on the right. The rows can have a vector target, for instance a pair of adjacent coefficients. We only use linearity.
+
+\begin{theorem}[Transposed discrepancy and enclosure]\label{transpose118}
+Let $n\ge0$, $b,c\in F$, and $x_i,y_i,z_i\in E$ satisfy
+\[
+ x_i-y_i=z_i+U_i(x_{i+1}-y_{i+1}),\qquad 0\le i<n .
+\]
+Then
+\[
+ (b+Lx_0)-(c+Ly_0)
+   = b-c+\sum_{i<n} R_i^L z_i+R_n^L(x_n-y_n).
+\]
+If $\|b-c\|\le p$, $\|R_i^L z_i\|\le d_i$ for every $i<n$ and
+$\|R_n^L(x_n-y_n)\|\le q$, the discrepancy has norm at most
+$p+\sum_{i<n}d_i+q$.
+\end{theorem}
+
+\head{Proof.}
+Apply $R_i^L$ to the equation at $i$. Each difference is the local projected term plus the next projected difference. Sum and cancel the common terms. For $n=0$ the sum is empty and $R_0^L=L$. Apply the triangle inequality to the remaining terms.\hfill$\square$
+
+In a truncated series algebra a scalar row multiplying $z$ is a convolution. At degree $k$ its readout is $\sum_{\ell=0}^k R_{k-\ell}z_\ell$. The coefficient of the row at degree $k$ measures the response to a constant input. An error at degree $k$ instead sees the constant row. This distinction is essential in interpreting Section 597.
+
+The proof and the individual error bounds are checked in \texttt{Transpose118.lean}. The bounds on the projected terms must come from the application.
+
+\clearpage
+\sct{595\quad Eliminating the stationary variables}
+
+An additional constraint at the first site determines two variables, one of which also affects the last site. This coupling must enter the projected error calculation. Allow an arbitrary real normed space $T$ for these variables. In the notation of Section 594 take linear maps
+\[
+ H:E\to T,\quad G:T\to T,\quad D:T\to E,\quad L,A:T\to F .
+\]
+
+\begin{theorem}[Elimination and the projected error]\label{eliminate118}
+Suppose
+\[
+ x_i=z_i+U_i x_{i+1}\quad (0\le i<n),\qquad
+ x_n=z_B+Dt,\qquad Gt+Hx_0=f .
+\]
+Then
+\[
+ Gt+R_n^H Dt=f-\left(\sum_{i<n} R_i^H z_i+R_n^H z_B\right).
+\]
+If $Lw=A(Gw)+R_n^{AH}Dw$ for every $w\in T$, then
+\[
+ Lt=Af-\left(\sum_{i<n} R_i^{AH} z_i+R_n^{AH} z_B\right).
+\]
+If $\|Af\|\le p$, $\|R_n^{AH}z_B\|\le q$, and $\|R_i^{AH}z_i\|\le d_i$ for $i<n$, then $\|Lt\|\le p+(\sum_{i<n}d_i+q)$.
+\end{theorem}
+
+\head{Proof.}
+Expand $Hx_0$ by Section 594, insert the terminal value and collect $t$. For the second identity expand $AHx_0$ in the same way and group its terminal term with $AGt$. The assumed identity for $w=t$ gives $Lt$. The norm statement follows by subadditivity.\hfill$\square$
+
+If $M=G+R_n^H D$ is invertible one may use $A=LM^{-1}$, since $R_n^{AH}=A R_n^H$ by induction. This is how the application constructs the row. The theorem also permits a solution for $A$ when a full inverse is unavailable.
+
+The Lean proof in \texttt{Eliminate118.lean} imports the expansion in \texttt{Transpose118.lean}. Its hypotheses include the linear recurrences and the row equation. For a nonlinear system the local terms must include all Taylor errors as well as the residuals.
+
+\clearpage
+\sct{596\quad A finite enclosure from both directions}
+
+\begin{theorem}[Two direct adjacent enclosures]\label{readout118}
+With the physical identifications of Sections 420 and 550 and the normalization of Theorem~\ref{gauge116},
+\[
+       |S_{225}|<2.2\cdot10^{619},\qquad
+       |S_{226}|<8.5\cdot10^{621}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Use $\epsilon=r\xi$, $r=2^{-12}$, and the sum norm in $\xi$ through degree 229. Pad the trial states through degree 62 and recompute the equations at full degree. The proposal can be inexact. The parameter and chart coefficients require separate bounds. The omissions in rate and $\sigma$ cost below $6\cdot10^{-102}$ each and the omitted chart slots through spatial degree 269 cost below $4\cdot10^{-93}$ by Theorem~\ref{chart118}. Evaluate $\log(1+hu)$ through degree 230 before stripping a power. The time residual costs below $2\cdot10^{-80}$, equivalent to a small shift of position.
+
+Write $e_i$ for state corrections in the constant finite frame $P$, and $t=(\delta,\tau)$ for position and fold center corrections. Use
+\[
+ e_J=z_J+p_J\delta+\eta_J,\quad
+ e_i=z_i+U_i e_{i+1}+\eta_i,\quad
+ f_0+He_1+Gt+\eta_0=0 .
+\]
+Here $U_i=P^{-1}C_i^{-1}\operatorname{diag}(-1,1)D_{i+1}P$ uses the current and delayed blocks. With $V=d=10^{-46}$, for $\|e_i\|\le V$, $\|t\|\le d$ the error bounds are
+\[
+ E=10^{-57},\qquad A=10^9 V^2+10^{-88},\qquad
+ A_0=10^{20}(3V+d)^2+10^{-88}
+\]
+at terminal, regular and fold sites respectively. The first uses Theorem~\ref{end118} at the displaced position, allowing both frame changes. The preconditioned regular remainder has gain below $2\cdot10^9V+10^{-80}$. The derivations and interval checks are in \texttt{FiniteOther118.md}, \texttt{FiniteWide118.md} and \texttt{transwide118.py}.
+
+Omit the $\eta$ terms in the state equations to form $b_i+p_i\delta$. Products in blocks of 16 bound terminal and summed regular forcing gains at every site by $190000$ and $1.3\cdot10^8$. With $\|z_J\|<4\cdot10^{-67}$ and $\max_{i<J}\|z_i\|<2\cdot10^{-68}$ this gives $\max_i\|b_i\|<2.7\cdot10^{-60}$. The slopes cost below $.09$.
+
+\clearpage
+\sct{597\quad The projected error and its interpretation}
+
+At fixed $t$ the state corrections lie within $\rho=2\cdot10^{-52}$ of the affine states. Indeed the gain on the correction ball is below $3\cdot10^{-29}$ and
+\[
+ 190000E+1.3\cdot10^8 A<\rho,\qquad
+ 2.7\cdot10^{-60}+.09d+\rho<V .
+\]
+At the fold the width has been eliminated. The inverse $I_0$ of the resulting two-column matrix $G+(Hp_1,0)$ costs below 8, and $\|H\|<10$. The signed affine computation gives $\|b_1\|<10^{-80}$ separately. The fold map on the $d$-ball has norm below
+\[
+ 8(4\cdot10^{-80}+10\cdot10^{-80}+10\rho+A_0)<1.61\cdot10^{-50}.
+\]
+It contracts on the half ball by Cauchy. This yields the selected corrections by the branch checks in the finite calculation.
+
+Write $h_e=h/\epsilon$, $u=(1,0)$, and set
+\[
+ R_1=-h_e u I_0 H/2,\qquad R_{i+1}=R_i U_i,\qquad
+ D_*=-h_e u I_0 f_0/2+\sum_{i<J}R_i z_i+R_Jz_J .
+\]
+Here the sum starts at 1. Theorem~\ref{eliminate118} bounds the norm of $h_e\delta/2-D_*$ by
+\[
+ 7\cdot10^7 A+70000E+.501\cdot8 A_0<7.01\cdot10^{-53}.
+\]
+For $j=228,229$ multiply the coefficient of $h_e y/2+D_*$ by
+\[
+ (-1)^j\frac{(2\pi^2)^j r^{-j}(j-1)(j-2)}
+ {(j-1)!\,227\cdot226\,b}.
+\]
+The absolute multipliers are below $3.1\cdot10^{671},1.2\cdot10^{674}$. The scaled affine terms cost below $10^{440}$ and the comparison terms below 40. Adding the projected errors proves Theorem~\ref{readout118}.\hfill$\square$
+
+\head{Why this does not give either sign.}
+The terminal row at degree 228 has coefficient sum below $4.60\cdot10^{-235}$, while its constant coefficient sum exceeds 58000. An unspecified terminal error in degree 228 can still dominate the result. Both affine predictions are positive, but even their orders of magnitude are unreliable for the true readouts.
+
+\clearpage
+\sct{598\quad Stopping the nonlinear iteration exactly}
+
+The affine readout in Section 597 misses nonlinear contributions. They can be computed in a fixed number of steps if the initial data have enough exact coefficients. First we isolate the stopping argument, which requires no estimates on the size of any coefficient.
+
+\begin{theorem}[Three steps in a finite filtration]\label{layers118}
+Let $E$ be an additive abelian group, $F_i$ subgroups indexed by nonnegative integers, and $T:E\to E$. Assume
+\[
+ T(F_1)\subseteq F_1,\qquad F_4=\{0\}.
+\]
+For every $x,y\in F_1$ and $1\le i\le3$ assume that
+\[
+ x-y\in F_i\quad\Longrightarrow\quad T(x)-T(y)\in F_{i+1}.
+\]
+Then $T^3(0)$ belongs to $F_1$ and is the unique fixed point in $F_1$.
+\end{theorem}
+
+\head{Proof.}
+Start with any $v\in F_1$ and zero. Both orbits stay in $F_1$. Their differences after one, two and three steps lie in $F_2,F_3,F_4$, respectively. Thus $T^3(v)=T^3(0)$. Taking $v=T(0)$ proves the fixed point property. Taking $v$ to be any fixed point proves uniqueness.\hfill$\square$
+
+For a biadditive map $B$ the requisite increase in order follows from
+\[
+ B(x,x)-B(y,y)=B(x-y,x)+B(y,x-y)
+\]
+when either placement pairs $F_i$ and $F_1$ into $F_{i+1}$. This calculation and the full fixed point theorem are checked in \texttt{Layers118.lean}.
+
+\head{A sharp example.}
+Modulo $\epsilon^{230}$ take $F_i=(\epsilon^{63i})$, $T(x)=\epsilon^{63}+x^2$. Writing $a=\epsilon^{63}$, the second step gives $a+a^2$. The third gives $a+a^2+2a^3$. The difference is nonzero, so a general guarantee of two iterations would fail. For an output at degree 228, replacing $x^2$ by $(1+\epsilon^{39})x^2$ makes this difference visible there as well.
+
+\clearpage
+\sct{599\quad Two state solves and one output row}
+
+Use the full residual $\mathcal F$ of the terminal, regular and stationary equations, with the width eliminated, in the real jet ring $R=\mathbb R[\epsilon]/(\epsilon^{230})$. Include all state and stationary variables. At the terminal use the selected orbit as a function of position. Assume the analytic equations act by Taylor substitution in this ring. Let $X_0$ be the exact solution through degree 62 extended by zero, and assume $A=\mathcal F'(X_0)$ is invertible modulo $\epsilon$.
+
+\begin{theorem}[Cubic correction of the stationary readout]\label{cubic118}
+Put $Q=-\mathcal F''(X_0)/2$, $C=-\mathcal F'''(X_0)/6$. Solve
+\[
+ Aa=-\mathcal F(X_0),\qquad Ab=Q(a,a) .
+\]
+For any real linear readout $L$ put $\Lambda=LA^{-1}$. There is a unique solution $X$ agreeing through degree 62, and
+\[
+ L(X-X_0)=L(a+b)+\Lambda\big(2Q(a,b)+C(a,a,a)\big).
+\]
+Only mesh degrees through $166,103,40$ of $A,Q,C$, respectively, are required for this correction.
+\end{theorem}
+
+\head{Proof.}
+The constant inverse lifts by a finite geometric series. With $F_i=\epsilon^{63i}R^m$ in $m$ variables, $a\in F_1$ and $b\in F_2$. Every fourth power of the ideal of increments vanishes since $252\ge230$. Taylor substitution gives the fixed point map
+\[
+ T(x)=a+A^{-1}(Q(x,x)+C(x,x,x)).
+\]
+In a difference every multilinear term contains a difference and at least one more increment. Theorem~\ref{layers118} applies. In the third iterate all terms of order four in the increments drop out, giving the displayed formula by symmetry of $Q$. Each input consumes at least 63 degrees. Subtracting one, two and three such orders from 229 gives the three limits.\hfill$\square$
+
+The two target coefficients can share both solves. For these outputs the last row can be evaluated by Section 595. The formula requires the terminal residual through degree 229 and its derivatives to the indicated orders. The saved centers alone do not meet the exact input hypothesis. See \texttt{Layers118.md} for the remaining precision requirements.
+
+\clearpage
+\sct{600\quad Can terminal accuracy alone decide a sign?}
+
+We give a converse to the finite enclosure argument in a specified information class. The construction allows both readouts to vary at once. It will use the following elementary covering lemma.
+
+\begin{theorem}[Coverage by triangular continuous responses]\label{box118}
+Let $I=[-1,1]$. Let $f:I\to\mathbb R$ and $g(x,\cdot):I\to\mathbb R$ be continuous for each $x\in I$. Suppose $a\ge58000$ and
+\[
+ |f(x)-ax|\le7001,\qquad |g(x,y)-ay|\le7001\quad(x,y\in I).
+\]
+Then $(f(x),g(x,y))$ takes every value in $[-50000,50000]^2$.
+\end{theorem}
+
+\head{Proof.}
+The values of $f$ at $-1,1$ are respectively at most $-50999$ and at least $50999$. Given the first coordinate, choose $x$ by the intermediate value theorem. With this $x$ fixed, use the same inequalities at the endpoints for $g(x,\cdot)$ and choose $y$.\hfill$\square$
+
+The proof in \texttt{Box118.lean} uses functions defined on the real line and continuity restricted to $I$, equivalently allowing arbitrary values outside. No continuity in the first argument of $g$ is required.
+
+\head{Information retained at the terminal site.}
+Keep the exact rate, time equation, chart through spatial degree 269 and all equations from the terminal site down to the fold. Allow any real terminal law with a holomorphic extension to the position ball satisfying the numerical comparison of Theorem~\ref{end118}. Require both radii. Use the same stationary conversion and subtract the same fixed gauge terms as in Theorem~\ref{readout118}. Write $\widetilde S$ for these outputs. The full orbit equations above $J$ are absent from this comparison class.
+
+In the next section the perturbations start at degree 228, so the outputs through the preceding degree are identical throughout the constructed family. This leaves the lower order equations and their solution intact within the family. The family need not coincide with the physical solution at those lower orders.
+
+\clearpage
+\sct{601\quad A rectangle of unresolved outputs}
+
+\begin{theorem}[Insufficiency of the terminal norm bound]\label{obstruction118}
+In the class of Section 600 the attainable pairs $(\widetilde S_{225},\widetilde S_{226})$ contain
+\[
+ [-10^{615},10^{615}]\ \times\ [-4\cdot10^{618},4\cdot10^{618}] .
+\]
+\end{theorem}
+
+\head{Proof.}
+Work at $r=2^{-12}$. Choose a real sign vector $v$ so that $a=[\xi^0]R_Jv>58000$, possible by the certified constant row sum. Use the finite frame $P$ and replace the terminal law by
+\[
+ F_{269}(s_J)+P v\,(10^{-61}x\xi^{228}+10^{-60}y\xi^{229}),
+             \quad |x|,|y|\le1,\qquad \xi=\epsilon/r .
+\]
+The moving frame error is at most $4\cdot3\cdot1.1\cdot10^{-60}<10^{-58}$, also at the smaller radius. The finite contractions still apply. Separate the explicit terminal perturbation in the output formula. The remaining terminal error is at most
+\[
+ 3(4\cdot10^{-93}+10^{-76}+5d^2)<4\cdot10^{-76},
+\]
+so the projected remainder costs below $10^{-69}$ by Section 597.
+
+Let $\lambda_j$ denote the positive multiplier magnitude there. Divide the first output by $\lambda_{228}10^{-61}$ and the second by $-\lambda_{229}10^{-60}$. In both cases the affine bias, gauge term and remaining error together cost below one, using $\lambda_{228}>3\cdot10^{671}$ and $\lambda_{229}>10^{674}$. The two explicit terms after scaling are
+\[
+ ax,\qquad ay+.1x[\xi^1]R_Jv .
+\]
+The extra term costs below 7000. The first output is independent of $y$, since both convergent fixed point iterations respect reduction modulo $\xi^{229}$. The outputs depend continuously on the parameters by uniform contraction. Theorem~\ref{box118} now gives the asserted rectangle after rescaling.\hfill$\square$
+
+See \texttt{Layers118.md} for the projection argument. This excludes deducing the physical signs from these data alone. It places no restriction on what the missing infinite equations might imply.

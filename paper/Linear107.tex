@@ -1,0 +1,23 @@
+\clearpage
+\sct{443\quad Linear chain lengths on a factorial scale}
+Here is a useful specialization. Take $c=3.1$ and $\lambda=.49$, permissible by Section 442. In fact $\rho/A=3.113\ldots$ and $\lambda<1/2$. Denote the approximant of terminal degree $m$ by a superscript $(m)$. We can approximate the physical coefficients with a factorial normalization by much shorter chains than for unweighted extraction.
+
+\begin{lemma}[Extraction on a fixed Borel disk]\label{short107}
+For $m=12n$,
+\[
+ |B_n^{(m)}-B_n|=O(n!\,30^{-n}).
+\]
+The same estimate holds in norm for the coefficients of the formal fold $\Omega$ in $\epsilon$ and of the fully translated delayed pair at the first position after the fold.
+\end{lemma}
+
+\head{Proof.}
+The finite stationary solve is analytic on the fixed seed neighborhood used in Section 431. Its two outputs and the delayed evaluation at that position have the same exponentially small increments by local Lipschitz dependence and Cauchy on a fixed smaller spatial disk. The coefficient of each fixed order in these approximants tends to that of the formal composition. Indeed only finitely many spatial derivatives are required at fixed order and the constant positions tend to $\omega$. No division by the small mesh is needed to compute the position itself.
+
+For each of the quantities, sum from $m=12n$ onwards the degree-$n$ increment bounds $C e^{-.49m}((m+1)/3.1)^n$. The ratio is at most $e^{-.49+1/12}<1$. The $n$-th root of this tail bound divided by $n!$ (division before the root) tends by Stirling to
+\[
+                 \frac{12\mathrm e}{3.1}e^{-5.88}<.030<1/30 .
+\]
+This proves the lemma.\hfill$\square$
+
+The estimate has an unknown fixed prefactor. It preserves the detection of any Borel singularity inside the disk of radius 30. It need not resolve a geometric contribution to the coefficients. Even an error as small as $n!30^{-n}$ has unbounded ordinary root growth. To obtain zero root error on the ordinary scale one can still use Section 431 with the improved constants.
+

@@ -1,0 +1,111 @@
+\clearpage
+\sct{447\quad Propagation at the first large coefficient}
+Use Section 436, writing $V^{(n)}_{j,k}$ to specify the truncation and $v_j=V^{(j)}_{j,0}$, also for $j=1$. Thus $v_j$ omits the displacement of its own degree. Write
+\[
+ a=-\log r,\quad g_k=r^{-k}(1+k)^{3/2},\qquad
+ U_{k,i}=(P_i\cdots P_{k-1})^{-1}\quad(0\le i\le k).
+\]
+Use identity for an empty product. All coefficients are in $\epsilon$.
+
+\begin{theorem}[Forward propagation at a crossing]\label{flight107}
+Take $Q$ sufficiently large and an integer $(\log Q)^2\le J\le\eta Q$ with $\eta>0$ sufficiently small. Take the first $n\ge J$, if one exists, satisfying
+\[
+              n^2 Q^{-n}\|v_n\|\ge E,\qquad E=e^{-J/4}.
+\]
+Uniformly at these crossings, for all integers $0\le k\le J/(8a)$,
+\[
+ \begin{split}
+ \Omega_n&=-2\Lambda v_n+O(\|v_n\|/Q),\\
+ V^{(n)}_{n,k}&=U_{k,0}v_n+
+ O\big((1+k)g_k\|v_n\|/Q\big).
+ \end{split}
+\]
+If the regular series converges then at every such crossing
+\[
+                  \|V^{(n)}_{n,k}\|\asymp g_k\|v_n\|
+\]
+throughout the same range. If $\|v_j\|^{1/j}$ stays bounded then the regular series converges.
+\end{theorem}
+
+For example take $J=\lceil Q/\log Q\rceil$ and $k=\lfloor J/(8a)\rfloor$. If crossings occur along $Q\to\infty$ with $\|V^{(n)}_{n,k}\|=o(g_k\|v_n\|)$, the regular series has radius zero. For fixed sufficiently small $\eta$ one can take $J=\lfloor\eta Q\rfloor$ and test at a distance proportional to $Q$. No growth assumption on a complex spatial disk is required for this test.
+
+\head{Proof.}
+Put $S_{j,k}=[\epsilon^j]D^{[k]}(\epsilon,\Omega(\epsilon))$. Then
+\[
+ S_{j,k}=V^{(j)}_{j,k}+t_k\Omega_j .
+\]
+In particular if $v=\sum_{j\ge1}v_j\epsilon^j$, the scalar residual of Section 436 after eliminating the center is
+\[
+       \Psi(\epsilon,S_{0,0}+v+t_0(\Omega-\omega))=0.
+\]
+Its derivative in $\Omega$ at the base point is $2f_y\Lambda t_0=f_y\ne0$. Both $\Omega$ and the full input there are thus analytic functions of $(\epsilon,v)$ applied formally. This proves the bounded-root assertion by Section 420.
+
+\clearpage
+\sct{448\quad Low degrees and the critical product}
+\head{Uniform low degrees.}
+We shall use the unconditional bound
+\[
+ \|S_{j,k}\|\le(1+k)^{-1/2}[C(j+k+1)]^j\qquad (j\ge1).
+\]
+Indeed Section 437 permits a gain $(1+k)^{-1/2}$ in the first approximant and successive differences. The terminal polynomial is $O(|\xi|)$, with $|\xi|=O((1+k)^{-1/2})$ there. The defect bound of Section 421 retains one factor $|\xi|$ by removing one power of $\sqrt m\,|\xi|/a_*$. The difference of nested polynomials has the same gain by the geometric majorant. The extra fixed block and the return cost at most a polynomial in $m$, absorbed in the exponential decay. At the starting position the reference polynomial and tube also give the asserted bound for the first approximant. Finite initial steps change only the constant.
+
+Here $\Omega$ need only have a factorial upper bound, which follows directly from the exact gauge and the factorial estimate for the regular series. For each $j$ substitute its truncation through $j$ on disks $|\epsilon|\le c/(m+j+k+2)$. It stays in the fixed spatial disk by summing $(C i)^i|\epsilon|^i$ through $j$ with $c$ small. Cauchy now gives the exponential moment of $(m+j+k+2)^j$ in place of $(m+k+2)^j$ in Section 437, proving the bound. Thus $\|v_j\|\le(Cj)^j$ also.
+
+With $x=1+k$, the sum of norms of positive degrees below $J$ weighted by $(2/Q)^j$ is $O(\sqrt x/Q)$ for $S$ when $k\le J/(8a)$. The majorant starts at $O(\sqrt x/Q)$ and successive ratios are bounded by $2\mathrm e C(j+x+1)/Q\le1/2$ after choosing $\eta$ small. At the origin the same argument gives $O(1/Q)$ for $v$.
+
+\head{Critical transport.}
+Section 429 gives $\|P_i\cdots P_{k-1}\|\le C((1+k)/(1+i))^{3/2}$, allowing for the bounded frames and fixed initial path. The determinant in Section 436 and the adjugate in dimension two give $\|U_{k,i}\|\le C g_k/g_i$. Moreover $t_k=U_{k,0}t_0$ is $O(x^{-3/2})$ by the critical chart derivative and Cauchy on its error. Hence
+\[
+ \|U_{k,0}w\|\ge c g_k |\det(t_0,w)|
+\]
+by taking the determinant against $t_k$.
+
+\clearpage
+\sct{449\quad Removing the quadratic terms}
+The forward maps on the delayed states exist by the invertible delayed Jacobians. They have uniform analytic neighborhoods as in Section 436. Far out they use the same analytic germ at equilibrium in width excess and center. At zero mesh its derivative has eigenvalues $-1,-1/r$ by Section 436 and the equilibrium pencil. In eigenbasis coordinates $z$ a change $z_i\mapsto z_i+\sum_{p\le q}b_{ipq}z_pz_q$ adds $(\lambda_p\lambda_q-\lambda_i)b_{ipq}$ to the corresponding quadratic coefficient of the conjugated map. All divisors are positive. Kill the pure state quadratic terms at equilibrium. Use this fixed change from a sufficiently late position onward and identity before that, including at position zero.
+
+Write $Z_{j,k}$ for the transformed full state coefficients, $J_k$ for the derivative of the change at the critical state. The transformed linear products are $J_k U_{k,i}J_i^{-1}$ with the same norm bound up to a constant. The quadratic terms in state changes at each critical position have coefficients $O(x^{-1/2})$, since the critical states have that size. The finitely many initial steps satisfy this with a larger constant. The weighted low sum of Section 448 remains $O(\sqrt x/Q)$ by analytic composition.
+
+\head{An estimate for high degrees.}
+Put
+\[
+ H_k=\max_{J\le j<n}j^2 Q^{-j}\|Z_{j,k}\|
+\]
+with empty maximum zero. After subtracting the linearization, for every $J\le j\le n$ the forward remainder in degree $j$ multiplied by $j^2 Q^{-j}$ is bounded by
+\[
+                C(E^2+H_k/Q+H_k^2)
+\]
+when $H_k$ is small. Indeed use positive degrees of the state change and mesh. With only low factors the bound follows from $j^2 2^{-j}=O(E^2)$. With one high factor of degree $i$, pay $(j/i)^2\le(1+j-i)^2\le C2^{j-i}$ using the doubled low norm. The other factors cost $O(1/Q)$ by the quadratic coefficient bound, the mesh weight, or two low factors costing $O(x/Q^2)$. With two or more high factors use the same payment with $i$ their total degree and iterate
+\[
+            \sum_{l=1}^{i-1} l^{-2}(i-l)^{-2}\le C/i^2 .
+\]
+All analytic coefficient bounds are geometric in total degree, so the sums converge for small low and high norms. No term uses a high coefficient of degree $n$.
+
+\clearpage
+\sct{450\quad From one position to a growing interval}
+Apply the same estimates at the initial position to the analytic functions of $(\epsilon,v)$ of Section 447. The high norm below $n$ for $v$ is at most $E$ by first crossing. The quadratic terms need no gain at $k=0$. Thus $H_0\le CE$ and
+\[
+ \Omega_n=-2\Lambda v_n+O(Q^n n^{-2} E/Q)
+\]
+by $E\le1/Q$ and implicit differentiation.
+
+Sum the propagated remainders using Section 449. This gives $H_k\le K E g_k$ throughout the stated interval. Indeed, assuming this at preceding positions, $K E g_i\le1/Q$ for large $Q$ since $ai\le J/8$ and $J\ge(\log Q)^2$. Thus
+\[
+ H_k/g_k\le C_0 E+C_1(1+K)k E/Q .
+\]
+Fix $K>2C_0+1$ and decrease $\eta$ to close induction. Applying the same propagation just to degree $n$ gives
+\[
+ n^2 Q^{-n}\|Z_{n,k}-J_k U_{k,0}S_{n,0}\|
+              \le C k g_k E/Q .
+\]
+Returning to the original state costs an additional $O(E^2+H_k\sqrt x/Q+H_k^2)$ on this scale by the high-degree estimate without quadratic cancellation. This is $O(x g_k E/Q)$. The identity $U_{k,0}t_0=t_k$ cancels the omitted displacement exactly. Divide by $n^2 Q^{-n}$ and use the crossing inequality.
+
+If the regular series converges, $\Omega_n$ is geometrically bounded. Since $\|v_n\|^{1/n}\ge Q e^{-J/(4n)} n^{-2/n}$, it follows that $\Lambda v_n=O(\|v_n\|/Q)$. Fix a real unit vector $w\in\ker\Lambda$. Then $v_n/\|v_n\|=\pm w+O(1/Q)$ by projecting parallel to $t_0$ and using $\Lambda t_0=1/2$. As $\det(t_0,w)\ne0$, Section 448 gives $\|U_{k,0}w\|\asymp g_k$. Hence
+\[
+      \frac{\|V^{(n)}_{n,k}\|}{\|U_{k,0}w\|\,\|v_n\|}
+            =1+O((1+k)/Q).
+\]
+Decrease $\eta$ once more to absorb the error. This proves the theorem.\hfill$\square$
+
+\head{Scope.}
+Unbounded roots for $v_j$ give a crossing for every sufficiently large $Q$. A single remote coefficient at each crossing now suffices for the stated divergence test. Neither the requisite root growth nor the failure of the predicted amplification for the physical coefficients follows from this argument.

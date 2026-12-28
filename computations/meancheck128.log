@@ -1,0 +1,8 @@
+PASS omitted bank coefficients [9.70146310e-690 +/- 4.16e-699] over j, L2 norm below 1e-690
+PASS direct reserves at all 500 frequencies k=250..749
+PASS extension data count 5 minimum diagonal margin above .05 [0.0585438714 +/- 4.26e-11]
+PASS first real secant mode [0.6642204756 +/- 2.32e-11] [0.6642249697 +/- 4.27e-11]
+PASS prices 1.03684 from 262 and (1.040601,1.040604) from original terminal refinement
+PASS low modes, contact at d=499, disjoint three bands for d>=999
+PASS extension data count 10 minimum diagonal margin above .05 [0.0545187439 +/- 2.04e-12]
+PASS conditional ten-mode extension under stronger transfer assumptions

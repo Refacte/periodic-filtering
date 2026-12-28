@@ -1,0 +1,126 @@
+\clearpage
+\sct{659\quad Eighteen readouts from one stationary circle}
+
+Put $A=2\pi^2$, $D=227\cdot226$, $k=n-1$ and
+\[
+  m_k=\frac{A^k r^{-k}}{(k-3)!\,D b},\qquad
+  X_n=\frac{A^k(-1)^n B_n}{(k-3)!\,D b}.
+\]
+The $b$ here is the positive normalization of Section 569.
+Retain the physical selection and chart premises of Sections
+420, 550, 605 and 638, and the notation of Sections 638--641.
+
+\begin{theorem}[One grid through order 246]\label{window122}
+Suppose every representative of the 429-point grid in Section 654
+is certified for the finite stripped correction $P$, with absolute
+error below $1.02\cdot10^{-1106}$ in each real coordinate.
+Use the ordinary Fourier coefficients and analytic additions
+of that section through $k=245$.
+With exact arithmetic and exact analytic inputs the resulting
+errors in $X_n$ are below $.00054$ simultaneously for
+$229\le n\le246$, including the infinite replacement.
+\end{theorem}
+
+\head{Proof.}
+Fix $228\le K\le245$ and use jets through $K$ in the moving
+norms of Section 592. The time, shift, spatial and derivative
+bounds there and in Section 593 use absolute majorants independent
+of $K$. The cached chart slots end at 62 and the entire remainder
+is charged. Reembedding now costs $(1+1/j)^K$.
+Since $320-33-K\ge42$, Bernoulli's inequality gives
+\[
+ (1+33/j)(1+1/j)^{K-320}\le(1+42/j)^{-1}
+ \le1-10/j\qquad (j\ge2450).
+\]
+This preserves the tube induction, with cutoff differences
+$O_j(m^{K+33-320})$. The real identification in Parts 3--5 of
+\texttt{InfinityCheck114.md} applies with spatial degree 641,
+$p=320$ and $K+1<320-8$. In particular the dyadic remainders
+sum at order $K+1$. This identifies the selected jets for a
+prescribed position, with substitution by the finite chain rule.
+
+\clearpage
+\sct{660\quad A perturbation in the terminal equation}
+
+Continue the proof of Theorem~\ref{window122}. Use $M=21000$,
+$J=2450$. Let $\Delta(Y)$ be the infinite minus finite return
+at $J$, in the constant finite frame, on $\|Y\|_r<3$.
+Sections 604--606 give
+\[
+ \|\Delta(Y)\|_r\le9\eta_K,\qquad
+ \eta_K=(M/J)^{K+33}\,10^9 M
+ \left(\frac{1.187}{.0259\sqrt M}\right)^{2002}.
+\]
+Indeed the comparison with the degree-2001 chart beyond $M$
+has barrier proportional to $j^{-1000}$. After subtracting
+$10^{-4}$ times this barrier, the positive part propagates
+homogeneously. Its remote datum $O(j^{-320})$ still disappears.
+Transport to $J$ costs $(M/J)^{K+33}$ and the frame conversion
+costs nine. The finite return agrees with Taylor substitution
+in the scalar map of Section 638. At zero mesh the same regular
+branches are in the tube of Section 627, and invertible current
+derivatives fix all higher slots.
+
+Now insert a scalar pair $v$ on the right of the terminal row
+of $\mathcal F$, leaving all other right sides zero. For
+$\|v\|_\infty\le10^{-55}$ the frozen contraction in Section 641
+still maps the ball into itself, since the step at zero costs
+at most $1.5\cdot10^{10}(4\cdot10^{-48}+10^{-55})$.
+Thus the solution is jointly holomorphic in $w=\epsilon/r$
+and $v$, and $\|z\|<10^{-36}$. For each input coordinate the
+derivatives of the position and stripped displacement cost at
+most $1.5\cdot10^{10}$ and $88008$, respectively, by the same
+averaged inverse on any two solutions.
+
+Substitute a pair of jets $T$ with maximum coefficient sum
+norm at most $10^{-56}$ into this solution. Each derivative
+bound $H$ becomes a Lipschitz bound
+\[
+ L_K(H)=2(K+1)H/(1-.1)^2 .
+\]
+Indeed expand each derivative on the polydisk by Cauchy,
+sum $K+1$ mesh powers and both geometric series in $T$, and
+pay twice for the two input columns. Integrate on the segment.
+
+\clearpage
+\sct{661\quad Closing the perturbation and counting the errors}
+
+Write $Y(T)$ for the substituted position. Its norm is below
+two since $\|y\|_r<1.83$, the displacement at zero forcing costs
+at most $(K+1)10^{-36}$ and $L_K(1.5\cdot10^{10})<10^{13}$.
+Consequently
+\[
+              T\longmapsto\Delta(Y(T))
+\]
+maps the jet ball into itself and contracts there. Indeed
+$9\eta_K<10^{-56}$ and Cauchy on position lines of radius
+$1/2$ gives gain at most $18\eta_K\cdot10^{13}<10^{-600}$.
+The fixed point imposes exactly the physical terminal equation.
+Its constant term agrees with the selected stationary solution
+of Section 606 since that solution is in the
+scalar ball and its terminal discrepancy already solves the
+constant fixed point equation. The constant map contracts by
+the same estimates.
+The physical Jacobian there is invertible since the finite
+inverse costs at most $1.5\cdot10^{10}$ and its equation changes
+by a derivative of norm at most $18\eta_K$. Thus triangular
+uniqueness identifies the higher stationary jets as well.
+
+For slot $k$ take $K=k$. With $a=4096(6381510)10^{-12}$
+the respective costs of replacement, aliasing and point errors
+in $X_{k+1}$ are bounded by
+\[
+ m_k\left(9\eta_k L_k(88008)+
+ \frac{2\cdot10^{-55}a^{429}}{1-a^{429}}+
+ 2.04\cdot10^{-1106}a^{-k}\right)<.00054.
+\]
+The sign of the position contribution is $(-1)^k$ because the
+physical term is $-hY/2$ in Section 420. Thus one adds the
+gauge $V_{k-3}$ of Section 569 to the signed slot including the
+trial term. See \texttt{recoverycheck122.py} for the bounds and
+an interval reader retaining gauge, normalization and arithmetic
+uncertainty separately.\hfill$\square$
+
+The same calculation through order 245 allows coordinate errors
+below $10^{-1104}$ with total cost below $4.1\cdot10^{-6}$.
+Neither estimate signs an order without the data and a margin.

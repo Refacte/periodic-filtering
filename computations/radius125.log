@@ -1,0 +1,37 @@
+PASS 231 masses, finite test vector, old 247 interval and truncation loss [7.38281547e-11 +/- 9.85e-21]
+PASS 232 forward equality reconstruction, original and refined bounds [289.886848450 +/- 3.34e-10] [289.887112756 +/- 4.71e-10]
+PASS 233 .10 5 245 [385.790907 +/- 2.91e-7]
+PASS 233 .05 11 245 [390.833431 +/- 4.18e-7]
+PASS 233 .14 1 245 [400.386345 +/- 2.80e-7]
+PASS 234-235 1.417 0 245 [1.41779124 +/- 4.28e-9]
+PASS 234-235 1.234 5 245 [1.23492783 +/- 1.33e-9]
+PASS 234-235 1.118 10 245 [1.11890065 +/- 4.55e-10]
+PASS 234-235 .808 15 265 [0.808942217 +/- 2.94e-10]
+PASS step excursion 0 6.36 249 [406.698921 +/- 2.23e-7]
+PASS step excursion .10 2.91 249 [406.944761 +/- 1.06e-7]
+PASS step excursion .15 1.18 249 [406.747974 +/- 4.59e-7]
+PASS direct excursion and late walk 0 280 [7.60347 +/- 2.30e-6]
+PASS direct excursion and late walk .50 277 [6.736967 +/- 7.98e-7]
+PASS direct excursion and late walk 1 271 [5.69771 +/- 3.10e-6]
+PASS direct excursion and late walk 1.25 263 [4.99581 +/- 5.01e-6]
+PASS direct excursion and late walk 1.40 250 [1.78316 +/- 8.58e-6]
+PASS disk 0 moment [1.0000000000 +/- 1e-15] allowance 2.73e30
+PASS disk 4 moment [0.074595169020 +/- 4.24e-13] allowance 3.66e31
+PASS disk 10 moment [0.0093821680253 +/- 4.99e-14] allowance 2.91e32
+PASS disk 23 moment [0.0017798512921 +/- 7.06e-15] allowance 1.53e33
+PASS harmonic limit 2.10e31 at d=4
+PASS two sheets 0 .1 5.89e20 total [3113.456105 +/- 4.60e-7]
+PASS two sheets 4 .1 1.76e21 total [3107.738110 +/- 3.03e-7]
+PASS two sheets 4 .09 1.14e21 total [3103.518838 +/- 2.48e-7]
+PASS two sheets 23 .1 2.09e21 total [3111.530472 +/- 1.85e-7]
+PASS ordered harmonic density 247 [0.000211128567 +/- 1.89e-13]
+PASS ordered harmonic density 248 [0.000210305389 +/- 4.18e-13]
+PASS hsign 0 275 [4.097459 +/- 5.25e-7]
+PASS hsign .5 271 [3.546060 +/- 6.62e-7]
+PASS hsign 1 265 [2.885511 +/- 6.71e-7]
+PASS hsign 1.25 259 [2.42109 +/- 9.90e-7]
+PASS hsign 1.4 249 [0.80687 +/- 3.81e-6]
+PASS hstep 0 249 [2.858345404 +/- 3.65e-10]
+PASS hstep .1 249 [1.304814017 +/- 2.66e-10]
+PASS hstep .15 249 [0.5280483229 +/- 1.99e-11]
+PASS ordered harmonic tails

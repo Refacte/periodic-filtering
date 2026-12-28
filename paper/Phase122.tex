@@ -1,0 +1,127 @@
+\clearpage
+\sct{663\quad The right arc of the small circle}
+
+\begin{theorem}[Return through the first rotation]\label{phase122}
+Use the hypotheses of Sections 644 and 647, changing the mesh domain to
+\[
+ \epsilon=6381510\cdot10^{-12}e^{i\theta},
+ \qquad |\theta|\le 2\pi m/429.
+\]
+For $(m,p)=(106,1130),(107,341)$, the selected germ continues
+along the remote orbit. At each common prescribed position $|y|\le3$
+its return at $J$ differs from the finite return of Section 638 by
+less than $10^{-p}$ in physical maximum norm. The germ gives a unique
+stationary root in the same ball, locally holomorphic in the mesh.
+The changes in $z$ and $h_e\delta/2$ cost at most $4.5\cdot10^{10-p}$
+and $10^{6-p}$ respectively.
+\end{theorem}
+
+\head{Proof.}
+Write $a=1.167\cdot10^{-7}$ or $2.33\cdot10^{-8}$ respectively.
+Then $\Re h>a$ and $6.381\cdot10^{-6}<|h|<H=6.382\cdot10^{-6}$ by the
+logarithm series. In the time ball of Section 645,
+$\Re(hv)\ge aM-32H>.00028$. The quotient $(1-e^{-hv})/h$ has modulus between
+one and $2/(6.381\cdot10^{-6})$. The
+displacement is below 30 and the gain below .046. The argument at
+$M$ agrees with Section 627 by continuation along the arc and in $y$.
+The signed shift follows as in Section 645.
+
+For $|s|\le .02375$ the averaged transfer in the usual tube costs
+\[
+ 1+u+2.4|s|^2,\qquad u=10^{-5}.
+\]
+Indeed set $A=6.4\cdot10^{-6}$ and $X_* = .013A+.0001/J$.
+Use Section 626 with the sharpened current and delayed state
+discrepancies $.02A+10^{-10}$ and $.052A+10^{-7}$. The first uses
+the chart tail below $10^{-40}/J$ and the physical tube
+$3\cdot10^{-11}$. The second adds $2.23X_*$ for the shift.
+Putting these in the three state and frame terms and keeping the
+rate cancellation gives an excess over the critical bound below
+$9.5\cdot10^{-6}$. At mesh modulus below $A$ the two chart sums cost below
+$.089/(1-A/.0015)<.090$ and $.131/(1-A/.003)<.15$.
+See \texttt{phasecheck122.py}.
+
+\clearpage
+\sct{664\quad A distant disk and two spatial degrees}
+
+Continue the proof of Theorem~\ref{phase122}. Take $n=50000000$,
+$t=e^{-na+32H}$ and $W=\sqrt{Ht/(1-t)}<.00171$. Use the disk
+$|z|^2\le t$ in the spatial coordinate of Section 644. In the two
+cases $m=106,107$ respectively take
+\[
+ (L,b)=(4001,.0179),\qquad (2001,.0259).
+\]
+The shift preserves $|w-1|\le10^{-5}$ by the bound
+$1.003(H+W^2)$, so $|D-1|<.00004$. Use the divided norm of
+Section 645 with weight $(W|z|/(b\sqrt t))^{L+1}$. Its gain is at most
+\[
+ k=(1+u+2.4W^2)e^{-(L+1)(a-.00004H)/2}<.999996.
+\]
+Thus $4\cdot10^5+k\,10^{11}<10^{11}$. The defect estimate of
+Section 605 and the same implicit lift give a correction to $F_L$
+within this ball. The longer jet includes the prescribed degree
+2001 jet. Even with exponent 2002 the gain is below one in both
+cases, so the selected germ is unique as in Section 645.
+
+For the descent from $n$ toward $M$ use $F_{4001}$ only when
+$m=106$ and $j\ge100000$. Everywhere else use $F_{2001}$.
+The longer chart compensates for the first return of the phase,
+then we change charts where the spatial argument is small.
+For $m=107$ that return comes too close to the boundary of the
+longer chart for this estimate to help.
+
+Partition $[M,n)$ into blocks $[\ell,d)$ of integer length. Up to
+$K=950000,968000$ respectively take length 50. Thereafter take
+$\lfloor\ell/100\rfloor$, shortened at $n$. With $q=H(d+32)/2$
+let
+\[
+ U_{\ell}=
+ \begin{cases}
+ q/((\ell-32)\sin q),&d\le K,\\
+ H/(\exp(a\ell-32H)-1),&\ell\ge K.
+ \end{cases}
+\]
+Then $|s_j|^2\le U_\ell$ throughout each block.
+
+\clearpage
+\sct{665\quad Propagating the defects in blocks}
+
+Conclude the proof of Theorem~\ref{phase122}. For the first bound
+on $|s_j|^2$, put $\xi=hv$. Since $|\Im\xi|/2\le q<\pi$,
+\[
+ |e^\xi-1|=2e^{\Re\xi/2}|\sinh(\xi/2)|
+ \ge |\xi|\sin(q)/q .
+\]
+Use the sum of squares for the hyperbolic sine, and decrease of
+$\sin x/x$. For the later bound discard the phase entirely.
+The two maxima of $\sqrt{U_\ell}$ are below .0074 and .0171.
+Thus all lifts stay in the spatial domain. At these bounds the
+framed chart difference from $F_{641}$ costs below $10^{-20}$ by
+Section 605, using radius .018 for the longer chart and .026 for
+the shorter one.
+
+Write $h_\ell=d-\ell$, and let $P_\ell$ be the cumulative product
+of $\exp(h_i(u+2.4U_i))$ through block $\ell$, with final product
+$P_*$. Write $L_\ell,b_\ell$ for the chosen degree and defect
+radius on the block. Every unit progression, including a translated
+one, uses at most $h_\ell$ sites there. Hence a uniform framed
+error bound down to $M$ is
+\[
+ E=10^{11}P_*(W/b)^{L+1}+
+ \sum_\ell 4\cdot10^5 h_\ell P_\ell
+       (U_\ell/b_\ell^2)^{(L_\ell+1)/2}+E_* .
+\]
+For $m=107$ take $E_*=0$. For $m=106$ the change of chart at the
+first site in $[c,c+1)$, $c=100000$, costs at most
+$E_*=4(.090)P_c(U_c/.018^2)^{1001}$ after transport. This uses
+the common slots through 2001.
+
+The checker gives $3GE<10^{-p}$, $G=4.68\cdot10^{10}$.
+The bound covers every partial lift, preventing exit. Local
+branches agree on overlaps by averaged inversion. Strict slack
+allows a common disk locally in the mesh, and the finite
+continuations preserve holomorphy in mesh and position. Section
+647 now gives the stationary conclusions.\hfill$\square$
+
+The comparison reaches the last right-half-plane node. It leaves
+the opposite arc and the two coefficient signs for separate tests.

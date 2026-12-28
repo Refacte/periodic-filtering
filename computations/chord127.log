@@ -1,0 +1,12 @@
+equal endpoints [0.881373587019543 +/- 2.53e-17] [0.389330648843248 +/- 2.45e-16]
+PASS dyadic cover, 227 interior scales and one crossing
+.39 ratio [1.9732565 +/- 6.25e-9] continuous 232 integer 232
+.38 ratio [2.3675074 +/- 3.32e-8] continuous 183 integer 183
+.35 ratio [3.6142078 +/- 4.27e-8] continuous 123 integer 123
+.30 ratio [6.3827237 +/- 2.37e-8] continuous 85 integer 85
+.25 ratio [10.882438 +/- 4.09e-7] continuous 66 integer 66
+.10 ratio [89.515986 +/- 4.98e-7] continuous 35 integer 35
+.05 ratio [379.55625 +/- 4.14e-7] continuous 27 integer 27
+.01 ratio [9899.5783 +/- 4.42e-5] continuous 17 integer 17
+.001 ratio [998999.58 +/- 2.84e-3] continuous 11 integer 11
+PASS optimal counts at fixed common threshold, ignoring extra reserves

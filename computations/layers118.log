@@ -1,0 +1,4 @@
+PASS 228 direct cap and rectangle scaling
+PASS 229 direct cap and rectangle scaling
+PASS seven signed cubic corrections, fourth powers, two exact transposed rows each
+PASS omitted third step changes slot 228 by four, order 57 fails, 58 suffices, top slots active

@@ -1,0 +1,14 @@
+PASS 224 six affine Hankel witnesses including both strict slope bounds
+PASS 225 coercivity identities, Euler shift, seeds and budget
+PASS 227 parity 243 unique minimum frequencies 261 279
+PASS 227 parity 244 unique minimum frequencies 262 280
+PASS 227 sixteen declines and sharpened anchor boxes
+PASS X247 > 28.39 suffices for sharp radii at 262 and 280 from m=246
+PASS 228 weights, tail < 8e-11, finite radius gap < 4e-11, original 247 constraint
+PASS 228 original finite upper bound by two-point linear shooting
+PASS finite comparison witness below 289.893857 exceeds 24.2469
+PASS finite comparison witness below 289.89523 exceeds 24.247
+PASS 289.870153 < exact open radius < 289.893857 under certified anchor boxes
+PASS unit coefficient 243 floor at 1e16 50283149468902
+PASS unit coefficient 244 floor at 1e16 36388323501759
+PASS analytic radius proxy error (-4e-11,3e-6) for each admissible pair

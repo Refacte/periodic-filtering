@@ -1,0 +1,293 @@
+\clearpage
+\sct{621\quad What the new calculations decide}
+
+\head{Reading the results.}
+Sections 618--620 concern coefficients at a remote site. This is why an eventual threshold of 799820 for the four-step rule does not decide the proposed onset 230 in the stationary series. The two numbers even index different variables.
+
+The audit of the preceding twelve results is in \texttt{TailReview120.md} (178--180 and 189), \texttt{FoldReview120.md} (181--184) and \texttt{FamilyReview120.md} (185--188). The proofs stand under their previous analytic and physical premises. In Section 608, the failed allowance 250000 concerns the computed upper estimate. It supplies no lower bound on the true norm. In Section 615 freeze the selected constant when identifying the affine slope of a positive slot. The term depending on lower powers can use that same fixed constant. Thus the interval test applies without asking that the derivative be constant across the whole scalar box.
+
+\head{Two uses of the kernel.}
+The proof of Section 616 determines two absolute coefficient sums exactly. With $E(z)=(e^z-1)/z$, $0\le z<2\pi$, put $u=z/4$, $C=\sqrt{u\cot u}$. The sums at radius $z$ for $E^{-1/2}$ and $\log E(-\,\cdot\,)$ respectively are
+\[
+ 2-C+u/C,\qquad 2u-\log\frac{\sin(2u)}{2u}.
+\]
+The first follows by taking the even and odd parts on the imaginary axis. For the second integrate $(1-w\cot w)/w$ from zero to $2u$ and include the linear term. The positivity proof in Section 616 justifies taking absolute values this way.
+
+This calculation lets us enlarge an auxiliary disk for the projection at the fold, and use a common mesh radius across the whole finite descent. The latter also yields a scalar sampling method. We give one complete real descent, including the comparison with the remote germ. All calculations here use the rate and phase of the previous physical identification.
+
+\clearpage
+\sct{622\quad Projecting one term on a larger disk}
+
+\begin{theorem}[Mixed radii at the stationary solution]\label{mixed120}
+Under the hypotheses of Theorem~\ref{rebase119}, with $R=2^{-11}$,
+\[
+ \|Y-y\|_R<2.4\cdot10^{-43},\qquad
+ |S_{225}|<2\cdot10^{534},\qquad |S_{226}|<4\cdot10^{536}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Use $r=R/2$. At the existing solution the norm of the stripped displacement from the affine correction is below $1.15\cdot10^{-43}$ by Section 608. The affine correction itself costs below $3\cdot10^{-80}$. Since the nonconstant part of $h_e$ costs below .001, inversion of $h_e/2$ proves the position estimate. Write $d_y=2.4\cdot10^{-43}$.
+
+Use the time equation in the ball $\|v-j\|\le.01j$. The kernel calculation above gives
+\[
+ \|s_j\|_{rJ/j}<1.162/\sqrt j,\qquad
+ \|s_J(y)\|_{2R}<1.72/\sqrt J<.035 .
+\]
+The latter uses only the trial position. Indeed in each case take $z=1.01ja/(1-a)$ with the indicated radius $a$ and divide the first sum of Section 621 by $\sqrt{.99j}$. The time contraction is below .003.
+
+On the independent spatial disk of radius .03995 the shift stays inside .040. The normalized residual of the exact 641 chart costs below 100 before spatial coefficient extraction. Since it vanishes through 641, the error barrier on the original moving disks can be replaced by
+\[
+ \widetilde W_j=20j\left(\frac{1.162}{.03995\sqrt j}\right)^{642}.
+\]
+Indeed the forcing costs at most $2\cdot3\cdot100$ times the spatial power while the available debit is $20\cdot50$. The transfer of the next barrier costs at most $(1-50/j)\widetilde W_j$ by $(1+1/j)^{58}\ge1+50/(j-50)$. Use positive parts as in Section 604, with the already known $O(j^{-320})$ bound. Changing to physical components and radius $R$ costs at most $3\cdot2^{229}\widetilde W_J<7.41\cdot10^{-75}$.
+
+\clearpage
+\sct{623\quad Two projections in the same solve}
+
+Continue the proof of Theorem~\ref{mixed120}. The signed state intercepts cost below $3.4\cdot10^{-48}$ by \texttt{foldrow120.py}. The position estimate, slope .09 and state remainder from Section 608 thus allow $V=4.25\cdot10^{-43}$. At this actual solution take
+\[
+ A=3\cdot10^7 V^2+10^{-110},\qquad
+ A_0=2\cdot10^8(3V+3.21\cdot10^{-41})^2+10^{-110}.
+\]
+The regular Hessian costs below 800 before preconditioning. For the fold use a .01 disk varying the state and center alone. Both residuals cost below $10^4$ there. The separate rate omission follows from the .05 estimate of Section 583 and the gauge calculation. See Parts 5--7 of \texttt{FoldReview120.md} for the radii and arithmetic.
+
+Write $H(w)=(F_{641}-F_{269})(s_J(w))$ with exact coefficients. Keep $H(y)$ separate. On a position circle of radius $10^{-5}$ about $y$, the argument costs below .02661. Cauchy charges below $10^{-86}$ for $H(Y)-H(y)$. For mesh omissions through spatial degree 269 use the .009 mesh and .036 spatial bound of Section 591. In the finite frame the combined local error apart from $P^{-1}H(y)$ is below $2.26\cdot10^{-74}$.
+
+The computed row has norm below 153000 on doubling $R$. Thus at mesh orders 228 and 229 the remaining projected term costs at most
+\[
+ 2^{-228}153000\cdot3\frac{.207}{1-2R/.007}(.035/.040)^{270}
+ <6\cdot10^{-80}.
+\]
+Only this product uses the outer norm. The stripped error in either slot is therefore below
+\[
+ 7.7\cdot10^7 A+.501\cdot8A_0+88000(2.26\cdot10^{-74})+
+ 6\cdot10^{-80}<2.41\cdot10^{-69}.
+\]
+Apply the multipliers and affine bounds of Section 608. The guards are in \texttt{foldcheck120.py}.\hfill$\square$
+
+\clearpage
+\sct{624\quad What survives in the last two slots}
+
+\begin{theorem}[Upper slots in a commutative ring]\label{slots120}
+If $e^{230}=0$, then $(e^{115}a)(e^{115}b)=0$ and
+\[
+ (p+qe+ze^2)(ae^{228}+be^{229})
+ =pae^{228}+(pb+qa)e^{229}.
+\]
+\end{theorem}
+
+Multiply out the two products. Every discarded term is divisible by $e^{230}$. See \texttt{Slots120.lean} for both identities and the weight inequality of Section 617.\hfill$\square$
+
+\begin{theorem}[Signed recovery by telescoping]\label{tel120}
+In a normed additive commutative group with continuous subtraction, if
+$h_j=f_j+h_{j+1}$ for $j\ge0$ and $h_j\to0$, then
+\[
+ h_0-\sum_{j=0}^{n-1}f_j=h_n,\qquad
+ \lim_{n\to\infty}\sum_{j=0}^{n-1}f_j=h_0 .
+\]
+\end{theorem}
+
+Induct on $n$ and pass to the limit by continuity. This is \texttt{Pair120.lean}.\hfill$\square$
+
+In Section 617 apply this identity after transport to the common starting site, shifting the indices by $J$. There is an improved estimate. The next section bounds the critical transfer by $1+2.4\|s\|^2$. Thus the zero-mesh transfer is at most $1+3/j$ since
+\[
+ 2.4(1.02)^2+.011+.044(1+3/J)<3 .
+\]
+Use $\theta=1/30$ to interpolate the zero-mesh and full estimates. The cost before reembedding is at most $1+4/j$. The selected error at $m$ costs at most $10^{-4}W_m$. After transport and restoration of the weight the remainder in Section 617 is bounded by
+\[
+ \boxed{.003W_J(J/m)^{87}} .
+\]
+The hypothesis of exact lower jets still applies.
+
+\clearpage
+\sct{625\quad A fixed radius up to site 21000}
+
+\begin{theorem}[Transfer at the full mesh radius]\label{fixed120}
+Under the assumptions of Section 605 take $M=21000$, $J=2450$, $r=2^{-12}$ and the same position jet of norm at most three. On the regular descent in the $10^{-11}$ moving-frame tube about $F_{641}$, the transfer of a boundary difference in the norm $r$ between any two sites costs less than $4.68\cdot10^{10}$. The same bound holds pointwise in the scalar mesh disk with a common polynomial position input.
+\end{theorem}
+
+\head{Proof.}
+On $\|v-j\|\le32$, put $u=(j+32)r/(4(1-r))$, $C=\sqrt{u\cot u}$ and $b_j=(2-C+u/C)/\sqrt{j-32}$. The two sums in Section 621 give invariance and gain at most $2b_j^2<.0012$ for the time equation. We have $\|s_j\|\le b_j<.023972$ throughout. Both delayed arguments in the critical comparison have norm below .024.
+
+With the notation of Section 593 take $T_c=Q_c^{-1}V_c$. Dots denote rate derivatives with both states and frame arguments fixed, including variation of the hyperbolic tangent and the row normalizations. The critical estimates at $\|s\|\le.024$ are
+\[
+ \|T_c\|\le1+2.4\|s\|^2,\qquad
+ \|Q_c^{-1}(\dot V_c-\dot Q_cT_c)\|<.48 .
+\]
+For the first repeat the critical adjugate calculation through order 419. For the second evaluate the first 32 coefficients of the signed difference before taking absolute values. Cauchy on the .2 disk with bound $10^{16}$ covers the omitted tail. The derivative formulas, inverse bounds and all arithmetic are in Part 3 of \texttt{TailReview120.md} and \texttt{tailcheck120.py}.
+
+\clearpage
+\sct{626\quad Preserving rate cancellation}
+
+Continue the proof of Theorem~\ref{fixed120}. For $d=1.24r$ take the charges
+\[
+ \begin{split}
+ L_\alpha&=(4.4+41.4\cdot1.002)d^2/(2(.05-d)),\\
+ L_s&=22.5(1.002)(.02r+.001/J)\\
+    &\quad+4.6(.052r+.001/J)+1.4(.013r+.0001/J).
+ \end{split}
+\]
+The first uses Cauchy on the rate derivative followed by integration. The second accounts for the two state changes and the delayed frame at the actual rate. The inverse perturbation costs below .01. By factoring the difference as
+\[
+ Q^{-1}V-T_c=(I+Q_c^{-1}\Delta Q)^{-1}Q_c^{-1}
+              (\Delta V-\Delta Q T_c)
+\]
+the increase costs at most $(.48d+1.1(L_\alpha+L_s))/.99<1.75r+.05/J$. The same estimates apply to averaged blocks over the segment of two states since the linear rate term is common. The product of the positive bounds
+\[
+ 1+2.4 b_j^2+1.75r+.05/J,\qquad J\le j<M,
+\]
+costs below $4.68\cdot10^{10}$ by outward arithmetic. Each factor exceeds one, so the same bound covers every subproduct.\hfill$\square$
+
+\head{A consequence for sampling the regular chart.}
+At sampling radius $\rho=.000375$ and $N=864$, a uniform spatial coefficient error of $10^{-753}$ at spatial weight .023972 suffices for a readout error below $10^{-59}$ after exact reconstruction and exact finite solution. Indeed the initial framed error is bounded by
+\[
+ 4\left(
+ \frac{.131(\rho/.003)^N}{(1-(\rho/.003)^N)(1-r/.003)}
+ +10^{-753}\sum_{k=0}^{229}(r/\rho)^k\right).
+\]
+Apply the full-radius transfer, add the unrounded cutoff allowance in Section 606 and use the fold comparison there. Parts 3--4 of \texttt{TailReview120.md} give four further choices. Their tolerances use different norms.
+
+\clearpage
+\sct{627\quad Sampling the entire returned state}
+
+\begin{theorem}[Scalar reconstruction at a prescribed position]\label{scalar120}
+For a polynomial position input of norm at most three on $r=2^{-12}$ the exact finite substitute from site 21000 is holomorphic in the scalar mesh disk of radius $r$, with component bounds .054 along the descent. Its 230 Taylor slots at site 2450 can be recovered with physical error in norm $r$ at most
+\[
+ 3G(4+2(M-J))\delta\sum_{k=0}^{229}(r/\rho)^k
+       +230(.054)\frac{(\rho/r)^N}{1-(\rho/r)^N},
+ \qquad G=4.68\cdot10^{10}.
+\]
+Here $N>229$ equally spaced samples use $0<\rho<r$, absolute terminal error and normalized local residual at most $\delta$, and exact Fourier reconstruction. Use the branch guard below and $3G(4+2(M-J))\delta<10^{-12}$.
+\end{theorem}
+
+\head{Proof.}
+Start at the 641 chart and turn off its normalized defects while moving the terminal input to the 2001 chart. The moving displacement throughout is bounded by
+\[
+ G\left\{4(.15)(.023972/.026)^{642}
+      +2(M-J)\cdot 2\cdot10^5(.024/.038)^{642}\right\}<10^{-12}.
+\]
+The first term uses the common spatial coefficients, the second the independent residual circle. Apply Section 625 up to any first exit from the $10^{-11}$ tube, with inverse current norm below two. The strict bound prevents exit and gives continuation. The triangular inverse and uniqueness give a holomorphic state with the claimed Taylor projection. For the perturbed data continue once more. The resulting physical perturbation is bounded by the first prefactor in the theorem.
+
+Require both approximate components to have modulus below .054 and to lie within .01 of their critical linear spatial terms at $s_j$. The averaged current inverse along the segment to the continued solution exists by the estimate in Part 5 of \texttt{TailReview120.md}. With identical delayed input and residual this identifies both states by descent. Finally each slot has alias cost at most $.054(\rho/r)^N/(1-(\rho/r)^N)$ after weighting. Sum the slots and the Fourier errors.\hfill$\square$
+
+\clearpage
+\sct{628\quad What a scalar implementation must compute}
+
+For example the following combinations give a contribution below $10^{-59}$ to each readout under the uniform terminal and fold hypotheses of Section 606, after including the infinite replacement error. Reconstruction arithmetic must itself be enclosed.
+\[
+\begin{array}{ccc}
+ \rho&N&\text{allowed terminal error and residual}\\ \hline
+ .000075&1536&10^{-876}\\
+ .000100&2048&10^{-848}\\
+ .000115&2304&10^{-834}\\
+ .000150&3584&10^{-808}
+\end{array}
+\]
+The scalar calculation below uses one prescribed position. It neither evaluates the full table nor constructs a uniform stationary law.
+
+\begin{theorem}[Selected mesh parameters and three spatial charts]\label{nodes120}
+For the 768-node chart rule of Section 606 the rate and logarithmic exponent at all nodes admit the computed enclosures of radii below $10^{-1220}$. At the three indices $0,145,384$ counted from the positive real axis, the regular chart through spatial order 2001 has total enclosure error below $10^{-995}$ at weight .0082. This weight suffices at the original moving radius $a_M=rJ/M$.
+\end{theorem}
+
+\head{Proof.}
+For the first calculation use the certified series of Section 409 at $u=1-\sqrt{1+\epsilon/R_*}$, where $R_*$ is the earlier critical value in the cycle variable. Retain twenty terms in the rescaled square root of $u$ of modulus less than .04, charging the entire remaining norm. This identifies the scalar roots. Newton iterations only propose centers. Inverse residual tests and preconditioned derivative bounds below .1 on enclosing boxes identify much narrower root balls. The other cycle multiplier is excluded by its distance from one. The principal logarithm gives $b=h/\log M_{\rm cyc}$.
+
+Conjugation is applied before time substitution. The 385 representatives pass \texttt{branch120.py}. At three nodes use 2250 requested decimal digits plus guard digits for the raw solve and regular composition described next.
+
+\clearpage
+\sct{629\quad A causal convolution for the chart}
+
+Continue the proof of Theorem~\ref{nodes120}. Use unscaled raw fields $A,T$ in the spatial variable divided by 64. Here unscaled means no mesh poles have been removed from the individual fields. With $E_\pm=\exp(\alpha(T\pm(1+A)))$ and $F=(E_+-E_-)/(2(1+A))$ the five required products of positive-degree parts are
+\[
+ (\partial T\pm\partial A)E_\pm,\quad AF,\quad TF,\quad AT ,
+ \qquad \partial=z\,d/dz .
+\]
+Keep the two exponential products separate. Their coefficients times $\alpha/n$ give the lower exponential contributions in order $n$. Subtract the lower $AF$ from half their difference to get the lower $F$ contribution. The two row equations of Section 591 then solve for $A_n,T_n$ by the ordinary pencil at $(-\sqrt{1-\epsilon})^n$. No division by a ball containing zero is accepted.
+
+Partition the ordered positive-index pairs by $p$, the largest power of two at most the smaller index. The smaller block is $[p,2p)$ and the larger is $[l,l+p)$ with $p\mid l$ and $l\ge p$. Their product first enters degree $l+p$, precisely when both blocks have been solved. For $l=p$ take just one product, otherwise take both orientations. This accounts for every ordered summand once.
+
+Let $S=.0082$, $V=(s/S)^2$, $g=(1+S^2V/h)^{-b}$. Rescale the raw coefficients by $(64\ell_* S)^n$. In each parity polynomial substitute $Vg^2$ and multiply the odd part by $g$ after removing its first $s/S$. Binary splitting evaluates this substitution with truncation in $V$. All operations use complex intervals. The bound is the sum of their radii over both fields. Since $1.187/\sqrt M<S$, this suffices for the original argument. See \texttt{nodes120.py} and \texttt{NodeReview120.md}.\hfill$\square$
+
+The enlarged .023972 cap of Section 625 is a different requirement. These three high-precision evaluations are tests at the stated weight only.
+
+\clearpage
+\sct{630\quad Blockwise verification of a descent}
+
+\begin{theorem}[A signed block and an absolute residual]\label{block120}
+In a real normed space let $T,P$ be continuous linear maps. Suppose
+$\|z\|\le a$, $\|x-Pz\|\le b$ and $\|y-Tx\|\le c$. Then
+\[
+ \|y-TPz\|\le\|T\|b+c,\qquad
+ \|y\|\le\|TP\|a+\|T\|b+c.
+\]
+\end{theorem}
+
+\head{Proof.}
+Write $y-TPz=(y-Tx)+T(x-Pz)$ and apply the triangle inequality twice. This is \texttt{Blocks120.lean}.\hfill$\square$
+
+The distinction between the two gains is substantial on this example. At the positive real sample a preliminary computation that reset the product every eight steps failed its small-error guard at site 7359. The accepted computation keeps signed products across blocks of length 64. Even the local residuals are first grouped in pairs.
+
+\begin{theorem}[One full descent at the positive sample]\label{shot120}
+Take $\epsilon=.00015$ and the exact dyadic trial polynomial $y$ of Section 607 evaluated at this mesh. Start the finite replacement with the exact regular chart of degree 2001 at site 21000. In the physical variables of Section 612 the two entries at 2450 are enclosed by the endpoint rows of \texttt{shoot120.log}, with internal absolute error below $10^{-850}$. They begin
+\[
+ \begin{aligned}
+ A_{2450}&=.03844064285697150608790227404979929957\ldots ,\\
+ T_{2450}&=.02864476781544791410751037029922809426\ldots .\end{aligned}
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the same isolated rate and exponent and solve the real time equation by a residual test on $|v-M|\le32$. It yields $0<s_M<.00265$. Evaluate through spatial degree 1031 at that weight, enclosing the remaining terms of the exact degree-2001 chart by $.131(.00265/.026)^{1032}$. The starting component errors are below $10^{-1000}$.
+
+\clearpage
+\sct{631\quad The 18550 step test}
+
+Continue the proof of Theorem~\ref{shot120}. Use the original second equation without division by $\alpha^2$. At every proposed step let $C$ be the current Jacobian and $B$ the delayed Jacobian, including the negative sign in the second delayed term. The residual norm is below $10^{-880}$, $\|C^{-1}\|<100$, $\|U\|<20$ for $U=-C^{-1}B$. In physical component maximum norm take $V=10^{-780}$. Each proposal lies within .05 of equilibrium. On the enlarged boxes the preconditioned quadratic charge is below $10^{11}V^2$ and the current Lipschitz gain for that remainder is below $10^{11}V$, by the integral derivative bounds of Section 597.
+
+Let $e_j$ be the actual error. For a delayed error in the previous enclosure the equation for $e_j$ is a contraction about $Ue_{j+1}$ with additive allowance $10^{-876}$. The block test keeps the entire new enclosure inside $V/2$ at every step. Indeed if $e_{j+1}=Pz+f$, store the product $UP$ and use Section 630 for $f$. At each second step apply the same lemma directly to the pair. The local charges for this pair cost at most $(1+\|U\|)10^{-876}$. At a reset retain the entire certified error as the next input radius. The final bound from \texttt{shoot120.py} is below $9\cdot10^{-856}$ before printing.
+
+To identify the branch let $p=\tanh\alpha-T$ and $w=1+A$. The first row fixes $w$ as a monotone function of $T$. Along this curve the second current derivative has, up to a positive factor, the sign of
+\[
+ 2p(\alpha\cosh(\alpha w)-b)+\alpha b(p^2+w^2-4),
+ \qquad b=\sinh(\alpha w)/w.
+\]
+Throughout the component box .054 one has $0<p<.81$, $.94<w<1.06$, $b>1$ and $\alpha\cosh(\alpha w)-b<.5$. Thus the derivative is strictly negative. This excludes two real roots with the same delayed state. Section 627 identifies the other trajectory in this box. See \texttt{Scalar120.lean} and \texttt{realcheck120.py}.\hfill$\square$
+
+\clearpage
+\sct{632\quad Returning to the infinite germ at one real mesh}
+
+\begin{theorem}[Real germ comparison at the trial position]\label{germ120}
+At the mesh and position of Theorem~\ref{shot120}, replace the starting polynomial by the analytic germ selected by the regular spatial coordinate of Section 420, continued along the small real trajectory. The change of either component at 2450 is less than $10^{-1938}$.
+\end{theorem}
+
+\head{Proof.}
+Keep this one rate, $h$ and $\sigma$ fixed. On the complex spatial disk $|s|\le W=.00265$ write
+\[
+ X(s)=-s/\sqrt w,\quad
+ w=1+(h+s^2)D\operatorname{exprel}(hD),\qquad
+ D=(1+\sigma\log w)/(1+h\sigma).
+\]
+The .00017 ball about one for $w$ is invariant with gain below .001. Also $|w-1-h|<h-.00014$, so $|X(s)/s|^{2002}<.87$ with the quotient continued at zero. This strict spatial contraction is particular to the chosen mesh and disk.
+
+Put $F=F_{2001}$. The normalized defect at $F(s),F(X(s))$ is bounded by $2\cdot10^5(|s|/.0259)^{2002}$ by the independent residual disk of Section 605. In the moving frame take a holomorphic correction of norm at most $4\cdot10^6(|s|/.0259)^{2002}$ pointwise. Solve the current row pair exactly with delayed correction evaluated at $X(s)$. The whole ball about $F$ lies well within the derivative tube about $F_{641}$ since the framed chart difference is bounded by $4(.15)(W/.026)^{642}<10^{-620}$. The inverse current bound is two and the transfer is bounded by $1+2.4W^2+1.75r+.05/J<1.002$, using Section 626 at the actual spatial argument.
+
+\clearpage
+\sct{633\quad Scope of the real computation}
+
+Continue the proof of Theorem~\ref{germ120}. For each spatial argument turn off the defect while introducing the delayed correction. The implicit solution continues until it reaches the boundary of the allowed tube or the entire path is completed. In the norm divided by $(|s|/.0259)^{2002}$ the displacement costs at most
+\[
+ 2(2\cdot10^5)+1.002(.87)(4\cdot10^6)<4\cdot10^6 .
+\]
+This excludes first exit. Bounded derivatives on the path and the invertible current block give continuation through the endpoint. The averaged block inverse gives uniqueness locally in the tube. Consequently the lift is holomorphic and has the prescribed vanishing order at zero. Its Lipschitz factor in the divided norm is at most $1.002(.87)<1$. The space is complete by factoring out $s^{2002}$, so this constructs the analytic chart.
+
+The constructed germ agrees with the selected one by its coefficients through degree 2001 and the exact equations. Indeed any other analytic germ with these coefficients has a finite divided difference norm on a sufficiently small disk. The same strict factor forces equality there. The real time shift selects $X(s)$ by the branch at zero and the shift equation.
+
+The framed correction at 21000 costs at most
+\[
+ 4\cdot10^6(.00265/.0259)^{2002}<10^{-1950}.
+\]
+Introduce it by a segment at the terminal site. The margin in Section 627 and the transfer bound preclude exit throughout the descent. Restoring physical components costs at most $3(4.68\cdot10^{10})10^{-1950}<10^{-1938}$, as claimed.\hfill$\square$
+
+\head{What this computes.}
+One genuine positive-mesh value has now been enclosed at a specified trial position. The pointwise comparison does not give coefficient bounds on a mesh circle. The phase at this trial position need not be the stationary phase. The full Fourier rule, its rounding budget, and a certified stationary solve or a projected residual at a candidate solution remain necessary for that approach to the onset. In particular the improved estimates of Section 622 still span both of the first sign thresholds.

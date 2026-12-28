@@ -1,0 +1,90 @@
+PASS 215 residual logs and exact positions
+PASS conditional last step 251 lower 28.54
+PASS conditional last step 252 lower 28.28
+PASS conditional last step 253 lower 27.98
+PASS conditional last step 254 lower 14.90
+215 logs incoming peak at 103 bound [2.0912298169e-1172 +/- 3.63e-1184] mean bound [3.2531743078e-1173 +/- 4.82e-1184]
+215 logs fold peak at 141 bound [1.2207160022e-1175 +/- 3.47e-1186] mean bound [3.8984263879e-1176 +/- 4.55e-1187]
+PASS residual and proposal tests for 262
+PASS stronger residual tests through 256
+PASS conditional peak test through 260
+Mean test for 261 exceeds its allowance
+transpose regular and terminal [293937.61212 +/- 4.39e-6] [142.63270362 +/- 4.59e-10]
+upper mean stripped charge with scalar replay [7.8095865955e-1163 +/- 2.86e-1174]
+PASS 262 initial scaling, split residual prices, conditional charge tests
+PASS radius 1.08 with unsplit terminal chart, cap [6.42658150e-52 +/- 8.79e-62]
+original terminal, conditional endpoints 229 [-8.6094026799 +/- 1.44e-11] [-4.3052388067 +/- 1.87e-11]
+original terminal, conditional endpoints 230 [16.881953631 +/- 1.23e-11] [18.724152064 +/- 3.43e-10]
+original terminal, conditional endpoints 231 [27.550015874 +/- 4.36e-10] [28.335032128 +/- 8.64e-11]
+original terminal, conditional endpoints 232 [31.842422265 +/- 3.69e-10] [32.175483309 +/- 2.02e-10]
+original terminal, conditional endpoints 233 [33.409389784 +/- 2.84e-10] [33.550085291 +/- 3.55e-10]
+original terminal, conditional endpoints 234 [33.820896040 +/- 5.86e-11] [33.880073456 +/- 3.11e-11]
+original terminal, conditional endpoints 235 [33.748998327 +/- 4.91e-10] [33.773781633 +/- 4.69e-10]
+original terminal, conditional endpoints 236 [33.479936166 +/- 3.54e-10] [33.490270870 +/- 4.86e-10]
+original terminal, conditional endpoints 237 [33.134922807 +/- 8.4e-13] [33.139214022 +/- 3.73e-10]
+original terminal, conditional endpoints 238 [32.764910529 +/- 4.05e-11] [32.766684776 +/- 3.58e-10]
+original terminal, conditional endpoints 239 [32.391075789 +/- 4.30e-10] [32.391806267 +/- 1.36e-12]
+original terminal, conditional endpoints 240 [32.022041467 +/- 1.30e-10] [32.022340946 +/- 4.14e-10]
+original terminal, conditional endpoints 241 [31.661165386 +/- 1.31e-10] [31.661287651 +/- 3.45e-10]
+original terminal, conditional endpoints 242 [31.309615365 +/- 1.63e-10] [31.309665072 +/- 7.36e-11]
+original terminal, conditional endpoints 243 [30.967655866 +/- 4.57e-10] [30.967675990 +/- 4.80e-11]
+original terminal, conditional endpoints 244 [30.635188306 +/- 3.99e-10] [30.635196419 +/- 4.99e-10]
+original terminal, conditional endpoints 245 [30.311971971 +/- 1.48e-12] [30.311975229 +/- 9.47e-11]
+original terminal, conditional endpoints 246 [29.997718338 +/- 4.50e-10] [29.997719641 +/- 1.97e-10]
+original terminal, conditional endpoints 247 [29.692126138 +/- 2.78e-10] [29.692126657 +/- 4.77e-10]
+original terminal, conditional endpoints 248 [29.394898673 +/- 4.73e-10] [29.394898879 +/- 2.37e-10]
+original terminal, conditional endpoints 249 [29.105747085 +/- 3.61e-10] [29.105747167 +/- 3.63e-10]
+conditional 249 center [29.1057471 +/- 6.67e-8] fixed [3.91502e-31 +/- 2.10e-37] mean test lower [29.1057471 +/- 1.47e-8]
+logs with terminal replay 249 [29.10574709 +/- 4.65e-9] [29.10574717 +/- 3.37e-9]
+original terminal, conditional endpoints 250 [28.824394693 +/- 3.25e-10] [28.824394725 +/- 3.00e-10]
+conditional 250 center [28.8243947 +/- 2.53e-8] fixed [1.19142e-28 +/- 4.32e-35] mean test lower [28.8243947 +/- 6.68e-9]
+logs with terminal replay 250 [28.82439469 +/- 3.33e-9] [28.82439473 +/- 4.71e-9]
+PASS independent 262 table row 251
+original terminal, conditional endpoints 251 [28.550574943 +/- 3.07e-10] [28.550574955 +/- 2.23e-10]
+conditional 251 center [28.55057495 +/- 7.31e-9] fixed [3.61105e-26 +/- 4.34e-32] mean test lower [28.5505749 +/- 4.27e-8]
+logs with terminal replay 251 [28.55057494 +/- 2.70e-9] [28.55057496 +/- 4.78e-9]
+PASS independent 262 table row 252
+original terminal, conditional endpoints 252 [28.284033679 +/- 4.72e-10] [28.284033684 +/- 3.61e-10]
+conditional 252 center [28.28403368 +/- 4.37e-9] fixed [1.09005e-23 +/- 4.67e-29] mean test lower [28.2840337 +/- 2.06e-8]
+logs with terminal replay 252 [28.28403368 +/- 5.29e-10] [28.28403368 +/- 4.37e-9]
+PASS independent 262 table row 253
+original terminal, conditional endpoints 253 [28.024526248 +/- 3.46e-10] [28.024526250 +/- 4.33e-10]
+conditional 253 center [28.02452625 +/- 2.34e-9] fixed [3.27729e-21 +/- 7.48e-29] mean test lower [28.0245262 +/- 4.77e-8]
+logs with terminal replay 253 [28.02452625 +/- 2.34e-9] [28.02452625 +/- 4.39e-10]
+PASS independent 262 table row 254
+original terminal, conditional endpoints 254 [27.771819494 +/- 2.13e-10] [27.771819534 +/- 6.82e-11]
+conditional 254 center [27.771819514 +/- 5.09e-10] fixed [9.81388e-19 +/- 1.05e-25] mean test lower [27.7718195 +/- 1.35e-8]
+logs with terminal replay 254 [27.77181951 +/- 3.50e-9] [27.77181951 +/- 4.23e-9]
+original terminal, conditional endpoints 255 [27.525463808 +/- 2.89e-10] [27.525913890 +/- 8.35e-11]
+conditional 255 center [27.525688849 +/- 3.28e-10] fixed [2.92707e-16 +/- 6.26e-23] mean test lower [27.5256888 +/- 4.87e-8]
+logs with terminal replay 255 [27.52568885 +/- 1.33e-9] [27.52568885 +/- 1.05e-9]
+original terminal, conditional endpoints 256 [24.529166102 +/- 3.84e-10] [30.042674290 +/- 1.30e-10]
+PASS direct position test for order 229 and all signs 230..256
+conditional 256 center [27.285920196 +/- 1.82e-10] fixed [8.69558e-14 +/- 2.64e-21] mean test lower [27.2859202 +/- 4.19e-9]
+logs with terminal replay 256 [27.28592020 +/- 4.19e-9] [27.28592020 +/- 4.08e-9]
+conditional 257 center [27.052307050 +/- 2.87e-10] fixed [2.57303e-11 +/- 2.04e-17] mean test lower [27.0523071 +/- 4.98e-8]
+logs with terminal replay 257 [27.05230705 +/- 2.20e-10] [27.05230705 +/- 3.13e-10]
+conditional 258 center [26.824652608 +/- 3.30e-10] fixed [7.58384e-9 +/- 4.03e-15] mean test lower [26.8246526 +/- 7.4e-11]
+logs with terminal replay 258 [26.82465260 +/- 5.92e-11] [26.82465262 +/- 4.71e-9]
+conditional 259 center [26.602766756 +/- 4.02e-10] fixed [2.22701e-6 +/- 2.23e-12] mean test lower [26.6027644 +/- 4.58e-8]
+logs with terminal replay 259 [26.60276419 +/- 1.60e-9] [26.60276932 +/- 1.21e-9]
+conditional 260 center [26.386468308 +/- 4.22e-10] fixed [0.000652742 +/- 4.99e-10] mean test lower [26.3836989 +/- 3.23e-8]
+logs with terminal replay 260 [26.38173408 +/- 4.85e-9] [26.39120254 +/- 1.69e-9]
+sharper conditional 261 with charge <3.429e-1163 [4.4123283422 +/- 1.34e-11] [47.938834647 +/- 7.25e-11]
+conditional 261 center [26.175581495 +/- 4.44e-10] fixed [0.194178 +/- 2.36e-7] mean test lower [0.506117830 +/- 2.64e-10]
+logs with terminal replay 261 [-23.14241137 +/- 1.49e-9] [75.49357436 +/- 5.98e-10]
+conditional 262 center [25.967922622 +/- 3.39e-10] fixed [67.2305 +/- 6.7e-7] mean test lower [-305467.012 +/- 4.31e-4]
+logs with terminal replay 262 [-588991.5926 +/- 2.43e-5] [589043.5285 +/- 3.06e-5]
+PASS conditional signs and separate costs, 262 inconclusive
+PASS unmodeled square obstruction at 250..252 from 262 alone
+finite secant 250 unmodeled [0.66422 +/- 4.94e-6] modeled [0.00052 +/- 6.44e-6]
+finite secant 251 unmodeled [0.63151 +/- 3.13e-6] modeled [0.0010 +/- 6.71e-6]
+finite secant 252 unmodeled [0.60056 +/- 2.37e-6] modeled [0.00157 +/- 4.47e-6]
+finite secant 253 unmodeled [0.57127 +/- 4.74e-6] modeled [0.00223 +/- 6.24e-6]
+finite secant 254 unmodeled [0.54355 +/- 2.85e-6] modeled [0.00296 +/- 4.71e-6]
+finite secant 255 unmodeled [0.51730 +/- 2.97e-6] modeled [0.00374 +/- 3.84e-6]
+finite secant 256 unmodeled [0.49244 +/- 5.03e-6] modeled [0.00456 +/- 4.42e-6]
+finite secant 257 unmodeled [0.46888 +/- 5.06e-6] modeled [0.00540 +/- 4.30e-6]
+finite secant 258 unmodeled [0.44656 +/- 6.33e-6] modeled [0.00625 +/- 5.18e-6]
+finite secant 259 unmodeled [0.43 +/- 6.74e-3] modeled [+/- 9.26e-3]
+PASS conditional squared prefixes, unmodeled and modeled [2.93 +/- 4.65e-3] [0.0002 +/- 6.42e-5]

@@ -1,0 +1,139 @@
+\clearpage
+\sct{647\quad Solving the fold with the continued germ}
+
+In replacing one boundary function by another at a fold, a pointwise
+bound at a single position need not control the implicit solution.
+The position uniformity in Theorem~\ref{cap121} makes the next
+comparison possible.
+
+\begin{theorem}[Stationary comparison on a complex cap]\label{germfold121}
+For $g=12,45,47,50,138,150$ take respectively
+$p=78,824,854,897,1864,1979$. On
+$|\epsilon|\le .00015$, $\Re\epsilon\ge g\,10^{-6}$, replace the
+finite return in Theorem~\ref{scalarfold121} by the selected
+continued germ. There is a unique root in the same ball, locally
+holomorphic in the mesh. The change in the tuple $z$ of Section 638
+costs at most $4.5\cdot10^{10-p}$. In $h_e\delta/2$ it costs
+less than $10^{6-p}$.
+\end{theorem}
+
+\head{Proof.}
+The additional line at 138 comes from the same formula with $n=M$
+in Section 646. For these caps the weighted germ construction uses
+only the disk case. It is locally uniform in the mesh and holomorphic
+in the position. Indeed keep the auxiliary disk fixed on a small
+neighborhood, enlarging it slightly when necessary by strict slack.
+The successive lifts converge normally there. The terminal
+evaluation and the finite descent then use invertible local
+branches, identified by uniqueness. Constant position polynomials
+give the bound for every scalar position of modulus below three.
+
+The change $E$ in $\mathcal F$ occurs only in the terminal row.
+Its norm costs at most $3\cdot10^{-p}$ uniformly on a .005 position
+disk about any point of the original ball. Thus
+$\|DE\|\le3\cdot10^{-p}/.005$. The frozen inverse in Section 641
+still gives a contraction with gain below $2\cdot10^{-9}$, and
+the step from zero costs below $10^{-37}$. Apply the averaged
+inverse and the signed row of Section 641 to the new root in the
+old equations. The latter costs at most $3(88000+8)10^{-p}$.
+See \texttt{radius121.py}.\hfill$\square$
+
+The estimate excludes a neighborhood of the imaginary axis. It
+does not identify the germ on the negative real axis or give a
+Taylor expansion of the infinite stationary problem at zero.
+
+\clearpage
+\sct{648\quad Three solutions with a moving position}
+
+Let $j$ index $\epsilon=.00015\exp(2\pi i j/3584)$. Let $y$ be
+the polynomial of Section 607. Here $Y$ denotes the position on
+the finite stationary branch, and $T_0$ its fold center.
+
+\begin{theorem}[Stationary nodes]\label{nodes121}
+At $j=0,224,1792$ the rectangular enclosures in
+\texttt{station121.log} for $Y,T_0,A_{2450},T_{2450}$ hold with
+each printed coordinate radius below $10^{-838}$. The following
+entries approximate $10^{80}(Y-y)$ with absolute errors below
+$10^{-10}$.
+\[
+\begin{array}{c|r@{\qquad}r}
+j&\Re&\Im\\ \hline
+0    &4.42735088198&0\\
+224  &4.42734212667&.00004401223\\
+1792 &4.42712088109&0
+\end{array}
+\]
+At $j=0$ the change in the two returned components from
+Theorem~\ref{shot120} lies respectively in
+$(-4.130,-4.129)10^{-85}$ and $(-3.086,-3.085)10^{-85}$.
+At $j=0,224$ these printed enclosures also contain the stationary
+solution from the continued germ.
+\end{theorem}
+
+\head{Proof.}
+Use the parameter isolation of Section 628 and the convolution
+of Section 629. The triples of spatial degree, spatial weight and
+requested decimal digits are
+\[
+ (1031,.00265,1620),\quad (1101,.0033,1780),\quad
+ (2001,.01265,2950).
+\]
+Each sum of coefficient radii is below $10^{-952}$. Each serialized
+interval is checked for containment before it is read back.
+The two real nodes use reality of the selected chart.
+
+The computed position and center are exact dyadic proposals.
+At their own position use the time equation of Section 631 in
+the form given in \texttt{NodeReview120.md}, Part 3.
+The terminal time residual is below $10^{-903}$, with
+$|v-M|<30$. Use the gain of Section 625 and include a time
+error $2\cdot10^{-903}$. The resulting argument lies inside
+the indicated weight $W$. For degree $L<2001$ add
+$.131(W/.026)^{L+1}$ at evaluation. At all three nodes the
+initial physical error is below $10^{-880}$.
+
+\clearpage
+\sct{649\quad Validating the whole stationary trajectory}
+
+Continue the proof of Theorem~\ref{nodes121}. On $|v-i|\le32$
+at any site $J\le i\le M$, $|\Im(hv)|<1.23$ and
+$|\arg v|<.014$. Hence $vE(hv)$ lies in the right half-plane
+by the segment integral for $E$. The principal time logarithm
+and square root of this product have the required branches.
+The same argument holds on the radial segment of the mesh,
+using the series bound for $h-\epsilon$.
+
+At each site take the signed argument first at $v=i$ for the
+linear-term guard. Replacing this time by the true one changes
+the linear term by at most
+\[
+ 32(2.2)(.024)(.000151+.024^2)/2<.001,
+ \qquad ds/dv=-s(h+s^2)/2 .
+\]
+The computation checks .009 at that simpler argument and .054
+on the proposed states. All the unscaled regular residuals,
+including the ones below $J$, are below $10^{-877}$. Since
+$|\alpha|>.95$, $10^{-875}$ suffices in Section 627. Let
+$C=3G(4+2(M-J))$. At and below $J$ each physical state, the
+position and the fold center differ from the corresponding
+dyadic polynomial by less than $2\cdot10^{-37}$. The inverse
+frame costs below three, so these proposals lie in the ball
+of Section 638. The two raw fold residuals cost below $10^{-862}$.
+
+The three bounds in Section 641 are therefore
+\[
+ d_O=3000\cdot10^{-877},\qquad d_J=3C\,10^{-875},
+ \qquad d_F=10^{-862}.
+\]
+Even in physical coordinates the final error is below
+$10^{-848}$. Each printed interval contains the proposed
+coordinate enlarged by $10^{-840}$. At the first and second
+nodes use Theorem~\ref{germfold121}, with $g=150$ and $138$
+respectively, inside this reserve. The comparison with the
+trial uses the saved enclosures of Section 630. See
+\texttt{chart121.py}, \texttt{station121.py} and
+\texttt{points121.py}. The alternate sweep in \texttt{decimal121.py}
+checks the printed intervals with exact rationals.\hfill$\square$
+
+This proof checks final residuals. Its Newton proposals need
+not pass the separate stepwise test of Section 643.

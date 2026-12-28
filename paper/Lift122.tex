@@ -1,0 +1,115 @@
+\clearpage
+\sct{655\quad Simultaneous correction on the small disk}
+
+Use the hypotheses and coordinates of Section 638, with
+$|\epsilon|\le w_*=2^{-17}$, including the 429 sampling nodes.
+Keep $z$ and append the physical states at $J+1,\ldots,M$.
+Call this vector $X$, with maximum norm, and the exact stationary
+tuple with its selected trajectory $X_*$. Use equations $U$ with
+the raw rows below $J$ and at the fold, the normalized regular rows
+at $J,\ldots,M-1$ and the physical discrepancy at $M$ from the
+degree-2001 initialization at the variable position. Thus every
+row can be evaluated locally.
+
+\begin{theorem}[Simultaneous Newton steps]\label{allnew122}
+Start with $z=0$ and append the upper states from a trial-position
+path passing Section 627 with tolerance $10^{-85}$. At each step
+$X\mapsto X+s$ require $\|U(X)+DU(X)s\|\le10^{-p}$. For
+$p=127,197,336,614,1168$ in order, the final error is below
+$3\cdot10^{-1142}$ and the residual below $10^{-1133}$.
+\end{theorem}
+
+\head{Proof.}
+For $b_j=(j+32)w_* /(1-w_*)$, the series for $E$ gives
+\[
+ |s_j|^2\le\{(j-32)(2-E(b_j))\}^{-1}<1.10/(j-32).
+\]
+In particular $|s_M|<.008$ and $|s_J|<.0205$. Section 638 with
+the smaller starting argument gives physical return error below
+$10^{-105}$ against the 641 chart.
+
+The replay in \texttt{liftcheck122.py} takes the same dyadics
+through mesh order 18 at $w_*$. At the trial center the preconditioned
+ordinary, framed terminal and raw fold residuals of the reference
+equations through this order cost below $4\cdot10^{-80}$ before
+a time correction below $10^{-91}$ (time residual below $10^{-93}$,
+omitted parameter below $10^{-190}$). Slots 19 through 229 cost
+$3.5\cdot10^{-48}(w_*/R)^{19}$ by Section 640. The rest costs
+$10^6(w_*/R)^{230}/(1-w_*/R)$. Thus the reference residual costs
+below $4.1\cdot10^{-80}$.
+
+\clearpage
+\sct{656\quad Eliminating the upper states}
+
+Continue the proof of Theorem~\ref{allnew122}. In the full equations
+of Section 639 the rate correction costs below $10^{-180}$ by
+Cauchy. The terminal change costs at most
+\[
+ 3\{10^{-105}+.22(.0205/.040)^{270}+10^{-92}\}<2.8\cdot10^{-79}.
+\]
+Section 641 gives $\|z_*\|<5\cdot10^{-69}$. The upper states have
+position derivative at most $.108$ by the .054 bound and a half-unit
+disk. The initial error in $X$ is below $10^{-68}$ by Section 627.
+
+Use Section 626 at $w_*$ in place of $r$. The rate, shift and state
+estimates apply with this smaller radius, retaining the same tube
+charges. The increase is below $1.75w_*+.05/J$. Hence the product
+of $1+2.4(1.10)/(j-32)+1.75w_*+.05/J$ from $J$ to $M-1$ is
+below the new transfer allowance $560$. At $X_*$ linear elimination
+of the rows from $M$ through $J$ gives a position derivative plus
+a forced response at each such site bounded by
+$C_* h=3(560)(4+2(M-J))h$ for forcing $h$. At $J$ this leaves
+exactly the terminal derivative of Section 641 after applying
+$P^{-1}$.
+
+Let $D_*=DU(X_*)$. If the remaining right sides cost $\ell$ after
+preconditioning, the lower solution costs
+$Z=1.5\cdot10^{10}\max(\ell,3C_*h)$ and the upper one costs
+$C_*h+.108Z$. This constructs the inverse for arbitrary data.
+For unit inputs to $I,D^2U,D^3U$, respectively, use
+\[
+ (\ell,h)=(3000,1),\quad(1.6\cdot10^{11},1000),\quad
+ (6.41\cdot10^{13},10000).
+\]
+Thus the three operators after applying $D_*^{-1}$ cost at most
+$3\cdot10^{18},3\cdot10^{21},10^{24}$, respectively.
+
+\clearpage
+\sct{657\quad Three Jacobians suffice}
+
+For these derivative estimates work within $10^{-37}$ of $X_*$.
+Below $J$ and at the fold apply mixed Cauchy with radii $.01/(k+1)$
+for order $k=2,3$ in Section 643. The high regular states stay
+below .06. The integral in Section 639 bounds the normalized second
+row derivatives by
+$2^k(3^k+1)(4+k)e^{1.2}/.94^2$ including the frame at $J$.
+The first rows are quadratic and the initialization uses a .4
+position disk. These bounds also give $\|DU\|<2\cdot10^8$.
+
+Writing $D=DU(X)$, we have $\|D_*^{-1}D-I\|\le3\cdot10^{-16}$.
+With $D^{-1}$ on the left, the three bounds therefore become
+$K=3.1\cdot10^{18},\,L=3.1\cdot10^{21},\,H=1.1\cdot10^{24}$.
+Taylor expansion at $X$ toward $X_*$ gives, for $a=\|X-X_*\|$,
+\[
+ \|X+s-X_*\|\le b=1.6\cdot10^{21}a^2+K10^{-p}.
+\]
+Iteration gives the stated bounds and stays inside the ball.\hfill$\square$
+
+\begin{theorem}[Two solves per Jacobian]\label{cubic122}
+With the same start and first test take $X\mapsto X+s+t$, requiring
+\[
+ \|U(X)+D(s+t)+D^2U(X)[s,s]/2\|\le10^{-q}.
+\]
+The same conclusions hold after the three pairs
+$(p,q)=(130,175),(300,480),(835,1168)$.
+\end{theorem}
+
+\head{Proof.}
+Put $d=X_*-X$. Replacing $[d,d]$ in the second derivative by
+$[s,s]$ costs at most $L(2a+b)b$ after inversion, since
+$\|s-d\|\le b$. Thus the next error costs at most
+$L(a+b/2)b+Ha^3/6+K10^{-q}$. Both recursions are checked in
+\texttt{liftcheck122.py}. The second test includes the residual
+from the first solve. The bounds price accepted corrections,
+including rounding.\hfill$\square$
+

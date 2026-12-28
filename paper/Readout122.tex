@@ -1,0 +1,47 @@
+\clearpage
+\sct{672\quad Independent recovery of the lower slots}
+
+A second reader uses the entire circle, including the reflected
+half, in one transform. In contrast to a transform of rectangles,
+apply the transform to their exact dyadic centers. If $r_i$
+bounds the modulus of the error at site $i$, use the common
+noise charge $\sum_i r_i/429$ before dividing by $a^k$.
+Use real parts and add $2\cdot10^{-55}a^{429}/(1-a^{429})$ to
+the slot error, as in Section 661. The term of the dyadic
+proposal in the same slot is
+\[
+ \frac{1}{2\cdot4096^k}
+   \sum_{l=0}^{\min(62,k)}\frac{[\epsilon^l]y}{k+1-l}.
+\]
+The cutoff argument of Sections 659--661 works also for
+$3\le k<228$. Indeed one can project the same branch and forcing
+to the smaller jet algebra. The loss in reembedding decreases,
+the exponent in the remote comparison improves, and both
+Cauchy sums shorten. The signed multiplier is unchanged.
+We also test $k=246$ using the original spatial constant $1.187$.
+The slack 42 becomes 41 and the cutoff charge is below $.038$.
+At this slot the sampling error can be several units, so use the
+actual interval when testing a sign.
+
+For an independent gauge calculation write $Z=-\epsilon$,
+$x=Z/R_0$ and $u=1-\sqrt{1-x}$. For the retained coefficients
+$Q_j$ of the gauge in $u$ use
+\[
+ q_n= R_0^{-n}
+ \left(\sum_{j=1}^n Q_j\frac{j}{n}
+        {2n-j-1\choose n-j}2^{j-2n}+\theta_n\right),
+ \qquad |\theta_n|\le\mathcal E .
+\]
+Here $\mathcal E$ is the Wiener remainder of Section 570, with
+the retained coefficients first unscaled. Indeed $u=x/(2-u)$,
+so Lagrange inversion gives the sum. The Taylor coefficients of
+$u$ are nonnegative and sum to one, giving the stated error on
+the unit disk. This method shares the enclosed gauge polynomial
+with the earlier calculation.
+
+The second reader adds the two contributions in common units
+before multiplying by the normalization. It tests all recovered
+slots shared with the first reader for intersection. The checks
+use the same trajectory files. Numerical agreement is useful for
+detecting indexing, scale and sign errors. It cannot replace the
+path proof at any observation.

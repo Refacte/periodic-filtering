@@ -1,0 +1,4 @@
+shift max scaled magnitude [1.85813139e-270 +/- 1.10e-279]
+row 1 max scaled magnitude [2.39302428e-206 +/- 1.71e-216]
+row 2 max scaled magnitude [2.42118712e-206 +/- 9.00e-217]
+PASS 6600 scaled interval compatibility checks

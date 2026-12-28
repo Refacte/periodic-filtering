@@ -1,0 +1,9 @@
+PASS time, signs and two arcs
+PASS transfer excess over critical bound [9.4937787e-6 +/- 4.00e-14]
+PASS arc 106 blocks 18979 gain k [0.9997770638 +/- 3.68e-11] bridge product [9.124590e+352 +/- 1.21e+345] physical [3.2871250e-1131 +/- 2.70e-1139] < 10^-1130
+PASS arc 107 blocks 19337 gain k [0.9999938777 +/- 3.99e-11] bridge product [3.326004e+1211 +/- 3.54e+1204] physical [8.4445862e-342 +/- 4.58e-350] < 10^-341
+PASS seven original caps and terminal variation
+PASS displacement 0 complex absolute error [7.98535e-14 +/- 3.11e-20]
+PASS displacement 224 complex absolute error [3.84521e-12 +/- 4.25e-18]
+PASS displacement 1792 complex absolute error [1.17663e-12 +/- 3.93e-18]
+PASS both real terminal differences

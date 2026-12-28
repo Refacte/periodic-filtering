@@ -1,0 +1,164 @@
+\clearpage
+\sct{553\quad Checking the two effective bounds}
+We retain the full-cut hypothesis of Theorem~\ref{test112}. The scale substitution of Theorem~\ref{reduced113} has been checked again in \texttt{ScaleCheck114.md}, Part 1. The graph at the first analytic cutoff uses the smaller index $j>M^{39}$, whereas every physical graph considered after $Y$ has index above $M^{40}$. Replacing the former by the latter would leave a gap. Part 2 of that note gives a further argument for review, with a lower projection line. None of the following results uses that refinement.
+
+\head{A second construction of the tail.}
+In the jet algebra of Section 550 take the pairs of degrees
+\[
+ (L,K)=(129,14)\quad\hbox{or}\quad (199,24),\qquad
+ p=(L-1)/2.
+\]
+Keep $r=2^{-24}$ and $N=2450$. Write $a_j=rN/j$ and
+\[
+ W_j=10^9 j\left(\frac{1.02}{.2\sqrt j}\right)^{L+1}.
+\]
+The estimates and identification in \texttt{InfinityCheck114.md} are part of this argument. The critical frame cancels the first-order growth in its slow row. On the small state disk the block Jacobian has norm below 45 and its joint Lipschitz constant in the state and rate is below 400. Allowing the variation of the delayed frame and the nonlinear balls gives
+\[
+ \|U_j\|\le
+ \frac{1+(5.21+2.5\cdot .41)/j}{1-2.5\cdot .37/j}<1+8/j
+\]
+for propagation at a common radius. The delayed error at radius $a_{j+1}$ costs an additional factor $(1+1/j)^K$ at radius $a_j$. Because $p-K\ge50$,
+\[
+ \frac{(1+8/j)(1+1/j)^K W_{j+1}}{W_j}
+ \le\frac{1+8/j}{1+50/j}\le1-40/j .
+\]
+The preconditioned residual costs at most $.0006W_j/j$. The quadratic remainder is bounded by $10^6 W_j^2$. This gives an invariant ball and contraction in the unknown current error. Two admissible terminations at $m$ differ at $j$ by at most
+\[
+                      2W_m(m/j)^{8+K}\longrightarrow0 .
+\]
+The resulting jet is unique in the moving balls. Identification with the physical expansion is still needed.
+
+\clearpage
+\sct{554\quad Identifying the jet by dyadic cutoffs}
+The original proof of Theorem~\ref{lower113} uses a fixed auxiliary degree 150. Its $O(j^{-75})$ estimate alone would not prove entry into a ball proportional to $j^{-99}$. We give a separate real-axis identification for both choices of $L$. Throughout, the finite spatial chart has coefficients analytic near zero mesh.
+
+Use an analytic frame whose constant columns diagonalize the linear backward step at the actual mesh. Keep the critical linear-in-$s$ correction. Its slow derivative row at framed error $v$ costs at most
+\[
+ |e^{h/2}|+5|s|^2+O_L(|s|^3+|h||s|+\|v\|).
+\]
+The second row contracts strictly near equilibrium. The free term costs $O_L(|s|^{2p+2})$. These follow from the two simple pencil roots, joint analyticity and the critical cancellation.
+
+For small positive $h$, at $x=j+y$ set $d_j=e^{-hx}$, $\phi_j=(1-d_j)/h$, $T_j=d_j/\phi_j$. The large real root gives $s_j^2\le T_j$. The radius $E_j=D d_j\phi_j^{-p}$ absorbs the free term for sufficiently large $D$. Indeed the derivative costs at most $1+.6h+6T_j$ at large sites, and
+\[
+               E_{j+1}/E_j=e^{-h}(1+T_j\phi(1))^{-p},
+ \qquad \phi(1)=(1-e^{-h})/h.
+\]
+The strict margin and the normalization at the right germ identify the orbit in this tube. See Parts 3--4 of \texttt{InfinityCheck114.md} for the comparison at the remote end.
+
+Take a fixed sufficiently large $J$. Terminate at $m$ with the polynomial chart. On $|\epsilon|\le c/m$ the analogous radius $D'j^{-p}$ gives transfer at most $1+8/j$ from $m$ down to $J$, for sufficiently small fixed $c$. Thus the two cutoffs $m,2m$ differ by $O_J(m^{8-p})$ on their common disk. The error against the actual orbit on the positive ray has that same bound at $m\asymp c/\epsilon$.
+
+By Cauchy, successive dyadic differences in coefficient $i$ cost $O_J(m^{i+8-p})$. The series through $i=K+1$ converge absolutely. Summing Taylor remainders up to the last cutoff inside half the disk and estimating the remaining coefficient tails proves the physical expansion through $K$. Each truncated jet uses the same regular constant roots and hence the same unique triangular solutions as Section 553. This identifies the limit. The finitely many regular steps and the simple stationary inverse preserve that identification.
+
+\clearpage
+\sct{555\quad Ten more signs by a corrected residual}
+\begin{theorem}[Extended opposite phase]\label{prefix114}
+For the regular physical series of Section 420 one has
+\[
+ (-1)^n B_n<0\quad(3\le n\le25),\qquad
+ \boxed{26\le N_{\rm alt}\le1+2^{245}(2^{S^2})^{45}.}
+\]
+In particular $B_mB_{m+1}\ge0$ for some $m\ge25$.
+\end{theorem}
+
+\head{Computer-assisted proof.}
+Use the degree pair $(199,24)$ in Sections 553--554. The absolute chart sums and the signed finite propagation are checked by \texttt{prefix114.py}. The details of the finite inverse estimates are in \texttt{FiniteCheck114.md}. Here $W_N<10^{-185}$. The 235 raw slots allow the 99 odd divisions. The 128 multiplier slots leave 29 after removal of the common pole, sufficient for the retained mesh coefficients.
+
+At the two input radii $0$ and $d=10^{-102}$, the terminal allowances are $10W_N+10^{-200}+10^6d^2$. Use local remainder budget $10^{-199}+10^{19}(v+d)^2$ at incoming bound $v$, with the appropriate input radius. Retain the signed two-step products before taking norms. Both framed errors at site one are below $10^{-168}$. The eliminated residual on the larger ball about the proposal has the form
+\[
+                R_0+M z+E(z),\quad
+ \|R_0\|<10^{-104},\quad \|M^{-1}\|<10,\quad
+ \sup\|E\|<4\cdot10^{-165}.
+\]
+The last bound uses $3000\cdot10^{-168}$ and the quadratic remainder. Cauchy on the half ball proves contraction there after inversion. The true shift differs from $-M^{-1}R_0$ by at most $4\cdot10^{-164}$.
+
+Since the gauge multiplies the position by $-h/2$, add the first component of $(h/\epsilon)M^{-1}R_0/2$ to the stripped trial jet. The error in coefficient $n$ after rescaling is at most $3\cdot10^{-164}r^{1-n}$. In particular
+\[
+ -81047359<B_{16}<-81047358,\qquad
+ 7.484\cdot10^{13}<B_{25}<7.486\cdot10^{13}.
+\]
+All intermediate strict signs are in \texttt{prefix114.log}. Apply the least-index argument of Section 552.\hfill$\square$
+
+\clearpage
+\sct{556\quad The first correction is large}
+Let $\lambda_a=\Lambda_a(a)$ and $s_a=\Lambda'_a(a)/\lambda_a$ for $a=\pm A$, with derivative in the unscaled Borel variable.
+\begin{theorem}[Negative endpoint slope]\label{slope114}
+Under the analytic identifications of Sections 537--539,
+\[
+                      -29.26<s_{-A}<-29.24 .
+\]
+For $n=233,234$, the second asymptotic term from this endpoint is more than $2.48$ times the first term and has the same sign.
+\end{theorem}
+
+\head{Proof.}
+Write $C_a$ for the coefficient limits of the two amplitudes in Section 538. The kernel of Section 512 has expansion $e^{t/2}(1+th/12+O(h^2))$ in the analytic factor. The first two moments of Section 539 and reflection therefore give
+\[
+ s_a=\frac12+\frac a{12}+\frac{\Im C'_a(0)}{\Im C_a(0)}.
+\]
+In particular the mean term in $C_{-A}$ must also be differentiated.
+
+The first jet calculation and its quantitative justification are in \texttt{Slope114.md} and \texttt{slope114.py}, which form part of this proof. Use the signed lower return between sites $m$ and $-m$ with the moving degree-159 chart. Give the linear coefficient weight $\eta_m=10^{-27}m^{-4}$. The critical residual sensitivity applies to first jets by Cauchy's second derivative bound in the forcing. At the outgoing end one must propagate the fast coordinate through the last half of the negative track. It costs at most $2\cdot10^6(8/\sqrt m)^{160}$. Extending the two ends and charging the join as a forcing bounds the change of time on doubling by
+\[
+                 10^{26}m^{5/2}(8/\sqrt m)^{160}
+\]
+at weight $\eta_{2m}$. After removing the weight these errors are dyadically summable. The weighted graph identity at both cuts identifies the derivative with that in Section 538.
+
+At $m=5000$ take six equispaced observations at height $-39$. Use both heights $-27,-60$ to control Fourier aliasing. The projected derivative is within $10^{-10}$ of
+$.0427997959173-.0817911852780i$. Substitution and the position jet of Section 550 give the claimed interval. Section 540 gives the relative term $a s_a/(n-2)$.\hfill$\square$
+
+\clearpage
+\sct{557\quad A test for the transition}
+Theorem~\ref{slope114} compares two terms of an asymptotic expansion. It gives no bound on their sum minus the physical coefficient at these orders. In particular it does not disprove onset at 234.
+
+For a numerical experiment retain the first 34 amplitudes from the two projected returns. Fix their recorded decimals exactly, write $l_j,r_j$ for the negative and positive imaginary coefficients in \texttt{diag114-34.txt}, and set
+\[
+ F_n=\sum_{j=0}^{33}\frac{(n-2-j)!}{\pi A^{n-1-j}}
+             \bigl(-(-1)^j l_j-(-1)^n r_j\bigr),\qquad
+ G_n=.0485\,R^{-n}n^{-3/2},
+\]
+where $R=.202895118378028313$ exactly in this experiment. The unproved geometric contribution is suggested by the earlier finite proposals. Define $x_n=(-1)^nB_n$ and $E_n=F_n-G_n-x_n$.
+
+\head{A conditional criterion.}
+The least index would be 230 if the following four one-sided estimates held.
+\[
+ \begin{array}{rl}
+ -E_{229}&\le .09(F_{229}+G_{229}),\\
+ E_{230}&\le .30(F_{230}+G_{230}),\\
+ E_{231}&\le .55(F_{231}+G_{231}),\\
+ E_n&\le .75(F_n+G_n)\qquad(n\ge232).
+ \end{array}
+\]
+Indeed \texttt{compare114.py} checks by rational arithmetic that $F_n/G_n$ lies in $(.820,.821)$ and $(1.891,1.893)$ at 229 and 230 respectively. Every summand of the ratio more than doubles thereafter by the factorial recursion and the smaller of the two parity ratios. The inequalities force $x_{229}<0$ and $x_n>0$ for every later order. For the narrower question about 234, it would suffice to have $E_{233}\le .90(F_{233}+G_{233})$ since $F_{233}/G_{233}>19$. This implies $x_{233}>0$, excluding 234 as the least index.
+
+\head{Open estimates.}
+The physical inequalities above have not been proved. The higher harmonic calculations and the geometric model are experimental. The checks on their fixed decimals establish only the stated conditional implications. See \texttt{Crossing114.md} for sensitivity and reproduction.
+
+\clearpage
+\sct{558\quad One boundary test for every remaining order}
+The separate inequalities of Section 557 can be replaced by one approximation problem. This gives a sufficient test independent of any asymptotic accuracy assumption on the 34 fitted terms.
+
+Use $k=n-1$, $w_n=A^k/(k-1)!$ for $n\ge35$. Define
+\[
+ \Delta_n=L+(-1)^nK-\frac{-l_0-(-1)^nr_0}{\pi},
+ \qquad \widehat M_n=F_n-G_n+\Delta_n/w_n .
+\]
+Here $|\Delta_n|<1$ by the endpoint enclosures. In $|z|<1$ put
+\[
+ D(z)=\frac{\dd}{\dd z}\left[-B_\epsilon(-Az)-
+             \sum_{n\ge35}\widehat M_n\,\frac{A^{n-1}z^{n-1}}{(n-1)!}\right].
+\]
+Use the mean-square boundary norm with normalized angular measure. The series being subtracted is explicit. Higher fitted terms need only be fixed numbers.
+
+\begin{theorem}[A single sufficient norm test]\label{band114}
+The function $D$ belongs to $H^2$. If its distance to the polynomials of degree at most 226 in this norm is below $4.4\cdot10^9$, then $N_{\rm alt}=230$. A distance below $1.4\cdot10^{11}$ to polynomials of degree at most 230 suffices to exclude $N_{\rm alt}=234$.
+\end{theorem}
+
+\head{Proof.}
+The coefficient at $z^{n-2}$ is $w_n(x_n-\widehat M_n)$. Matching the exact leading terms makes this $O(1/n)$ by Theorem~\ref{individual111}, so Parseval gives the first claim. Each coefficient above the polynomial degree is bounded by the distance.
+
+The exact decimal checks of \texttt{compare114.py} give $w_nF_n>145\cdot10^9$ for $229\le n\le235$, exceeding $151\cdot10^9$ at 233. Thus $w_n(F_n-G_n)$ is below $-30\cdot10^9$ at 229, above $60\cdot10^9$ at 230 through 235, and above $144\cdot10^9$ at 233. From 236 onward its lower bound is
+\[
+ 4503000000\left(1-\frac{1}{1.891\cdot64}\right)>4.46\cdot10^9
+\]
+by the zeroth summand and six doublings. These margins absorb $\Delta_n$ and prove both implications.\hfill$\square$
+
+The two distances themselves remain unevaluated. Bounds obtained by inserting the unknown high coefficients would assume the difficult part of the test.

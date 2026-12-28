@@ -1,0 +1,284 @@
+\clearpage
+\sct{530\quad The other end of the Borel disk}
+The first circle has two singular points. The jump from the left has a constant Fourier mode which survives projection. Its sign and its size affect the asymptotic at every single order. Write $A=2\pi^2$, $\rho_c=\sigma(0)$, $\omega=\Omega(0)$ and retain the critical coefficient $c_1$ of Section 507. Put
+\[
+ K=-\lambda_\epsilon,\qquad
+ L=-\frac{e^{A(\rho_c-1/2)}}{2\pi}
+     \Im\big(\overline{c_1}e^{i\pi\omega}+i\pi|c_1|^2\big).
+\]
+Here $K$ and $L$ denote the two physical amplitudes. We use other letters for polynomial orders below.
+
+\begin{theorem}[Negative junction]\label{left111}
+For some $\theta>0$, uniformly on $|\arg d|\le\theta$ as $d\to0$,
+\[
+ B_\epsilon(-A+d)=L\log d+\ell_-+O(|d|^{1/2}),
+ \quad |L-4503064022.2138559861|<10^{-10}.
+\]
+For the $h$ transform the logarithmic coefficient is $e^{A/2}L$.
+\end{theorem}
+
+The proof uses the same critical branch, exact gauge and simple stationary collision as Theorems 125--131. The finite enclosure uses \texttt{endpoint111.py} with \texttt{fresh110.py}. In real arithmetic the two terms inside the imaginary part are
+\[
+ \begin{split}
+  \Re c_1\sin(\pi\omega)-\Im c_1\cos(\pi\omega)&=-.07855764175960957214\ldots,\\
+                        \pi|c_1|^2&=\phantom{-}.03750036158058553159\ldots .
+ \end{split}
+\]
+For the stated precision use the full balls in the calculation, including $\rho_c$. The displayed digits alone are insufficient.
+
+\head{Proof map.}
+Sections 531--534 prove the negative junction. Sections 535--538 strengthen the two jumps to uniform analytic approximations. Sections 539--540 give a direct passage to slit germs and individual coefficients. The extended proofs are in \texttt{Negative110.md} (N2)--(N14), \texttt{LeftAudit111.md} and \texttt{TreeAudit111.md}. The discussion in Section 529 records what follows from the disk and a single radial estimate alone.
+
+\clearpage
+\sct{531\quad Choosing the time at the cycle}
+Keep the determinant gauge of Section 521 with prefix degree $k_0=60$. The correction step $T_s$ sends $(d,b)$ to $(d+V(s)G,r_0b+J)$. Its derivative has first row sum $\le1+C|V|$, second row sum $\le1/3$ on small fixed disks. At $(d,0)$ the change is $O(|V|\,|s|^{k_0-1})$ by the double factor in the defect. Products on any track cost at most $\exp(C\sum |V|)$.
+
+Take a closed left sector $\Re h\le-p|h|$ with small fixed $p>0$, using slightly larger neighborhoods. Set
+\[
+ a=h/(1+h\sigma(h)),\qquad Q'=2\pi i/a,\qquad q=\sqrt{-h},\quad\Re q>0 .
+\]
+In coordinates $u=s^{-2}=e^{hY}U$ the same time equation has two forms
+\[
+ u=\frac{e^{a(Y+\sigma\log u)}-1}{h},\qquad
+ U=\frac{1-e^{-hY}}h+\frac{e^{a\sigma\log U}-1}h .
+\]
+They agree with $\log u=hY+\log U$. The signed square root uses the chosen log and a character $\chi=\pm1$, reversed at each unit step.
+
+On $Y=Q'/2+x$, start on $x\ge0$ at $u_0=-(1+e^{ax})/h$, and on $x\le0$ at $U_0=(1+e^{-hx-i\pi h\sigma})/h$. Use the sum of the logs of the factors, with $-\log(-h)$ on the right and $-\log(-h)-i\pi$ on the left. Both parenthesized factors stay separated from zero by compactness in bounded $|hx|$ and decay beyond. Contraction on disks of radius $C_p\log(1/|h|)$ about these seeds gives the exact solutions. At $x=0$ the logs agree after adding $hQ'/2$ to the left log, by uniqueness and the $o(1)$ angular difference. Consequently
+\[
+ |s|\le C_p\sqrt{|h|},\qquad
+ |V(s)|\le C_p|h|^{3/2} e^{-c_p|hx|},\qquad \sum_j |V_j|=O_p(\sqrt{|h|}).
+\]
+Use $1+hu$ at the right and $e^{-hY/2}$ at the left.
+
+Prescribe $(\delta,0)$ at right infinity. Summable defects and bounded products give the unique small solution by finite truncation. Taking the left time limit gives a holomorphic two-periodic function $D^A_\chi(Y)$ with $D^A_{-\chi}(Y+1)=D^A_\chi(Y)$. Its mean is $\delta+O_p(\sqrt{|h|})$. Cauchy in $\delta$ gives a unique small choice $\delta(h)$ making this mean zero. Conjugation agrees by the common right seed at the half-period and flow uniqueness.
+
+\clearpage
+\sct{532\quad Identifying the series on the left}
+For exterior sites $Y=Y_0+j$, $j\ge0$, in a bounded-height tube sufficiently far right, take $u_0=(e^{aY}-1)/h$. Use $-\log(-h)+\log(1-e^{aY})$. The same contraction works with radius $C_p\log(2|u_0|)$ since
+\[
+ |u_0|\asymp_p\min(\Re Y,1/|h|),\qquad |V(s)|\le C_p(\Re Y)^{-3/2}.
+\]
+Impose $(\delta(h),0)$ at the cycle. The summable bound gives convergence to the critical seed on bounded disks. The fixed regular steps and simultaneous stationary inverse give a holomorphic scalar $F_-$ in the punctured sector.
+
+\head{Why this selects the physical coefficients.}
+Let $\mathcal F$ be the formal chart. The retained prefix and exact cycle values give
+\[
+ \mathcal F-\varphi\in s^{k_0+1}(h+s^2)\mathbb C[[s,h]]^2 .
+\]
+Divide by $V$ and use the normalized inverse of Section 521. The resulting formal corrections satisfy the step identity, vanish at zero and have equal time and zero fast data at the two roots $s=\pm q$. Indeed the two fast factors there have product with constant $r_0^2\ne1$. Weighted truncation $D_j=(d_j,b_j)$ at degree $j$, with weights $(1,2)$ for $(s,h)$, retains these exact identities because substitution $h=-q^2$ preserves each weight separately.
+
+The residual $T_s(D_j(X(s)))-D_j(s)$ is divisible by $V(s)$ and its quotient starts in weight $j-2$ or higher. On the interior line the residual costs $O_{p,j}(|V||h|^{(j-2)/2})$. Comparison from infinity and inversion of the mean give
+\[
+                \delta(h)=d_j(q,h)+O_{p,j}(|h|^{(j-1)/2}).
+\]
+The same bound holds for the errors in the two corrections on the exterior tail at distance $N\asymp1/|h|$ and beyond, by the tail sum for $V$. At the cut the fixed prefix of the degree-$m$ short proposal agrees to any prescribed weighted order as $j,m$ increase, by Section 479. The log matches by continuation inside $|hY|<2\pi$ with slack. Transport through the common regular chain costs at most a fixed polynomial as in Section 510. Thus on $|h|=c/m$ throughout the left arc,
+\[
+             F_-(h)-P_m(h)=O_{p,r}(m^{-r})\qquad\text{for every fixed }r .
+\]
+This is the coefficient identification needed for the left annular contour.
+
+\clearpage
+\sct{533\quad The two spatial frames}
+Fix $0<p<10^{-4}$, $\beta=\sqrt{1-p^2}$, $h=(-p+i\beta)/y$, $y\to\infty$. Set $W=-\Im Q'=2\pi py-2\pi\Re\sigma(h)$ and fix $H$ sufficiently large. Work near $\Re Y=N$, $4.69<N/y<4.74$. Use two strips
+\[
+\begin{array}{lll}
+  \Re Y\ge4.6y,& -W+H\le\Im Y\le y,& Z=Y-Q',\\
+  \Re Y\le4.8y,& -y\le\Im Y\le-H,& Z=Y.
+\end{array}
+\]
+On the first use the $u$ equation with the upper log of $(e^{aZ}-1)/a$ plus $\log(a/h)$. On the second use the $U$ equation with the lower log of $(1-e^{-hZ})/h$. These leading arguments before the small log correction have imaginary parts at least $H-1$ and at most $-H+1$ respectively. Differentiate along the horizontal lines. The extrema are at phase $2\pi j$ with $j\ge0$ on the right and $j\le0$ on the left, or at the strip ends, as detailed in \texttt{LeftAudit111.md}, Part I. The phase of the left derivative at $Z=x-it$ is $-(\beta x+pt)/y$.
+
+Fixed-point corrections cost $O(\log(2|u_0|))$ or its $U$ analogue, with the log continued locally. In the common slab $\Im(hY)$ is close to $3\pi/2$ and $\arg U$ to $-3\pi/4$. Their sum selects the upper log of $u$. Subtracting $Q'$ preserves the sign in this frame. The period $2\pi i/h$ of Section 510 reverses it in the other frame.
+
+On either track $|s|\le C|Z|^{-1/2}$, $|V|\le C|Z|^{-3/2}$ up to $|Z|=2y$. Beyond that range the respective bounds are $C_p y^{-1/2},C_p y^{-3/2}$ with exponential decay of $V$ at infinity. Thus $\sum|V|\le C/\sqrt H+O_p(y^{-1/2})$.
+
+Let $D_\chi,B_\chi$ be the time and transverse discrepancy of the actual right track projected on the degree-$m$ short chart at the probe. Let $S_\chi$ be the limiting left time when started there with the unshifted short chart. Both times are small. The fast discrepancy, the two errors under character reversal and unit translation, and $S_\chi$ on the bottom edge are $O_p(e^{-.01 y})$. Indeed the chart ratio squared is below $3/4$ since $|\sin\Im(hY)|>.99$ in the slab. Apply the fast contraction over $.03y$ steps, and sum the bottom defects after division by $|V|\asymp |s|/y$ as in (N8).
+
+\clearpage
+\sct{534\quad The constant mode and the sign}
+At height $-W+H$ the right time matches the upper critical translation in $Y-Q'$, and at $-H$ the left time matches the lower one in $Y$, to $O_p(y^{-1/2})$. Keep a block of radius $y^{1/4}$ about each translated return. The discarded sources cost $O_p(y^{-k_0/8})$ and the fast input has geometric damping. At fixed translated sites the block is bounded and analytic on $|h'|\le c_0 y^{-1/2}$ by the local log contractions. Cauchy gives the stated error. See (N7)--(N9) for the changes of frame.
+
+Write $E=e^{-i\pi Q'}=e^{A/h+A\sigma(h)}$, $v=|E|^{1/2}$. On the middle line $\Im Y=-W/2$ the width-two cotangent formula gives
+\[
+\begin{aligned}
+ D_\chi(Y)&=\mu_\chi+\chi\overline{c_1}e^{i\pi(Y-Q')}+O_p(v/\sqrt y+v^2),\\
+ S_\chi(Y)&=\chi c_1 e^{-i\pi Y}+O_p(v/\sqrt y+v^2).
+\end{aligned}
+\]
+Here $\mu_\chi$ is the horizontal mean of $D_\chi$. The sides and mean drift cost $O_p(y e^{-.01y})$ since the character changes twice. This is exponentially smaller than $v^2$ since $.01>Ap$. The upper modes of $D_\chi$ and the lower modes of $S_\chi$ are exponentially suppressed. Bounded enlargements give derivative estimates as well.
+
+Translate the whole left chain by the actual time. The exact flow leaves its scaled fast coordinate invariant. Only the transverse discrepancy pays the inverse cost, so
+\[
+ D^A_\chi(Y)=D_\chi(Y)+S_\chi(Y+D_\chi(Y))+O_p(y^{3/2}e^{-.01 y}).
+\]
+Mean zero first gives $\mu_\chi=O_p(v)$. Expand the composition. The mean of $S_\chi$ is negligible, and $\mu_\chi S_\chi'$ integrates to an endpoint difference. The opposite harmonics give $-i\pi|c_1|^2E$ in $S_\chi'D_\chi$, hence $\mu_\chi=i\pi|c_1|^2E+O_p(v^2/\sqrt y)$.
+
+At bounded observation heights the projected first mode has size $O(v^2)$. Insert $Y=N+\Omega_-(h)$ and $\chi=(-1)^N$. The integer phase cancels. The stationary shift gives
+\[
+ F_- - P_m=\tfrac h2 E\{\overline{c_1}e^{i\pi\omega}+i\pi|c_1|^2+O_p(y^{-1/2})\}.
+\]
+In Section 512 take the left arc. Its upper radial side runs outward, the short arc has margin $R_*-Ap>0$, and the mesh factor is $e^{-A/2}$. Pairing the radial sides gives $L\log d$ with a finite part and error $O_p(\sqrt{|d|})$ for $|\arg d|\le\theta<\arcsin p$ as in (N14). This proves Theorem~\ref{left111}.\hfill$\square$
+
+\clearpage
+\sct{535\quad Analytic approximations to both jumps}
+We now need much more than a radial estimate. Keep each ray fixed, $z=\pm p+i\sqrt{1-p^2}$, $h=z/y$, $m/c\le y\le(m+1)/c$, with $c$ as in Section 512. Use $a_*=A$ on the right, $a_*=-A$ on the left, and the corresponding $F_{\rm side}$. Write $O_{\rm e}(u)$ for $O(e^{-\nu u})$ for some fixed $\nu>0$ which can decrease at each step.
+
+\begin{theorem}[Normalized jump on shrinking disks]\label{jump111}
+For some $b>0$ and $0<r<b/4$ there are bounded holomorphic functions $C_{a_*,n}$ on $|h|\le b/n$ for all large $n$, with
+\[
+ \sup_{|h|\le b/(n+1)}|C_{a_*,n+1}-C_{a_*,n}|=O_{\rm e}(n).
+\]
+Uniformly on the indicated intervals, with $n=\lfloor r y\rfloor$,
+\[
+ e^{a_*/h}(F_{\rm side}(h)-P_m(h))/h=C_{a_*,n}(h)+O_{\rm e}(y).
+\]
+Either one-sided prescription works at shared endpoints.
+\end{theorem}
+
+\head{Strategy.}
+The actual step over a block of $2n$ sites gives analytic approximations to two Fourier coefficients. A much shorter polynomial in the signed coordinate controls the ends of the block. The middle uses only the fixed chart. We calibrate the polynomial by weighted truncation, which keeps the exact conditions at the two-cycle. This allows exponentially accurate comparisons on infinite tails without dividing an arbitrary error by the vanishing generator.
+
+The proof below follows \texttt{TreeAudit111.md}, Parts 7--9. Two alternative checks of the incoming condition are the vertical strip of \texttt{LeftAudit111.md}, Part III, and the growing Hermite chart of \texttt{GeoAudit111.md}, Parts 4--5. All three retain the same normalization at left infinity.
+
+\head{Order of choices.}
+Fix $p,c$ first and then the large clearance $H$. Choose $b$ sufficiently small, then $0<r<\min(b/8,.01)$. Finally take a sufficiently small fixed $\alpha>0$ and polynomial order $j=\lfloor\alpha n\rfloor$. This last choice can depend on $p,r,H$. Neither $r$ nor $\alpha$ varies with $y$.
+
+\clearpage
+\sct{536\quad Exponential accuracy at the cycle}
+On $|s|\le a_1/\sqrt j$, $|h|\le b_1/j$ for sufficiently small fixed constants the weighted polynomial of Section 532 satisfies
+\[
+ \|D_j\|=O(j^{1-k_0/2}),\qquad
+ \|T_s(D_j(X(s)))-D_j(s)\|\le |V(s)|O_{\rm e}(j).
+\]
+Consecutive polynomials differ by $O_{\rm e}(j)$ on common smaller disks.
+
+\head{Proof.}
+On $|h|=b_0/j$, $|s|\le a_0'/\sqrt j$, $(a_0')^2<b_0/4$, form
+\[
+ Q_j=\frac{f_{\le j+3,h}(s)-\varphi(s,h)}{V(s,h)},\qquad
+ Q_j^+(s,h)=\frac1{2\pi i}\int_{|v|=b_0/j}\frac{Q_j(s,v)}{v-h}\dd v .
+\]
+Here $b_0$ is strictly inside the coefficient bound of Section 421. The fixed prefix and geometric majorant give $\|Q_j\|\le C j|s|^{k_0}$. The projection has that bound with a fixed larger constant for $|h|\le b_0/(2j)$. Its jet through weight $j$ agrees with the formal quotient. Expand $(v+s^2)^{-1}$ in powers of $s^2/v$. Each degree $i\le j$ in $s$ uses only numerator degrees through $i+1$. Formal divisibility cancels all negative Laurent powers in these degrees. Thus no division inside the circle is presumed.
+
+Apply the normalized inverse of Section 521 to $Q_j^+$. Extract the weighted polynomial via $(s,h)\mapsto(ts,t^2h)$ on a fixed $t$ circle of radius greater than one, shrinking both disks. Cauchy gives the first bound, derivative $O(j^{3/2-k_0/2})$ in $s$, and the consecutive estimate by applying the construction at $j+1$. The reconstructed state differs from $f_{\le j+3,h}$ by $O_{\rm e}(j)$ by the same weighted estimate.
+
+The residual is bounded on a smaller polydisk since $X(s)=-s(1+O(h)+O(s^2))$. Its holomorphic quotient by $V$ has order at least $j-2$ by Section 532. Bound it first on $|h|=b_2/j$, $|s|=a_2/\sqrt j$, $a_2^2<b_2/2$, where the cost is $O(j^{3/2})$. The maximum principle and weighted Schwarz estimate on smaller disks give the second bound. Applying it on the full interior connection yields
+\[
+                  \delta(h)=d_j(q,h)+O_{\rm e}(j).
+\]
+Here the derivative of the mean stays close to one, and $j|h|$ is sufficiently small by the choice of $\alpha$.
+
+\clearpage
+\sct{537\quad A central block with two moving ends}
+On the outer portions of each track express fixed-chart corrections by
+\[
+       (d,b_f)=(\tau+d_j(\Phi_\tau s),\,B+b_j(\Phi_\tau s)).
+\]
+The derivative in $\tau$ of the first component is close to one by Section 536. For an incoming $(\tau,B)$ the outgoing pair satisfies
+\[
+ |\tau'-\tau|\le C|V|(|B|+O_{\rm e}(j)),\qquad
+ |B'|\le r_f|B|+|V|O_{\rm e}(j),\qquad 0<r_f<1 .
+\]
+Indeed the flow identity gives $T_s(\tau+d,b_f)=(\tau,0)+T_{\Phi_\tau s}(d,b_f)$. Apply Section 536 at the translated base. The adjustment of $b_j$ costs at most $C\sup|b_j'|\,|V||\tau'-\tau|$, absorbed in the fast bound.
+
+Take $w=x\pm iH$, $-6\le x\le6$, with a fixed bounded enlargement. For $Z=w+l$, $|l|\le n+4$, and $|h|\le b/n$, solve the first coordinate equation of Section 531 at $Z$. Use the log continued locally from $Z$. On $|u-Z|\le |Z|/4$ the correction from $Z$ costs $C(\log(2|Z|)+b|Z|)$ and the derivative costs $C/|Z|$. This proves contraction for our choices. In particular $|s|\asymp |Z|^{-1/2}$ and $|V|\asymp |Z|^{-3/2}$. The sum of $|V|$ is $O(H^{-1/2})$. The local logs continue along the horizontal line.
+
+At $l=n$ start with $D_j(s_n)$ and character $\chi(-1)^n$. Apply the exact correction steps down to $l=-n$. Measure the last time in the preceding coordinates and call it $T_{n,\chi}(w,h)$. The step products are uniformly bounded. The polynomial estimates apply for $|l|\ge n/2-3$ by the choice of $\alpha$. The last half-block makes the outgoing $B$ exponentially small. Increasing $n$ by one changes the input on the common block by $O_{\rm e}(n)$ by Section 536. Changing the polynomial at the output costs the same, and one more output step changes the time exponentially little. Thus on common disks
+\[
+ T_{n+1,\chi}-T_{n,\chi}=O_{\rm e}(n),\qquad
+ T_{n,-\chi}(w+1,h)-T_{n,\chi}(w,h)=O_{\rm e}(n).
+\]
+For the second comparison shift both endpoints by one and align the characters. Both estimates allow the real offset to vary across a full period.
+
+\clearpage
+\sct{538\quad Project before estimating the relative error}
+Take the first harmonics
+\[
+ U_n=\tfrac12\int_{iH}^{2+iH}T_{n,+}(w,h)e^{-i\pi w}\dd w,\qquad
+ L_n=\tfrac12\int_{-iH}^{2-iH}T_{n,+}(w,h)e^{i\pi w}\dd w .
+\]
+They are bounded holomorphic with exponentially small differences. At zero they tend to $\overline{c_1},c_1$ by vanishing of the end corrections and critical uniqueness. Translating the integration interval a bounded distance changes the integrals by $O_{\rm e}(n)$, with a sign change for the opposite character.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Probe & Central coordinate & Character & Input at right\\
+\midrule
+Right sector & $Y-2\pi i/h$ at $-iH$ & $-\chi$ & Equilibrium\\
+Left sector $D$ & $Y-Q'$ at $iH$ & $\chi$ & Calibrated cycle\\
+Left sector $S$ & $Y$ at $-iH$ & $\chi$ & Short chart\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract one even integer chosen at the start of each horizontal interval so $\Re w\in[0,4]$. The local logs agree by continuation from $\pm iH$. Outside the central block $|s|=O_{p,r}(y^{-1/2})$, with bounded $\sum|V|$. At the short probe $|V|\asymp y^{-3/2}$. Section 536 and the geometric tail beyond $j+3$ on the strict Section 479 circle compare its two charts to exponential accuracy even after time conversion. The three inputs above therefore agree with the polynomial at the right cut to $O_{\rm e}(y)$. Use Section 537 from the left cut to the probe or to left infinity.
+
+Only replace the first harmonics in Section 534 and its positive counterpart. Their errors on the middle line carry a factor $v$, and at bounded heights a factor $v^2$ on the left-sector ray. Keep the original $.01>Ap$ in the side, mean-drift and transverse estimates. Thus $\mu_\chi=E(i\pi L_n U_n+O_{\rm e}(y))$. Here the product is holomorphic. With $\Omega_n$ the degree-$n$ short position,
+\[
+ C_{A,n}=-\tfrac12 L_n e^{-i\pi\Omega_n},\qquad
+ C_{-A,n}=\tfrac12 e^{A\sigma}U_n(e^{i\pi\Omega_n}+i\pi L_n).
+\]
+Indeed $\Omega_{\rm side}-\Omega_m=O_{\rm e}(y)$ by the junction, and $\Omega_m-\Omega_n=2(P_n-P_m)/h=O_{\rm e}(y)$ by telescoping. The consecutive bound after division by $h$ follows on each disk by removability and its boundary estimate. This proves Theorem~\ref{jump111}.\hfill$\square$
+
+\clearpage
+\sct{539\quad From shrinking disks to logarithmic germs}
+\begin{theorem}[Two local continuations]\label{slit111}
+At $a_*=\pm A$ the physical derivative Borel transform admits a local continuation with an outward real slit,
+\[
+ B_\epsilon(t)=J_{a_*}(t)+\Lambda_{a_*}(t)\log(1-t/a_*),
+\]
+with both multipliers holomorphic through $a_*$. Their logarithmic values are $\Lambda_A(A)=-K$ and $\Lambda_{-A}(-A)=L$.
+\end{theorem}
+
+\head{Proof.}
+For the upper radial contribution set $\zeta=(a_*-t)/z$. Start with $\Re\zeta>0$ in the common inward wedge. By Section 512 and Theorem~\ref{jump111} the integral, up to its oriented constant and a holomorphic function, is
+\[
+ \int_{Y_0}^\infty e^{-\zeta y} G_{\lfloor r y\rfloor}(1/y,t)\,\frac{\dd y}{y},
+ \qquad G_n(v,t)=C_{a_*,n}(zv)A_\epsilon(t,zv).
+\]
+The exponentially small error is holomorphic after integration near $a_*$. Write $G_n$ as a sum of increments $g_j$ including a fixed first term. For $|v|\le b_0/j$, $r<b_0<b$, their coefficients satisfy
+\[
+ |[v^k]g_j|\le C e^{-\nu j}(j/b_0)^k
+\]
+uniformly near $a_*$. Enlarge $C$ for the first term. The $j$th integral starts at $Y_j=\max(Y_0,j/r)$. Thus its $k$th moment is $Y_j^{-k}E_{k+1}(Y_j\zeta)$, where
+\[
+ E_l(x)=\int_1^\infty e^{-xu}u^{-l}\dd u,\qquad
+ k E_{k+1}(x)=e^{-x}-x E_k(x).
+\]
+The interchange is absolute for $\Re\zeta>0$ by $r/b_0<1$.
+
+Now $E_1(x)+\log x$ is entire after continuation since its derivative is $(1-e^{-x})/x$. The coefficient of $E_1$ in $E_{k+1}$ is $(-x)^k/k!$. The remaining entire part is bounded by $e^{2|x|}$, since the multiplier of $e^{-x}$ is bounded by $\sum_{l<k}|x|^l/l!$. After splitting off $\log\zeta$, both analytic parts therefore cost at most $C(1+\log Y_j)e^{3|\zeta|Y_j}$. The double sum converges normally for $3|\zeta|<\nu r/2$. Repeat on the reflected side. Choose the common log by agreement on the inward radius. Sections 513 and 534 identify its two coefficients.\hfill$\square$
+
+\clearpage
+\sct{540\quad Individual coefficients and eventual signs}
+\begin{theorem}[Two contributions to factorial growth]\label{individual111}
+For the physical coefficients after exact logarithmic subtraction,
+\[
+ \boxed{\displaystyle
+ B_{k+1}=\frac{(k-1)!}{(2\pi^2)^k}\big(K-(-1)^k L+O(k^{-1})\big).}
+\]
+In particular $(-1)^n B_n>0$ for all sufficiently large $n$. No effective starting index is asserted.
+\end{theorem}
+
+\head{Proof.}
+Scale $t=Ax$. Theorem~\ref{disk110} and the two slit neighborhoods give a disk $|x|<1+\delta$ with outward real slits from $1,-1$. Indeed each endpoint disk intersects the open rectangle in a convex set containing the inward radius near that endpoint. The germs agree there by uniqueness. Use compactness on the remaining arcs.
+
+Subtract the two constant logarithmic terms. At each endpoint the remaining jump across the slit at distance $u$ is $O(u)$ since the logarithmic multiplier is analytic there. The small closing circles shrink to zero for each fixed coefficient order. The outer arcs are exponentially small and the slit contributions cost at most a fixed multiple of
+\[
+       \int_0^\infty u(1+u)^{-k-1}\dd u=\frac1{k(k-1)},\qquad k\ge2 .
+\]
+The constant log terms give $(K-(-1)^k L)/k$ in $[x^k]B_\epsilon(Ax)$. This proves the formula. Since $L>K>0$, the even $k$ limit is negative and the odd $k$ limit positive. Shifting the index gives the claimed sign.\hfill$\square$
+
+\head{All fixed orders.}
+Write $\Lambda_a(t)=\sum_{j\ge0}v_{a,j}(1-t/a)^j$ locally. Subtracting through degree $J-1$ gives for any fixed $J\ge1$ and $k\to\infty$
+\[
+ \frac{B_{k+1}}{k!}=
+ \sum_{a=\pm A} a^{-k}\sum_{j=0}^{J-1}
+ \frac{(-1)^{j+1}j!\,v_{a,j}}{k(k-1)\cdots(k-j)}
+          +O_J(A^{-k}k^{-J-1}).
+\]
+Indeed the jump is now $O_J(u^J)$, with integral $J!/[k(k-1)\cdots(k-J)]$ for $k>J$. The displayed coefficients follow by differencing those of the logarithm. This expansion need not converge as $J$ grows.
+
+\head{Independent check on parity.}
+Apply Section 529 also to $B_\epsilon(-Ax)$. The signed averages with an extra factor $(-1)^k$ tend to $-L$. Taking the sum and difference with the original averages gives the even and odd contributions $(K-L)/2$ and $(K+L)/2$ before conditioning on parity.
+

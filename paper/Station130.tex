@@ -1,0 +1,261 @@
+\clearpage
+\sct{838\quad What a fixed angular budget can buy}
+
+Return to Theorem~\ref{adverse129}. We first keep the initial
+value, even when favorable. This permits restarting at any
+verified positive value of the residual.
+
+\begin{theorem}[Exact cost at a prescribed index]\label{budget130}
+Let $0<r_i<1$, $P_n=\prod_{i=1}^n r_i$ and
+$C_n=\sum_{i=1}^n D_i(z)$, with the debit of Section 820.
+Then
+\[
+ (P_n z_0-z_n)_+^2\le(1-P_n^2)C_n .
+\]
+For $a,A\ge0$ and $n\ge1$, there is a real sequence with
+$z_0=a$, $z_n\le-A$ and $C_n\le B$ exactly when
+\[
+ B\ \ge\ \frac{(A+P_n a)^2}{1-P_n^2}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Write $p_i=P_n/P_i$. The telescoping sum
+$P_n z_0-z_n=\sum p_i(r_i z_{i-1}-z_i)$ increases weakly
+when each difference is replaced by its positive part.
+Apply Cauchy--Schwarz with
+$\sum p_i^2(1-r_i^2)=1-P_n^2$.
+Equality at the desired endpoint is realized by taking
+$r_i z_{i-1}-z_i=p_i(1-r_i^2)(A+P_n a)/(1-P_n^2)$.
+There is no restriction after $n$.\hfill$\square$
+
+\head{Use with a cut.}
+For $z=x$ take $A=R_{p+2n}$, and for $z=w$ add $u_n$ to
+this threshold. A strict deficit in the price then proves
+the sign. The optimizer solves a comparison problem over
+sequences. It need not solve the stationary equations.
+When one asks instead for eventual agreement with the given
+sequence, the return to that sequence must also be paid for
+as in Theorem~\ref{budget129}.
+
+\clearpage
+\sct{839\quad Prescribing the position before solving the fold}
+
+We now use the physical equations. Assume the branch and
+jet identifications of Sections 420, 550 and 596--597, the
+normalizations of Sections 569 and 776, and, for the measured
+head, the inputs of Theorem~\ref{readout118} and the refined
+grid in Sections 788--793. Put $Z=-\epsilon$, $h=-\log(1+Z)$,
+$A=2\pi^2$, $b=L-K$ as in the endpoint calculation.
+With $\mathcal G$ the zero-constant gauge of Section 569, set
+\[
+ a(Z)=\frac{2Z}{\log(1+Z)},\qquad
+ U=\mathcal G/Z+\Omega_*(h)/a(Z),\qquad
+ W_k=\frac{A^k}{b(k-1)!}\quad(k\ge1).
+\]
+At $k=m+1\ge250$, the definitions give
+\[
+ W_k[Z^k]U=R_m+y_m=\frac{226\cdot227}{m(m-1)}X_{m+2}.
+\]
+Choose $U^0$ equal to $U$ below degree 250 and with
+$[Z^k]U^0=R_{k-1}/W_k$ thereafter. Write $v=U-U^0$.
+Prescribe $Y=Y_0+a(Z)\lambda$ where
+$Y_0=a(Z)(U^0-\mathcal G/Z)$. The physical position
+corresponds to $\lambda=v$.
+
+\head{Residual at a prescribed position.}
+Use the selected terminal solution at $Y$ and eliminate the
+regular sites backwards. With rate $\alpha$, $\chi=\tanh\alpha$,
+$w=1+d$ and site variable $T$, put
+\[
+ f_\pm=e^{\alpha T}\left(\cosh(\alpha w)
+ +(\chi\pm2-T)\frac{\sinh(\alpha w)}{w}\right),\qquad
+ (G,F)=((2-\chi)d+wT,e^{-4\alpha}f_+).
+\]
+The current pair $((2+\chi)d-wT,f_-)$ equals $(-G,F)$
+from the next site. At the fold use $T=t$,
+$w=(2+\chi-G_1)/(2+\chi-t)$. The two residuals are
+\[
+ \mathcal F=(f_--F_1,\ (2+\chi-t)\partial_T f_-+
+ w\partial_w f_-).
+\]
+Here the partial derivatives precede substitution for $w$.
+
+\clearpage
+\sct{840\quad One stationary correction gives a double block}
+
+Let $I_0$ be the inverse of the affine matrix
+$[Hp_1,\mathbf t]$ in the finite calculation of Section 597
+(the fold column is $\mathbf t$). Use the exact retained
+proposal inputs, undo $\xi=-Z/2^{-12}$ and extend the
+inverse by zero above degree 229. Define
+\[
+ \mathcal M=(Y,t)-I_0\mathcal F,\qquad
+ t=\mathcal M_2(Y,t),\qquad
+ \Psi(Z,\lambda)=\frac{\mathcal M_1(Y,t)-Y_0}{a(Z)}.
+\]
+Solve the middle equation on the selected branch. Put
+\[
+ Q=1-\partial_\lambda\Psi(Z,0),\quad
+ N=\Psi(Z,0)/Q,\quad c_l=[\lambda^l]\Psi/Q,\quad
+ \nu_k=W_k[Z^k]N .
+\]
+
+\begin{theorem}[A stationary correction with prescribed position]\label{double130}
+The series above are well defined and
+\[
+ v=N+\sum_{l\ge2}c_l v^l .
+\]
+Thus $y_{k-1}=\nu_k$ for $250\le k<500$.
+More generally, agreement of the reference below degree
+$K\ge250$ gives $v=N\bmod Z^{2K}$ for that reference.
+\end{theorem}
+
+\head{Proof.}
+All substitutions are formal about the selected constant
+solution. At each finite jet order the upper solution is
+taken with the position as parameter. One may start farther
+out as the order increases, then transport by regular inverses.
+Indeed Section 423 before solving the fold gives increments
+$O(e^{-cm}(Cm)^j)$ at fixed order $j$, locally uniformly
+on a smaller position disk. They are summable there.
+The constant matrix $I_0(0)$ is invertible.
+At $Z=0$ the half-ball contraction of Section 597 has gain
+below $.00033$. Hence the second scalar equation has a
+unit derivative after moving its right side to the left.
+The derivative of the solved center with respect to $Y$
+costs at most $.00033/(1-.00033)$. The same bound holds
+for $|\partial_\lambda\Psi(0,0)|$, so $Q$ is a unit.
+The physical pair is fixed by $\mathcal M$, whence
+$v=\Psi(Z,v)$. Move the linear term to the left and use
+the order of $v$.\hfill$\square$
+
+\clearpage
+\sct{841\quad A bound using only existing physical enclosures}
+
+\begin{theorem}[The first nonlinear terms]\label{firsterror130}
+For the reference of Section 839 and $500\le k\le521$,
+\[
+ |y_{k-1}-\nu_k|<4\cdot10^{-70}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Use only the quotient modulo $Z^{230}$ for the coefficient
+$c_2$, with the sum norm weighted by $r=2^{-12}$.
+Enlarge the balls in Sections 596--597 to
+$d=10^{-30}$, $V=10^{-31}$, $\rho=2\cdot10^{-45}$,
+keeping $E=10^{-57}$. Indeed the terminal error bound in
+\texttt{FiniteWide118.md} is
+$9\cdot10^{-58}+3(4\cdot10^{-93}+10^{-76}+5d^2)<E$.
+The regular and fold estimates there require $3V+d<10^{-8}$.
+With $A_1=10^9V^2+10^{-88}$ and
+$A_0=10^{20}(3V+d)^2+10^{-88}$,
+\[
+\begin{split}
+ 190000E+1.3\cdot10^8 A_1&<\rho,\qquad
+ .09d+2.7\cdot10^{-60}+\rho<V,\\
+ 1.3\cdot10^8(2\cdot10^9V+10^{-80})&<2.61\cdot10^{-14},\\
+ 8(14\cdot10^{-80}+10\rho+A_0)&<1.354\cdot10^{-39}.
+\end{split}
+\]
+The last line bounds $\mathcal M$ relative to the trial
+pair throughout the full ball. In this quotient $Y_0$ is the
+physical position, within $1.61\cdot10^{-50}$ of the trial.
+By the logarithm series $\|a\|<2.001$, $\|1/a\|<.501$.
+For scalar $|\lambda|\le4.9\cdot10^{-31}$ the prescribed
+position remains in the full ball. Holding it fixed, Cauchy
+in $t$ gives gain below $3\cdot10^{-9}$ on the half ball.
+Thus $\|\Psi\|<6.79\cdot10^{-40}$. By Cauchy in $\lambda$,
+$\|1-Q\|<1.39\cdot10^{-9}$ and $\|c_2\|<3\cdot10^{21}$.
+The operations commute with truncation by uniqueness of
+the implicit solution, including for each scalar Taylor
+coefficient in $\lambda$.
+
+\clearpage
+\sct{842\quad Factorial weights suppress the feedback}
+
+\head{Proof continued.}
+For two series starting at 250, the kernel at $i,k-i$ after
+multiplication by $W_k$ is
+\[
+ \frac{b}{(k-1)\binom{k-2}{i-1}}.
+\]
+At $k\ge500$ its sum is bounded by
+\[
+ D\frac{k-499}{k-1}(500/k)^{249},\qquad
+ D=\frac{b}{\binom{498}{249}}<1.55\cdot10^{-139}.
+\]
+Indeed the extreme denominators are smallest, and
+$(498-i)/(k-2-i)\le500/k$ for $0\le i<249$.
+Only $c_2v^2$ contributes at the stated orders. Each factor
+$v$ uses only $250\le i\le271$, where
+$|W_i[Z^i]v|<5$ by the refined head and the reserve
+(\texttt{station130.py}). For multiplier index $j\le21$,
+$W_k/W_{k-j}\le(20/500)^j$. Thus the cost is below
+\[
+ 25D\cdot3\cdot10^{21}\sum_{j=0}^{21}164^j
+ <4\cdot10^{-70}.\qquad\square
+\]
+This estimates feedback. It leaves $\nu_k$ to be determined.
+
+\begin{theorem}[A sufficient test at a prescribed position]\label{station130}
+Let $H$ be one less than the cutoff $N$ of Section 835.
+Use that section's physical tail hypotheses. Suppose
+\[
+ \begin{split}
+ |\nu_k|&\le10^6\qquad(250\le k\le H),\\
+ A^j|[Z^j]c_l|/j!&\le10^{40l}(1+j)^{12}
+ \qquad(l\ge2,\ j+250l\le H).
+ \end{split}
+\]
+Then $|y_{k-1}-\nu_k|\le4\cdot10^{-48}(500/k)^{12}$
+for $500\le k\le H$. If also each parity of $\nu$, starting
+at $k=250,251$ respectively, has total debit through $H$
+at most $1-10^{-40}$, permanent onset is 230.
+\end{theorem}
+
+\clearpage
+\sct{843\quad Paying for all higher derivatives at once}
+
+\head{Proof.}
+Induct on $k$ with bound $B=2\cdot10^6$ on the weighted
+coefficients of $v$. All factors of $v$ in a nonlinear term
+at order $k$ use earlier indices. For $m=k-j\ge250l$ apply
+the product estimate $l-1$ times, retaining decay on the last
+multiplication only. The bound for $W_m|[Z^m]v^l|$ is
+\[
+ B^lD^{l-1}\frac{m-499}{m-1}(500/m)^{249}
+ \le \frac{B^lD^{l-1}}{236}(500/m)^{12}.
+\]
+Indeed with $u=m/500-1$ the excess factor is at most
+$(1+500u)/(499(1+237u))<1/236$.
+Multiplication by $[Z^j]c_l$ costs at most
+$10^{40l}(1+j)^{12}/\binom{m+j-1}j$. The denominator majorizes
+$\binom{487+j}j(1+j/500)^{12}$ by stripping twelve factors
+from $\binom{499+j}j$, absorbing $(k/m)^{12}$. Moreover
+\[
+ \sum_{j\ge0}\frac{(j+1)^{12}}{\binom{487+j}j}
+ =487\sum_{i=0}^{12}\frac{(i!)^2 S(13,i+1)}{(486)_{i+1}}<15 .
+\]
+Expand in falling factorials with Stirling numbers of the
+second kind, integrate against $487(1-t)^{486}\dd t$
+after weighting by $t^j$ and use the beta integral.
+Summing in $l$ costs at most
+$15 B^2 D\,10^{80}/(236(1-BD\,10^{40}))<4\cdot10^{-48}$.
+This closes the induction.
+
+Write $E_k$ for the resulting error allowance, zero below
+500. Since $(1-r_i^2)^{-1}<k$, the error costs at most
+\[
+ \sum_{k\ge500} k(E_k+E_{k-2})^2
+ \le 4(4\cdot10^{-48})^2(501+500^2/22+500/23)<8\cdot10^{-91}
+\]
+by two squares and integral comparison. Apply Young's
+inequality to the negative parts with parameter $10^{-42}$.
+The total is below one on each parity. The two starting
+values are positive. Apply Section 820 up to $H$, Section 835
+afterwards and Theorem~\ref{extended129} for the head.
+\hfill$\square$
+
+The three tests on the stationary data are open.

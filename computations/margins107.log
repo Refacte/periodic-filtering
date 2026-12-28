@@ -1,0 +1,3 @@
+PASS 3.830016 < 4 alpha_0 < 3.830017, 24.0647 < 2 pi a < 24.0648
+PASS 1.55668540625 < S < 1.55668540627, 3.1 < 2S
+PASS m=12n normalized tail root below .030 and derivative correction below 1/30

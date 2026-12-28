@@ -1,0 +1,44 @@
+\clearpage
+\sct{666\quad Turning sites of the remote center}
+
+Complete the discrete shape description following Section 637.
+Use the same physical premises, normalization and orientation
+as in Theorem~\ref{band121}.
+
+\begin{theorem}[The remaining odd-site minima]\label{turn122}
+For odd sites starting at 13101, the oriented center at degree
+one and at even degrees 2 through 26 increases strictly.
+At each even degree $k=28,30,\ldots,228$ it decreases strictly
+to a unique minimum at $m_k$ and then increases strictly.
+The sites $m_k$ are strictly increasing with $k$, with
+$m_{28}=13359$ and $m_{228}=101151$.
+\end{theorem}
+
+\head{Proof.}
+Use the abscissa $-x$, so that site order agrees with increasing
+abscissa. Theorem~\ref{band121} gives strictly increasing
+successive secant slopes. Thus it suffices to give the one or
+two adjacent comparisons at each proposed minimum.
+
+Take the value interpolants $P$ of Section 634, using only
+$3/32\le u\le1$. On this interval the cost of a value at an
+odd integer, including the moving tube, is at most
+\[
+ 10^{-15}+4W\sum_{i>148}1.8^{-i}+3.02\cdot10^{-113}
+ <1.01\cdot10^{-15}.
+\]
+All the tested neighbors lie inside this interval.
+The program \texttt{turn122.py} first proposes the integer
+by bisection and then verifies the adjacent differences using
+the full polynomial. Every neighbor exceeds the proposed value
+by more than $2.50\cdot10^{-15}$ before the two error charges.
+The smallest gap is about $2.53519\cdot10^{-15}$ at degree
+202, site 89729. Both comparisons are therefore strict whenever
+both are required. The ordered list and endpoints are checked
+in the same program. See \texttt{turn122.log}.\hfill$\square$
+
+The search path itself needs no error analysis. The endpoint
+tests are sufficient even if the search decisions had been
+made in floating point. A turning site and the endpoints of
+a negative interval answer different questions. Only 47 of
+these 101 interior minima give exceptional bands.

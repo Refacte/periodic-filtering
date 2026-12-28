@@ -1,0 +1,4 @@
+5e20 1.5e31 4 maximum through m=899 [0.859094 +/- 3.92e-7] without readings [3.559875 +/- 4.09e-7]
+1e21 1e31 1.12 maximum through m=899 [0.962419 +/- 4.19e-7] without readings [2.806852 +/- 6.98e-7]
+5e20 1.9e31 1.12 maximum through m=899 [0.981498 +/- 4.53e-7] without readings [4.422454 +/- 8.46e-7]
+PASS conditional bounds for every order from 247. Physical contour inputs unverified.

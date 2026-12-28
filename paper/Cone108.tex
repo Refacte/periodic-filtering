@@ -1,0 +1,133 @@
+\clearpage
+\sct{487\quad A growth law inside the moving maximum}
+Use $R=R_0$, $H_*= \mathfrak b(\mathcal H)$ and $A_f=2\pi a$. For an array $Y$ define
+\[
+ l_Y(q)=\lim_{\delta\downarrow0}\limsup_{n\to\infty}
+ \max_{|x/n-q|<\delta}(\|Y_{n,k}\|/n!)^{1/n},\qquad x=1+k .
+\]
+Equivalently this is the largest subsequential rate with $x/n\to q$, by diagonal selection. Put $J(q)=\mathrm e q/(2\pi)$.
+
+\begin{theorem}[The part determined by the fast direction]\label{cone108}
+Suppose $A_f\le R<\infty$. Put $b_0=R/(2\pi)$ and let $q_c\in(0,1/b_0]$ be the first solution of
+\[
+                 J(q_c)=e^{a q_c}/R .
+\]
+For the centered pair and for every fixed nonzero real row applied to it,
+\[
+ \begin{array}{ll}
+ l(q)=e^{a q}/R & 0\le q\le q_c,\\
+ l(q)\le J(q) & q_c<q<1/b_0,\\
+ l(q)=J(q) & q\ge1/b_0 .
+ \end{array}
+\]
+At $R=A_f$ the middle interval is empty. At $R=\infty$ one has $l(q)=J(q)$ everywhere.
+\end{theorem}
+
+The function $J(q)e^{-a q}$ increases strictly up to $1/a$. At $1/b_0$ it is at least $1/R$, with equality only at $b_0=a$. This proves the assertion about the root. The result at zero and beyond $1/b_0$ follows from Theorem~\ref{allweights108} by using $b=1/q$ and an attaining sequence, with the fixed observations at zero. The same argument covers $R=\infty$. The issue inside is that a bound from all constant weights gives only $e^{b_0 q}/R$. This can be strictly too large.
+
+\clearpage
+\sct{488\quad Lowering the forward growth bound}
+\head{Proof.}
+For $q>0$ and $a\le d\le b_0$ define
+\[
+ F_d(q)=
+ \begin{cases}
+ \max(0,dq-1-\log(b_0 q)),&q<1/b_0,\\
+ 0,&q\ge1/b_0 .
+ \end{cases}
+\]
+It is nonincreasing in $q$, strictly decreasing where positive. Put
+\[
+ W_d(n,x)=(x/\rho)^n
+ \exp\{n(F_d(x/n)+\delta/(1+x/n))\}
+\]
+with $\rho<2\pi$ positive and $\delta>0$. The bound $\|S_{n,k}\|\le C W_{b_0}(n,x)$ holds initially. Indeed for $q\le1/b_0$ apply the weight $b_0$ in Theorem~\ref{allweights108}, using Stirling and the slack in $\rho$. On $1/b_0\le q\le Q$ use weights $1/q$ and a finite cover by continuity with the same slack. For larger $q$ use Section 452 with $Q$ sufficiently large. Finitely many degrees cost a fixed constant. This proves the upper bound when $a=b_0$ by taking limits.
+
+Otherwise fix any $d_*>a$ below $b_0$, and $\delta<(d_*-a)/2$. On $x/n\le1/b_0$, the piecewise derivative of $\log W_d$ in $x$ for $d\ge d_*$ is either $d$ or $n/x$ minus $\delta/(1+x/n)^2$. It exceeds $a$ by a fixed margin. Therefore in the forward equations at each degree we may solve up to the last such site with bounded gain relative to $W_d$. Indeed, in the equilibrium eigenbasis each homogeneous step has norm at most $e^{a+\gamma}$ sufficiently far out for any positive $\gamma$. Choose it below the margin and sum a geometric series. The finite prefix is bounded by monotonicity of the weight. The initial data at $x=1$ have bounded ratio by the definition of $R$ and $\rho<2\pi$.
+
+\clearpage
+\sct{489\quad Uniform control of the nonlinear products}
+Write $D_n(x)=W_d(n,x)^{1/n}$. On $0<q\le1/b_0$ the difference
+\[
+ F_d(q)-F_d(2q)+\frac\delta{1+q}-\frac\delta{1+2q}
+\]
+has a positive lower bound $2\eta$ uniform in $d_*\le d\le b_0$. At zero its limit is $\log2$. For $d'\ge d$ the increase $F_{d'}-F_d$ is at most $(d'-d)/b_0$. Step down from $d'$ to $d$ in increments at most $\eta b_0$.
+
+As in Section 455, at any site with $x/n\le1/b_0$ the inputs of orders $1\le i\le n/2$, including the mesh, satisfy
+\[
+                 \sum_{i\le n/2}\|Z_i\|D_n(x)^{-i}=o(1).
+\]
+The preceding bound gives domination by $C e^{-\eta i}$, and each fixed term tends uniformly to zero by Section 452 and $D_n(x)\ge c n$. Include in $M_N$ one plus the supremum of all ratios $\|S_{j,k}\|/W_d(j,x)$ for $1\le j\le N$. It is finite, and sites outside the interval already have the initial estimate since $F_d=0$ there. A largest degree $j$ in each nonlinear term costs $C M_N$ after normalization by $D_n(x)^j$ since $D_j(x)\le D_n(x)$. Sum the other slots freely as in Section 455. Thus the source in the forward equation, divided by the weight at the input site, is $o(1) M_N$. The linear estimate in Section 488 absorbs it, with fixed small orders handled separately.
+
+Finitely many steps reach $d_*$. Taking $\rho\uparrow2\pi$, $\delta\downarrow0$ and then $d_*\downarrow a$ proves the upper bound
+\[
+ l_S(q)\le J(q)e^{F_a(q)} \quad(q>0).
+\]
+In particular, writing $B(n,x)=(x/(2\pi))^n e^{n F_a(x/n)}$, we have $\|S_{n,k}\|\le C_\eta e^{\eta n}B(n,x)$ for every $\eta>0$ and all $n,x$. This follows directly from the weights before taking limits, including when $a=b_0$.
+
+\clearpage
+\sct{490\quad A missing interval would improve the initial radius}
+For $0<q<q_c$ suppose the vector rate is strictly smaller than $e^{a q}/R$. Then there are $0<p<q<p'<q_c$ and $\zeta>0$ such that for $p\le x/n\le p'$,
+\[
+ \|S_{n,k}\|\le C e^{-2\zeta n} B(n,x),\qquad
+           B(n,x)=e^{a x}(n/(\mathrm e R))^n .
+\]
+This follows from the definition using a sufficiently small neighborhood and Stirling. We prove that throughout $x/n\le p$ one has
+\[
+         \|S_{n,k}\|\le C e^{-d n-s x} B(n,x)
+\]
+for some sufficiently small $d,s>0$. This contradicts the definition of $R$ at $x=1$.
+
+Use the backward equation and the scalar boundary of Section 454. Stop at $x=\lceil p n\rceil$, in the given band for large $n$. The improved weight has successive ratio $e^{a-s}$, strictly between $1$ and $e^a$, so that section gives a bounded inverse. Require $d+s p'<2\zeta$. The bound then already holds on the band. Include one plus the supremum of the improved ratios for $j\le N$, $x/j\le p'$ in $M_N$.
+
+We spell out why orders outside this region do not spoil absorption. Fix $p<P<p'$. At any input site $y$ used in degree $n$ we have $y\le Pn$ for large $n$, including the delayed site and the boundary. Write $D=B(n,y)^{1/n}$. The gap $F_a(u)-F_a(2u)$ has a strictly positive infimum on $0<u\le P$, including its limiting value at zero. Hence by Section 489 for small fixed $\kappa>0$,
+\[
+ \sum_{i\le n/2} e^{2\kappa i}\|Z_i\|D^{-i}=o(1).
+\]
+Choose the slack $\eta$ there sufficiently small. The proof is the same exponential domination and fixed-degree limit as before.
+
+\clearpage
+\sct{491\quad The largest slot outside the improved region}
+If a largest degree $j$ has $y/j\le p'$, its input divided by $D^j$ costs at most $C M_N e^{-d j-s y}$ by monotonicity of $B(j,y)^{1/j}$. The mesh occurs only at degree one and satisfies this bound in this region. After multiplication by $e^{dn+sy}$, the remaining cost $e^{d(n-j)}$ fits in the other slots with $d<\kappa$.
+
+If $y/j>p'$, use the unimproved estimate $C_\eta e^{\eta j}$ in these units. Now $j/n<P/p'<1$, so choose $\eta,d,s$ so small that
+\[
+            \eta j+d n+s y\le\kappa(n-j).
+\]
+This is possible by taking $\eta+d+sP<\kappa(1-P/p')$. In both cases the other slots have total degree $n-j$ and absorb the cost. Summing as in Section 455 gives a normalized nonlinear term $o(1)M_N$, also at the scalar boundary. Moving from the delayed weight to the current one costs just $e^{a-s}$. The inverse from Section 490 and absorption prove the improvement. This contradiction gives equality throughout the open inner interval for the vector. Diagonal selection gives its endpoint.
+
+\head{The problem with scalar rows.}
+At large positions two consecutive observations have nonsingular Jacobian by the proof of Theorem~\ref{allweights108}. But the inverse can grow with position. Applying a fixed-position inverse with unspecified Taylor constants in a moving window would not justify the same conclusion for a row. We next use a linearization along a low-degree polynomial, on a disk chosen at the actual coefficient scale.
+
+\clearpage
+\sct{492\quad Recovering a missing scalar interval}
+Fix $0<q<q_c$ and $x/n$ near $q$. In this section put $D=B(n,x)^{1/n}$ and $r=1/D$. We have
+\[
+              xr= \mathrm e R(x/n)e^{-a x/n}<2\pi
+\]
+with a strict margin. Choose $0<\lambda<1/3$ sufficiently small. Write $T$ for the centered pair at $k$, including its constant, truncated through $m=\lfloor\lambda n\rfloor$, and $W=S_k-T$. Use the analytic forward step $G$ from $k$ to $k+1$. On $|\epsilon|\le(1+\beta)r$ for some $\beta>0$,
+\[
+ T=\pm A x^{-1/2}g(x\epsilon)^{-1/2}u+O(x^{-1}),
+ \quad g(v)=(e^v-1)/v,\quad u=(1,\chi)^t .
+\]
+Here $f_1(0)=A u$. Indeed take a strictly larger scaled circle below $2\pi$ and use the direct proposal of Section 464. Its first $m$ coefficients have exponentially small error after summing on the smaller disk, by (5) of \texttt{StripOrbit107.md} with $\lambda$ sufficiently small. Specifically for scaled radius $\rho_1$ and discrepancy exponent $\tau_0$ take $\lambda\log\max(1,\rho_1)<\tau_0\inf(x/n)/2$. At degree zero use the critical prefix directly. The remaining direct tail is exponentially small by the strict disk ratio. The fixed prefix gives the expansion, including the log correction $O(x^{-3/2}\log x)$.
+
+On the same disk $G'=\partial_S G(\epsilon,T)$ satisfies
+\[
+ G'=P^{-1}\ \pm A x^{-1/2}g(x\epsilon)^{-1/2}N+O(x^{-1})
+\]
+in the notation of Part 2 of \texttt{AllWeights108.md}, where $N=-P^{-1}P_1P^{-1}$ in original coordinates. Indeed $N$ is the state derivative of the forward Jacobian in direction $u$ at zero mesh, and mesh changes cost $O(1/x)$. Thus the matrix with rows $L,LG'$ is analytically invertible there with norm of its inverse $O(\sqrt x)$. If $\ker L$ is an eigenline, the first correction gives a determinant bounded below in modulus by $c x^{-1/2}$ since $g^{-1/2}$ never vanishes and $N$ moves that line. Otherwise the determinant has nonzero limit.
+
+\clearpage
+\sct{493\quad The high orders cannot hide in the kernel}
+Suppose the row rate is strictly below the vector rate at $q$. Uniformly in a small band about $q$, for some $c>0$ both $L S_{j,k}$ and $L S_{j,k+1}$ multiplied by $r^j$ are $O(e^{-c n})$ when $(1-\delta)n<j\le n$, with $\delta>0$ sufficiently small. This follows from the strict deficit, Stirling and $B(j,x)^{1/j}\le D$, allowing a bounded factor at $x+1$. In addition for any fixed $0<\delta<1$ and $m<j\le(1-\delta)n$ even the full vectors are exponentially small on this scale. Indeed $F_a(x/n)-F_a(x/j)$ has a uniform positive lower bound there. Use Section 489 with sufficiently small slack. The adjacent site costs at most a bounded factor since the logarithmic spatial slope of $B(j,x)$ is bounded on these bands.
+
+Modulo degrees above $n$, write
+\[
+ \begin{pmatrix}L\\ LG'\end{pmatrix} W
+   =\binom{LS_k-LT}{LS_{k+1}-LG(\epsilon,T)}
+      -\binom{0}{L\sum_{p\ge2}G^{[p]}(\epsilon,T)[W,\ldots,W]} .
+\]
+The Taylor forms include the factorial denominator. The first vector vanishes through $m$. Its remaining coefficients through $n$ have exponentially small absolute sum at radius $r$ by the two bounds and Cauchy for $G(\epsilon,T)$ at $(1+\beta)r$. In nonlinear products at most $1/\lambda$ slots can contribute and every degree used is between $m+1$ and $n-m-1$. Use the full-vector bound with $\delta=\lambda/2$ and the bounded analytic forms on the larger disk. Thus the second vector also has exponentially small truncated norm. Cauchy on the larger circle bounds the inverse matrix in that norm by $O(\sqrt x)$.
+
+The recovered degree $n$ now has a strict exponential deficit throughout the smaller band, contradicting the vector equality. This proves the row claim on the open inner interval. The endpoint again follows by diagonal selection.\hfill$\square$

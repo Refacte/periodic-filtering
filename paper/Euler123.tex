@@ -1,0 +1,134 @@
+\clearpage
+\sct{679\quad An obstruction to a positive moment representation}
+
+The last six accurate residuals in Section 673 are positive
+and decreasing. One might seek positive moment measures for each
+parity. To test this, replace $.0485$ in $G_n$ by a real $c$,
+keeping the same $R_g$, and denote the residual in Section 669 by
+$d_m(c)$. Write
+\[
+ H_j(c)=\big(d_{j+2(a+b)}(c)\big)_{0\le a,b\le3}.
+\]
+Here $a,b$ in the matrix are indices. Elsewhere $b=L-K$.
+
+\begin{theorem}[Failure of Hankel positivity]\label{hankel123}
+Under the premises of Theorem~\ref{result122}, $H_{227}(c)$ fails
+to be positive semidefinite for \emph{every} real $c$. For
+$c\ge .0485$ this failure holds for each $227\le j\le230$.
+In particular $d_{j+2l}(c)$, $l\ge0$, in the indicated cases
+cannot be the moments of a positive measure on the real line.
+\end{theorem}
+
+\head{Proof.}
+For a vector $v$ let $F_j(c)=v^\top H_j(c)v$. This is affine.
+At $j=227$, \texttt{normcheck123.py} gives
+\[
+\begin{array}{c|cc}
+v&F_{227}(.04829)&F'_{227}\\ \hline
+(10,-89,164,-86)&<-.0164&>610\\
+(10,-86,158,-83)&<-.0111&<-50
+\end{array}
+\]
+The first row covers $c\le.04829$, the second $c\ge.04829$.
+With $v=(14,-110,195,-100)$ all four slopes are negative
+and at $.0485$ the successive values lie in
+\[
+ (-.281,-.28),\quad(-.104,-.103),\quad
+ (-.030,-.029),\quad(-.00060,-.00058).
+\]
+For the interval check let $u_l=[t^l](\sum v_a t^a)^2$.
+Use $X_{m+2}\,227\cdot226/(m)_2$ for the physical term.
+For each exact amplitude first sum
+$\sum_l u_l/(j+2l)_k$, then multiply by the common
+$A^kh^*_{j+2,k}/(\pi b)$ from Section 560. The geometric term
+contributes the slope. A positive measure would integrate the
+square to a nonnegative number.\hfill$\square$
+
+The argument leaves later starting points and signed measures open.
+
+\clearpage
+\sct{680\quad An Euler operator for the weighted tail}
+
+Return to $c=.0485$ and the assumptions of Section 679. Put
+\[
+ \Xi_m=\frac{(m)_5}{(246)_5}d_m\quad(m\ge243),\qquad
+ q_m=\frac{(m-11)(m-12)}{(m-5)(m-6)},
+\]
+\[
+ r_m=\frac m2(\Xi_m-q_m\Xi_{m-2})\qquad(m\ge245).
+\]
+The homogeneous recurrence for $\Xi$ corresponds to
+$d_m$ proportional to $1/(m)_{11}$ on each parity. Thus the
+operator removes that term exactly.
+
+\begin{theorem}[A sharp difference inequality]\label{euler123}
+Let $h$ solve the homogeneous recurrence starting from
+$h_{243}=\Xi_{243}$ and $h_{244}=\Xi_{244}$. Taking norms on
+$m\ge245$, one has
+\[
+ \|\Xi-h\|_2\le \tfrac{2}{11}\|r\|_2,\qquad
+ \mathcal D_{246,4.21}<4.18+\tfrac{2}{11}\|r\|_2 .
+\]
+The first constant is sharp over all real residual sequences
+$d_m=O(m^{-11})$ with the two fixed seeds. In particular
+$\|r\|_2\le110$ suffices for onset at 230.
+\end{theorem}
+
+\head{Proof.}
+Put $y=\Xi-h$. Then $y_{243}=y_{244}=0$. We have
+\[
+ m(1-q_m)=12+\frac{30m-360}{(m-5)(m-6)}>12.
+\]
+For any $M\ge245$, apply $2uv\le u^2+v^2$ to each product
+$y_m y_{m-2}$ and include both final negative charges to obtain
+\[
+ \sum_{m=245}^M y_m r_m
+ \ \ge\sum_{m=245}^M
+ \left(\frac m2-\frac{m q_m+(m+2)q_{m+2}}4\right)y_m^2
+ \ \ge\frac{11}{2}\sum_{m=245}^M y_m^2 .
+\]
+Apply Cauchy--Schwarz and pass to the limit. The assumed decay
+gives $r_m=O(m^{-5})$, sufficient for square summability.
+
+\clearpage
+\sct{681\quad Sharpness and a boundary norm}
+
+Conclude the proof of Theorem~\ref{euler123}. Since
+\[
+ q_m=\prod_{i=5}^{10}\left(1-\frac2{m-i}\right)
+       \le(1-2/m)^6 ,
+\]
+each seed $k=243,244$ gives
+$|h_{k+2l}|\le |\Xi_k|(k/(k+2l))^6$.
+The check in \texttt{normcheck123.py} gives
+$.904<d_{243}<.905$ and $.857<d_{244}<.860$. Summing from
+$l=1$ by the integral from zero yields
+\[
+ \|h\|_2^2\le (.905^2+.860^2)\,244/22<4.18^2.
+\]
+For $m\ge246$, $(m)_5/(246)_5\ge(m/246)^5$. Apply the
+triangle inequality and Theorem~\ref{critical122}, using
+$4.18+20<24.2469$ and the signs through 247.
+
+For sharpness keep $h$ fixed and set $y_m=m^{-1/2}$ for
+$245\le m\le M$, $y_m=m^{-1/2}(2-m/M)$ for $M<m\le2M$,
+and zero elsewhere. Each $\Xi=h+y$ gives admissible decay.
+Through $M$, apart from the first two indices,
+\[
+ q_m=1-12/m+O(m^{-2}),\qquad
+ r_m=\tfrac{11}{2}m^{-1/2}+O(m^{-3/2}).
+\]
+From $M+1$ through $2M+2$ the difference of successive taper
+factors on each parity is at most $2/M$, so $r_m=O(M^{-1/2})$.
+Thus $\|y\|_2^2=\log M+O(1)$ and
+$\|r\|_2^2=(11/2)^2\log M+O(1)$.\hfill$\square$
+
+\head{The physical quantity.}
+With $\theta=z\,d/dz$, the coefficient of order $m\ge245$ in
+\[
+ \frac{\theta(\theta-2)(\theta-3)(\theta-4)}{2b(246)_5}
+ \left[\theta(\theta-1)-z^2(\theta-9)(\theta-10)\right]D_*
+\]
+is $r_m$. The shift acts after the inner derivatives. Parseval
+gives the required norm after removing all degrees below 245.
+The physical upper bound remains open.

@@ -1,0 +1,3 @@
+PASS Chebyshev polynomials through degree 180, all coefficients
+PASS 2601 rational-substitution coefficients and lower bounds
+PASS geometric sums on Chebyshev grids 2-46

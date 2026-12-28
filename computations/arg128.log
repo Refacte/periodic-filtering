@@ -1,0 +1,4 @@
+215 terminal scalar arguments
+root residual, argument midpoint discrepancy, argument radius [3.75059215e-1177 +/- 3.17e-1186] [6.79874292e-1171 +/- 1.64e-1180] [7.65046722e-1164 +/- 1.34e-1173]
+mean discrepancy [1.05757819e-1171 +/- 3.00e-1180]
+PASS terminal input and conditional midpoint budgets

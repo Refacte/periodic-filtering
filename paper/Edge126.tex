@@ -1,0 +1,236 @@
+\clearpage
+\sct{723\quad The edge of the moment window}
+
+Keep the physical hypotheses and coefficient bounds of Sections
+718--719, in particular the absolute estimate in Section 711.
+Fix $h=10^{-180000}$ and $I=[(1+h)^{-2},1]$. Both ends of
+this interval matter. A larger support can admit longer windows.
+Use $T=mh$, $\sigma=T^{1/3}$ throughout Sections 723--728.
+
+\begin{theorem}[Sharp support window]\label{edge126}
+Let $m\ge K_*$. For every integer $0\le N\le T/2+\sigma/1000$
+the vector $(Z_{m+2j}-a_0)_{j=0}^N$ is interior in the moment
+cone on $I$. For $N\ge T/2+200\sigma$ it has no positive
+representing measure there. The greatest representable degree
+$N_m$ on this interval satisfies, on either parity,
+\[
+ N_m=T/2+a\left(\frac{(2+h)(1+h)}4\right)^{1/3}\sigma
+           +o(\sigma),\qquad m\to\infty ,
+\]
+where $-a$ is the largest real zero of the decaying Airy solution.
+\end{theorem}
+
+\head{Proof.}
+Write $x=(1+u)^{-2}$, $t=1-x$, $L=1-(1+h)^{-2}$.
+Define the real functional $\mathcal Y(x^j)=Z_{m+2j}-a_0$.
+For degrees at most $d$ consider the largest quotient
+\[
+ \mu_d=\max_{p\ne0}\frac{\mathcal Y(t p(t)^2)}
+                                  {\mathcal Y(p(t)^2)} .
+\]
+We prove both forms strictly positive and estimate $\mu_d$
+for $T/5\le d\le T/3$. If $\mu_d<L$, compression of multiplication
+by $t$ to those polynomials in the given inner product has spectrum
+in $(0,L)$. Its spectral measure at 1 (the constant polynomial)
+represents the moments through $2d+1$. Indeed powers through
+$d$ applied to 1 are exact, and one further factor can be inserted
+between two such powers. Both strict form inequalities persist
+under small changes of the moments, giving interior membership.
+If $\mu_d>L$, some $(L-t)p^2$ has negative value. Every extension
+through at least $2d+1$ then fails on this support.
+
+\clearpage
+\sct{724\quad Comparing the physical forms with a beta law}
+
+Put $\alpha=(m-13)/2$ and $\dd\nu=(1-t)^\alpha\dd t$ on
+$[0,1]$. In Section 718 the kernel times $\dd u$ becomes
+$\dd\nu/2$. Use $\omega(t)=W(u(t))/2$ to $u=1000h$, extending
+constantly thereafter. The majorant in Section 719 still gives
+\[
+ 2500<\omega<3000,\qquad h\,{\rm Lip}(\omega)<.01 .
+\]
+Indeed the tails for $W$ and $W'$ cost respectively
+$10^{526020}(1000h)^3$ and $10^{526020}(1000h)^2$ before
+multiplying the latter by $h$. The cubic bound leaves more
+than $10^{13000}$ in reserve. Here $\dd u/\dd t<1$ on this
+short interval. These estimates are uniform in $m$.
+
+Scale $p$ to have coefficient 1-norm one in $t/h$.
+For $i=0,1$ we claim
+\[
+ \int t^i p^2\dd\nu>e^{-8T},\qquad
+ \left|\mathcal Y(t^ip^2)-\int t^ip^2\omega\dd\nu\right|
+       <e^{-200T}.
+\]
+On $1/2\le z=t/h\le1$ the interpolation of Section 721 with
+$d$ in place of $N$ gives
+$1\le4(d+1)96^{2d}\int_{1/2}^1p(hz)^2\dd z$,
+by choosing points with small square and taking roots.
+Use $(1-h)^\alpha\ge e^{-T}$ and
+$\log(8(d+1)/h^2)<T$ since $m>10^{1200000}$.
+For the independent errors of Section 718 charge
+$2(2/h)^{2d}e^{-m\delta/5}<e^{-300T}$.
+For $u\ge1000h$ the polynomial square costs at most
+$(2u/h)^{2d}\le e^{.01mu}$ since $\log(2v)\le.01v$
+from $v=1000$. Apply Section 719 on this part of the collar.
+The extended integral starts its extra tail at $t>1900h$
+where $(t/h)^{2d}\le e^{.01mt}$ and $\alpha>.49m$.
+These bounds prove both claims, including strict positivity.
+
+\clearpage
+\sct{725\quad The tridiagonal comparison}
+
+Let $\lambda_j$ be the largest quotient on degrees through $j$
+for the weight $\dd\nu$ alone. Write
+\[
+ v(s)=\frac{s(s+\alpha)}{(2s+\alpha)^2},\qquad
+ F(s)=4v(s)=1-\frac{\alpha^2}{(2s+\alpha)^2}.
+\]
+In ascending orthonormal degrees the diagonal and the entry
+between $j-1$ and $j$ are respectively
+\[
+ A_j=\frac{(j+1)^2}{2j+2+\alpha}-\frac{j^2}{2j+\alpha}
+     =2\int_j^{j+1}v(s)\dd s,\quad
+ B_j=\frac{v(j)}{\sqrt{1-(2j+\alpha)^{-2}}}.
+\]
+For completeness the monic orthogonal polynomial $P_j$ is
+\[
+ \frac{(-1)^j}{(2j+\alpha)_j}(1-t)^{-\alpha}
+       \frac{\dd^j}{\dd t^j}\{t^j(1-t)^{j+\alpha}\}
+\]
+with falling factorial. The product rule and binomial convolution
+give leading coefficients $1,-j^2/(2j+\alpha)$ for $j>0$.
+Integration by parts gives orthogonality and squared norm
+$j!\int t^j(1-t)^j\dd\nu/(2j+\alpha)_j$.
+Multiplication is symmetric and increases degree by one.
+Comparing second coefficients and consecutive squared norms
+gives $A_j$ and $B_j^2$ by the beta integral.
+
+In particular $0\le B_j-v(j)\le\alpha^{-2}$ with $B_0=0$.
+Row sums give $\lambda_j\le F(j+1)+2\alpha^{-2}$.
+Comparison with the preceding matrix padded by a zero at
+the low end gives $0\le\lambda_j-\lambda_{j-1}\le10/\alpha$.
+Indeed the absolute row sums of the difference are at most
+this by $0\le v'\le1/\alpha$ and the formulas above.
+In particular $\lambda_{d+1}<4h$ throughout the required range.
+
+\clearpage
+\sct{726\quad Stability and the upper spectral bound}
+
+Take $\lambda=\lambda_{d+1}$ and normalize $p$ in $L^2(\nu)$.
+The norm of $tp$ is at most $\lambda$, since compression at $d+1$
+is positive and acts exactly on $p$. With $q=\int tp^2\dd\nu$,
+\[
+ \int (t-\lambda)^2p^2\dd\nu\le2\lambda(\lambda-q).
+\]
+In $\int(\lambda-t)p^2\omega\dd\nu$ replacing $\omega$
+by $\omega(\lambda)$ thus costs at most
+$2\lambda\,{\rm Lip}(\omega)(\lambda-q)<.1(\lambda-q)$
+when $q<\lambda$, and zero in case of equality.
+Consequently the weighted quotient is at most $\lambda$ and
+at least $\lambda-2(\lambda-q)$. Take a maximizer of $q$ and
+use Section 724, which changes either quotient with weight
+$\omega$ by less than $e^{-190T}<1/\alpha$. Hence
+\[
+                        |\mu_d-\lambda_d|\le30/\alpha .
+\]
+Keeping only a fixed relative bound on the change of weight
+would lose the correction on the scale $\sigma$.
+
+Put $\ell=\lceil\sigma\rceil$. We next show
+\[
+ F(d)-40\sigma/\alpha\le\lambda_d
+ \le F(d+1)+2\alpha^{-2}-\sigma/(80\alpha).
+\]
+For a real unit vector $w$ on $0,\ldots,d$, append $w_{d+1}=0$.
+Its quadratic form is
+\[
+ \sum_{j=0}^d(A_j+B_j+B_{j+1})w_j^2
+     -\sum_{j=0}^d B_{j+1}(w_j-w_{j+1})^2 .
+\]
+For $j\le d-\ell$ the row bound loses at least $\ell/\alpha$
+against $F(d+1)+2\alpha^{-2}$, since
+$1/\alpha\le F'\le4/\alpha$ on $[0,T]$.
+In the final $\ell$ rows $B_{j+1}\ge T/(20\alpha)$.
+Their squared entries sum to at most $\ell^2$ times their
+squared differences by telescoping to the zero endpoint.
+Use $\ell\le2\sigma$ for the upper bound.
+
+\clearpage
+\sct{727\quad The lower bound and the turning point}
+
+For the lower bound take the last $\ell$ entries proportional
+to $\min(i,\ell+1-i)$, $1\le i\le\ell$, setting all others to
+zero. Before normalization their squared sum is at least
+$\ell^3/32$ by summing squares, and the sum of squared
+differences including the ends is at most $\ell+1$.
+Since the entries are nonnegative, replacing $A_j,B_j$ there
+by $2v(d-\ell),v(d-\ell)$ gives a lower bound
+\[
+ F(d-\ell)(1-16/\ell^2)\ge F(d)-40\sigma/\alpha .
+\]
+Here $F(d)\le4d/\alpha$ and $d\le T/3$.
+
+Now $F(\alpha h/2)=L$. At $N=\lfloor T/2+\sigma/1000\rfloor$
+use $d=\lfloor N/2\rfloor$. Then $d+1-\alpha h/2\le
+\sigma/2000+2$, so the upper bound gives $\mu_d<L$.
+At $N=\lceil T/2+200\sigma\rceil$ take $d=\lfloor(N-1)/2\rfloor$.
+Now $d-\alpha h/2\ge100\sigma-1$, giving $\mu_d>L$.
+Both choices fit Section 723 and $\sigma>10^6$.
+Projection preserves interior and restriction preserves
+representability, proving the finite claims.
+
+For the asymptotic correction take $N=T/2+s\sigma+O(1)$
+for fixed real $s$ and either rounding of $d$ just used.
+The determinant recurrence identifies $\lambda_d$ as the largest
+zero of $P_n$ for $n=d+1$. The symmetric differential operator
+\[
+       -t(1-t)\partial_t^2-[1-(\alpha+2)t]\partial_t
+\]
+preserves each degree space. Symmetry follows by integration
+by parts with derivative weight $t(1-t)\dd\nu$. Hence $P_n$
+has eigenvalue $n(n+\alpha+1)$ by its leading term.
+Write $k=2n+\alpha+1$, $b=1-\alpha^2/k^2$ and
+$y=t^{1/2}(1-t)^{(\alpha+1)/2}P_n$. Removing the first
+derivative yields
+\[
+ y''=\frac{k^2t(t-b)-(1-t+t^2)}{4t^2(1-t)^2}\,y .
+\]
+
+\clearpage
+\sct{728\quad Selection of the decaying Airy solution}
+
+Put $\epsilon=(4b(1-b)^2/k^2)^{1/3}$ and $z=(t-b)/\epsilon$.
+For fixed $h$, $b\to L\in(0,1)$. The scaled equation is
+$Y''(z)=(z+o(1))Y(z)$ uniformly on every compact interval,
+since $\epsilon^3 k^2=4b(1-b)^2$.
+For $t\ge b+\epsilon$, $t<1$, the numerator in Section 727
+is strictly positive for all sufficiently large $m$.
+Near 1 the function $y$ is positive and decreasing to zero
+since $P_n(1)>0$ by the recurrence and compression to $(0,1)$.
+Convexity while positive propagates both signs back to $z=1$.
+
+Normalize $Y(1)=1$. The slopes there are bounded. Indeed
+$0<Y\le1$ on $[1,2]$ and the equation bounds $Y''$ there,
+so Taylor's integral formula bounds $Y'(1)$. Every subsequence
+admits a further one converging with its derivative on compact
+sets by continuous dependence. Its limit satisfies $Y''=zY$
+and is nonnegative and nonincreasing on $[1,\infty)$.
+It is strictly positive there by uniqueness, decays to zero
+by convexity and the equation, and its derivative increases to
+zero. Two such solutions have constant Wronskian zero, so the
+normalization selects just one solution. This proves convergence.
+It remains positive back to zero, and has a first zero going
+left since a positive solution on $z\le-1$ satisfies $Y''\le-Y$
+and cannot stay positive on that whole half-line by concavity.
+The zero $-a$ is simple. Compact convergence and the signs
+above therefore give $\lambda_d=b-a\epsilon+o(\epsilon)$.
+
+Finally $k=(1+h)m/2+s\sigma+O(1)$, so
+\[
+ m^{2/3}(\mu_d-L)\longrightarrow
+ \frac{4s h^{1/3}}{(1+h)^3}-\frac{a(16L)^{1/3}}{(1+h)^2}.
+\]
+The quotient error $30/\alpha$ disappears in this limit.
+Taking $s$ strictly below and above the unique sign change and
+applying Section 723 proves the expansion.\hfill$\square$

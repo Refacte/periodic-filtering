@@ -1,0 +1,4 @@
+PASS graph disks, side errors, middle rates, slit radii and gap
+PASS compact arcs, projection and exponential quotient margins
+PASS normalized derivative constants, weighted slit and outer arc budgets
+PASS rejection tests, parity and higher-log transfer at 200 orders

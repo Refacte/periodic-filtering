@@ -1,0 +1,4 @@
+PASS analytic positive-mesh chart, framed remainder [3.26717e-1976 +/- 1.43e-1982]
+PASS real monotonicity and nonlinear block allowances
+PASS decimal endpoint checks
+PASS direct sums and binomial composition through 43 at five nodes

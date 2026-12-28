@@ -1,0 +1,210 @@
+\clearpage
+\sct{718\quad A moment formula with an exponential error}
+
+Fix a parity. Let $G$ be the primitive of $u^{10}q(u)$
+vanishing at zero. Use the actual oriented jumps along the whole
+collar, and the Taylor bound of Section 711 only close to zero.
+Write
+\[
+ W=G^{(12)}/(bF),\qquad h=10^{-180000},\qquad r=10^{-300000}.
+\]
+
+\begin{theorem}[Exponential representation]\label{rep125}
+Assume Theorems~\ref{jets125}, \ref{local125} and \ref{remote125}
+with their proof inputs. For $m\ge K_*-2$,
+\[
+ Z_m=a_0+\int_0^\delta W(u)(1+u)^{-m+10}\dd u+e_m,\qquad
+ |e_m|\le e^{-m\delta/5}.
+\]
+On $[0,h]$ one has $5000<W<6000$.
+On $[0,r]$ one also has $|W'|<10^6$.
+\end{theorem}
+
+\head{Proof.}
+Take $k=m+1$. After removing the eleven logarithmic terms,
+the undifferentiated oriented jump is exactly $G$. The derivative
+is the jump of the differentiated residual with the Section 669
+orientation, and the subtracted constant fixes the primitive.
+Thus the cut term is
+\[
+ \frac{k(m)_{11}}{bF}\int_0^\delta G(u)(1+u)^{-m-2}\dd u.
+\]
+For $T=(1+u)^{-m+10}$, $T^{(12)}=k(m)_{11}(1+u)^{-m-2}$.
+Integrate by parts twelve times. At zero only the term
+$G^{(11)}(0)/(bF)=10!q_0/(bF)=a_0$ survives, with positive
+sign. The integral is as stated. At the upper end the terms
+are all subtracted, with magnitudes bounded by
+\[
+ \sum_{j=0}^{11} k^{11-j}|G^{(j)}(\delta)|
+       (1+\delta)^{-m-1+j}/(bF).
+\]
+In particular the change in the exponent of the moment kernel
+is essential.
+
+\clearpage
+\sct{719\quad The short and long parts of the cuts}
+
+On each disk of radius $1/D$ centered at $u\in[0,\delta]$
+the two logarithmic multipliers cost at most $2e^{351+Du}$.
+Their Taylor polynomials through order ten cost at most
+$2e^{351}(1+D u+1)^{10}$ by Cauchy at zero and the binomial
+formula. Hence for $0\le j\le12$,
+\[
+ |G^{(j)}(u)|\le j!D^j e^{400+Du}.
+\]
+Here the bound absorbs $10!$ from replacing the polynomial by
+an exponential. Since $D<m/16$, the upper endpoint cost is below
+$e^{500} k^{23} e^{-3m\delta/8}$. The outer cost is at most
+$k^{12}e^{202Y_*-k\delta/2}$ and the geometric term at most
+$500m^{11}(300/m)^m$. Their sum with the endpoint cost fits
+the error stated above by $k\delta/4>255Y_*$ and
+$\log k\le\sqrt k$. We shall also use
+\[
+ |W(u)|(1+u)^{-m+10}\le e^{-3mu/8}\qquad(r\le u\le\delta).
+\]
+Indeed $500+12\log k+10\delta<mr/16$ since $m>r^{-4}$.
+
+Near zero we have the convergent series
+\[
+ W(u)=\sum_{s\ge1} a_s u^{s-1}/(s-1)! .
+\]
+For $s\ge4$ use the Section 711 bound on $q_s$. The majorant
+ratio for $W$ or $W'$ is at most $5\cdot10^{35003}h<1/2$.
+Thus the respective tails on the two stated intervals cost at most
+$10^{526020}h^3$ and $10^{526020}r^2$, both below one.
+The remaining terms are $a_1+a_2u+a_3u^2/2$ and $a_2+a_3u$.
+This proves the local bounds.\hfill$\square$
+
+The shorter interval in the derivative estimate avoids charging
+a quadratic remainder at a radius justified only for a cubic one.
+
+\clearpage
+\sct{720\quad Sign and leading constant of the loss}
+
+\begin{theorem}[Physical difference]\label{loss125}
+Under Theorem~\ref{rep125}, for each parity and $m\ge K_*$,
+\[
+ |m^2u_m+2a_1|\le10^8/m,\qquad
+                 -10682<m^2 u_m<-10681 .
+\]
+Thus $Z_m$ decreases strictly to $a_0$ on each remote parity.
+\end{theorem}
+
+\head{Proof.}
+Subtract the two representations at $m,m-2$. The constant
+cancels, leaving the negative of the integral against
+\[
+ (2u+u^2)(1+u)^{-m+10}.
+\]
+Replace $W$ by $a_1$ up to $r$ and integrate that constant to
+infinity. Its signed contribution is exactly
+\[
+ a_1\left(\frac1{m-11}-\frac1{m-13}\right)
+ =-\frac{2a_1}{(m-11)(m-13)} .
+\]
+On $[0,r]$ the price of the replacement is at most
+\[
+ 10^6\int_0^\infty (2u^2+u^3)(1+u)^{-m+10}\dd u
+ =10^6\left(\frac4{(m-11)_3}+\frac6{(m-11)_4}\right).
+\]
+The remaining integrals and the two errors cost below $m^{-3}$
+by Section 719 and the explicit integral
+$(1+r)^{-m+13}/(m-13)$ for the larger constant tail before
+multiplying by $a_1$. Thus the total is below $9\cdot10^7/m^3$.
+For $m\ge1000$ the relative correction from replacing the
+denominator by $m^2$ is at most $26/m$ in the scaled estimate.
+This gives both inequalities by Section 708.
+The integral itself tends to zero by dominated convergence on
+the fixed collar.\hfill$\square$
+
+Together with Theorem~\ref{native125}, it now suffices for onset
+to verify the lower bound $-454.75$ on $249\le m<K_*$. Only the
+signs before $K_*$ need this comparison. The new remote estimate
+does not price those intervening losses.
+
+\clearpage
+\sct{721\quad Exact moment vectors on growing windows}
+
+A fixed-degree expansion would allow cancellation in large
+Hankel determinants to overwhelm the error. We test all
+nonnegative polynomials on a short interval instead.
+
+\begin{theorem}[Strict truncated Hausdorff positivity]\label{window125}
+Under Theorem~\ref{rep125}, let $m\ge K_*$ and
+$0\le N\le mh/1000$ be integers. On $I=[(1+h)^{-2},1]$ the vector
+\[
+              y_j=Z_{m+2j}-a_0,\qquad 0\le j\le N,
+\]
+lies in the interior of the cone of moment vectors of positive
+measures. It admits a representing measure on $I$ with at most
+$N+1$ atoms. Thus all alternating forward differences through
+order $N$ are strictly positive wherever defined within the
+window. Every Hankel matrix $(y_{s+i+j})_{0\le i,j\le d}$ with
+$s\ge0,\ s+2d\le N$ is positive definite.
+\end{theorem}
+
+\head{Proof.}
+Take a nonzero polynomial $f$ of degree at most $N$, nonnegative
+on $I$. Write
+\[
+ x=(1+u)^{-2},\quad z=(1-x)/h,\qquad f(x)=p(z).
+\]
+Normalize $p$ to have coefficient 1-norm one. In the interval
+$h/100\le u\le h/50$ the variable $z$ sweeps a subinterval of
+$[0,1]$ of length $\ell>1/100$, with $\dd u/\dd z\ge h/2$.
+
+Cut this subinterval into $2(N+1)$ equal cells. Choose a point
+in every other cell where $p$ is at most $2(N+1)/\ell$ times
+its integral over the subinterval. Adjacent chosen points are
+separated by at least $\ell/(2(N+1))$. In Lagrange interpolation
+the numerator coefficient norm is at most $2^N$. The denominator
+at point $i$ has modulus at least
+$(\ell/(2(N+1)))^N i!(N-i)!$. Summing and using
+$N!\ge(N/3)^N$ for $N>0$ gives
+\[
+                 1\le\frac{2(N+1)}{\ell}
+                       (48/\ell)^N\int p(z)\dd z .
+\]
+The same inequality holds at degree zero.
+
+\clearpage
+\sct{722\quad Protecting the entire cone from the errors}
+
+Pair the coefficients of $f$ with $y$. The integral over $[0,h]$
+is nonnegative everywhere and contributes at least
+\[
+ 2500h e^{-mh/50}\frac{\ell}{2(N+1)}
+                (\ell/48)^N > e^{-mh/20}.
+\]
+Indeed $\log 4800<9,\ 9N\le.009mh$ and
+$\log(200(N+1)/h)<.01mh$ because $m>r^{-4}$.
+For $u\ge h$ we have $|p(z)|\le(2u/h)^N\le e^{mu/1000}$
+by $\log(2v)\le v$ for $v\ge1$. Section 719 therefore bounds
+the whole adverse integral by $\delta e^{-mh/3}$.
+
+The coefficient 1-norm in $x$ is at most $(2/h)^N$ by binomial
+expansion. Thus the cost of the separate errors in Section 718
+is below
+\[
+ (2/h)^N e^{-m\delta/5}<e^{-m\delta/6}
+\]
+since $h\log(2/h)/1000<\delta/30$. Together the two charges
+are smaller than the positive contribution. Rescaling before
+interpolation is what allows a window proportional to $mh$
+without a further logarithmic loss.
+
+The moment cone is closed. Its section of mass one is the compact
+convex hull of $(1,x,\ldots,x^N)$, $x\in I$, and the first
+coordinate controls the mass at the origin. The dual cone consists
+of the polynomials used above. Strict pairing with every nonzero
+dual vector gives interior membership by separation. By convex
+reduction in the mass-one hyperplane at most $N+1$ points suffice.
+Apply strict pairing to $x^s(1-x)^j$ and $x^s$ times a nonzero
+polynomial square for the final claims.\hfill$\square$
+
+\head{Scope.}
+The representing measure may change with $m$ and $N$. The
+conclusion concerns exact finite windows of the physical sequence
+on the stated hypotheses. It neither supplies a single measure
+for an infinite tail nor extends the windows down to the earlier
+obstructions.

@@ -1,0 +1,168 @@
+\clearpage
+\sct{784\quad The multiplicity of the worst sign matters}
+
+In addition to Section 782 suppose a subsequence satisfies
+$a_{n_j}=A j^{-p}+O(j^{-p-1})$, $A>0$.
+
+\begin{theorem}[Sharp margin rates]\label{sharp128}
+If $\lambda<1$, let $s=2$ at a simple minimum and $s=1$
+when the minimum repeats. Then
+\[
+ \log(\lambda-L_d)=-sp\,d\log d+O(d),\qquad
+ \log(U_d-\lambda)=-2p\,d\log d+O(d).
+\]
+If $\lambda=1$ then $1-L_d\asymp d^{-p-2}\log^2(d+1)$.
+These alternatives apply to Section 776 with $p=11$.
+\end{theorem}
+
+\head{Proof.}
+We give the estimates with details in \texttt{Rate128.md}.
+First suppose the minimum has multiplicity $r<\infty$ and
+$\lambda<1$. Put $f(x)=(1-x)P(x)$ and
+$E=\sum_{v_i\ne\lambda}|f(v_i)|^2$ for $\deg P\le d$.
+On $[\lambda-1,\lambda]$,
+\[
+ |f|+|f'|\le M_d\sqrt E,\qquad M_d=C^d(d!)^p .
+\]
+Indeed interpolate on the $d+2$ subsequence points with
+$j=l(d+2+i)$, $0\le i\le d+1$, for large fixed integer $l$.
+Leading differences dominate the two error terms and give
+spacing at least $c|i-k|d^{-p-1}$. In Lagrange interpolation
+the denominator at $i$ is at least
+$(cd^{-p-1})^{d+1}i!(d+1-i)!$ in modulus.
+The numerators and derivatives cost only exponential factors.
+
+For the upper quotient the excess is at least the separation
+from other points divided by $1+rM_d^2$, decreasing the
+separation to at most $1-\lambda$. For lower feasibility at
+$\lambda-\eta$ it suffices that
+$(x+\eta M_d)^2\le r x^2+1$ for $0\le x\le M_d$.
+Use $x=|f(\lambda)|/\sqrt E$ when $E>0$, and interpolation
+otherwise. Take $\eta=1/(4M_d^2)$ for $r=1$ and
+$\eta=1/(2M_d)$ for $r\ge2$.
+
+\clearpage
+\sct{785\quad Near the accumulation point}
+
+Section 782 gives the matching upper rates except for the
+simple lower endpoint. There use its $Q$ without the extra
+factor $x-\lambda$. We have $|Q(L_d)|\ge|Q(\lambda)|$.
+Since the minimum occurs only once, the excess over
+$(1-\lambda)^2|Q(\lambda)|^2$ is at most the original energy
+times $|Q(\lambda)|^2$ times the squared product in Section 782.
+This gives the doubled exponent.
+
+Now assume $\lambda=1$. Choose $B$ large and fixed and set
+\[
+ R=A(Bd)^{-p},\quad Q(x)=P(1+x)(1-x/(2R))^{10d},\quad
+ S=\max_{[0,2R]}|Q|.
+\]
+The maximum occurs on $[0,R]$. Extrapolate $P(1+x)$
+from $[0,R/2]$ to $2R$ at cost $14^d$ and use
+$14(2/3)^{10}<1$. In $x=R(1-\cos\theta)$ the derivative
+of $Q$ costs at most $77d S$. These polynomial bounds follow by
+multiplying the Laurent polynomial by the degree power of
+$e^{i\theta}$ and using the maximum principle and Cauchy.
+
+At maximizing angle $\theta_*$ put $t=\theta_*+.002/d$.
+On $[t,t+.002/d]$ the modulus exceeds $S/2$ for $S>0$.
+The middle half corresponds under
+$j=Bd(1-\cos\theta)^{-1/p}$ to at least $cB t^{-1-2/p}$
+integers. The $O(j^{-p-1})$ errors fit inside the remaining
+margin by taking $B$ large. Thus
+\[
+ \mathcal E(P)\gg S^2R^2 t^{3-2/p}
+       \gg S^2R^2 d^{-\max(3-2/p,0)} .
+\]
+Put $\eta=10^{-4}R\log^2(d+1)/d^2$.
+Extrapolation to $-\eta$ costs at most
+$\exp(11d\sqrt{2\eta/R})$ in modulus. Hence
+$\eta^2|P(1-\eta)|^2\le\mathcal E(P)$ eventually, uniformly
+in $P$. This proves feasibility at $1-\eta$.
+
+Finally the physical cut gives
+$d_m=10!q(0)/(b(m)_{11})+O(m^{-12})$ on each parity
+by integration by parts and the beta integral. The regular
+outer contribution is exponentially small. Since $q(0)>0$,
+Section 776 supplies the required subsequence.\hfill$\square$
+
+\clearpage
+\sct{786\quad A uniform test with no amplification of input noise}
+
+The rapid rates above need sequence-dependent constants.
+Here use only $v_i=1+a_i$, $\|a\|_2\le A$, $\lambda=\inf_i v_i$
+and the moments of Section 779. Let $t<1$,
+$B\ge A+1-t$ and $m\ge3$ be odd.
+
+\begin{theorem}[Stable angular lower test]\label{stable128}
+There is an explicit polynomial $H$ of degree $4m-2$ or less,
+$H(1)=0$, and an explicit $\eta\ge0$ such that
+\[
+ L=t-\eta-\|(H(v_i))_i\|_2\le\lambda .
+\]
+The norm uses moments through $M_{8m-6}$ and is
+$1$-Lipschitz in $a$ on the ball of radius $A$. If $\lambda\ge t$,
+\[
+ L\ge t-\frac{9B}{14m}\left(1+\frac A{1-t}\right).
+\]
+The uniform order $B/m$ for the underlying Lipschitz polynomial
+majorant of the positive part is optimal at its corner.
+\end{theorem}
+
+\head{Proof.}
+Take the even probability density on $[-1,1]$ proportional to
+\[
+ K(y)=\left(\frac{\sin(m\arcsin y)}{my}\right)^4 .
+\]
+The quotient equals one at zero and is polynomial by oddness of
+$m$. For a random variable $Y$ with this law put
+\[
+ G(x)=\mathbb E(t+BY-x)_+,\qquad \eta=G(1),\qquad H=G-\eta .
+\]
+On $[t-B,t+B]$ this integral has polynomial limits
+$(x-t)/B,1$, hence gives the stated degree. It is convex and
+$1$-Lipschitz and dominates $(t-x)_+$ by symmetry and convexity.
+Consequently $v_i\ge t-\eta-|H(v_i)|$, also for $v_i>t$.
+Summing squared differences gives stability. Since $H$ is
+divisible by $x-1$, expanding its square uses the stated
+moments. Equivalently use circular convolutions on the
+normalized trace.
+
+\clearpage
+\sct{787\quad Error, sharpness and use of the test}
+
+\head{Proof continued.}
+Write $\xi=G(t)$. On $|y|\le1/m$, $m\arcsin|y|\le\pi/2$ by
+convexity of arcsine. Comparing the sine at $m|y|$ gives
+$K(y)\ge(1-m^2y^2/6)^4\ge1-2m^2y^2/3$. Thus
+$\int_{-1}^1 K\ge14/(9m)$. Also $K\le\min(1,(my)^{-4})$
+by the sine addition formula, so $\int_0^1 yK(y)\dd y<1/m^2$.
+This gives $0\le\eta\le\xi\le9B/(14m)$.
+For $t\le x\le1$ the secant from $t$ to 1 gives
+$|H(x)|\le \xi |1-x|/(1-t)$. Convexity and monotone
+decrease give the same estimate to the right of 1.
+Take the square norm when all $v_i\ge t$.
+
+For sharpness let $P$ be any polynomial majorant of $(t-x)_+$
+on that window, with $|P'|\le1$, degree at most $D\ge1$.
+Then $|P''|\le14D/B$ in the central half. Indeed write
+$P'(t+B\cos\theta)$ as a Laurent polynomial and multiply by
+$e^{iD\theta}$. The resulting polynomial has degree at most
+$2D$ and unit bound on the circle. On radius $1+1/(2D)$ it
+costs at most $e$ by reversal. Cauchy's estimate at unit
+points and removal of the multiplier give angular derivative
+bounded by $(2e+1)D$. Now $|\sin\theta|>1/2$.
+If $P'(t)\ge-1/2$, move left by $B/(56D)$, otherwise right.
+Throughout the move the slope changes by at most $1/4$,
+so $P(t)\ge B/(224D)$ in either case.\hfill$\square$
+
+\head{A stopping rule.}
+Use $B=1+2A$ and maximize $L$ over
+$[\min(1-A,1/2),1/2]$, capping at $1/2$.
+Taking $t=\min(\lambda,1/2)$ in the proof bounds the loss
+against this capped minimum by $9(1+2A)^2/(14m)$.
+For a trace approximation of square-norm error $\sigma$,
+with both inputs in the ball, subtract $\sigma$ from any
+computed lower bound. This controls trace error, not raw
+moment roundoff. See \texttt{Stable128.md}. Physical trace
+data beyond the certified prefix remain necessary.

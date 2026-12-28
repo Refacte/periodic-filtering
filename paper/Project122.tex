@@ -1,0 +1,90 @@
+\clearpage
+\sct{669\quad A test for every later order using six coefficients}
+
+Use the continuation hypotheses and $D_*$ of Section 566, with
+$\rho=1.10$. Write $m=n-2$, and set
+\[
+ C_m=c_n^*/b,\qquad
+ d_m=[z^m]D_*/b=w_nx_n/b-C_m .
+\]
+Here $w_n=A^{n-1}/(n-2)!$ is the coefficient weight of Section 558.
+Let $E$ be the distance in Section 566, before division by $b$.
+For $j=239,240$ use the probability measure on $0<u<\infty$
+\[
+ \dd P_j=\frac{u^{10}}{\beta_j(1+u)^{j+1}}\dd u,
+ \qquad \beta_j=10!/(j)_{11}.
+\]
+Let $q_j$ be the oriented sum of jumps across the two cuts, with
+the relative sign for parity $j$, divided by $2\pi i u^{10}$.
+Choose orientations as in coefficient extraction, and extend by zero
+past $\rho-1$. A pointwise bound $Q$ on the sum of absolute jumps
+divided by $2\pi u^{10}$ suffices for both norm bounds below.
+
+\begin{theorem}[Three readings per parity]\label{project122}
+Suppose $|d_m|\le\delta$ for $239\le m\le244$ and
+$\|q_j\|_{L^2(P_j)}\le Q$ for both parities. Any row of upper
+bounds suffices for $(-1)^nB_n>0$ at every $n\ge247$.
+\[
+ \begin{array}{c|cc}
+ \delta&E&Q\\ \hline
+ 4&5\cdot10^{20}&1.5\cdot10^{31}\\
+ 1.12&10^{21}&10^{31}\\
+ 1.12&5\cdot10^{20}&1.9\cdot10^{31}
+ \end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+Deformation as in Section 567 gives, for $m\ge j$ of that parity,
+\[
+ d_m=\rho^{-m}e_m+
+ \frac{\beta_j}{b}\int (1+u)^{j-m}q_j(u)\,\dd P_j(u),
+ \qquad \sum_{m\ge227}|e_m|^2\le(E/b)^2.
+\]
+For the latter inequality subtract the best polynomial of degree
+226 before taking angular Fourier coefficients, and use Bessel's
+inequality. It is important here that each parity sees the same
+jump density at all its indices.
+
+\clearpage
+\sct{670\quad A finite certificate for the projection}
+
+Conclude the proof of Theorem~\ref{project122}.
+For $m\ge j+6$ let $I=\{j,j+2,j+4\}$ and choose any real
+$\lambda_i$ for $i\in I$. Put $v_m=1$, $v_i=-\lambda_i$ on $I$.
+Subtract the known readings with these weights. Two applications
+of Cauchy--Schwarz give
+\[
+ |d_m|\le\delta\sum_{i\in I}|\lambda_i|+
+ \frac E b\sqrt{\sum_s v_s^2\rho^{-2s}}+
+ \frac Q b\sqrt{\beta_j\sum_{s,t}v_s v_t\beta_{s+t-j}} .
+\]
+Indeed the last double sum is the integrated square of the
+residual power combination, up to its normalization. The jump
+contributions can cancel before any absolute bound is paid.
+
+For each $245\le m<900$ the code proposes weights by minimizing
+the sum of the squares of the last two terms. Solve on $I$ with
+matrix entries
+\[
+ K_{st}=(E/b)^2\rho^{-2s}{\bf1}_{s=t}
+           +(Q/b)^2\beta_j\beta_{s+t-j}
+\]
+and right side $K_{sm}$. Use the dyadic midpoints as actual
+weights and evaluate the displayed bound from scratch. The
+upper budgets are inserted for $E,Q$. Optimality of these weights
+is unnecessary. With the eleven exact-term enclosures of Section
+560, \texttt{project122.py} verifies that the whole bound divided
+by $C_m$ is below $.86$, $.963$ and $.982$ in the three cases.
+The same upper bound with all weights zero exceeds the available
+margin at some orders.
+
+At $m\ge900$ put all weights zero. Both the outer term and the
+square root of the remaining beta moment decrease, giving a sum
+below $.1$. The constant term of $U_n^*/b$ is at least one and
+the other terms are positive. The normalized geometric term is
+below $.01$ at $m=900$ and decreases by the factorial ratio.
+Hence $C_m>.99$. This proves the theorem.\hfill$\square$
+
+The outer and jump bounds are hypotheses. The finite readings
+alone cannot establish those two norms.

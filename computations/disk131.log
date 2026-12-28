@@ -1,0 +1,12 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS spatial and shifted disk, cap [0.1535967592 +/- 5.18e-13] frame charge [27.76980741 +/- 3.28e-9]
+replacement k 272 [1.089224928e-31 +/- 2.00e-41]
+replacement k 273 [2.795739531e-28 +/- 3.32e-38]
+replacement k 274 [7.149411851e-25 +/- 9.00e-36]
+replacement k 275 [1.821563482e-21 +/- 4.12e-31]
+replacement k 276 [4.624071743e-18 +/- 2.10e-28]
+replacement k 277 [1.169544902e-14 +/- 1.77e-24]
+replacement k 278 [2.947318741e-11 +/- 4.17e-21]
+replacement k 279 [7.400497615e-8 +/- 4.58e-18]
+PASS infinite replacement through k=279

@@ -1,0 +1,203 @@
+\clearpage
+\sct{700\quad An effective estimate on the physical differences}
+
+The following estimate uses the small collar of Section 549.
+It does not assume continuation to 1.10 or any numerical bound
+in Sections 696--699. It gives a finite remaining problem,
+though the upper end is still far beyond computational reach.
+
+Use $\mathcal P=2^{2^{10^8}}$, $H=\mathcal P^{10000}$,
+$S=H^3$ from Section 542. Set
+\[
+ M=S^{1000},\qquad Y=M^{45},\qquad
+ d=2^{-116},\quad\delta=2^{-235},\qquad K_0=2^{245}Y .
+\]
+Here $M$ is a size constant, unrelated to the cutoff 21000.
+
+\begin{theorem}[Polynomial dependence on the fixed seed]\label{seed124}
+Under the analytic and critical-solution premises of Sections
+542--549 and the critical estimates in \texttt{Horn109.md},
+the signed physical coefficients are positive from $1+K_0$.
+In the logarithmic factors of the scaled Borel transform the
+Taylor coefficients of degrees $j\le12$ at each endpoint
+have modulus at most $M^{5+5j}$. The error after subtracting
+through degree twelve at distance $u$ down either cut,
+$0\le u\le\delta$, costs at most
+\[
+                 2M^{70} u^{13} e^{D u},\qquad
+                 D=2^{13}A M^4 .
+\]
+\end{theorem}
+
+\head{Proof.}
+We give the changes in the argument of Theorem~\ref{reduced113}.
+The detailed estimates of \texttt{ScaleCheck114.md}, Part 2,
+and \texttt{Distant124.md} are part of the proof. The old
+bound used $M=2^{S^2}$. Neither the product of $S$ fixed
+inverse bounds nor the unweighted estimate $e^{\pi H}$ for
+a first harmonic fits the new $M$. We replace both before
+changing the starting index of the logarithmic series.
+
+\clearpage
+\sct{701\quad The two changes of coordinates}
+
+In the central interval $-S\le l\le S$ take the critical
+degree-60 coordinates in Part 2.1 of \texttt{ScaleCheck114.md}.
+Use $|\Re w|<12$, $29<|\Im w|<H+1$ and separately the
+regular real corridor down to $l=100$. Set
+$r_l=\max(26,|w+l|/2)$. The sign changes on each step.
+For mesh $|h|\le S^{-10}$ the argument increment and fast
+coefficient have maximum $A_l$ bounded by
+\[
+ A_l\le4E_l+|b_{f,l+1}|/4,\qquad
+ E_l=4\cdot10^{-25}(25/r_l)^{30}+\mathcal P^{10}|h|.
+\]
+Indeed the critical inverse costs three, the fast column
+$1/6$, and the nonlinear remainder has Lipschitz cost .02.
+With terminal time at most $10^{-4}$ and weighted fast
+coefficient at most $10^{-19}$, the sum of $r_l^{3/2}A_l$
+is below $1.44\cdot10^{-19}$, hence the total time drift
+is below $1.44\cdot10^{-17}$.
+For $|h|\le S^{-100}$ the last negative half gives
+$|b_{f,-S}|<S^{-25}$ by geometric decay.
+
+At the matching sites the inverse of $[f'(t),e_f]$ costs
+below $10^8$ by the critical current matrix. In a radius
+$10^{-24}$ disk we can use twice this bound. On the real
+corridor, varying the seed and mesh by $S^{-10}$ gives
+the required terminal data. The solution at site 100 has
+norm below two and is the critical one at central input by
+local uniqueness. Its Lipschitz price on the half disk is
+$10S^{10}$ by Cauchy. The remaining fixed steps to the fold
+cost less than $S$. For the stationary equations take
+$Q=S^{30}$, data radius $Q^{-20}$ and unknown radius
+$Q^{-10}$. Keep the residual and data prices $2Q,2Q^2$.
+The coarser $Q^{40}$ would exceed $M$. This gives the
+$1/M$ neighborhood and price $M$ needed for the analytic
+stationary approximants.
+
+\clearpage
+\sct{702\quad Projecting the finite maps at bounded height}
+
+Take $n\ge M^4$, $j=\lfloor2^{-54}n\rfloor$ and
+$|h|\le 2^{-12}/n$. In the two outer parts of the finite
+map of \texttt{Rim112.md}, Part 6, use the moving chart.
+On the left continue the logarithm from the chosen half-plane.
+The summable generator bound gives transfer cost below two.
+At $S$ the common prefix and Cauchy in the mesh on the
+matching-site disk $S^{-5}$ give a state discrepancy below
+$S^{-25}$ before the transverse term. That term costs at most
+$10^6\mathcal P^{-21}S^{-3/2}$. The matching inverse and
+time conversion put the data inside the preceding bounds.
+
+At $-S$ keep the entire outgoing time $d_0$ as a fixed
+shift of the outgoing grid, separately for each input.
+The remaining state error is below $4S^{-25}$. Dividing
+by the generator at that translated site and applying the
+normalized inverse leaves corrections below $S^{-20}$.
+The total outgoing time is bounded by one. On the original
+high lines, the two unscaled orbits coincide by invertibility
+of each mean current derivative near equilibrium. The two
+time representations at $-S$ agree by the local inverse
+with the same logarithm. Thus these are continuations of
+the original finite maps.
+
+Compare $w$ and $w+2$ on the same grid. The two-site shift
+preserves the character. Equality of the reindexed maps on
+the high line extends into the strip. Use the common cuts
+$n,-n+2$. Cauchy on the total time controls the discrepancy
+of the two incoming steps. The last $n/3$ steps contract
+the fast discrepancy before the two extra outgoing steps.
+Thus the vertical sides of the width-two harmonic integral
+together cost at most
+\[
+ 10H e^{\pi H}\mathcal P^{700}
+             (2^{-n/3}+e^{-j/2})<1 .
+\]
+Moving the integral to height $30$ or $-30$ therefore
+bounds each harmonic by $1+e^{30\pi}$.
+
+\clearpage
+\sct{703\quad Starting the analytic expansion earlier}
+
+Conclude Theorem~\ref{seed124}. Retain $y\ge Y$ for the
+actual jump comparison. In every remaining occurrence of
+a high-line exponential it multiplies a decaying error.
+For $x\ge M^3$,
+\[
+ e^{100\pi(H+100)} M^{100}(1+x)^{20}<\exp(2^{-100}x).
+\]
+In the mean argument retain the extra first-harmonic
+factor as in Section 545. The stationary and directional
+bounds now give the outer bound $e^{201Y}$ of Section 547.
+For the sign alone one may keep the analytic start $M^{40}$
+there. The two tests of Section 549 then apply without a
+change of exponents.
+
+For the higher derivatives move only the analytic start
+back to $n_0=M^4$. Indeed $j>M^3$ and the variation at the
+fixed seed costs $2\cdot2^{-12}M^2/n_0<1/(8M)$, in addition
+to the exponentially small tail. The analytic inputs of
+Section 545 cost at most $M^4$, their increments at most
+$e^{-\nu n}$, $\nu=2^{-90}$, starting here. These estimates
+use the finite projections, not a jump comparison before $Y$.
+
+In each Taylor degree the lower moment limit cancels from
+the logarithmic multiplier. Telescoping back to $n_0$ as
+in Section 547 thus costs at most
+\[
+ 10e^{70}\left(M^4 e^{D|v|}
+          +2\sum_{j>n_0}e^{-\nu j/2}\right)
+ \le M^5 e^{D|v|}/2
+\]
+at complex displacement $|v|\le\delta+M^{-5}$. Indeed
+$2^{13}A|v|<\nu/2$. Keep the original lower limits for the
+entire parts. On circles of radius $M^{-5}$ along the cut,
+$e^{D M^{-5}}<2$. Cauchy at zero proves the coefficient
+bounds. Along the segment it bounds the thirteenth derivative
+divided by $13!$ by $M^{70}e^{Du}$. Taylor's integral formula
+gives the claimed error.\hfill$\square$
+
+\clearpage
+\sct{704\quad Cancellation in the remote tail}
+
+\begin{theorem}[Effective two-sided tail]\label{distant124}
+With the hypotheses of Theorem~\ref{seed124} and Section 683,
+for every $m\ge K_0$ the physical differences satisfy
+\[
+                   |u_m|\le M^{72}/m^2<1 .
+\]
+In particular the condition $u_m\ge-407$ from 245 on is
+equivalent to its restriction to $245\le m<K_0$.
+\end{theorem}
+
+\head{Proof.}
+Take $l=m,m-2$ and $k=l+1$. In Section 540 subtract through
+degree twelve in the log multipliers. On the outer circle
+the residual bound is at most $e^{202Y}$ since the additional
+terms cost at most $M^{66}$ there. Thus the outer coefficient
+costs below $k^{-14}$, by $k\delta/4>255Y$ and the remaining
+exponential decay. On the two cuts together Section 703 gives
+\[
+ 4M^{70}\int_0^\delta u^{13}e^{-ku/4}\dd u
+        \le 4M^{70}13!(4/k)^{14},
+\]
+using $\log(1+u)\ge u/2$ and $D<k/4$.
+To pass from the scaled Borel coefficient to $Z_l$, multiply
+by the sign and $k(l)_{11}/(bF)$. The first eleven terms cancel
+by definition. Terms 11 and 12 give constants on each parity
+times $1$ and $1/(l-11)$ respectively. The added geometric
+correction after weighting costs below $l^{-2}$ by the factorial
+bound in \texttt{Distant124.md}. Hence, with the same $A_0,A_1$
+for both indices,
+\[
+ |A_1|<M^{71},\qquad
+ |Z_l-A_0-A_1/(l-11)|\le M^{71}/l^2 .
+\]
+Subtract. The two reciprocal terms differ by
+$-2/((m-11)(m-13))$. For $m\ge26$ the total cost is at most
+$13M^{71}/m^2$. This proves both claims.\hfill$\square$
+
+Under Section 690 only $249\le m<K_0$ remains in this test.
+The exact onset is still open. A direct sweep to $K_0$ would
+be infeasible.

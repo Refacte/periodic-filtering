@@ -1,0 +1,84 @@
+\clearpage
+\sct{667\quad How far a fixed circle can reach}
+
+Keep the notation, scaling and hypotheses of Section 659. Errors below
+are for exact processing apart from sampling and the finite cutoff.
+
+\begin{theorem}[Precision and the last recoverable order]\label{more122}
+On the same 429 sites with coordinate errors at most
+$1.02\cdot10^{-p}$ the following table gives sufficient precision
+to certify all readouts from 229 through $n$ to absolute error
+below $.00054$. In the disk class of Section 650 one cannot
+guarantee that tolerance for the next scaled slot, even given
+the four larger-circle observations and every lower slot exactly.
+\[
+\begin{array}{c|rrrrrrr}
+ p&1106&1110&1114&1119&1123&1127&1131\\ \hline
+ n&246&247&248&249&250&251&252
+\end{array}
+\]
+The obstruction at order 253 holds with exact small-circle values.
+\end{theorem}
+
+\head{Proof.}
+Continue Section 659 with $K\le251$. The exponent 42 becomes 36,
+still sufficient, and $K+1<312$. At $j\ge M$ the time solution
+lies in the smaller ball $\|v-j\|\le d j$, $d=.002$. Indeed with
+$z=(1+d)2450/4095$, $u=z/4$ and $C=\sqrt{u/\tan u}$ we have
+$\|hv\|\le z$. The series sums of Section 621 give
+\[
+ \begin{split}
+ \|v_{\rm new}-j\|&\le
+ 3+2\{\log j-\log(1-d)+2u-\log(\sin(2u)/(2u))\},\\
+ \sqrt j\,\|s_j\|&\le (2-C+u/C)/\sqrt{1-d}<1.156 .
+ \end{split}
+\]
+The first bound is below $23.539$ at $M$ and grows with
+derivative $2/j<d$. The time gain is at most $2(1.156)^2/M$.
+Uniqueness identifies the old solution.
+
+In Section 660 replace $1.187$ by $1.156$ only in the
+free residual at and beyond $M$. The transport estimates are
+unchanged. Including the full barrier, the largest scaled cost
+through slot 251 is below $6.72\cdot10^{-8}$.
+
+\clearpage
+\sct{668\quad A rectangular noise charge and two obstructions}
+
+Conclude the proof of Theorem~\ref{more122}. For $h=429/\gcd(429,k)$
+the cost of coordinate error $\delta$ in the real part of the scaled
+slot is at most
+\[
+ \frac{m_k\delta}{a^k}\,\frac{\cot(\pi/(4h))}{h}
+ \le\frac{4m_k\delta}{\pi a^k}.
+\]
+Indeed $h$ is odd, so reduction of the phases modulo $\pi$ gives
+the uniform grid with spacing $\pi/h$. The sums of absolute sines
+and cosines are $\cot(\pi/(2h))$ and $\csc(\pi/(2h))$ by the
+finite geometric series. The same bound applies to conjugate
+folding. With the alias debit of Section 661,
+\texttt{morecheck122.py} verifies all seven upper bounds.
+For $p=1106$ the maximum is below $.000335$.
+
+For sharpness use $B=2\cdot10^{-55}$. The residual estimates of
+Section 650 bound the actual correction by $1.78\cdot10^{-55}$,
+leaving $s=2.2\cdot10^{-56}$. Write $A_4$ for the four-factor
+product there. For the first six columns add either sign of
+\[
+ \delta a^{-n}w^n A_4(w).
+\]
+The norm costs below $s$, and at the small circle the original
+data are feasible in both cases. All the lower slots and the
+large-circle data agree. The scaled half separation at slot
+$n$ exceeds $.095$ in every case. For $n=252$ use instead
+\[
+ s w^{252}A_4(w)\frac{w^{429}-a^{429}}{1-a^{429}w^{429}} .
+\]
+It vanishes at both sets of nodes. Since $|A_4(0)|=.6144^4$,
+the scaled half separation is $s m_{252}(.6144)^4a^{429}>.000593$.
+This proves the lower bounds in the indicated class.\hfill$\square$
+
+These are accuracy thresholds. They do not prohibit deciding a
+sign with a larger error if the value has a sufficient margin.
+The precision in a stored interval cannot be inferred from the
+internal working precision. See \texttt{More122.md}.

@@ -1,0 +1,13 @@
+PASS certified parameter inputs and critical bracket
+PASS mesh .002 spatial .010 degree 641 bound [0.0419562204 +/- 1.19e-11] < .042
+PASS mesh .005 spatial .014 degree 1051 bound [0.0569678265 +/- 3.63e-11] < .057
+PASS mesh .004 spatial .012 degree 1251 bound [0.0478392187 +/- 8.7e-14] < .048
+PASS mesh .003 spatial .012 degree 1651 bound [0.0502813280 +/- 1.44e-11] < .051
+PASS mesh .006 spatial .017 degree 951 bound [0.0740434706 +/- 1.59e-11] < .075
+PASS mesh .006 spatial .018 degree 999 bound [0.0834370435 +/- 3.43e-11] < .084
+PASS mesh .006 spatial .019 degree 951 bound [0.0978042880 +/- 2.95e-11] < .098
+PASS mesh .008 spatial .018 degree 641 bound [0.0757730486 +/- 3.12e-11] < .076
+PASS mesh .008 spatial .020 degree 641 bound [0.0919376847 +/- 2.09e-12] < .092
+PASS mesh .009 spatial .021 degree 641 bound [0.0973209404 +/- 8.47e-12] < .098
+PASS mesh .009 spatial .022 degree 641 bound [0.110819491 +/- 2.20e-10] < .111
+PASS determinants above .004 on the mesh circles and second factors above .54

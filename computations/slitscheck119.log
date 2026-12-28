@@ -1,0 +1,10 @@
+cap .0000484 [4.34008594 +/- 2.62e-9]
+cap .0000485 [4.33968043 +/- 2.35e-9]
+other rows [4.34286934675425 +/- 3.83e-15]
+PASS critical width .000048421184 to .000048421186
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS mesh .005 spatial .0356 degree 1001 sum below .20 [0.191441473 +/- 1.26e-11]
+PASS mesh .004 spatial .0338 degree 1201 sum below .20 [0.194126217 +/- 5.44e-11]
+PASS mesh .0033 spatial .0313 degree 1501 sum below .20 [0.183975789 +/- 2.73e-10]
+PASS mesh .0025 spatial .0278 degree 2001 sum below .20 [0.167824233 +/- 4.48e-10]

@@ -1,0 +1,126 @@
+\clearpage
+\sct{743\quad Normalizing the comparison density}
+
+\begin{theorem}[A stronger ordered test]\label{ordered126}
+In Section 714 suppose $H=(B-f)(1+t)/(1-t)$ is nondecreasing.
+For the angular norm there at most $10^{21}$ and
+$B=7.74\cdot10^{32}$, onset is 230 even for signed $H$.
+With $H\ge0$, angular norm at most $10^{20}$ and
+$B=2.99\cdot10^{32}$ one has $u_m\ge-407$ from 245.
+Use the readings of Theorem 238 throughout.
+\end{theorem}
+
+\head{Proof.}
+Write $q=P_3+Bt^4-gH$ with the same $g$ as in Section 714.
+Put $G_m=p_m\mathbb E_m g$,
+$a_m=S_0p_m\mathbb E_m(P_3+Bt^4)$ and
+$s_m=S_0p_m\mathbb E_m(gH)$. The later probability weighted by
+$g$ and normalized tilts towards smaller $t$. Thus for later $m$
+and matching $j=247,248$, $s_m/G_m\le s_j/G_j$.
+Use $Z_m=a_m-s_m+\eta_m h_m$. For $\lambda=G_m/G_j$,
+$z_{247}=90.8171$, $z_{248}=45.1246$, check
+\[
+ \phi_m C_m+\lambda z_j+a_m-\lambda a_j>
+ 10^{21}\sqrt{\eta_m^2+\lambda^2\eta_j^2}.
+\]
+The first limiting row is 261. For the step test let $i=m-2$.
+For $249\le m<600$,
+\[
+ s_i-s_m\ge
+ \min\left\{\frac{G_i-G_m}{G_j},\frac{\eta_i-\eta_m}{\eta_j}\right\}s_j.
+\]
+Indeed with common weight $S_0 p_j g\dd\nu_j$ the multiplier
+of $H$ is $x^{(i-j)/2}(\phi_i-\phi_m x)/\phi_j$ for
+$x=(1+.10t)^{-2}$. As $t$ increases it rises from a negative
+value then may fall. Subtract the smaller of its mean and
+terminal value. Compare $H$ at the crossing, using $H\ge0$.
+
+Apply Bessel after combining coincident coefficients at $i=j$.
+The largest checked cost is at 249. From 600 use Section 715
+for steps and discard positive terms for signs. The explicit
+tails and mass recursions are in \texttt{ObservReview126.md},
+Part 4, checked by \texttt{obscheck126.py}.\hfill$\square$
+
+\clearpage
+\sct{744\quad How many exact samples leave a large ambiguity?}
+
+\begin{theorem}[Six missing sites]\label{sites126}
+In Theorem 239's comparison fix the lower jets through 249,
+the four exact large samples and a chosen 423 of the 429 small
+samples, including the narrow repeats. Even under the disk cap
+$2\cdot10^{-55}$ of Section 650, opposite shifts exceeding
+40.15 each are possible in $X_{251}$ using only the first fold
+row. With any 424 common small sites and the four large points,
+the diameter is below 8.353. If these include the positive real
+small site, reflection reduces this to below .219.
+\end{theorem}
+
+\head{Proof.}
+Here $R=2^{-12}$, $\rho=6381510/10^{12}$, $T=R/\rho$,
+$d=.00015/R$, $w=\epsilon/\rho$, $v=\epsilon/.00015$.
+Use
+\[
+ P(w)=\frac{1-w^{429}}{\prod_{j\in\{35,108,178\}}
+ (1-2w\cos(2\pi j/429)+w^2)},\quad
+ L(v)=(1-v^2)(1-2v\cos(\pi/8)+v^2).
+\]
+Add to the first fold row either sign of
+\[
+ \frac{10^{-1120}}{81}w^{250}
+ \frac{P(w)L(v)}{P(w/T^2)L(d^2v)}.
+\]
+The degree-423 factor vanishes at every small site except
+indices $\pm35,\pm108,\pm178$. All poles are exterior. Uniqueness fixes the
+solutions at all the indicated zeros. On the large disk the
+maximum is $10^{-1120}T^{673}d^{-4}/81<1.277\cdot10^{-56}$
+by the constant boundary moduli. This preserves the contraction
+of Section 641, since the forcing is independent of the unknowns.
+
+On the small circle $|P|<71.546$. Sample
+$e^{-423i\theta/2}P(e^{i\theta})$ on a grid of step
+$\pi/16384$. At a maximum project onto the maximizing direction
+and use the vanishing first derivative. The second derivative
+costs below 1382714 by the coefficient sum. The grid maximum
+is below 71.539. With the remaining factors the small-circle
+charge is below $10^{-1120}(80.177/81)$.
+
+\clearpage
+\sct{745\quad Capping the outputs and bounding their diameter}
+
+For the unperturbed output apply Parseval to each component of
+the reference residual in Section 643. From degree 230 the tail
+costs at most $10^6\,2^{-229}/\sqrt3$ by Cauchy--Schwarz.
+Substituting this in Section 650 gives the smaller cap
+$1.40\cdot10^{-55}$. For the difference of the two solutions
+apply the right correction of Section 692 on the entire disk,
+using 88000 in the terminal column. Including the product tail,
+the correction costs below .08. Only the first fold input is
+nonzero. This gives a total price below $4.008+.08<4.1$,
+so the perturbed cap holds.
+
+Put $C=(2\pi^2)^{250}/(247!\,226\cdot227\,b)$.
+At order 250 only the constant inverse acts on the forcing.
+Theorem 239 gives a displacement of magnitude at least
+\[
+ 3.938 C\,10^{-1120}\rho^{-250}/81>40.15 .
+\]
+Conversely divide the difference of the two stripped outputs
+by $(\epsilon/R)^{250}$ and a disk Blaschke factor per common
+site. The quotient is bounded by $4\cdot10^{-55}$.
+Evaluating at zero gives the diameter bound for $p$ small sites
+\[
+ 4\cdot10^{-55} C R^{-250} T^{-p}d^4.
+\]
+Take $p=424$ or $425$. In the reflection case 423 nonreal sites
+cannot form complete conjugate pairs. All numerical inequalities
+and the full estimates are given in \texttt{Sites126.md} and
+\texttt{sites126.py}.\hfill$\square$
+
+These are exact-site comparisons. The archived measurements
+have errors. Neither perturbation is claimed to arise from a
+second execution of the specified writer.
+
+\head{Status.}
+The new sign tests need physical bounds on a circle and cuts
+extending to 1.10. The positive local interval of Section 729
+does not cover this range. The first unproved sign remains 251.

@@ -1,0 +1,7 @@
+PASS branch guard, normalized error and stationary enclosure
+PASS index 0 10^80 displacement [4.4273508819799 +/- 2.02e-14]
+stationary minus trial [-4.12961818990e-85 +/- 2.10e-97]
+stationary minus trial [-3.08594148992e-85 +/- 9.15e-98]
+PASS index 224 10^80 displacement [4.4273421266663 +/- 2.07e-15] + [4.4012228960618e-5 +/- 2.67e-19]j
+PASS index 1792 10^80 displacement [4.4271208810912 +/- 2.34e-14]
+PASS two-slot countermodels in the disk class

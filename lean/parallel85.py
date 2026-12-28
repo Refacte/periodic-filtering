@@ -1,6 +1,6 @@
 '''Optional local rebuild. Run python -B parallel85.py --cached as for check.py.
 The early files importing Rolle71, Margins71, Envelope71 stay in one group.
-Uses seven temporary copies with separate output trees.'''
+Each group builds in its own temporary directory with at most six workers.'''
 import re, sys, shutil, tempfile, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -25,7 +25,7 @@ def run(group):
     n=int(re.fullmatch('PASS '+str(len(group))+r' modules, (\d+) public declaration checks',h[-1])[1])
     return h[0],h[1:-1],n
 if __name__=='__main__':
- groups=[names[i:i+8] for i in range(0,len(names),8)]
+ groups=[names[i:i+8] for i in range(0,152,8)]+[names[152:162],names[162:167],names[167:176],names[176:182],names[182:185],names[185:190],names[190:196],names[196:202],names[202:207],names[207:210],names[210:214],names[214:217],names[217:220],names[220:223],names[223:227],names[227:232],names[232:235],names[235:238],names[238:241],names[241:244],names[244:247],names[247:]]  # Keep 111-113 imports together
  with ThreadPoolExecutor(max_workers=6) as pool:rows=list(pool.map(run,groups))
  assert len({r[0] for r in rows})==1
  print(rows[0][0])

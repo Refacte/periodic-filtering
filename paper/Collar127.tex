@@ -1,0 +1,125 @@
+\clearpage
+\sct{751\quad Positive jumps on the whole original collar}
+
+We return to onset. The long cut proposed in Section 736 remains
+hypothetical. There is a useful sign result on the shorter cut
+of the existing continuation. It requires control of orders
+beyond the four computed jump coefficients.
+
+\begin{theorem}[Sign on the collar]\label{collar127}
+Use the analytic identifications and numerical inputs of Sections
+538--540, 560, 591, 605--608, 638--641, 708--711 and 718--719,
+including the radius $.01$ parameter estimates recorded in
+\texttt{Gauge117.md}. Write $\delta=2^{-235}$ and
+$P_3=\sum_{i=0}^3 q_i u^i$ as in Section 708. On either parity
+the analytic germ satisfies
+\[
+ \sup_{|u|\le\delta}|q(u)-P_3(u)|<10^{20}.
+\]
+For $0\le u\le\delta$, with the continuous interpretation at zero,
+both $q(u)$ and $11G(u)/u^{11}$ lie strictly between
+$6.3262\cdot10^{28}$ and $6.3266\cdot10^{28}$.
+The slope bounds of Section 710 hold through $10^{-110}$.
+The density lies between 5000 and 6000 there, with
+$|W'|<10^6$ through $10^{-170}$.
+\end{theorem}
+
+\head{Proof.}
+We give the estimates in detail in \texttt{PhysicalReview127.md},
+Parts 3--6, with the scalar checks in \texttt{physicalcheck127.py}.
+The strategy is to use a fixed-degree chart near the center,
+longer charts only at the two ends and three different ranges
+of Cauchy estimates in the mesh variable. The global coefficient
+bound alone would lose the sign at the very first omitted order.
+
+Write $R_0=10^{-13}$ and $r=2^{-24}$. At $|\epsilon|\le R_0$
+the exact spatial chart $F_{221}$ differs from its degree-14
+mesh polynomial on $.155$ by at most
+\[
+ .207(.155/.040)^{221}(R_0/.007)^{15}/(1-R_0/.007)<10^{-33}.
+\]
+This order of truncation permits use of the low-order data
+without assuming bounds for unknown mesh jets on $.23$.
+
+\clearpage
+\sct{752\quad Controlling the two ends independently}
+
+The retained mesh defect on the $.2$ circle uses the larger
+state box 1.1. For the remainder first evaluate the equations
+on the mesh polynomial on $.15$ at radius $r$, bounding the
+defect by $10^5$. Restore the full chart on $R_0$ before
+applying Schwarz in the spatial variable. The remainder still
+vanishes through spatial degree 221. The total defect costs
+\[
+ f(s)=2\cdot10^5(5|s|)^{222}+10^{-27}(|s|/.15)^{222}.
+\]
+The weighted sum costs at most $250\cdot56^{3/2}
+ f(1.005/\sqrt{56})<10^{-27}$. The current inverse costs
+below four and the fast gain below $.17$ on the smaller
+argument disk. Hence the unforced displacement costs below
+$10^{-23}$. At the real interface the chart tail costs
+at most $.207(.021/.040)^{222}<10^{-62}$. The assembled
+inverse of Section 730 still applies.
+
+For the ends use $D=10^{19}$ and bound the spatial coefficients
+by $100D^{j-1}\sqrt{j!}$ on $|h|\le\min(.001,.1/j)$.
+Use Section 591 to degree 641. Above that take $|h|=.1/j$
+for inversion. The two normalized factors of the determinant
+are bounded below in modulus by $.04,.9$, respectively.
+The normalized shift and nonlinear terms, including inversion,
+cost at most
+\[
+ 10^{11}\left(\frac{2v^2}{1-v}
+            +32\frac{12800}{D-12800}\right)<1,\qquad v=200/D .
+\]
+Here parity excludes a shift by one. The apparent zero at
+$h=0$ is removable by the fixed-order normalization.
+
+At length $m$ take mesh radius $10^{-6}/m$ and compare successive
+returns on the smaller disk. Use the long chart on the final
+$m/20$ steps with increment radius at most $1/(4\sqrt m)$.
+The accumulated displacement at the exit must be included in
+the translated chart. A raw extension at the original phase
+would leave a much larger error.
+
+\clearpage
+\sct{753\quad Separating the mesh orders}
+
+Put $m_i=10^7 2^i$, $M=m_{157}$. The comparison errors for the
+displacement and incoming state cost $E=10^{35}m^{5/2}\Delta$.
+The first chain doubles length, the middle step changes chart
+at fixed length, and the last increases length by $M$.
+\[
+\begin{array}{l|r|r|l}
+ &m&\text{degree before}&\Delta\\\hline
+0\le i<157&m_i&641&10^{-1100}2^{-321i}\\
+\text{bridge}&M&641&10^{-3500}\\
+n\ge1&Mn&L=2n+1000&10^{-4L}
+\end{array}
+\]
+The last ratio $8D\sqrt{(L+2)/m}<10^{-5}$ pays for both new
+degrees. At a fixed mesh order $k$ compare the last chain to
+a fixed chart of degree $2k+221$ before removing the mesh
+weight. The extra end tail is $O_k(m^{-k-111})$. This gives the
+same identified jets, including the positions by inversion on
+a smaller position disk.
+
+Project at height 68. Both amplitudes cost below $10^{300}$,
+their differences below $10^{300}E$. Cauchy on the last chain
+and $(n+1)^j\le j!e^{n+1}$ give
+$|q_{j-11}|\le10^{350+63j}$ for $j\ge11$.
+Through 219 the first chain instead has ratio at most
+$2^{-99}$. This gives the amplitude coefficient bound
+$10^{301+13j}+10^{-2900+62j}$.
+Through 29 use the harmonic norm below one through order 14
+at $R_0$. Each higher weighted coefficient costs below $10^{72}$
+and at most one can occur in a term of the quadratic product.
+Thus $10^{98+13j}$ suffices.
+
+Multiply the last two amplitude prices by $2\cdot20^j/(j-1)!$
+on their respective ranges. Sum from 15 and use the global
+bound from 220 with ratio below one half. This gives an error
+below $8.09\cdot10^{18}$. Section 709 and the positive average
+$11\int_0^1 t^{10}q(tu)\dd t$ give the signs. Differentiating
+the same majorants on the smaller disks gives the stated local
+bounds as detailed in Part 6.\hfill$\square$

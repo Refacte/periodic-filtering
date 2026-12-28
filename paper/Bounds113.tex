@@ -1,0 +1,140 @@
+\clearpage
+\sct{548\quad Why both cuts must be controlled}
+Theorem~\ref{test112} now explicitly requires analytic data on neighborhoods of the two entire closed segments. An endpoint germ and an outer bound alone leave room for an additional singularity on a removed segment.
+
+\head{A counterexample to the weaker reading.}
+Take $\delta=1,\ K=1,\ L=2$ and
+\[
+ f(x)=-\log(1-x)+2\log(1+x)+\frac{1}{1.001-x}.
+\]
+This is holomorphic in the disk of radius two with the two outward real cuts removed. The endpoint logarithmic multipliers are constant, and the subtracted function is bounded by $2$ on the outer circle. Thus $P_\pm=T=D=0$ and $M_o=2<e$ would meet both numerical tests at $N=101,\ k_0=100$. Yet
+\[
+                [x^{100}]f=(1.001)^{-101}-1/100>0 .
+\]
+The sign required by the tests is negative. The missing term is the pole on the cut at $1.001$. In the physical proof the endpoint neighborhoods have normalized radius $2d$, larger than the full slit length $\delta=d^2/8$. The new requirement is already met there.
+
+\head{Geometric details in Section 543.}
+Use the escape collar $B/8$ with $B=2R_s+5(l+5)/4$. For $l\ge10R_s+100$ the enlarged diameter is below $1.82l$. Its clearance after the exponential map is at least $B/800$ by the lower Lipschitz bound $1/100$. This proves the diameter assertion with slack. A cap-kernel estimate at heights at least one must be replaced by the original unclosed integral estimate at smaller heights. A cap close to the real pole cannot be bounded by the same argument.
+
+\head{Other constants.}
+The low-cost disk test is $100\sqrt{\alpha/p}=100/32768<1/100$. For the decay by $1/2$ per order in Section 547 use exponent one on the proposal increments. Keep the large entire contribution of the initial integral. The derivative regrouping is valid only after separating the logarithms. The details of this audit and the domain checks are in \texttt{RimCheck113.md} and \texttt{TransferCheck113.md}.
+
+\head{A separate issue of phase.}
+Alternation of consecutive coefficients does not settle the phase. The phase required here is $(-1)^n B_n>0$. Sections 550--552 show that the physical series alternates in the reverse phase for a finite run.
+
+\clearpage
+\sct{549\quad Smaller explicit scales}
+\begin{theorem}[Reduced upper bound]\label{reduced113}
+With $\mathcal P,R_s,S$ as in Section 542, the physical sign is permanent for
+\[
+               n\ge 1+2^{245}\left(2^{S^2}\right)^{45}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $M=2^{S^2},\ Y=M^{45},\ d=2^{-116},\ \delta=2^{-235}$ in the proof of Theorem~\ref{finite112}. We verify the changes of scale, keeping $p,r,c,\alpha,\nu$ fixed.
+
+First, $100(10S+100)\log_2(2\mathcal P)<S^2$ so the local bound $Q_*^{100}<M$ still holds. The unweighted harmonic cost $e^{2\pi(R_s+100)}$ is below $M$. For $x\ge M^{39}$ the loss $M^{100}(1+x)^{20}$ is below $e^{2^{-100}x}$ by $\log x\le\sqrt x$. At physical $y\ge Y$ the probe cost, central length and low cost all exceed $M^{40}$. At the first analytic index $M^{40}$ the low cost exceeds $M^{39}$ and only the local graph is needed at that cost.
+
+In Section 546 the directional clearance fractions have increased. The lower Lipschitz allowance $2^{-450}$ and the primitive bound still apply. Keep comparison index $S^{12}$. Both the geometric tail and the variation to the current mesh are below $1/(8M)$ for $m\ge M^4$. This follows from $\lambda>3$ and $56\mathcal P(S^{12}+S^3)<M$. The outer directional bound is still $\exp(M^5)$.
+
+For $\tau=2Ad$ one has $6\tau<\nu r$ since $6\cdot40<256$. Also $\tau<\nu/2$ and $\tau<c/2-Ap$. The moment estimates apply with the same first-term convention, giving $M_o\le\exp(201Y)$. Regroup only the log multiplier back to $M^{40}$. Its derivative bound has $T=M^{45}$ and $D=2^{13}AM^{40}$ as before.
+
+Finally $k_0=2^{245}Y$ gives $k_0\delta/4=256Y>201Y$ and $4D<k_0$. One has
+\[
+           32T+64/\delta^2=32Y+2^{476}<33Y<k_0(L-K).
+\]
+Apply Theorem~\ref{test112} on the two full segments.\hfill$\square$
+
+\head{Further reduction under review.}
+Part 4 of \texttt{TransferCheck113.md} develops a finite continuation of the central maps down to projection height 30. A polynomial dependence on $S$ would follow from that argument. The bound just proved is independent of this additional step.
+
+\clearpage
+\sct{550\quad The first fifteen physical signs}
+Let $N_{\rm alt}$ be the least integer $N\ge1$ such that $(-1)^n B_n>0$ for every $n\ge N$. The preceding theorem proves finiteness.
+
+\begin{theorem}[Opposite phase at early orders]\label{lower113}
+For the regular physical coefficients after exact logarithmic subtraction,
+\[
+ B_1<0,\quad B_2>0,\qquad (-1)^n B_n<0\quad(3\le n\le15).
+\]
+In particular
+\[
+ \boxed{\displaystyle 16\le N_{\rm alt}\le1+2^{245}(2^{S^2})^{45}.}
+\]
+There exists an $m\ge15$ with $B_m B_{m+1}\ge0$.
+\end{theorem}
+
+\head{Proof and computation.}
+The detailed analytic estimates in \texttt{Prefix113.md} and the interval checks of \texttt{prefix113.py} are part of this proof. Some outward enclosures, with decimal endpoints widened for display, are
+\[
+\begin{array}{crr}
+ \toprule
+ n&\text{lower}&\text{upper}\\ \midrule
+ 1&-.762079&-.762078\\
+ 2& .301495& .301496\\
+ 3& .357833& .357834\\
+ 4&-1.45641&-1.45639\\
+ 8&-558.28&-558.27\\
+ 12&-201112&-201111\\
+ 14&-3991634&-3991632\\
+ 15&17600000&18300000\\\bottomrule
+\end{array}
+\]
+The finite-shift values saved earlier are only trial values. No inference from agreement of two shifts is used.
+
+\head{A moving mesh norm.}
+Work in the algebra of jets modulo $\epsilon^{15}$ with norm $\sum_{i=0}^{14}|a_i|r^i$, using $r=2^{-24}$ for the finite part. At the sites $j\ge N=2450$ take $r_j=rN/j$. The large root of the time equation at $j+y$ satisfies $\|u_j-j\|\le.02j$ and $\|s_j\|\le1.02/\sqrt j$. The program checks the absolute coefficient sums of the physical chart through spatial degree 129. Its residual on $|s|=.2$ has norm at most $10^5$. The exact chart cancellation and Cauchy give at the moving sites the bound
+\[
+        2\cdot10^5 b_j,\qquad b_j=(1.02/(.2\sqrt j))^{130}.
+\]
+
+\clearpage
+\sct{551\quad Transport from infinity to a finite seed}
+Use the linear frame $P(s)$ of the critical right construction. Its absolute coefficient estimates apply in the jet algebra. For the critical framed blocks at $s=s_j$ they give
+\[
+ \|Q^{-1}\|\le2.5,\qquad \|Q^{-1}V\|\le1+5\|s_j\|^2 .
+\]
+The determinant is inverted by its geometric series, and the constant and linear cancellations in the first row are taken before absolute values.
+
+The change from critical to physical arguments costs at most $.0002/j$ in state and $.0003/j$ in rate. This includes the mesh variation of the signed shift. The two framed matrices change by at most $2.7/j$ and $2.74/j$ respectively. Thus the transfer norm at a common radius is bounded by
+\[
+              \frac{1+5.21/j+2.5(2.74)/j}{1-2.5(2.7)/j}<1+40/j .
+\]
+Set $W_j=10^9j b_j$. Moving the delayed jet from $r_{j+1}$ to $r_j$ costs $(1+1/j)^{14}$. The estimate
+\[
+        (1+40/j)(1+1/j)^{14}W_{j+1}\le(1-8/j)W_j
+\]
+leaves room for the inverted residual and the quadratic remainder. The backward solves contract in their current variables. The effect of a terminal error at a site tending to infinity vanishes since $40+14<64$.
+
+\head{Identification.}
+Use the signed trees with fixed prefix 150. Every correction vanishes through degree 149 in $s$ by the divisible time defect, including at primitive nodes. For total costs in $[l,l+1)$ below a small fixed multiple of $j$, use a spatial disk of radius $1/(3\sqrt{l+C})$ and the geometric cost estimate. The vanishing contributes a factor bounded by $(6\sqrt{(l+C)/j})^{150}$. At larger costs the moving seed passes the preimage test on a mesh disk of radius $c'/(l+j+C)$. Passing to jets at radius $r_j$ costs at most a constant times $(1+l/j)^{14}$ by Cauchy. The two sums are $O(j^{-75})$ and exponentially small.
+
+The prefix beyond degree 129 is $O(j^{-65})$. Hence the physical jets enter the certified balls for sufficiently late sites. The real constant root is fixed by the critical regular branch, and its higher coefficients by the nonsingular derivative. This proves the identification at the finite seed without estimating a threshold for the auxiliary entrance argument.
+
+\clearpage
+\sct{552\quad A residual certificate for the stationary pair}
+Let $y_0$ be the proposed position jet obtained by solving the exact regular gauge for the trial coefficients through order 15. Work at both $d=0$ and $d=10^{-50}$. For $\|z\|\le d$ enclose each state at $y_0+z$ as
+\[
+               x_i+\dot x_i z+P_f e_i ,
+\]
+where $P_f$ is the fixed critical eigenvector matrix. The finite steps use unscaled second rows. At $N$ the framed error allowance is $10W_N+10^{-120}+10^6d^2$. It includes the checked residual of the large-root equation, the midpoint rounding and the quadratic variation of the terminal polynomial.
+
+Write $U_i$ for the signed linearized backward transfer in this frame. For incoming bound $v$ the interval computation verifies
+\[
+  e_i=U_i e_{i+1}+\eta_i,\qquad
+  \|\eta_i\|\le 2E_i,\qquad E_i=10^{-119}+10^{19}(v+d)^2 .
+\]
+At every second step retain the product $U_iU_{i+1}$ before taking its norm. Check the actual equation residual, slope recentering and invertibility at every site. The determinant is strictly negative and the constant center belongs to the regular interval, which selects the correct real root by the convexity check for Theorem 126. At site one the two errors are below $10^{-101}$ and $10^{-63}$ respectively.
+
+At the current center solve the scalar residual and its stationarity equation simultaneously. The proposed inverse norm is below 10. On the larger ball the defect of the affine residual model is below $10^{-58}$, while at its center the residual is below $4\cdot10^{-98}$. The derivative error on a half ball is at most $2\cdot10^{-8}$ by Cauchy. The preconditioned solve therefore gives a position correction less than $10^{-96}$. The unique critical stationary collar selects the physical pair.
+
+In the gauge of Section 420 the position is multiplied by $-h/2$. Thus
+\[
+              |B_n-B_n^{\rm trial}|\le10^{-96}r^{1-n},
+                    \qquad 1\le n\le15 .
+\]
+The resulting intervals give the stated signs. Strict pairwise alternation after 15 with no zeros would keep the wrong phase forever, contradicting Theorem~\ref{reduced113}.\hfill$\square$
+
+\head{What remains.}
+The last failure of the eventual sign has not been located. The estimates above do not certify the later finite-shift diagnostics. A numerical search for a reversal needs an error bound for the physical jet at each tested order.

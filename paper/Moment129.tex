@@ -1,0 +1,706 @@
+\clearpage
+\sct{801\quad Two forms decide the lower bracket at fixed degree}
+
+Continue Theorems~\ref{hankel128}--\ref{sharp128}. Use real
+$a\in\ell^2$, $v_i=1+a_i$, $\lambda=\inf_i v_i$,
+$\mu=\sum_i a_i^2\delta_{v_i}$, $M_j=\int x^j\dd\mu$.
+All results below concern exact angular moments.
+The infinite sequence may be obtained by padding a finite
+list with zeros in $a$.
+
+\begin{theorem}[Threshold at the same degree]\label{joint129}
+For $t<1$ and $d\ge1$, $L_d>t$ if and only if
+\[
+ (M_{i+j+1}-t M_{i+j})_{i,j<d}\succeq0,\qquad
+ H_d-(1-t)^2u_d(t)u_d(t)^{\mathsf T}\not\succeq0 .
+\]
+Indices start at zero. Thus bisection is valid for this
+joint test, including singular data.
+\end{theorem}
+
+\head{Proof.}
+For necessity use $\lambda\ge L_d>t$ and infeasibility at $t$.
+For sufficiency replace $a$ by $a/(1-t)$.
+The variable becomes $(x-t)/(1-t)$ and weights are divided
+by $(1-t)^2$. Polynomial substitution is invertible at each
+degree and the new lower bound is $(L_d-t)/(1-t)$.
+It suffices to work at zero.
+
+Theorem~\ref{hankel128} gives $\lambda>0$. Its proof gives
+a polynomial $P$ of degree at most $d$ with $P(0)=1$,
+all roots real and positive and $\int P^2\dd\mu<1$.
+In the singular case take the product of $1-x/v$ over the
+distinct support points $v$, with empty product one.
+For every $z\le0$,
+$(1-z)^2P(z)^2\ge1$, excluding the whole ray from feasibility.
+The feasible set is closed with a minimum.\hfill$\square$
+
+\head{Caution.}
+In the second test alone, infeasibility need not be monotone.
+For one nonzero entry $a_1=-2$ and $d\ge1$ the feasible set
+is $\{-1,1\}$. Indeed the linear polynomial vanishing at $-1$
+excludes every other point except 1. For $d\ge2$ all the
+corresponding rank-one subtraction determinants vanish.
+
+\clearpage
+\sct{802\quad Uniform rate of the Hankel test}
+
+Write $\Delta_d(A)$ for the supremum of $\lambda>0$
+missed by the preceding test at zero, over $\|a\|_2\le A$.
+Use zero for an empty supremum here and below.
+
+\begin{theorem}[Worst missed gap]\label{hkrate129}
+For $A\le1$ and $d\ge1$, $\Delta_d(A)=0$.
+For fixed $A>1$ write $r=\lceil A^2\rceil-1$. Then
+\[
+ \log\Delta_d(A)=-\theta_r d\log d+O_A(d),\qquad
+ \theta_1=1,\qquad \theta_r=\frac{1}{2r-2}\quad(r\ge2).
+\]
+\end{theorem}
+
+\head{Proof.}
+For a positive sequence with $M_0\le1$, use $P=1$
+if $M_0<1$, otherwise $1-\epsilon x$ for small $\epsilon>0$.
+Now let $A>1$, $N=\lfloor A^2\rfloor$. Choose
+$0<h<1/2$ with $(N+1)(1-h)^2>A^2$. There are at most
+$N$ near entries $0<x_1\le\cdots\le x_k<h$ among the $v_i$,
+counting multiplicity. Call the others bulk. Put
+\[
+ E=A^2-\sum_{j=1}^k(1-x_j)^2,\quad b=\max(k-1,0),\quad n=d-b .
+\]
+Take $d>N$. Form $P$ as a product of $1-x/v$ for
+$v=x_2,\ldots,x_k$ and for $n$ bulk entries of largest
+$|a_i|$, padding with $v=1$ if needed. For an omitted bulk
+entry each bulk factor is at most $2|a_j|/h$ in modulus,
+with $j$ the selected index. Each near factor costs at most
+$2A/x_j$. Thus AM--GM bounds the bulk part of $\int P^2\dd\mu$ by
+\[
+ W^2=A^2(2A)^{2b}(4E/(nh^2))^n
+                \Big/\prod_{j=2}^k x_j^2 .
+\]
+Uniformly $(4E/(nh^2))^n\le C_A^d E^n/d!$.
+Constants denoted $C_A$ can increase between estimates.
+
+\clearpage
+\sct{803\quad Multiplicity and the integer boundary}
+
+\head{Proof continued.}
+If $L_d\le0$ and $\lambda>0$, the threshold theorem forces
+$\int P^2\dd\mu\ge1$. Hence $k=0$ is impossible for large $d$.
+The near cost is at most $1-x_1$ when $k=1$, at most
+$1-x_1/x_2$ when $k\ge2$ by the factor at $x_2$
+and the unit bounds on all other factors at $x_1$. Thus
+\[
+ \begin{cases}
+ x_1\le C_A^d/d! & (k=1),\\
+ x_1 x_2\prod_{j=3}^k x_j^2
+              \le C_A^d E^n/d! & (k\ge2).
+ \end{cases}
+\]
+Replacing all factors on the left by $x_1$ suffices if $k\le r$.
+The sole exception is $k=N=A^2$ integral. Here $E\le2N x_N$,
+so for large $n$ cancel the last factor $x_N^2$ or, if $N=2$,
+$x_2$, and absorb the remaining power of $x_N$.
+This proves the upper estimate with $r=N-1$ in that case.
+
+\head{Examples.}
+Take $r$ near entries $x_j=\epsilon c_j$ with $c_1=1$
+and the others fixed and larger. Add $d+2$ bulk entries
+\[
+ u_i=1+\alpha i/(d+2)^{3/2},\qquad 1\le i\le d+2,
+ \qquad 0<\alpha^2<A^2-r .
+\]
+Use sufficiently small $\epsilon>0$, so the norm bound holds.
+For $f(x)=(1-x)P(x)$, $\deg P\le d$, put $V=\sum_i f(u_i)^2$.
+For each $0\le j\le\max(1,r-1)$,
+\[
+ \|f^{(j)}\|_{[0,1]}\le T_d\sqrt V,\qquad T_d=C_A^d\sqrt{d!}\ge1 .
+\]
+Indeed Lagrange interpolation on the $u_i$ has denominator
+$(\alpha/(d+2)^{3/2})^{d+1}(i-1)!(d+2-i)!$ in modulus,
+numerators and fixed derivatives bounded by exponentials,
+and reciprocal factorial sum $2^{d+1}/(d+1)!$.
+
+\clearpage
+\sct{804\quad Matching examples and capped margins}
+
+\head{Proof continued.}
+For $r=1$ take $\epsilon=1/(4T_d^2)$.
+The derivative of $f^2$ on $[0,1]$ is bounded by $2T_d^2 V$.
+Thus $f(0)^2\le f(\epsilon)^2+V$, proving feasibility at zero.
+
+For $r\ge2$ put $c_2=2$, $c_j=jR$ for $j\ge3$.
+Choose $R$ large enough that evaluation at zero on polynomials
+of degree at most $r-2$ is a combination of evaluations at the
+$c_j$ with coefficient vector $w$ satisfying $\|w\|_2<1$.
+Indeed average the two Lagrange formulas omitting respectively
+$c_1$ and $c_2$. Their average tends to $(1/2,1/2,0,\ldots,0)$
+as $R$ tends to infinity. Taylor's formula gives
+\[
+ |f(0)|\le \|w\|_2\Big(\sum_{j=1}^r f(x_j)^2\Big)^{1/2}
+                 + C_r\epsilon^{r-1}T_d\sqrt V .
+\]
+Take $\epsilon=(c/T_d)^{1/(r-1)}$ with $c>0$ small and fixed.
+Cauchy--Schwarz again gives feasibility at zero. In both cases
+$\lambda=\epsilon$, yielding the asserted logarithmic lower
+bounds.\hfill$\square$
+
+\head{A capped lower bound.}
+For fixed $t_0<1$ let $A'=A/(1-t_0)>1$. The supremum of
+$\min(\lambda,t_0)-\min(L_d,t_0)$ on the same ball has the
+same logarithmic rate with $A'$ replacing $A$.
+For nonzero error rescale at $t=L_d<t_0$. The loss is at most
+$(1+A)\Delta_d(A')$. Conversely take the preceding examples
+for a slightly smaller radius than $A'$ with the same $r$,
+and multiply $a$ by $(1-t_0)/(1-\epsilon)$.
+For large $d$ the new norm is at most $A$, the true margin
+is $t_0$, and the new $L_d$ is at most
+$1-(1-t_0)/(1-\epsilon)$. For $A'\le1$ both capped margins
+equal $t_0$ already at degree zero.
+
+\clearpage
+\sct{805\quad A determinant using the same moments}
+
+Let $\mathcal C_A=\{a\in\ell^2(\mathbb R):\|a\|_2\le A\}$.
+For a class $\mathcal C$ let $\rho_d(\mathcal C)$ be the
+supremum of $\lambda(a)>0$ over $a\in\mathcal C$ for which
+some $b\in\mathcal C$ has $\lambda(b)\le0$ and exactly
+the same $M_0,\ldots,M_{2d}$. No decision using just these
+data can distinguish such a pair.
+
+\begin{theorem}[Determinant certificate]\label{det129}
+For $A>1$, $r=\lceil A^2\rceil-1$ and all large $d$,
+a sufficient test from these moments certifies positivity
+on $\mathcal C_A$ whenever
+\[
+ \lambda>0,\qquad \lambda^r>C_A^d/d! .
+\]
+In particular $\rho_d(\mathcal C_A)^r\le C_A^d/d!$.
+\end{theorem}
+
+\head{Proof.}
+The same data determine $S_j=\sum_i a_i^j$, $2\le j\le 2d+2$,
+by triangular binomial inversion. Use the regularized determinant
+and a real parameter $g$ chosen from the data,
+\[
+ D(z)=\prod_i(1+za_i)e^{-za_i},\qquad F(z)=e^{gz}D(z).
+\]
+The product converges locally uniformly, since on each compact
+set all sufficiently late logarithms cost $O(|a_i|^2)$.
+There are no zeros apart from the individual factors.
+Thus $\lambda>0$ exactly when $F>0$ on $[0,1]$.
+A test at 1 alone could miss two negative entries.
+The Taylor polynomial $T$ of $F$ through degree $N=2d+2$
+is obtained by logarithmic differentiation at zero,
+\[
+ c_0=1,\qquad n c_n=g c_{n-1}
+              +\sum_{j=2}^n(-1)^{j+1}S_j c_{n-j}.
+\]
+If $|F|\le W(R)$ on $|z|=R>1$, the test is
+\[
+ \min_{[0,1]}T> W(R)R^{-N}/(R-1).
+\]
+The right side bounds the entire Taylor tail by Cauchy's
+inequality. Strict polynomial positivity can also be tested
+with rational upper enclosures for this bound.
+
+\clearpage
+\sct{806\quad Gauging away the nearly exhausted norm}
+
+\head{Proof continued.}
+Take $g=-M_0$, $Z=M_2=\sum a_i^2v_i^2$. When $Z=0$ all
+$a_i$ equal zero or $-1$, so positivity is equivalent to $M_0=0$.
+Otherwise use $J=\lfloor4M_0\rfloor$ and
+\[
+ W(R)=(1+AR)^J
+ \exp\big((2\sqrt{M_0 Z}+4Z)R+2ZR^2\big).
+\]
+Indeed at most $J$ indices have $v_i<1/2$. Keep these linear
+factors and combine their exponentials with the gauge.
+The remaining linear exponent in modulus per unit radius is
+at most
+\[
+ \sum_{v_i<1/2}|a_i v_i|+\sum_{v_i\ge1/2}a_i^2
+ \le 2\sqrt{M_0 Z}+4Z .
+\]
+For the rest use $|(1+w)e^{-w}|\le e^{|w|^2/2}$,
+by squaring and using $1+u\le e^u$.
+One may also use $W(R)=\exp(M_0(R+R^2/2))$.
+Take $R=\sqrt{d/Z}$ for large $d$.
+Since $Z\le A^2(1+A)^2$ and $J\le4A^2$, the first tail bound
+is at most
+\[
+ C_A^d\min(1,Z)/d! .
+\]
+Indeed $R\ge2$ eventually and the power of $Z$ after removing
+the polynomial factor is $(N+1-J)/2\ge1$.
+
+For a positive input take the near entries $x_j$ and $h$
+from Theorem~\ref{hkrate129}. Uniformly on $[0,1]$,
+\[
+ F(z)\ge e^{-A^2(1+1/(2h^2))}\prod_{j=1}^k x_j .
+\]
+Use $1+za_i\ge x_j$ at near entries and
+$\log(1+w)-w\ge-w^2/(2h^2)$ when $1+w\ge h$ on the real line.
+Failure of the test puts $\min F$ at most twice the tail.
+If $k\le r$, use $\prod x_j\ge\lambda^r$. If $k=r+1=A^2$
+then $Z\le k x_k^2+2k x_k(1+A)^2$ by the bulk norm bound.
+Cancel $x_k$ on both sides. This proves the assertion.\hfill$\square$
+
+\clearpage
+\sct{807\quad An information bound by real-root perturbation}
+
+\begin{theorem}[Sharp exponent from exact data]\label{lowerdet129}
+For fixed $A>1$ and $r=\lceil A^2\rceil-1$,
+\[
+ \log\rho_d(\mathcal C_A)=-\frac1r\,d\log d+O_A(d).
+\]
+The lower examples can have a strictly negative competing sign.
+For $A\le1$ there is no ambiguity at $d\ge1$.
+\end{theorem}
+
+\head{Proof.}
+Only the examples remain by Theorems~\ref{hkrate129}
+and~\ref{det129}. We give the construction for general
+$p\ge1/2$, using $p=1/2$ here. Take $n=2d+3$, $c_j=j$ for
+$2\le j\le r$, and $c_1>0$ sufficiently small and fixed.
+For a fixed small $\alpha>0$ put
+\[
+ h=\alpha n^{-1-p},\quad u_i=1+ih,\quad
+ \epsilon=\beta^n n^{-pn/r},\qquad
+ P(x)=\prod_{j=1}^r(x-\epsilon c_j)\prod_{i=1}^n(x-u_i).
+\]
+Use a sufficiently small fixed $\beta>0$. Compare $P$
+and $P(x)-2P(0)$. The latter has one root in every interval
+$[u_i-h/3,u_i+h/3]$. Indeed $P$ has opposite signs
+at the endpoints, with modulus at least
+\[
+ 2^{-r}(h^n/3)(2/3)^{n-1}(i-1)!(n-i)!
+                \ \ge\ C^{-n} n^{-pn}
+\]
+for large $n$, whereas $|P(0)|\le C^n\epsilon^r$.
+Here $(i-1)!(n-i)!\ge(n-1)!/2^{n-1}$.
+
+In $x=\epsilon y$, divide the shifted polynomial by
+$\epsilon^r\prod_i(-u_i)$. It converges uniformly on bounded
+$y$-intervals to $q(y)-2q(0)$, $q(y)=\prod_j(y-c_j)$,
+since $n\epsilon\to0$. At $c_1=0$ the limiting roots are simple.
+As $c_1$ increases from zero the root at zero has derivative
+$-1$ by implicit differentiation. Thus for fixed small $c_1>0$
+there are $r$ simple real roots, one negative and the rest
+positive. Disjoint sign-change intervals transfer them to the
+perturbation for large $n$.
+
+\clearpage
+\sct{808\quad What information the examples preserve}
+
+\head{Proof continued.}
+Take the roots in each list as the $v_i$, padding with 1.
+All $n+r$ roots have been accounted for.
+The monic polynomials differ only in their constant terms,
+so Newton's identities give identical power sums through
+$n+r-1$, including those of the shifted roots $a_i=v_i-1$.
+In particular the moments through $M_{2d}$ agree exactly.
+For $p=1/2$ take $\alpha^2<A^2-r$. The positive example has
+squared norm at most $r+\alpha^2$, hence the second list also
+satisfies the constraint. The first margin is $\epsilon c_1$,
+giving the claimed rate.\hfill$\square$
+
+\head{Consequence.}
+For $r\ge3$ the joint Hankel test of Theorem~\ref{joint129}
+requires a factor $(2r-2)/r$ more degrees to
+certify an arbitrarily small prescribed positive margin
+in the worst case over the ball. Indeed inversion of
+$\exp(-\theta d\log d+O(d))$ at gap $\delta\downarrow0$
+gives $(1+o(1))\log(1/\delta)/(\theta\log\log(1/\delta))$.
+This concerns moment order. It is independent of the arithmetic
+cost of acquiring and evaluating the moments.
+
+\head{Boundary cases.}
+One can replace $2P(0)$ by $P(0)$ in the construction.
+The limiting near polynomial now has a simple zero at zero
+for small $c_1$ and the finite polynomial has that exact zero.
+The other near roots stay positive. Thus an exact zero can
+also be hidden. The boundary $A^2\in\mathbb Z$ in the ball
+theorem uses the gauge in the upper estimate. Counting
+near entries alone gives a weaker exponent there.
+
+\head{A check.}
+The script \texttt{momenttest129.py} tests these mechanisms
+with rational examples. In particular it checks root
+brackets for the shifted polynomials and the equal power sums.
+It uses no empirical claim about the missing physical modes.
+
+\clearpage
+\sct{809\quad When a power envelope is available}
+
+Let $\mathcal P_{K,p}$ consist of sequences with
+$|a_i|\le K i^{-p}$ for $i\ge1$, with $p>1/2$, $K\ge1$.
+The ordering is part of this prior bound.
+
+\begin{theorem}[Sharp rate with a power envelope]\label{powerdet129}
+For fixed $K,p$ and $r=\lfloor K^{1/p}\rfloor$,
+\[
+ \log \rho_d(\mathcal P_{K,p})=-\frac{2p}{r}\,d\log d+O_{K,p}(d).
+\]
+A sufficient determinant test attains the upper rate without
+observing the first power sum, even when it does not converge.
+\end{theorem}
+
+\head{Proof.}
+Take $k=\lfloor d/4\rfloor\ge1$, $X=K k^{-p}$,
+$C=1+1/(2p-1)$. Choose a real polynomial $P$ of degree
+at most $4k$ satisfying
+\[
+ \begin{split}
+ &0\le P(x)\le1,\qquad 1-P(x)\le4(x/X)^2\quad(|x|\le X),\\
+ &\sum_i a_i^2 P(a_i)^2\le C k X^2 .
+ \end{split}
+\]
+These constraints use the given moments only.
+To see feasibility put $t=(x/X)^2$,
+$Q(t)=\prod_{|a_i|>X}(1-tX^2/a_i^2)$ and let $T_k$
+be the Taylor polynomial of $1/Q$ through degree $k$ at zero.
+Use $P(x)=Q(t)T_k(t)$. There are at most $k$ factors.
+On $[0,1]$ the reciprocal series has nonnegative coefficients,
+bounded at index $j$ by $\binom{k+j-1}j\le2^{k+j-1}$.
+Hence $0\le P\le1$ there in the $t$ variable. For $t\le1/4$,
+\[
+ 1-P(x)\le2^{k-1}(2t)^{k+1}/(1-2t)\le2t .
+\]
+For larger $t\le1$ use $1\le4t$.
+All larger entries are annihilated. The first $k$
+positions together cost at most $kX^2$,
+and $\sum_{i>k}a_i^2\le kX^2/(2p-1)$.
+
+\clearpage
+\sct{810\quad Estimating a finite linear term}
+
+\head{Proof continued.}
+Choose any feasible $P$ and set $g=\sum_i a_i(1-P(a_i))$.
+The summand starts in degree two and has degree at most
+$4k+1$, so $g$ is available, even for $p\le1$.
+Cauchy--Schwarz on the first $k$ entries and the envelope
+on the rest give
+\[
+ \left|g-\sum_{i\le k}a_i\right|
+ \le kX\left(\sqrt C+4/(2p-1)\right)=:B_k .
+\]
+Indeed each tail summand has modulus at most $4a_i^2/X$.
+Use $F=e^{gz}D$ from Theorem~\ref{det129} with
+\[
+ W(R)=\exp\left(B_k R+\frac{kX^2R^2}{2(2p-1)}\right)
+              \prod_{i=1}^k(1+RK i^{-p}).
+\]
+Keep the first $k$ factors linear and use the quadratic
+bound for the regularized tail. At $R=d^p$ this costs
+$\exp(O_{K,p}(d))$, since the product is bounded by
+$(1+K)^k d^{pk}/(k!)^p$. The resulting Taylor error is
+$\exp(-2pd\log d+O_{K,p}(d))$.
+
+For a positive input choose fixed $0<h<1-K(r+1)^{-p}$.
+At most $r$ entries are below $h$. As before,
+$\min_{[0,1]}F\ge e^{-|g|-CK^2/(2h^2)}\lambda^r$,
+and $|g|\le B_k+kK=O_{K,p}(d)$. This proves the upper rate.
+
+For the lower rate take the example of Theorem~\ref{lowerdet129}
+with this $r,p$ and the perturbation $P(x)-P(0)$.
+Use the first $r$ positions for the near roots, all in
+$[0,1]$. Thus $|a_i|\le1\le K i^{-p}$ there, even at equality.
+For $n\ge r$, $\alpha<K/2^{p+1}$ ensures every bulk deviation
+is at most $(n+1/3)\alpha n^{-1-p}<K(n+r)^{-p}$.
+Hence both lists satisfy the envelope.\hfill$\square$
+
+\clearpage
+\sct{811\quad Relation to the physical angular problem}
+
+\head{What is needed.}
+The power test only requires a feasible polynomial. Its
+constraints are finite real polynomial conditions with one
+bounded universal variable for the interval test. They can
+be treated by real quantifier elimination for algebraic data.
+The rate counts moments and makes no efficiency claim for
+that step. The simpler ball test needs no such polynomial
+search and its Taylor tail uses only $M_0,M_2$, the ball
+bound and the contour radius.
+Neither rate is an automatic roundoff estimate.
+
+\head{Trace error.}
+For a real-coefficient approximation $\widetilde a$ with
+$\|a-\widetilde a\|_2\le\sigma<1$, apply a sufficient positive
+test to $\widetilde a/(1-\sigma)$. Success proves
+$\lambda(\widetilde a)>\sigma$, hence $\lambda(a)>0$.
+Indeed $\lambda$ is $1$-Lipschitz in the square norm.
+Equivalently any certified lower margin for the approximation
+loses at most $\sigma$. A guarantee in terms of a proposed
+true gap must allow another $\sigma$ when passing to the
+approximation. Moment quadrature and polynomial evaluation
+errors require separate enclosures.
+
+\head{Information about the tail.}
+For Section 776 the initial collar gives the exponent $p=11$
+and existence of some $K$. The exponent in the power-envelope
+rate then has numerator $22$. It requires an actual envelope constant for
+a quantitative use. A verified prefix can be removed before
+interleaving and renumbering. This may improve both the norm
+budget and the envelope. Below we use the larger collar
+to bound both of these quantities.
+
+The equal-data examples allow an identical square-summable
+tail after their finite blocks, provided the remaining budget
+permits it. On the power class any sufficiently late common
+continuation within the envelope preserves the two signs. Finite changes $\Delta a_m$ in Section 776 contribute
+the polynomial
+$\sum_m R_m\Delta a_m z^{m+1}/(m+1)$ to the corresponding
+primitive, using the appropriate parity. They do not change
+the local jumps. They need not preserve the stationary
+equations. Consequently this information bound concerns
+relaxed data classes and cannot settle the physical onset.
+
+\clearpage
+\sct{812\quad The regular contribution on the larger collar}
+
+Now retain \emph{all} hypotheses of Theorem~\ref{wider129},
+including those for positivity of the jump, and the endpoint
+and coefficient inputs of Sections 566, 736 and 776.
+Use its $\delta=2^{-159}$, $Y=2^{74}P^{117020}$ and put
+$s=\log(1+\delta)$. On the outer circle let $V$ be the
+undifferentiated residual after subtraction through degree
+ten, with the sign and reflection of Section 566, divided
+by $b$. Do not include the entire correction there.
+
+\begin{theorem}[Retaining the regular contribution]\label{collardet129}
+For $m\ge249$, $k=m+1$, let
+\[
+ J_k=b^{-1}\int_0^\delta G(u)(1+u)^{-k-1}\dd u,\quad
+ h_k=\Re\widehat V(k),\qquad
+ \beta_k=\frac{k e^{-sk}}{R_m+kJ_k}.
+\]
+Use the matching parity for $G$. Then
+\[
+ v_m=\frac{R_m+kJ_k}{R_m}(1+\beta_k h_k),\qquad
+ \sum_{k\ge250}h_k^2\le e^{404Y}/b^2 .
+\]
+In fact $v_m>1$ for $k\ge K_0=203\cdot 2^{159}Y$.
+Thus the signed coefficients are positive from $1+K_0$.
+\end{theorem}
+
+\head{Proof.}
+Sections 566 and 776 give the inner coefficient
+$(d_m-g_m)/k=y_m/k$. The positive cut is exactly that of
+Section 736. The parity shift and reversal of the derivative
+at the negative cut cancel. Deform as in Section 754 to obtain
+$y_m/k=e^{-sk} h_k+J_k$. The outer square estimate follows
+from Bessel and the undifferentiated bound $e^{202Y}$.
+
+Since $q$ is increasing and $q(0)>11$, $G(u)\ge u^{11}$.
+For $k\ge K_0$ integration through $1/k$ gives
+$bJ_k\ge 1/(72 k^{12})$ using $(1+1/k)^{k+1}<6$.
+Now $k^{12}e^{202Y-sk}<1/72$. Indeed this decreases there,
+$sK_0>202.5Y$ by $s\ge\delta-\delta^2/2$ and
+$12\log K_0+\log72<Y/2$ since $Y>2^{4096}$.
+Thus $y_m>0$.\hfill$\square$
+
+\clearpage
+\sct{813\quad A weighted angular class}
+
+The new $K_0$ is smaller than $2^{169}S^4$ by a factor
+$P^{2980}/(203\cdot2^{64})$. It is still enormous.
+For an angular test after any verified prefix, write $k=k_0+i$,
+$i\ge1$, $k_0\ge249$, and take $a_i=\beta_k h_k$ in place
+of the old normalized coefficients. The signs are unchanged.
+The weights $b_i=\beta_{k_0+i}$ satisfy
+\[
+ c i q^i\le b_i\le C i q^i,\qquad q=e^{-s}\in(0,1)
+\]
+for positive constants. Indeed $1<R_m<24$ and
+$0<kJ_k\le\max_{[0,\delta]}G/b$, using both parities.
+Here $q$ is a scalar unrelated to the jump density.
+Besides $M_0,\ldots,M_{2d}$ take one additional angular reading
+\[
+ S_1=\sum_i a_i=\Re\int_0^{2\pi} V(\theta)
+ \sum_{i\ge1} b_i e^{-i(k_0+i)\theta}\frac{\dd\theta}{2\pi}.
+\]
+The kernel series converges absolutely and uniformly.
+
+\begin{theorem}[Weighted information rate]\label{weighted129}
+For weights satisfying this comparison let
+$\mathcal E_A=\{a:\sum_i(a_i/b_i)^2\le A^2\}$, $A>0$.
+Use the same ambiguity as in Theorem~\ref{lowerdet129},
+now also requiring equal $S_1$, and denote it by $\rho_d^+$.
+Write $b_i^\downarrow$ for weights sorted in decreasing order,
+$L_j^*=\sum_{i=1}^j(b_i^\downarrow)^{-2}$ and
+$r=\max\{j\ge0:L_j^*<A^2\}$. For $r\ge1$,
+\[
+ \log \rho_d^+(\mathcal E_A)
+     =\frac{-2s d^2+d\log d}{r}+O(d),\qquad s=-\log q.
+\]
+For $r=0$ there is no ambiguity when $d\ge1$.
+\end{theorem}
+
+The physical sequence belongs to this class for
+$A=e^{202Y}/b$. The assertion of sharpness is for the
+weighted ball. The competing sequences need not solve the
+stationary equations or satisfy the physical tail conclusion.
+
+\clearpage
+\sct{814\quad Taylor error for the weighted ball}
+
+\head{Proof.}
+If $r=0$, $\|a\|_2\le A b_1^\downarrow\le1$.
+Otherwise use the ordinary product
+$F(z)=\prod_i(1+za_i)$, corresponding to $g=S_1$.
+Indeed $\|a\|_1\le A\|b\|_2$. For $\ell\ge1$ its coefficient
+of degree $\ell$ in modulus is at most
+\[
+ (D A)^\ell\sqrt{\ell!}\,q^{\ell(\ell+1)/2},
+ \qquad D=C(T+1)/(1-\tau),\qquad
+ \tau=q(1+1/T)<1
+\]
+with $T$ sufficiently large. For each set of $\ell$ indices
+AM--GM costs $(A/\sqrt\ell)^\ell$ times their weight product.
+Majorize $b_i$ by $C(T+i)q^i$. This decreases by ratios at
+most $\tau$, so moving from the first $\ell$ indices to
+$i_1<\cdots<i_\ell$ costs at most
+$\tau^{\sum_j(i_j-j)}$. Summing over all nonnegative deviations
+even without the ordering costs $(1-\tau)^{-\ell}$.
+Finally $\prod_{i=1}^\ell(T+i)\le(T+1)^\ell\ell!$ and
+$\ell!/\ell^{\ell/2}\le\sqrt{\ell!}$.
+
+Write $E_N(A)$ for the sum of these bounds over $\ell>N$.
+For $N=2d+2$ its logarithm is $-2sd^2+d\log d+O(d)$
+by the successive ratio $DA\sqrt{\ell+1}\,q^{\ell+1}$.
+As before, test whether the Taylor minimum on $[0,1]$ exceeds
+the error. At a positive input with near entries
+$0<x_1\le\cdots\le x_k<h<1/2$ among the $v_i$ we have
+\[
+ \min F\ge\exp(-A\|b\|_2/h)\prod_{j=1}^k x_j
+\]
+by bounding the other real logarithms from below.
+Choose fixed $h$ so small that $(1-h)^2L_{r+2}^*>A^2$,
+also $(1-h)^2L_{r+1}^*>A^2$ if $L_{r+1}^*>A^2$.
+Thus $k\le r$ except possibly at equality in the budget,
+which is the only case left for the upper bound.
+
+\clearpage
+\sct{815\quad The borderline weight budget}
+
+\head{Proof continued.}
+Let $L_{r+1}^*=A^2$. Put $Z=M_2$ and
+$J=\lfloor4 A^2(b_1^\downarrow)^2\rfloor$.
+When $N\ge J$ and the observations satisfy
+\[
+ 2\sqrt Z<1,\qquad M_0-4Z>r(1+2\sqrt Z)^2,
+\]
+a second valid tail bound is
+\[
+ (1+A b_1^\downarrow)^J E_{N-J}(2A Z^{1/4}).
+\]
+Indeed the entries with $v_i<1/2$ are at most $J$ in number
+and satisfy $|v_i|\le2\sqrt Z$. Outside that set the sum of
+$a_i^2$ is at most $4Z$, so the indicated set has at least
+$r+1$ members. These cost at least
+$(1-2\sqrt Z)^2L_{r+1}^*$ in squared weighted norm, leaving
+at most $4A^2\sqrt Z$. Multiply their polynomial factors back
+after bounding the remaining product, which gives the stated
+tail. For large $d$ it is at most
+\[
+ Z\exp(-2sd^2+d\log d+O(d)).
+\]
+Indeed every remaining power of $Z^{1/4}$ has exponent at least
+four, and the index shift $J$ is fixed.
+
+Suppose the positive input has $k=r+1$ near entries.
+For $x=x_k$, its other entries cost at most $2x A^2$
+in squared weighted norm. Hence
+\[
+ Z\le k x^2+2x A^2(b_1^\downarrow)^2(1+A b_1^\downarrow)^2,
+ \qquad M_0\ge k(1-x)^2 .
+\]
+By taking $h$ sufficiently small initially, both observational
+inequalities hold. Failure to certify with the second bound
+gives $\min F\le 2Z\exp(-2sd^2+d\log d+O(d))$.
+Cancel $x$ against the product lower bound. This proves the
+upper estimate at equality as well.
+
+\clearpage
+\sct{816\quad Pairs with a geometric tail of weights}
+
+\head{Proof continued.}
+Use the zero-root perturbation of Theorem~\ref{lowerdet129},
+placing the $r$ near entries at the highest weights. Their
+cost is at most $L_r^*<A^2$ in both lists.
+Choose fixed $L$ beyond these positions with
+$\tau=q(1+1/L)<1$. At positions $L+i$, $1\le i\le n=2d+3$,
+take bulk roots $1+w_i$ with
+\[
+ w_i=\gamma(L+i)q^i/\sqrt n,\qquad
+ \epsilon^r=\beta^n n!\, n^{-n/2} q^{n(n+1)/2}.
+\]
+Choose fixed $0<\eta<(1-\tau)/3$. Every choice of roots in
+the intervals $[1+(1-\eta)w_i,1+(1+\eta)w_i]$ costs at most
+$((1+\eta)\gamma/(cq^L))^2$ in squared weighted norm,
+so take $\gamma$ small and then $\beta$ sufficiently small.
+
+The intervals are disjoint since $w_{i+1}/w_i\le\tau$.
+At either endpoint of interval $i$ the distance to each
+root $1+w_j$ is at least $\eta w_j$. For $j<i$ use
+$1-(1+\eta)\tau>\eta$, and for $j>i$ use
+$1-\eta-\tau>\eta$. Thus the original polynomial has
+opposite signs at the endpoints, with modulus at least
+\[
+ 2^{-r}\eta^n\prod_i w_i
+ \ge 2^{-r}(\eta\gamma)^n n!\, n^{-n/2}q^{n(n+1)/2}.
+\]
+This dominates its constant term, of modulus at most
+$C_1^n\epsilon^r$. The near-root argument is unchanged since
+$n\epsilon\to0$. All other positions have $a_i=0$.
+Newton's identities also preserve $S_1$. The first margin
+$\epsilon c_1$ gives the stated lower rate.\hfill$\square$
+
+For a direct finite test with verified moments one may sum the
+Taylor majorant up to decreasing ratios below $1/2$ and charge
+the remaining geometric series. The certified outer modulus
+and the new terminal index alone do not supply the moments
+needed to decide the intervening signs.
+
+\clearpage
+\sct{817\quad An explicit power envelope from the same contour}
+
+Under Theorem~\ref{collardet129} one can now supply the
+constant required by Theorem~\ref{powerdet129}.
+Return to the \emph{original} normalized residual
+$a_i=y_m/R_m$ of Section 776, with $m=248+i$ or a later
+start after removing a prefix. Take $Q$ to be an upper bound
+on the two jump densities $q(u)$ for $0\le u\le\delta$.
+For example by Theorem~\ref{wider129} take the larger of
+\[
+ \sum_{j=0}^3 |q_j|\delta^j+3\cdot10^{-70}
+\]
+over the two parities, using the coefficients of $P_3$.
+Then
+\[
+ |a_i|\le K i^{-11},\qquad
+ K=\max\left\{1,\,
+ \frac{10!Q+e^{202Y}(12/(es))^{12}}{b}\right\}.
+\]
+
+Indeed $G(u)\le Q u^{11}/11$ on the cut. Integrating this
+majorant to infinity against the positive kernel gives
+\[
+ k J_k\le \frac{10!Q}{b(m)_{11}},\qquad
+ i^{11}k e^{-sk}|h_k|
+ \le \frac{e^{202Y}}b\sup_{x\ge0}x^{12}e^{-sx}.
+\]
+Here $i\le m-10$, so $(m)_{11}\ge i^{11}$. The supremum
+occurs at $12/s$. Use $R_m>1$ to finish.
+
+This envelope is effective but expensive. In the weighted
+alternative, every index with $k\ge K_0$ already satisfies
+$A b_i<1$ at the stated physical budget because
+$k e^{202Y-sk}/b<1$. Consequently the weighted parameter $r$
+is at most $\max(0,K_0-k_0-1)$. In the power envelope the
+regular part instead introduces an exponential in $Y$ before
+the eleventh root is taken. Both tests still need actual
+angular readings. Neither implies that the intermediate
+coefficients have the required signs.

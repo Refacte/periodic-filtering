@@ -1,0 +1,180 @@
+\clearpage
+\sct{696\quad A one-sided test on the actual cuts}
+
+Retain the continuation hypotheses of Section 566 at
+$\rho=1.10$. Use $E$ there and the oriented jump sums $q_j$
+of Section 669, restricted to $0<u<a=\rho-1$. Take real
+parts. Write $q$ for the sum of the required parity. We
+will assume only an upper bound on rise,
+\[
+            q(v)-q(u)\le L(v-u)\qquad(0<u<v<a)
+\]
+with $L\ge0$ common to both parities. There is no assumption
+on the sign of the jump, its constant part or its value at
+the outer join. Do not extend this inequality across the join.
+
+Put $S_0=10!/(bF)$ and $\eta_i=\phi_i\rho^{-i}/b$.
+Let $p_i$ be the probability of $0<u<a$ under the law
+$P_i$ of Section 669 and $\mu_i$ the conditional mean there.
+Directly, with $T_i(l)=\rho^{-i}\sum_{s=0}^l\binom is a^s$,
+\[
+ p_i=1-T_i(10),\qquad
+ \mu_i=\frac{11}{i-11}\frac{1-T_i(11)}{p_i}.
+\]
+Indeed substitute $u/(1+u)$ and integrate the integer beta
+density, or differentiate the two finite sums in $a$.
+The masses increase to one. Conditional means decrease,
+since the density at $m>i$ relative to that at $i$ is
+proportional to the decreasing function $(1+u)^{i-m}$.
+
+Taking real parts of the deformed integral gives, for $i\ge227$,
+\[
+ Z_i=\eta_i h_i+S_0p_i\,{\mathbb E}_i q,\qquad
+             \sum h_i^2\le E^2 ,
+\]
+where the expectation is conditional. This uses
+$\phi_i\beta_i=10!/F$ and Bessel on the outer circle after
+subtracting the degree-226 polynomial. All observable modes
+share the same angular budget. The cuts are integrated only
+on their actual length.
+
+\clearpage
+\sct{697\quad Controlling every downward step}
+
+\begin{theorem}[Sufficient bounds for the physical differences]\label{tilt124}
+Under the premises of Theorem~\ref{result122} and Section 696,
+any one of the following pairs of upper bounds implies
+$u_m\ge-407$ for all $m\ge245$ and hence onset at 230.
+\[
+\begin{array}{c|ccc}
+ E &10^{20}&5\cdot10^{19}&1.4\cdot10^{20}\\
+ L &5\cdot10^{32}&1.1\cdot10^{33}&10^{32}
+\end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+For $m>i$ of the same parity the function $q(u)-Lu$
+and the density ratio both decrease. Integrating the product
+of their differences at two independent points gives nonnegative
+covariance. Thus
+\[
+ {\mathbb E}_m q-{\mathbb E}_i q\ge-L(\mu_i-\mu_m).
+\]
+Take $i=m-2$, $r=p_m/p_i\ge1$ and $k=\lfloor(m-245)/2\rfloor$.
+By induction $Z_i\ge-407k$, since both starting values
+are positive. Comparing $Z_m$ with $r Z_i$ and then with
+$Z_i$ gives
+\[
+ -u_m\le407k(r-1)+E\sqrt{\eta_m^2+r^2\eta_i^2}
+                       +S_0p_m L(\mu_i-\mu_m).
+\]
+The first term is essential because of the truncation.
+Through 599 the three maxima are below 386, 391 and 401
+respectively by \texttt{tilt124.py}.
+
+From 600 on, $mT_{m-2}(10)<.0001$ by the successive
+binomial ratios. Also $p_i>.99$, $10^{21}\eta_i<.0001$,
+and
+\[
+ \mu_i-\mu_m\le\frac{22}{587\cdot589}
+        +\frac{11T_{600}(11)}{589p_{600}} .
+\]
+Here the first mean is bounded by its untruncated value.
+The three terms together cost less than 101. This closes
+the induction. Apply Theorem~\ref{cost123}.\hfill$\square$
+
+\clearpage
+\sct{698\quad Exact cost of simultaneous constraints}
+
+One can avoid estimating all the individual differences.
+The next result gives the price of making several linear
+comparisons fail together.
+
+\begin{theorem}[A common scalar and separate errors]\label{clip124}
+Let $I$ be finite, $w,c_i>0$ and $g_i$ real. Suppose
+$w t=\sum_{i\in I} c_i(g_i-t)_+$, where $v_+=\max(v,0)$.
+For any real $B$ there exist real $s,x_i$ with
+\[
+ x_i+s\ge g_i\quad(i\in I),\qquad
+       w s^2+\sum_{i\in I}c_i x_i^2\le B
+\]
+if and only if
+\[
+             w t^2+\sum_{i\in I} c_i(g_i-t)_+^2\le B .
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $y_i=(g_i-t)_+$. If $y_i>0$, then
+$x_i-y_i\ge t-s$. Therefore
+$x_i^2\ge y_i^2+2y_i(t-s)$, also valid when $y_i=0$.
+Sum with the given weights and complete the square. This
+leaves the claimed minimum plus $w(s-t)^2$. Take
+$s=t,\ x_i=y_i$ for equality.\hfill$\square$
+
+The root exists and is unique since the difference of the
+two sides increases strictly from a nonpositive value at zero
+to positive values. On the active set $I'=\{i:g_i>t\}$
+it equals $\sum_{I'}c_i g_i/(w+\sum_{I'}c_i)$.
+The abstract equivalence with the balancing equation as
+hypothesis is checked in \texttt{Clip124.lean}.
+
+The corollary used below needs no exact root. For any
+nonnegative weights $a_i$, a feasible cost of at most $E^2$
+forces
+\[
+ \sum a_i g_i\le E\sqrt{(\sum a_i)^2/w+\sum a_i^2/c_i}
+\]
+by Cauchy--Schwarz. The optimal proposals are proportional
+to $c_i y_i$ when the minimum is positive.
+
+\clearpage
+\sct{699\quad A sign certificate with nine anchors per parity}
+
+\begin{theorem}[Only upward variation on the cuts]\label{joint124}
+Under the premises of Theorem~\ref{result122} and Section 696
+any column suffices for the first permanent index to be 230.
+\[
+\begin{array}{c|rrrr}
+ E/10^{21} &1.41&1.23&1.11&.80\\
+ L/10^{32} &0&5&10&15
+\end{array}
+\]
+The entries are upper bounds.
+\end{theorem}
+
+\head{Proof.}
+For a prospective failure at $m\ge245$ let $I$ be all
+indices of its parity from 227 through 244. Put
+\[
+ A_m=\phi_m C_m,\qquad
+ g_i=Z_i/p_i+A_m/p_m-S_0L(\mu_i-\mu_m).
+\]
+Failure means $Z_m\le-A_m$. Section 697 then gives
+$x_i+s\ge g_i$ with
+\[
+ x_i=\eta_i h_i/p_i,\quad s=-\eta_m h_m/p_m,\quad
+ c_i=(p_i/\eta_i)^2,\quad w=(p_m/\eta_m)^2.
+\]
+Their joint cost is at most $E^2$.
+
+Use the lower bounds on the $g_i$ from Section 673, including
+all amplitude errors. Use $4503063779<b$ in the charges.
+The checker \texttt{tilt124.py} proposes nonnegative weights
+from the active set calculation, then checks the final
+inequality of Section 698 in the opposite strict direction.
+For $245\le m<600$, the resulting lower bounds on the
+required $E/10^{21}$ exceed 1.417, 1.234, 1.118 and .808.
+The last minimum is at 265, the others at 245.
+
+From 600 on, choose just anchor 243 or 244. The left side
+is at least $.99\phi_{600}-S_0L\mu_{243}$, greater than
+$E(2\eta_{243}+\eta_{600})$, which bounds the right side.
+This proves all signs from order 247. Use the earlier
+prefix for the remaining signs.\hfill$\square$
+
+These tests require physical estimates of $E$ and the rise
+of the two oriented jumps. Neither estimate has been established
+at this radius. The individual differences need not pass
+Section 697 for the joint sign test to work.

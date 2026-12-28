@@ -1,0 +1,11 @@
+PASS bounded chart and first mesh derivative
+PASS offset 0 / 6 on the period
+PASS offset 1 / 6 on the period
+PASS offset 2 / 6 on the period
+PASS offset 3 / 6 on the period
+PASS offset 4 / 6 on the period
+PASS offset 5 / 6 on the period
+projected [0.10609434544431647128 +/- 8.29e-22] + [0.026090720406098828743 +/- 1.17e-22]j [0.042799795917283633535 +/- 1.40e-22] + [-0.081791185278007042832 +/- 1.08e-22]j
+negative relative derivative [-29.2513877 +/- 7.84e-8]
+positive relative derivative [2.39229807 +/- 6.58e-9]
+PASS negative endpoint first relative correction > 2.48 at orders 233 and 234

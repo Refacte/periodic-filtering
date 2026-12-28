@@ -1,0 +1,127 @@
+\clearpage
+\sct{687\quad Transport at the radius actually used}
+
+The scalar argument gives a smaller error debit on the
+original 215 paths. With $J=2450$, $M=21000$, put
+\[
+ L_i=1+2.64/(i-32)+1.75\cdot2^{-17}+.05/J,\qquad
+ G_j=\prod_{i=J}^{j-1}L_i .
+\]
+Section 655 gives the bounds on the spatial arguments. As
+in Sections 626--627 and 656, $G_M<560$. Summation before
+taking the maximum gives $\sum_{j=J}^{M-1}G_j<2800000$.
+Section 593 gives a current inverse norm at most
+\[
+ 1.1/(1-1.1(28\cdot2^{-17}+.04/J))<1.11.
+\]
+The input residual changes only in the second row, divided
+by $\alpha^2$, costing a factor below $1.11$ since
+$|\alpha|>.95$. Here the transfer is in the moving frame.
+At $J$ use the direct conversion to the constant frame $P$
+of Section 638. With $P(s)=P_0+sP_1$ of Section 625 we have
+\[
+ \|P^{-1}P_0\|+.024\|P^{-1}P_1\|<1.4 .
+\]
+The program \texttt{center123.py} evaluates both products from
+the critical polynomials. The existing coarser estimate already
+keeps the full continuation within the tube.
+
+Thus the three prices in Section 641 can be taken to be
+\[
+\begin{aligned}
+ d_J&=1.4\big(560\cdot4\cdot10^{-1150}
+      +2800000\cdot1.11^2\cdot10^{-1130}\big),\\
+ d_O&=3000\cdot10^{-1130},\qquad d_F=10^{-1120}.
+\end{aligned}
+\]
+The transported error of the stripped value is below
+$8\cdot10^{-1119}$. This is a bound relative to the
+mathematical candidate at the proposed dyadic position.
+The original printed radii are much larger. To use the
+smaller charge we must account for the centers separately.
+
+\clearpage
+\sct{688\quad What can be recovered from the saved centers}
+
+\begin{theorem}[Three more signs under a midpoint condition]\label{center123}
+Use the premises of Theorem~\ref{result122}. Assume also that
+each saved decimal center differs by at most $10^{-1121}$
+from the corresponding exact coordinate of
+$h(Y_{\rm prop}-y)/(2\epsilon)$, with the proposed dyadic
+position and the held polynomial at the exact node. Then
+\[
+\begin{array}{c|rr}
+ n&\text{lower bound on }X_n&\text{upper bound on }X_n\\\hline
+247&29.69212&29.69213\\
+248&29.39489&29.39491\\
+249&29.105&29.107\\
+250&22.09&35.56
+\end{array}
+\]
+Under these hypotheses the first permanent onset is 230 or at
+least 252.
+\end{theorem}
+
+\head{Proof.}
+Use $8.01\cdot10^{-1119}$ in Section 674. Use the original
+alias price, the $1.156$ cutoff estimate of Section 667
+and the two analytic amplitude bounds of Section 675.
+The integer sums and outward operations in
+\texttt{center123.py} give the displayed table. At 251
+the interval contains zero. Combine the result with Section 673
+and apply the same least-index argument.\hfill$\square$
+
+\head{Status of the extra premise.}
+The calculation used 1180 decimal digits for the last quotient
+and requested 1114 significant digits of the center after adding
+a zero-centered padding interval. See \texttt{Center123.md}
+for a sufficient arithmetic model and its implementation checks.
+The printed radius alone does not imply the premise. As a
+consistency check, decoding the positions puts every nonzero
+component within $4\cdot10^{-16}$ of a last-step spacing of
+its nearest 3910-bit candidate. All four narrower repeats decode
+to the same candidates. A different lattice point is not
+excluded by the radius alone. The proof through 247 in Section
+674 is independent of the extra condition.
+
+\clearpage
+\sct{689\quad New anchors and the remaining sign problem}
+
+Continue under the additional condition in Section 688.
+The same calculation gives
+\[
+\begin{array}{c|cc}
+ m&\text{lower bound on }d_m&\text{upper bound on }d_m\\\hline
+245&.81505&.81507\\
+246&.77409&.77411\\
+247&.7349&.7359
+\end{array}
+\]
+All three new differences $u_m$ of Section 683 belong to
+$(-2,0)$. Together with the sixteen earlier comparisons
+this gives nineteen consecutive negative differences of
+modulus below ten.
+
+\head{A sufficient bound on the remaining differences.}
+Start the two parity walks at $j=246,247$. Either condition
+\[
+ \left(\sum_{m\ge248}(u_m^-)^2\right)^{1/2}\le1620,\qquad
+ \sup_{m\ge248}u_m^-\le442
+\]
+suffices for onset at 230. Indeed in Section 684 the two
+squared-energy radii before squaring are in $(1620,1621)$
+and $(1665,1666)$, active at $264$ and $265$. The supremum
+radii are in $(442,443)$ and $(454,455)$, active at $282$
+and $283$. The checks in \texttt{center123.py} cover
+$m<600$, and $.99\phi_{600}/600>4000$ covers the rest.
+This is a direct sign test. It does not require a small
+two-sided weighted norm.
+
+\head{Remaining work.}
+The analytic expansion gives decay of these differences.
+An unspecified constant in that decay cannot certify a
+maximum on the outstanding range. None of the computed
+differences bounds their successors. A proof of either
+displayed bound for the physical quantities, or of the
+earlier Section 683 bound without the midpoint condition,
+would close the problem.

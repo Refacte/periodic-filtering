@@ -1,0 +1,7 @@
+PASS position shift thresholds for 260 and 261
+PASS phase ambiguity at order 257 displacement [43.921498 +/- 4.96e-7]
+PASS phase ambiguity at order 261 displacement [1572.5485 +/- 6.94e-6]
+PASS synthetic rows only 0 [1.553596045e-1169 +/- 1.14e-1179] [3.956115258e-1183 +/- 4.33e-1193]
+PASS synthetic rows only 53 [9.109031380e-1168 +/- 4.44e-1178] [1.727336595e-1182 +/- 1.32e-1192]
+PASS synthetic rows only 107 [2.157227008e-1166 +/- 1.12e-1176] [8.451375028e-1183 +/- 3.69e-1193]
+PASS synthetic rows only 214 [3.563040298e-1168 +/- 3.17e-1178] [1.687623563e-1182 +/- 4.74e-1192]

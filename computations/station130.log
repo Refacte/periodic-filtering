@@ -1,0 +1,10 @@
+PASS 108 exact costs including both zero targets, beta comparison and shifted indices
+PASS 34 implicit recurrence tests and nonzero first missed term
+PASS enlarged quotient, Cauchy radii and first 22 nonlinear allowances
+PASS exact beta sum 218533526708142685480677/14745386518521886817590 and conditional all-order allowances
+m=270 residual [-2.72702730 +/- 7.24e-10] [3.21063621 +/- 1.17e-9]
+PASS measured input to quadratic term, k=250..271, absolute values only at k=271
+PASS both parity products for every prefix in the first five blocks
+parity 0 anchors above 12. Adversary at 601225329130 reaches [-1.000000001000219 +/- 1.10e-16]
+parity 1 anchors above 12. Adversary at 601225329131 reaches [-1.000000001000222 +/- 3.82e-16]
+PASS centered anchors and two finite attacks at the threshold plus 1e-9

@@ -1,0 +1,45 @@
+\clearpage
+\sct{618\quad All the exceptions to the four-step rule}
+
+Put $\chi_0=1$, $\chi_k=(-1)^{\lfloor k/2\rfloor+1}$ for $k>0$. Use the normalized coefficients $Z_{m,k}$ of Section 612, under the same physical hypotheses as Section 613. Write $M=13100$.
+
+\begin{theorem}[Classification at every remote site]\label{oddsign120}
+For $m\ge M$ and $0\le k\le229$, both components of $\chi_kZ_{m,k}$ are positive with exactly these exceptions. The center component is negative for even $136\le k\le228$ at the odd sites of a single interval $[a_k,b_k]$ per degree, tabulated in \texttt{familycheck120.log}. There are $7\,984\,641$ exceptional pairs.
+
+The left endpoints decrease strictly to $a_{178}=35683$ and then increase strictly. The right endpoints increase strictly to $b_{228}=799819$. The common intersection is $[49779,75805]$. Thus at a given site the exceptional degrees, if any, are consecutive even integers. The last interval is $[38041,799819]$. The rule holds at every site from 799820 onward, sharply.
+
+The smallest absolute normalized coefficient occurs uniquely in the center at $m=657869$, $k=216$. It lies in $(1.368,1.370)\cdot10^{-11}$ in magnitude. All others exceed $1.40\cdot10^{-11}$ in magnitude.
+\end{theorem}
+
+\head{Proof.}
+The even case including its constant margin follows from Section 615 and its computation. For the odd case put $u=\sqrt{M/m}$, $q=u^2/M$, $\epsilon=2\pi qt$. For $0\le u\le3/32$ use six intervals of length $1/64$ in the same box proof, with negative spatial argument. The oriented margins exceed $.00005$ before the error in Section 614.
+
+For $3/32\le u\le1$ interpolate the retained normalized coefficients in $x=(64u-35)/29$. Use the analytic family in Section 615 with $-\sqrt q=-u/\sqrt M$ in the remaining powers. On the filled Bernstein ellipse of parameter $1.8$ in $x$,
+\[
+ \Re u>.013,\quad |u|<1.081,\quad |q|<.00009,
+ \quad |\log M-2\log u|<22 .
+\]
+For $|t|\le5.4/(2\pi)$ we have $|\epsilon|<2^{-11}$. On $|V-1|\le.009$, Section 613 now gives $|z|<5.46$, $|1/E(z)|<12$, $|\log E(-z)|<24$ by the same strip and radial estimates. The time map is invariant with gain below .003. Thus $|s|<.034$, where the retained chart costs less than one. Its zero spatial constant supplies the factor $|s|/.034$, so the normalized cost is at most $\sqrt{12/.991}/.034<110$.
+
+\clearpage
+\sct{619\quad A certificate on the odd integers}
+
+Continue the proof of Theorem~\ref{oddsign120}. Write $H=(2\pi/5.4)^{229}$. By Cauchy each retained normalized coefficient costs at most $110H$ on the ellipse. At the 160 roots of the Chebyshev polynomial $T_{160}$, the interval inclusion argument of Section 615 supplies the values. The interpolation error is at most
+\[
+ \frac{4\cdot10000H}{.8\,(1.8)^{160}}<10^{-21}.
+\]
+Indeed the substitution $x=(w+w^{-1})/2$ gives a Chebyshev coefficient bound $2\cdot110H(1.8)^{-j}$ for $j>0$ by Laurent extraction. Each higher mode at these nodes reduces to zero or a signed lower mode, so the error costs at most twice the omitted sum. Here $1.8\cdot110<10000$.
+
+For the physical comparison use the same $t$ disk at real sites. Now $|s|\le.0305u$ and $\sqrt m\,|ds/dv|<.4$. The retained derivative costs below 500 by Cauchy from .034. Put $\rho=5.4/M$. As in Section 614 the normalized error excluding the separate moving tube is at most
+\[
+ H\left[
+ \frac{.207\sqrt M}{1-\rho/.007}
+ \left\{(.0305/.040)^{270}+(\rho/.007)^{63}\right\}
+ +200\,\frac{10^{-36}+68(100\rho)^{63}/(1-100\rho)}{.997}
+ \right].
+\]
+The mesh tail retains a factor $u$ before normalization. Also $m^{-63}(\log m-\log(.991)+24)$ decreases and the parenthesis at $M$ is below 34. Including the moving tube from Section 613 and interpolation gives less than $10^{-15}$.
+
+The interval cosine transform gives polynomial coefficients $c_j$. On a block of odd integers use the midpoint and half-width $d$ of its image interval in $x$. Charge $d\sum j^2|c_j|$ for variation by $|T'_j|\le j^2$. Add the error above and the absolute sum of any discarded modes. Bisect unresolved blocks in odd integers, retaining both children. Every sign and margin passes, with the minimum isolated at a singleton. The two endpoint orderings imply the assertion on consecutive degrees by intersection of two intervals in the degree index. See \texttt{familycheck120.py} and \texttt{FamilyReview120.md}.\hfill$\square$
+
+These are site coefficients. The stationary readouts require the separate descent to the fold.

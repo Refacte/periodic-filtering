@@ -1,0 +1,9 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS mesh .009 spatial .032 degree 641 bound [0.1383603201 +/- 1.33e-11] < .139
+PASS mesh .009 spatial .035 degree 641 bound [0.1561462913 +/- 4.66e-11] < .157
+PASS mesh .009 spatial .036 degree 641 bound [0.1901310121 +/- 1.94e-11] < .191
+PASS mesh .008 spatial .039 degree 641 bound [0.1889001173 +/- 2.17e-11] < .189
+PASS mesh .007 spatial .040 degree 641 bound [0.2063518800 +/- 2.25e-11] < .207
+PASS mesh .006 spatial .040 degree 641 bound [0.2222956550 +/- 2.36e-12] < .223
+PASS mesh .006 spatial .032 degree 951 bound [0.1484634391 +/- 2.60e-11] < .149

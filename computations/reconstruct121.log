@@ -1,0 +1,4 @@
+PASS synthetic coefficient 228 scaled radius [2.4819369e-60 +/- 2.59e-68]
+PASS synthetic coefficient 229 scaled radius [2.4819369e-60 +/- 2.86e-68]
+PASS missing node refused, near-diagonal alias charged, separate sign test
+PASS actual grid sample 0 [2.213627447718e-80 +/- 1.68e-93]

@@ -1,0 +1,126 @@
+\clearpage
+\sct{451\quad An absolute threshold for the missing direction}
+For a scalar or finite vector series $F$ put
+\[
+ \mathfrak b(F)=\left(\limsup_n(\|F_n\|/n!)^{1/n}\right)^{-1}
+\]
+with reciprocal of zero interpreted as infinity. Use $S_{n,k}$ and $v_n$ from Section 447. Thus $v_n$ knows the displacements only through order $n-1$. The \emph{fully} centered $S_{n,k}$ include the displacement at order $n$.
+
+\begin{theorem}[Separation of the centered orbit]\label{centered107}
+Put $a=-\log r=4\alpha_0$ and $A_f=2\pi a=24.06\ldots$. For each fixed $k$,
+\[
+ \mathfrak b(S_{\cdot,k})\ge A_f,\qquad
+ \min(\mathfrak b(v),A_f)=\min(\mathfrak b(\mathcal H),A_f).
+\]
+In particular, if $\mathfrak b(v)<A_f$, the physical series has zero ordinary radius and its Borel radius is exactly $\mathfrak b(v)$. More precisely for $0<A<A_f$,
+\[
+ v_n=-t_0\Omega_n+O_A(n! A^{-n}).
+\]
+The estimate for $S$ requires no convergence hypothesis on $\Omega$.
+\end{theorem}
+
+The novelty of this test is the fixed numerical threshold. Below it, growth in the vector norm suffices, with no further test on delayed positions or on a projected component. One still needs a lower bound on growth to use it.
+
+\head{Proof.}
+We prove a uniform estimate on the ray. Take $x=1+k$, $0<\rho<2\pi$, and $0<b<a$. For a small $\delta>0$ put
+\[
+ W_b(n,x)=\exp\!\left(\frac{\delta n^2}{x+n}\right)
+ \sup_{s\ge0} e^{-bs}\left(\frac{x+s}{\rho}\right)^n .
+\]
+We will prove $\|S_{n,k}\|\le C W_b(n,x)$ for all $n\ge1$ and $k\ge0$. At fixed $x$ and large $n$ this weight is at most $e^{\delta n+bx}(n/(\mathrm e b\rho))^n$. Letting $\delta$ tend to zero, $b$ to $a$ and $\rho$ to $2\pi$ gives the asserted disk by Stirling.
+
+\clearpage
+\sct{452\quad A low-degree region with nearly full angular range}
+First, for some small $c>0$ depending on $\rho$,
+\[
+ \|S_{n,k}\|\le C x^{-1/2}(x/\rho)^n,\qquad 1\le n\le c x.
+\]
+We give details because an unspecified constant to the power $n$ here would lose the threshold.
+
+Fix $\rho<\rho'<\rho''<2\pi$. For large $x$ use the degree $m_0=\lfloor\gamma x\rfloor$ chart directly at $y=x+\Omega_{\le n}$, with the appropriate character. On $|\epsilon|\le\rho'/x$ the displacement from $\omega$ is $O(1/x)$ by the Gevrey bound and small $c$. Indeed $\sum_{i\le n}(Ci)^i(\rho'/x)^i$ is bounded by a geometric sum times $O(1/x)$ by reserving one factor and taking $Cc\rho'<1/2$. Also $|h|x<\rho''$. The coordinate construction in Section 442 works on this larger disk, since the quotient has no zero for $|v|<2\pi$. Use the continued logarithm there. Thus $|\xi|\le C_{\rho''}/\sqrt x$.
+
+Choose $\gamma>0$ small enough for $m_0|h|$ and $\sqrt{m_0}|\xi|$ to be strictly inside the chart bounds of Section 421. This first proposal is holomorphic and $O(x^{-1/2})$ on the disk, giving the required coefficient estimate for it.
+
+On $|\epsilon|\le d/(m+n+x)$, for fixed small $d$, compare with the degree-$m$ chain starting another $4m$ steps out, $m\ge m_0$. At $m=m_0$ the direct polynomial can be used along the entire intervening path. Its defect is exponentially small in $m_0$ at every step, by the same choice of $\gamma$ reduced if necessary. It stays in the tube by the fixed prefix bound of Section 431. Hence the initial comparison costs at most $Ce^{-\lambda m_0}$ by polynomial transfer. Subsequent increments cost $Ce^{-\lambda m}$ on the disks with $m+1$ in place of $m$ by Section 448, with possibly smaller $\lambda>0$. These are the desired formal coefficients since the argument truncation does not affect orders through $n$.
+
+\clearpage
+\sct{453\quad Two estimates on a varying weight}
+Dividing the total Cauchy error by $(x/\rho)^n$ costs at most
+\[
+ C\sum_{m\ge m_0}e^{-\lambda m}
+ \left(\frac{\rho(m+1+n+x)}{dx}\right)^n
+ \le C'\sum_{m\ge m_0} e^{-(\lambda-c)m} C_1^{cx}.
+\]
+Here $c\le1$, $C_1>1$ is fixed and $1+m/x\le e^{m/x}$. Choose $c$ small after $\gamma,\lambda,d$ to obtain exponential decay in $x$. This proves Section 452. In the remaining range $n>cx$ use the crude estimate of Section 448, $\|S_{n,k}\|\le(C_2 n)^n$. Consequently the desired weighted bound holds initially for sufficiently small $b_0>0$, by taking $s=n/b_0$ in the supremum.
+
+\head{Growth in space.}
+Keep $b_0\le b\le b_1<a$ and $0<\delta<\min(c,b_0)/4$. Then
+\[
+ \partial_x\log W_b(n,x)=\min(b,n/x)-\delta(n/(x+n))^2 .
+\]
+For $n>cx$ and $x\le y\le x+1$, $n/y>c/2$. Thus throughout this step the derivative is between a fixed $d_1>0$ and $b_1<a$.
+
+\head{Growth in degree.}
+Write $W_b(n,x)=(x/\rho)^n e^{n F_b(n/x)}$ with
+\[
+ F_b(u)=\frac{\delta u}{1+u}+
+ \begin{cases}0& u\le b,\\
+ \log(u/b)-1+b/u& u>b .
+ \end{cases}
+\]
+This is strictly increasing. The difference $F_b(u)-F_b(u/2)$ has a uniform positive lower bound $2\eta$ for $u\ge c$ since it tends uniformly to $\log 2$ at infinity. Moreover for $b'\le b$ we have $0\le F_{b'}-F_b\le\log(b/b')$. Use successive steps from $b'$ to $b$ with $\log(b/b')\le\eta$.
+
+\clearpage
+\sct{454\quad A bounded inverse with the fold as boundary condition}
+At order $n$ write $Y_k=S_{n,k}$ and stop at the first $K$ with $n\le c(1+K)$. For $K>0$ we have
+\[
+ Y_k=P_kY_{k+1}+e_k\quad(0\le k<K),\qquad \Lambda Y_0=e_* .
+\]
+The remainders are analytic products of lower positive degrees and the scalar mesh, apart from the linear mesh term at $n=1$. This uses the full centering and the residual $\Psi$ of Section 447. Let $W_k=W_b(n,1+k)$. If $\|Y_K\|\le M W_K$, $\|e_k\|\le M W_k$ and $|e_*|\le M W_0$, then
+\[
+                       \|Y_k\|\le C M W_k\qquad(0\le k\le K)
+\]
+uniformly in $n$. In particular the inverse bound does not deteriorate when $K$ tends to infinity.
+
+Indeed $\|t_k\|\asymp x^{-3/2}$ by the critical derivative in Section 429 and the true orbit estimate in \texttt{Regular-review106.md}. For the finite initial steps use $t_0\ne0$ and the invertible transfers. The determinants of $C_k$ are uniformly bounded above and away from zero. Thus for $u_k=\det C_k\det(t_k,Y_k)$,
+\[
+ |u_k-r u_{k+1}|\le C M x^{-3/2} W_k.
+\]
+Summing backwards gives $|u_k|\le C'M x^{-3/2}W_k$ since $r e^{b_1}<1$. Write $Y_k=d_k t_k+w_k$ with $w_k$ perpendicular to $t_k$ in the Euclidean norm. The determinant bound gives $\|w_k\|\le C M W_k$. At zero $\Lambda t_0=1/2$ bounds $|d_0|\le C M W_0$. Subtracting tangent terms in the recurrence gives
+\[
+ |d_{k+1}-d_k|\le C M x^{3/2}W_k
+\]
+by bounded $P_k$ and $W_{k+1}/W_k\le e^{b_1}$. Sum forwards using $W_{k+1}/W_k\ge e^{d_1}$. This proves the bound. Merely estimating a product of inverse matrices would lose the backward decay in the determinant.
+
+\clearpage
+\sct{455\quad Closing the nonlinear estimate}
+Suppose the bound holds at $b'$. For the next $b$ let
+\[
+ M_N=1+\sup_{1\le j\le N,\,k\ge0}\|S_{j,k}\|/W_b(j,1+k).
+\]
+It is finite by Section 452. We may include the scalar mesh as an additional input, at constant cost. At a delayed input $k+1$ a whole product can be estimated at $x+1$ since $W_{k+1}/W_k$ is bounded. Thus use $y=x$ or $x+1$ with $n/y>c/2$ and, if necessary, take the gap $2\eta$ in Section 453 for $u\ge c/2$ from the start.
+
+Put $D=(y/\rho)e^{F_b(n/y)}$, so $D^n=W_b(n,y)$. For the input coefficients $Z_i$ at $y$ including mesh, we have uniformly
+\[
+ \sum_{1\le i\le n/2}\|Z_i\|D^{-i}=o(1)\qquad(n\to\infty).
+\]
+Indeed each term is at most $C e^{-\eta i}$ by the bound at $b'$ and the gap of Section 453. For fixed $i$ it tends uniformly to zero. As $y\to\infty$ this follows from Section 452 with its factor $y^{-1/2}$, and for bounded $y$ it follows from $D\to\infty$. The added mesh obeys both estimates as well.
+
+In each analytic product of $p\ge2$ positive degrees totaling $n$, designate one largest degree $j$. Its input divided by $D^j$ costs at most $C M_N$ for $n\le N$ by monotonicity. All other slots have index at most $n/2$. Summing them freely gives at most $C M_N\sum_{p\ge2}p C_3^p o(1)^{p-1}=o(1) M_N$ in normalized units, uniformly by the common analytic neighborhoods. Section 454 now bounds each order by a constant plus $o(1)M_N$. Absorb for large orders, treating finitely many others by their fixed bounds. This closes the step. Finitely many steps reach any $b_1<a$.
+
+Finally $S_{n,0}=v_n+t_0\Omega_n$. The exact gauge of Section 420 preserves the Borel radius between $\Omega$ and $\mathcal H$, as detailed next.\hfill$\square$
+
+\clearpage
+\sct{456\quad What would settle the physical question?}
+The remaining radius argument is elementary. For any fixed $A>0$ a bound $C n! A^{-n}$ survives multiplication by an analytic germ. Indeed at shift $j\le n$ use $(n-j)!/n!\le1/j!$ against an exponential coefficient bound. The same holds for division by an analytic unit. Multiplication or division by one mesh factor preserves the radius by allowing an arbitrarily small loss in $A$. Section 420 has analytic additive terms and $h/\epsilon$ is a unit. Here $\Omega$ already denotes the formal fold in $\epsilon$. This proves the final assertion of Section 455.
+
+\head{A scalar diagnostic.}
+Take a sequence with $\|v_n\|\ge n! R^{-n}$ for some fixed $R<A_f$. Then, for every $R<A<A_f$,
+\[
+ \frac{\|v_n+t_0\Omega_n\|}{\|v_n\|}=O_A((R/A)^n).
+\]
+In particular the component orthogonal to $t_0$ is exponentially small in relative norm along these indices. The phase is determined up to the same relative error by $\Omega_n=-2\Lambda v_n+O_A(n!A^{-n})$. The threshold depends only on the physical determinant and the zero-free coordinate disk. No nonzero singular coefficient is assumed in the proof.
+
+\head{Limits.}
+A fast transverse component could still have factorial growth with Borel radius at or beyond $A_f$. And an entire Borel transform alone would not imply ordinary convergence. In particular comparing finitely many alternating coefficients with a geometric sequence cannot decide the question. An infinite lower growth estimate for $v_n$ below $A_f$ would suffice. At the threshold the strict exponential gap used in Section 454 vanishes. We do not claim that the threshold is attained.
+

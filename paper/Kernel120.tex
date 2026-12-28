@@ -1,0 +1,33 @@
+\clearpage
+\sct{620\quad The first term that distinguishes the parities}
+
+Keep $c,D,Z_{m,k}$ from Section 616. Write $c_2$ for the vector of second spatial coefficients of the regular chart at zero mesh.
+
+\begin{theorem}[First correction at a remote site]\label{correction120}
+Under the same hypotheses, uniformly for $0\le k\le229$ as $m\to\infty$,
+\[
+ Z_{m,k}=[t^k]\left(cD(t)+\frac{(-1)^m}{\sqrt m}\,c_2D(t)^2\right)
+           +O\left(\frac{\log m}{m}\right).
+\]
+One has $c_2=(0,\gamma)$ with $|\gamma-.22104913288491|<10^{-14}$.
+The correction vanishes for odd $k>1$. At each positive even degree its oriented center contribution is negative at odd sites and positive at even sites.
+\end{theorem}
+
+\head{Proof.}
+Use the exact finite chart on $|t|\le5/(2\pi)$. There
+$V=1+O((\log m)/m)$ and $mh=2\pi t+O(1/m)$ by Section 616, so
+$(-1)^m\sqrt m\,s=D(t)+O((\log m)/m)$ uniformly. The first two regular coefficient functions differ from their zero-mesh values by $O(1/m)$. All higher spatial powers together cost $O(1/m)$ after normalization. Apply Cauchy and add the separate tube error of Section 613, of order $m^{-319.5}$ in these slots.
+
+For the second coefficient put $a=\alpha_c$, $b=\sinh a$, $g=\cosh a$, $p=\tanh a$, $A=1/p$, $r=e^{-4a}$. In the raw recurrence at zero mesh the degree-two multiplier is $+1$, so the first row has entries $(4,0)$ with zero forcing. Thus the raw second width is zero. Put
+\[
+ E_\pm=\tfrac12 a^2(1\pm A)^2 e^{\pm a},\quad
+ F=a(b+Ag)-Ab,\qquad G=(E_+-E_-)/2-AF.
+\]
+With $\ell$ the zero-mesh spatial scale, the second row gives
+\[
+ \gamma=-\ell^2\frac{(1-r)((E_++E_-)/2+(2+p)G-F)-4G}
+ {(1-r)(ag+(2+p)ab-b)-4ab}.
+\]
+No degree-one term enters degree two under the odd coordinate substitution. The denominator is below $-1$ and the interval evaluation is in \texttt{kernelcheck120.py}. Finally $D(ix)^2=\pi x\cot(\pi x)-i\pi x$. Apply the coefficient signs in Section 616.\hfill$\square$
+
+This identifies the direction of the leading parity correction. The finite exceptional intervals require the separate estimates of Sections 618--619.

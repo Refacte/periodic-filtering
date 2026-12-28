@@ -1,0 +1,198 @@
+\clearpage
+\sct{541\quad From eventual signs to a finite threshold}
+This section gives a usable transfer test and then a very large witness for the particular series. Throughout $A=2\pi^2$, $f(x)=B_\epsilon(Ax)$ and $0<K<L$ are as in Section 530. Put
+\[
+ g(x)=f(x)+K\log(1-x)-L\log(1+x),\qquad
+ a_k=[x^k]f=A^k B_{k+1}/k!.
+\]
+In a slit disk of radius $1+\delta$, let $M_o$ bound $|g|$ on the outer circle, including the limiting values on both lips. Use local log multipliers $\Lambda_\pm$ in the variable $x$, with values $-K,L$ at $1,-1$ respectively.
+
+\begin{theorem}[A finite sign test]\label{test112}
+Suppose $0<\delta\le1$ and $|\Lambda_\pm'(\pm(1+u))|\le P_\pm$ for $0\le u\le\delta$. For $k\ge2$,
+\[
+ \left|a_k-\frac{K-(-1)^kL}{k}\right|
+ \le \frac{P_++P_-}{k(k-1)}+\frac{M_o}{(1+\delta)^k}.
+\]
+Consequently $(-1)^n B_n>0$ for all $n\ge N$ if $N\ge3$ and
+\[
+              P_++P_-+2M_o/\delta^2<(N-2)(L-K).
+\]
+For $D\ge0$, if $|\Lambda_\pm'(\pm(1+u))|\le T e^{Du}$ and $M_o\le e^w$, a sufficient test for all $n\ge k_0+1$ is
+\[
+ k_0\ge\max(2,4D),\qquad k_0\delta/4\ge w,\qquad
+                 32T+64/\delta^2<k_0(L-K).
+\]
+\end{theorem}
+
+\head{Proof.}
+The outer integral costs at most $M_o(1+\delta)^{-k}$. The jump of $g$ divided by $2\pi i$ has modulus at most $P_\pm u$ on each segment. Use Section 540 and retain the quadratic binomial term for the first test. For the second test use $\log(1+u)\ge u/2$ to bound the two segments together by
+\[
+  2T\int_0^\infty u e^{-ku/4}\dd u=32T/k^2.
+\]
+The outer term costs at most $e^{-k\delta/4}\le64/(k\delta)^2$. Both tests make the total error strictly smaller than $(L-K)/k$. Now shift the index.\hfill$\square$
+
+\head{Why an outer bound is needed.}
+Adding a polynomial supported at one late order changes that sign without changing either local log multiplier. Small errors in the amplitudes alone cannot certify a starting order.
+
+\clearpage
+\sct{542\quad An explicit witness for this filter}
+Use the integers
+\[
+ \mathcal P=2^{2^{10^8}},\quad R_s=\mathcal P^{10000},\quad
+ S=R_s^3,\quad \mathcal M=2^{S^{10}},\quad Y_*=\mathcal M^{100}.
+\]
+\begin{theorem}[An upper bound for the onset]\label{finite112}
+For the regular physical coefficients after the subtraction in Section 420,
+\[
+                (-1)^n B_n>0\qquad(n\ge 1+2^{340}Y_*).
+\]
+\end{theorem}
+
+\head{Scope.}
+This is an effective existence result. The least possible index is unknown. The bound makes no sign prediction in the long interval preceding it. We give the proof in Sections 542--547 with detailed inequalities in \texttt{Local112.md}, \texttt{Rim112.md} and \texttt{Onset112.md}. These supplements are part of the argument.
+
+\head{Fixed analytic data.}
+Use the determinant chart in Section 521 with prefix 60. The step on normalized corrections has the form
+\[
+ T_s(d,b)=(d+V(s)G,r_0 b+J),\qquad
+ V(s)=-s(h+s^2)/(2(1-\sigma s^2)).
+\]
+The size bound for $\sigma,G,J$ and the state map is $\mathcal P$ on coordinate disks of radius $1/\mathcal P$. To check it start with a size bound $Q=2^{1024}$ on radius $1/Q$. A Cauchy extraction through order 100, an elementary composition, a removable division or a regular implicit solve with central inverse $\le Q$ costs at most $Q\mapsto Q^{10000}$ in size and reciprocal radius. For the solve iterate with the central inverse on radius $Q^{-10}$ with data changes $\le Q^{-20}$. The derivative is at most $2Q^{-4}$. The finite construction through degree 65 takes fewer than $10^6$ such layers.
+
+For odd $i\ge3$ the pencil determinant at $(-e^{-h/2})^i$ divided by $h$ has central value $(i-1)(1-r_0)\det C/2$. Use the exact removability of the chart equations before applying the estimates. The test \texttt{local112.py} checks the central divisors including the two-cycle determinant. It also gives $1.8<\sigma(0)<1.95$.
+
+At the seed $S+\omega$ use radius $2^{-24}$ in the spatial variable. The regular critical inverses are bounded by $2^{30}$ on every translate down to $\omega+1$ by the tile and infinity enclosures. The terminal residual obeys $\Re F_y<-.099$, $|F_{\zeta\zeta}|>.009$ at the critical point, by Cauchy on the error in $F_\zeta$. With $Q_*=(2\mathcal P)^{10S+100}$ the chain and stationary solve cost at most $Q_*^{40}$ on input radius $Q_*^{-40}$. Here $Q_*^{100}<\mathcal M$.
+
+\clearpage
+\sct{543\quad A second choice of short approximants}
+We rebuild the annular contour using finite signed trees. A change of proposals on only the short side of a jump comparison would require control on its exponential scale. No such identification of two different proposals is used.
+
+Use the signed trees of Sections 522--526 with tilt $\pi/3$, length exponent one and common base $R_s$. Write $D_l=(d_l,b_l)$ for the correction sum through cost $l$, and $X=-\Phi_1$. For $l\ge10R_s+100$ on $|h|\le1/(4l)$ and $|s|\le1/(3\sqrt l)$ the tree estimates give
+\[
+ \|D_l\|\le\mathcal P^{-30},\quad
+ \|D_l-D_i\|\le C_T e^{-i}\ (i\le l),\quad
+ \|T_s(D_l(X(s)))-D_l(s)\|\le C_T e^{-l}
+\]
+with $C_T=\mathcal P^{100}$. Indeed the enlarged obstacle has diameter below $2l$, and the small numerator of the weighted sum is at most $\mathcal P^{100}/\sqrt{R_s}$. The same bounds apply at starts passing the exclusion test through cost $l+5$. See \texttt{Rim112.md}, Parts 2--4.
+
+\head{The stronger residual.}
+At zero the graph vanishes. At the two cycle points only the even primitive can contribute to the slow value. Fast terms vanish by induction on the children. Hence the residual vanishes at all three roots of $V$ exactly. Divide analytically and bound the quotient on $|s|=1/(5\sqrt l)$, $|h|=1/(8l)$ where $|V|\ge1/(200l^{3/2})$. The maximum principle gives throughout this smaller polydisk
+\[
+ \|T_s(D_l(X(s)))-D_l(s)\|\le 200 C_T l^{3/2}e^{-l}|V(s)|.
+\]
+In coordinates $(d,b)=(\tau+d_l(\Phi_\tau s),B+b_l(\Phi_\tau s))$ on $|s|\le1/(10\sqrt l)$ the translated step consequently satisfies
+\[
+ |\tau'-\tau|\le C|V|(|B|+e^{-l/2}),\qquad
+ |B'|\le |B|/2+C|V|e^{-l/2}.
+\]
+Use $C=\mathcal P^{200}$. Cauchy costs $10 C_T\sqrt l$ on the graph derivative. The fast adjustment from the change of time costs only $O(\sqrt l\,|V|^2)$ times the discrepancy, with the constants of Part 3.
+
+\head{Probe.}
+The graph at the fixed seed followed by the regular chain gives position $\widetilde\Omega_l$ and scalar $\widetilde P_l$. Set $c=2^{-12}$. For $l\ge\mathcal M^{40}$ the increments cost at most $\mathcal M^{10}e^{-l}$ on $|h|\le2c/(l+1)$. To enter the stationary neighborhood, telescope from cost $\lceil S^2+10R_s+100\rceil$ and use Cauchy on the seed increments.
+
+\clearpage
+\sct{544\quad Which errors may be divided by the jump}
+Take $p=2^{-24}$, $r=2^{-18}$ and $\alpha=2^{-54}$. For $h=z/y$ on the two upper rays of Section 535 take
+\[
+ m\le cy\le m+1,\quad N=\lfloor 3\pi m/(2c)\rfloor,\quad
+ n=\lfloor ry\rfloor,\quad j=\lfloor\alpha n\rfloor,\quad y\ge Y_*.
+\]
+The arc comparison to the actual scalar costs $\mathcal M^{20}(1+y)^3e^{-j/2}$ by following the lower cost graph on the exterior tracks. At the cycle use its common value and invert the mean. On the corridor from the probe back to the fixed seed one has $|hY|<4.8$ and the seed preimage $w$ satisfies $|h(w-w_0)|<2\pi$ for every obstacle point $w_0$, with $\Re w>R_s$. This proves admissibility through cost $m+5$. These estimates identify the physical germ on both arcs by the argument of Section 512.
+
+\head{Two scales.}
+In the probe slab and on the bottom paths one has $|s|\le2/\sqrt y$. Use cost $m$ there. The side, fast and bottom errors cost at most $\epsilon_y=e^{-cy/4}$. In particular $c/4>Ap$. On the outer portions of the central returns one has only $|s|\le100/\sqrt{pry}$. Use cost $j$ there. The $2n$ exact central steps at heights $\pm R_s$ define analytic first harmonics $U_n,L_n$ as in Section 538. Products cost at most two, and the final third of the block damps its fast input. Inserting one step at each end changes the time by at most
+\[
+ \mathcal M^{10}(1+n)^3(2^{-n/3}+e^{-j/2})
+\]
+on common disks $|h|\le c/(n+1)$. The same estimate holds for a unit translation with character reversal. Thus the first harmonics at the edges agree within $\Delta_y=e^{-2^{-78}y}$ after including the projection weights.
+
+\head{Mean.}
+On the negative ray let $E=e^{-i\pi Q'}$, $v^2=|E|$. On the midline the remainders after the mean and first harmonics of Section 534, including two derivatives for the left chain, cost in total
+\[
+ \mathcal M^6\{v\Delta_y+v^2+(1+y)\epsilon_y\}.
+\]
+The separate bottom estimate bounds the mean of $S_\chi$ by $100(1+y)\epsilon_y$. Averaging the composition first gives $|D_\chi|\le\mathcal M^{10}v$. The mean of $S_1'D_1$ is $-i\pi L_nU_n E$. All other first-order products gain another factor of $v$ or have zero mean. Hence
+\[
+ |\mu_\chi-i\pi L_n U_n E|
+       \le\mathcal M^{40}\{v^2\Delta_y+v^3+(1+y)\epsilon_y\}.
+\]
+
+\clearpage
+\sct{545\quad The uniform relative estimate}
+At bounded heights each first-harmonic error on the negative ray gains $v^2$ directly. On the positive ray the corresponding factor is $e^{-Apy}$. The opposite rim and the vertical sides cost less than the allowance of the preceding section. Translate the probe before charging its transverse error. In this frame the regular chain gives
+\[
+ \left|(F_{\rm side}-\widetilde P_m)/h-D/2\right|
+                      \le\mathcal M^{10}(1+y)\epsilon_y .
+\]
+Indeed both stationary equations are evaluated with the translated position and the actual current center. The center derivative is taken holding the delayed data fixed. This comparison incurs no derivative of the time displacement.
+
+The integer character cancels the phase of $N$. Replace $\widetilde\Omega_m$ in that phase by $\widetilde\Omega_n$ using the common disks and telescoping. With $\nu=2^{-90}$,
+\[
+ \begin{aligned}
+ C_{A,n}&=-L_n e^{-i\pi\widetilde\Omega_n}/2,\\
+ C_{-A,n}&=e^{A\sigma}U_n(e^{i\pi\widetilde\Omega_n}+i\pi L_n)/2,\\
+ \left|e^{a/h}(F_{\rm side}-\widetilde P_m)/h-C_{a,n}(h)\right|
+       &\le e^{-\nu y},\qquad a=\pm A .
+ \end{aligned}
+\]
+The error before division by $e^{-Apy}$ is at most
+\[
+ \mathcal M^{100}(1+y)^3
+ \{e^{-Apy}\Delta_y+e^{-3Apy/2}+\epsilon_y\}.
+\]
+This proves the relative estimate for either annular choice, since every exponent after division exceeds $\nu$ with slack. The $C_{a,n}$ for $n\ge\mathcal M^{40}$ have norm at most $\mathcal M^4$ on $|h|\le c/n$ and increments at most $e^{-\nu n}$ on $|h|\le c/(n+1)$. Their critical limits are those of Section 538 by the vanishing end corrections and critical uniqueness.
+
+\head{Where a direct argument fails.}
+An error $v\Delta_y$ in the unprojected mean could be larger than the jump. The extra factor is supplied by the product and the exact integral of the first derivative mode. Replacing $L_nU_n$ by a squared modulus would also destroy the analytic parameter estimate.
+
+\head{Reading Section 533.}
+On the right use the relevant minima, on the left the relevant maxima. Opposite extrema can occur at odd multiples of $\pi$. On the left at $Y=x-it$ the phase is $-(\beta x+pt)/y$. The bounds needed there use only the one-sided extrema.
+
+\clearpage
+\sct{546\quad Bounding the rest of the circle}
+Set $d=2^{-160}$, $e_0=d^2/4$, $\delta=e_0/2$, $R=1+\delta$. Outside the disks of radius $d$ about $\pm1$ the circle $|x|=R$ satisfies $|\Re x|\le1-e_0$. We claim that $|f(x)|\le\exp(\mathcal M^5)$ on this part. The bound uses a separate directional sum of the signed trees.
+
+Write $\xi=x/R$. In the rectangular construction of Theorem 129 take
+\[
+ \gamma=11/10,\quad \beta=(1-e_0/2)/(2\pi R),\quad
+ \lambda=\pi(1-e_0/8),\quad \cos\theta=e_0/1000.
+\]
+Take both the obstacle thickening and the extra collar fraction equal to $e_0/10000$. The pole clearance follows from
+\[
+ \max(|\Re\xi|,|\Im\xi|/\gamma)\le(1-e_0)/R,\qquad
+ \lambda-AR\beta>e_0 .
+\]
+For total cost $m$ put $N=m+S^3$. Use the union of the disk $|Nh|\le1/4$ and the disk $\Re(\xi/(Nh))\ge\beta$ with zero added. For differences $w$ of obstacle points including the fixed seed test, $|hw|<24$ and $|hw-2\pi i l|\ge e_0/16$ for every nonzero integer $l$. Thus $E_h(w)=(e^{hw}-1)/h$ has lower Lipschitz bound $2^{-450}$ on the hull. Its upper bound is $2^{35}$. The normal escape estimate gives a primitive constant $2^{1500}/\sqrt{R_s}$.
+
+With correction radius $1/(2\mathcal P)$, the weighted source majorant closes at $\mathcal P^{-4}$. Indeed the ray exponent margin exceeds $e_0/4$ and $r_0\exp(\gamma\lambda)<3/4$. The seed states have increments at most $e^{-\lambda m}$. For $m\ge\mathcal M^4$ telescope from $S^{12}$ and use Cauchy on this first term. The seed error to its critical value is less than $1/(4\mathcal M)$. This allows the finite regular continuation from Section 542.
+
+The mesh perimeter before scaling by $1/N$ is below $8\pi$. The first term at $m=\mathcal M^4$ costs at most $64e^{70}\mathcal M N e^{AR\beta N}$. The subsequent terms on the next domains cost at most
+\[
+ 64 e^{70}\mathcal M e^{AR\beta(S^3+1)}
+ \sum_{m\ge1}(m+S^3+1)e^{-e_0 m}.
+\]
+This gives the claim by geometric summation. The contour is chosen separately for each $x$. The identity with $f$ follows from the physical germ. See \texttt{Onset112.md}, Parts 5--6 for the domain and majorant bounds.
+
+\clearpage
+\sct{547\quad The contribution near the two endpoints}
+Use the annuli of Section 544 starting at $m_0=cY_*$ so $Y_0=Y_*$. At $|t-a|\le\tau=2Ad$ we have
+\[
+             \tau<\min(\nu/2,\nu r/6,c/2-Ap).
+\]
+In Section 539 take $b_0=c/2$ and bound the analytic mesh factor and its $t$ derivative by $e^{70}$. The first analytic input has norm at most $\mathcal M^4$ and subsequent differences at most $2e^{-\nu j}$. For the two analytic coefficients of the $k$th moment before the factor $Y_j^{-k}$ use
+\[
+           (15+\log Y_j)e^{3\tau Y_j}.
+\]
+Indeed the polynomial multiplying $e^{-x}$ in the entire remainder of $E_{k+1}(x)$ has coefficients $(k-1-l)!/k!$ in $(-x)^l$, $0\le l<k$. Split $\log(\zeta Y_j)$ on the inward radius as in Section 539. The first term retains $e^{3\tau Y_*}$. The rest sums geometrically with exponent $\nu/2$. The initial circle costs at most $e^{70}\mathcal M^{10}Y_*e^{2AY_*}$. The short arcs sum with decay at least $1/2$ per order and the normalized radial remainder costs at most $2e^{70}/\nu$. Thus both analytic coefficients are bounded by $e^{200Y_*}$. With Section 546 this gives $M_o\le e^{201Y_*}$.
+
+\head{Regroup only the logarithmic term.}
+The factor $Y_j^{-k}$ cancels against $Y_j^k$ in the coefficient of $E_1$. Hence we can expand the first log contribution back to $j_*=\mathcal M^{40}$ by telescoping Taylor coefficients at zero. This needs no actual jump comparison before $Y_*$. Cauchy on $b_0/j$ now bounds each normalized derivative at distance $u$ down its slit by
+\[
+ A e^{70}\left[\mathcal M^4(1+2^{13}j_*)e^{2^{13}Au j_*}
+ +2\sum_{j>j_*}(1+2^{13}j)e^{-\nu j/2}\right]
+ \le\mathcal M^{45}e^{2^{13}Au j_*}.
+\]
+The analytic remainders keep their original lower limits. Use Theorem~\ref{test112} with $T=\mathcal M^{45}$, $D=2^{13}A j_*$, $w=201Y_*$ and $k_0=2^{340}Y_*$. Then $k_0\delta/4=2^{15}Y_*$ and $L-K>4503000000$. Both strict budget tests hold. This proves Theorem~\ref{finite112}.\hfill$\square$
+
+\head{Practical question.}
+A much smaller certificate would require estimates of the actual boundary values or a different sign argument. A bound of this size cannot be combined with a direct prefix calculation to settle all orders.

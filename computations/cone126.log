@@ -1,0 +1,25 @@
+reference reserve, unit, full [12.09733 +/- 5.13e-6] [2.266589e+29 +/- 1.11e+20] [2.741967e+30 +/- 6.50e+23]
+PASS conditional masses at .005813 and .005063
+PASS infinite tail margins, 1 + 570/m at 800
+PASS threshold 0 1 417 [0.00581235 +/- 4.92e-9] all other modes below [0.005812323390 +/- 3.28e-13]
+PASS threshold 0 0 404 [0.00506249 +/- 4.41e-9] all other modes below [0.005062410213 +/- 3.64e-13]
+PASS threshold 1 0 386 [0.00823550 +/- 6.47e-9] all other modes below [0.008235457777 +/- 2.65e-13]
+PASS sharp primitive majorant and singular weight, finite portion
+primitive budget for Q [2.747601e+30 +/- 6.56e+23]
+PASS primitive corollary
+PASS uniform 0 0 42.55 77 targets through 325
+common center x 1000 1091
+smallest ratio 281 [1.00009 +/- 5.00e-6]
+PASS uniform 0 4 1165 68 targets through 316
+common center x 1000 1063
+smallest ratio 273 [1.00045 +/- 3.56e-6]
+PASS uniform 1 0 42.09 77 targets through 325
+common center x 1000 1082
+smallest ratio 281 [1.00015 +/- 2.86e-6]
+PASS uniform 1 4 882.6 68 targets through 316
+common center x 1000 1056
+smallest ratio 273 [1.00059 +/- 3.39e-6]
+total projected cost squared 0 0 42.60 281 [0.9987032976 +/- 1.77e-11]
+total projected cost squared 0 4 1166 273 [0.9987571320 +/- 4.13e-11]
+total projected cost squared 1 0 42.12 281 [0.9996268869 +/- 2.47e-11]
+total projected cost squared 1 4 883.45 273 [0.9986849099 +/- 3.44e-11]

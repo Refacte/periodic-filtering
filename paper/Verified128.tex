@@ -1,0 +1,136 @@
+\clearpage
+\sct{761\quad What all the paths say}
+
+The previous pages are retained as the record before completing
+the residual tests. Use the physical identification, branch,
+tube and outward arithmetic assumptions of Sections 655--661,
+676--678, 705--706 and 747. Retain the upper bounds for the
+analytic addition of Section 659 and its lower bounds as well.
+The new calculation starts directly from the exact dyadics.
+
+\begin{theorem}[Extended physical prefix]\label{prefix128}
+With the original terminal bound at the proposed positions and
+the complete residual evidence, the Section 659 coordinates satisfy
+\[
+ X_{229}<-4.30,\qquad X_{230}>16.88,\qquad
+ X_n>24.52\quad(231\le n\le256).
+\]
+On the additional scalar replay and finite disk premises of
+Section 763 the signs extend through 261, with $X_{261}>.50$.
+\end{theorem}
+
+\head{Evidence.}
+At node $i$ write $R_i$ for the maximum regular residual,
+$F_i$ for the maximum at the fold and $T_i$ for a terminal
+error bound at the proposed position. Use raw complex moduli.
+For the first assertion we need $R_i,F_i<10^{-1160}$ and
+$T_i<10^{-1150}$. The stronger pointwise tests are
+\[
+ R_i,F_i<10^{-1171},\qquad T_i<3\cdot10^{-1172}.
+\]
+The 215 files in \texttt{circle128} include the two original
+pilots and the 213 new sweeps. They record the positions and
+the two residual maxima. Successful exits also matter.
+See also \texttt{TransferReview128.md} and \texttt{PhaseReview128.md}.
+
+\head{Correction for the mean.}
+The incoming upper bounds from these runs fail the mean test.
+For 27 nonreal indices in \texttt{refined128} repeat the
+proof at a new position $y_i'$ with all three costs below
+$10^{-1176}$ and $|y_i'-y_i|<10^{-1165}$. Charge
+$\widetilde R_i=10^{-1175}$ there and $R_i$ elsewhere.
+Then \texttt{evidence128.py} verifies
+\[
+ ( \widetilde R_0+2\sum_{i=1}^{214}\widetilde R_i)/429
+       <1.68\cdot10^{-1173}.
+\]
+See \texttt{Mixed128.md} for the new sweeps. Keep the original
+dyadics throughout the Fourier transform.
+
+\clearpage
+\sct{762\quad Separating the terminal error}
+
+\head{Proof of Theorem~\ref{prefix128}.}
+Use $J=2450$, $M=21000$, $\rho=6381510/10^{12}$ and
+the majorant matrices $A_j$ of Section 705.
+Upper bound $E(t)$ there by $1+t/2+t^2/(6(1-t/4))$.
+For the first component at $J$ start with row $\ell=(1,0)$.
+For $J\le j<M$ charge $1.087(\ell_1+\ell_2)R_i$ and then
+replace $\ell$ by $\ell A_j$. The upper matrices preserve
+the cone of vectors with first entry at least the second,
+both nonnegative, by the first column and row sums.
+Thus this also bounds the second component. The resulting
+common bound including the initial pair is
+\[
+ U_i=294000R_i+143T_i.
+\]
+Indeed the accumulated coefficient is below $293938$
+and the final $4(\ell_1+\ell_2)<143$.
+
+Use the right defect of the polynomial inverse at the fold.
+The resulting price in the stripped output is bounded by
+\[
+\begin{split}
+ E_i\le{}&77000000(3.38)R_i+59120(1.359)U_i+3.94F_i\\
+        &+2\cdot10^{-30}\max(3.38R_i,1.359U_i,F_i)\\
+ \le{}&2.39\cdot10^{10}R_i+1.15\cdot10^7T_i+4F_i.
+\end{split}
+\]
+Here the correction uses the defect below $2\cdot10^{-42}$
+of Section 706, including the segment price. At a refined node multiply the position
+change by $|-\log(1-z)/(2z)|<.501$. Since
+\[
+ .501\cdot10^{-1165}+2.39\cdot10^{10}10^{-1176}
+ <2.39\cdot10^{10}10^{-1175},
+\]
+the new charge covers the return to the original position.
+The ordinary and stronger pointwise prices are below
+$1.151\cdot10^{-1143}$ and $2.4\cdot10^{-1161}$.
+The corrected mean price $4.05\cdot10^{-1163}$ is used
+only in the linear functional. Tube tests remain pointwise.
+
+The direct transform of \texttt{transfer128.py} includes
+the infinite replacement with exponent $k+5$, $k=n-1$,
+and the alias estimate at radius $1.033$ of Section 676.
+With the ordinary terminal charge it proves the first assertion.
+
+\clearpage
+\sct{763\quad The extra arithmetic for the final five signs}
+
+For the stronger assertion assume deterministic identity of the
+scalar preamble on replay and the midpoint arithmetic of the
+pinned implementation. The five lines per node cannot establish
+these facts alone. The separate replay in \texttt{arg128.py}
+regenerates all 215 mesh and time solves through the normalized
+terminal argument. The midpoint time has residual below
+$4\cdot10^{-1177}$ with inverse gain below two. Evaluation on
+the resulting box gives an argument within $7\cdot10^{-1171}$
+of the midpoint used in the original sweep. The degree-2001 polynomial
+has derivative below $.04$ there by the coefficient bound
+in \texttt{TransferReview128.md}. The midpoint Horner price,
+including coefficient errors, is below $5\cdot10^{-1175}$.
+Hence $T_i<3\cdot10^{-1172}$.
+
+For the finite function use the radius $1.08$ calculation in
+that review. The terminal spatial argument is below $.0199$,
+the comparison at $J$ uses $.02382$
+and the propagated change is below $4.2\cdot10^{-60}$.
+The converted terminal cost is below $1.3\cdot10^{-59}$.
+Applying the projected inverse gives a finite scalar bound
+below $10^{-51}$. Only the alias uses this wider disk.
+The passage to infinity keeps the original moving disks.
+
+At 261 the center exceeds $26.17558$ and the two fixed costs
+together are below $.195$. Subtracting also the mean charge
+multiplied by the transform factor gives a lower bound above
+$.506$. The pointwise test alone gives $X_n>26$ through 260
+starting at 257. All comparisons use balls in the cited scripts.
+This concludes the proof.\hfill$\square$
+
+\head{The first unsettled order.}
+The fixed charge at order 262 already exceeds 67 in this
+calculation. This says nothing adverse about the actual sign.
+With both sets of premises the permanent onset is either 230
+or at least 263. With the ordinary terminal argument alone
+replace 263 by 258. Neither dichotomy assumes the next sign
+fails.

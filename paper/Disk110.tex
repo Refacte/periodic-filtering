@@ -1,0 +1,290 @@
+\clearpage
+\sct{517\quad The exact Borel radius}
+The question left open in Section 514 concerns the distance to the nearest singularity, including all complex directions. Set $A=2\pi^2$, $a_0=4\alpha_0$, where $\alpha_0$ is the positive root of $\alpha_0=\tanh(2\alpha_0)$. Recall that $a_0>\pi$.
+
+\begin{theorem}[Exact disk and directional continuation]\label{disk110}
+In either $h$ or $\epsilon$, the derivative Borel transform of the physical regular expansion has radius exactly $A$. It extends as a single-valued holomorphic function to
+\[
+       \boxed{\qquad |\Re t|<2\pi^2,\qquad |\Im t|<2\pi a_0 .\qquad}
+\]
+The positive endpoint $A$ is singular. Only $-A$ could be another singularity on this circle. In the physical parameter
+\[
+              \limsup_{n\to\infty}
+              \left(\frac{|B_n|}{n!}\right)^{1/n}=\frac1{2\pi^2}.
+\]
+\end{theorem}
+
+\head{Ingredients.}
+Theorem~\ref{divergence109} supplies the upper bound. Its two oriented junctions alone give a narrow continuation near the positive axis. We obtain the lower bound independently by constructing a new sequence of analytic approximants. Each term makes finitely many complex shifts. The full sum of the distances traveled controls the mesh disk on which that term is analytic.
+
+The slow shift has a constant Fourier mode. We invert it by a holomorphic primitive using a chart that fits both the equilibrium and the two-cycle. For the oscillatory part the first frequency is $\pi$. The primitive and the oscillatory shifts have to coexist on one domain. The obstruction to that domain comes from a spatial separation $2\pi i/h$. The two constants produce the radius $2\pi^2$. The transverse multiplier $e^{-a_0}$ gives a better bound in the imaginary direction.
+
+We review the upper obstruction first. Sections 520--527 prove the lower bound. Section 528 gives the rectangle. The last section uses the singularity and the disk together to obtain an asymptotic for explicit positive averages of the coefficients.
+
+\clearpage
+\sct{518\quad An independent calculation of the upper obstruction}
+The line reviews of Theorems~\ref{divergence109}--\ref{endpoint109} are in \texttt{InspectHorn110.md}, \texttt{InspectPass110.md} and \texttt{InspectEnd110.md}. We give a second construction of the numerical input to the proof.
+
+\begin{theorem}[Four-point enclosure]\label{independent110}
+In the conventions of Sections 506--507, each coordinate of $c_1$ lies within $7\cdot10^{-23}$ of the corresponding coordinate of
+\[
+        .1060943454443164712792+.0260907204060988287429i .
+\]
+In particular $|-\lambda_\epsilon-241.725963176696733517|<10^{-18}$.
+\end{theorem}
+
+\head{Proof.}
+The standalone interval calculation \texttt{fresh110.py} starts with a sign bracket for the rate. It reconstructs the linear normalization from the cubic obstruction, the time coefficient from degree five and the remaining odd coefficients by affine interpolation of the obstructions two orders later. It uses the endpoint exponentials for the two rows. Cauchy tails beyond 549 give the frame and defect tests in Section 506. The analytic zero coefficients follow from the triangular equations.
+
+At $Y=m/2-35.5i$, $0\le m<4$, use character plus and both directions up to index $4712$. Two-dimensional Newton steps propose the states. Direct interval tests bound each of 37,696 interior residuals by $10^{-106}$ and each of eight joins by $10^{-85}$. Both infinite tails are charged. For $H=35.5$ use
+\[
+ P=\tfrac14 e^{\pi H}(d_0+i d_1-d_2-i d_3)
+\]
+with the proposed left translations. Only indices $1$ modulo four survive. The sharper Fourier bound $|c_l|\le 2\cdot10^{-15}e^{27\pi l}$ from the time estimate gives
+\[
+ |c_1-P|\le10^5 G e^{\pi H}+
+     2\cdot10^{-15}\frac{e^{(135-4H)\pi}}{1-e^{-4(H-27)\pi}},
+\]
+where $G$ bounds the weighted forcing of each orbit. The interval upper bound on the sum is below $3.4\cdot10^{-23}$.
+
+\clearpage
+\sct{519\quad Checking the real branch and the junction}
+For the stationary phase we can identify real delayed preimages by a convexity test. At a fixed delayed input, use $x=\chi-T$, $k=x+2$, $w=(2+\chi-G_1)/k$ from the first row. Here $G_1$ denotes the delayed first component. The derivative in the remaining center of the eliminated row has the sign of
+\[
+ \Theta=x^2+w^2-4+2xH(w),\qquad H(w)=w\coth(\alpha_0w)-1/\alpha_0 .
+\]
+Indeed its factor is $e^{\alpha_0 T}\sinh(\alpha_0 w)/(\alpha_0 k w)>0$. The determinant has the same sign. As a function of $k$,
+\[
+ \Theta''=2+\frac{6w^2-8wH'(w)+2xw^2 H''(w)}{k^2}>0 .
+\]
+Use $0\le H''\le2\alpha_0/3$, $x>-.62$ on the inherited collar, and $\alpha_0<.958$. Thus there is only one interval of negative determinant, with at most one preimage there. The script verifies the delayed boxes by contraction, then checks opposite stationary signs on a bracket of radius $10^{-26}$ about the value in \texttt{Constant103.md}. Combining this phase with the Fourier enclosure proves the result. The inherited identification of the right germ, the real branch bounds and the simple collision are used here.\hfill$\square$
+
+\head{Rechecking the passage.}
+In Section 510 the exponential rate $\kappa=.0202$ suffices, since $.03\log2>.0207$ and the chart error has the larger rate $3.5\log(1/.6)/2>.89$. Thus $2\pi^2p<\kappa$ for every fixed $0<p<.001$. The argument needs no uniform limit as $p$ tends to zero. The period changes the character once, the integer terminal shift cancels its own character and the stationary residual is evaluated at the translated argument. The upper and reflected radial pieces pick out the imaginary part. A real exponential alone would still give no logarithm. In the endpoint calculation integration in the Borel variable must precede absolute summation at the singular end.
+
+\clearpage
+\sct{520\quad A chart with a divisible time error}
+Write $s=\xi$, and denote the local backward map by $H_h$. Suppress the parameter in
+\[
+ V(s)=-\frac{s(h+s^2)}{2(1-\sigma(h)s^2)},\qquad
+ \partial_w\Phi_w(s)=V(\Phi_w(s)),\quad \Phi_0(s)=s,\qquad X=-\Phi_1 .
+\]
+Differentiating the coordinate of Section 421 gives this flow and the signed shift. We use the full construction in \texttt{Chart110.md}.
+
+\begin{theorem}[Time and transverse coordinates]\label{chart110}
+There are analytic vector germs $\varphi,e$, with $\varphi$ matching any prescribed fixed prefix through degree $K\ge4$ of the exact chart, such that in
+\[
+  Z(s,d,b)=\varphi(\Phi_d s)+e(\Phi_d s)V(\Phi_d s)b
+\]
+the step from delayed corrections $(d,b)$ at $X(s)$ to current corrections at $s$ is
+\[
+                   (d+V(s)G,\ r_0 b+J),\qquad r_0=e^{-a_0}.
+\]
+Here $G,J$ are analytic in $(s,h,d,b)$ and
+\[
+  J=O((|h|+|s|^2)|b|+|V(s)|),\qquad J(0,h,d,0)=0 .
+\]
+The identities hold as germs, including the zeros of $V$.
+\end{theorem}
+
+\head{Proof.}
+With $q^2=-h$ the exact formal chart at $\pm q$ gives the Taylor series of the analytic cycle by the regular two-cycle equations. Each substitution involves finitely many coefficients at a fixed order in $q$. Write these states $p(\pm q)$. The formal derivative $j(q)$ of the chart in $s$ at $q$ satisfies
+\[
+ j(q)=B(q)j(-q),\qquad B(q)=X'(q)D H_h(p(-q)).
+\]
+The product $B(q)B(-q)$ has the simple eigenvalue one by Theorem~\ref{cycle104} or by the formal identity and analyticity. Symmetrize an analytic eigenvector $v$ by $(v(q)+B(q)v(-q))/2$, normalized to the correct constant. The remaining formal factor is an even scalar unit, which can be truncated to any prescribed accuracy while preserving the exact one-step relation.
+
+\clearpage
+\sct{521\quad Matching the three zeros}
+Take $L=K+4$ and the chart through degree $L$. Correct degrees $K+1$ through $K+4$ by Hermite interpolation to the exact cycle values and the preceding analytic derivatives. In the variable $s/q$ the four interpolation data for the discrepancy are $O(q^{L+1})$, including derivatives in that variable. The matrix at $\pm1$ is invertible since a polynomial divisible by $z^{K+1}$ of degree at most $K+4$ cannot also have two double roots at $\pm1$ unless it vanishes. Dividing the four coefficients by $q^i$ is regular and gives even functions of $q$ by symmetry.
+
+The step residual of $\varphi$ now has the factor $s^{K+1}(h+s^2)^2$. Indeed it vanishes to the stated order at the origin in $s$, and it and its $s$ derivative vanish at $h=-s^2$. Divide successively in the coordinates $(s,h+s^2)$. The result is a multiple of $s^{K-1}V(s)^2$.
+
+Take $e$ on the fast eigenline of $D(H_h\circ H_h)(\varphi(s))$, normalized by
+\[
+             \det C_h(\varphi(s))\det[\varphi'(s),e(s)]=1.
+\]
+At the zeros of $V$ the derivative of the backward step carries the tangent at $X$ to $\varphi'(s)/X'(s)$ and the fast line to the fast line. The determinant identity gives
+\[
+            D H_h(\varphi(X))e(X)=r(h)X'(s)e(s)\pmod{V(s)} .
+\]
+Divisibility follows by testing at $s=0$ and $h=-s^2$.
+
+At $z=\Phi_d s$ subtract $\varphi(z)$ and divide the step identity by $V(z)$ using $V(X(z))=X'(z)V(z)$. For the current time change and transverse output the derivative at zero corrections is $[\varphi'(z),e(z)]$. The delayed side equals $e(z)r(h)X'(z)^2b$ plus a multiple of $V(z)$. The first term alone gives exactly zero time change. The analytic inverse and $V(z)=\Phi_d'(s)V(s)$ prove the assertion.\hfill$\square$
+
+\clearpage
+\sct{522\quad Domains for complex shifts}
+Fix $\theta<\pi/2$ positive and close to $\pi/2$, $0<\eta<\cos\theta$ and $0<\kappa<2\pi$. We will compose shifts whose times $d$ satisfy $\Re d\ge |d|\cos\theta$, with products and primitives. A tree records the finite compositions and products. At each vertex use the total length $l$ of \emph{all} descendant edges. For a descendant let $T$ be the sum of the times and $l_T$ the traveled length from this vertex. Include the vertex itself. For a large fixed $R$ put
+\[
+ K=\operatorname{conv}\bigcup_T(T+\overline D_{R+\eta l_T}),
+ \qquad B=2R+(1+2\eta)l .
+\]
+Here $\overline D_b$ is a disk about zero. The diameter is at most $B$ since the path between any two vertices has length at most $l$. Also $\min_K\Re w\ge-R$.
+
+For $|h|B\le2\pi-\kappa$ put $E_h(w)=(e^{hw}-1)/h$, using the removable value. On $-K$ the map is uniformly bi-Lipschitz since the difference quotient is $e^{h w_2}Q(h(w_1-w_2))$ with $Q(v)=(e^v-1)/v$. Its nonzero zeros have modulus at least $2\pi$. We use the domain
+\[
+           \{0\}\cup\{s\ne0:s^{-2}\notin E_h(-K)\}.
+\]
+It is simply connected. Invert the exterior of the closed Jordan region on the sphere, then take both square roots of the resulting Jordan domain containing zero. The lifted domain is a disk topologically, as shown in \texttt{Geometry110.md}. Throughout it $|s|\le C/\sqrt R$.
+
+\head{Why the enlargement depends on traveled length.}
+In $u=s^{-2}$ the exact flow is
+\[
+               \dot u=1+hu+\frac{\sigma(1+hu)}{u-\sigma}.
+\]
+The last term moves a trajectory away from the affine flow. The extra radius $\eta l_T$ pays for this movement along every path. A uniform radius without that enlargement need not do so.
+
+\clearpage
+\sct{523\quad Nested domains and a bounded primitive}
+For an edge $d$ to a child with hull $K_1$, the parent contains $d+K_1+\overline D_{\eta|d|}$. At fraction $v$ of that edge use
+\[
+ K_v=\operatorname{conv}\big(\overline D_R,\,
+             (1-v)d+K_1+\overline D_{\eta(1-v)|d|}\big).
+\]
+Then $vd+K_v+\overline D_{\eta v|d|}\subset K$. At a first contact of $u(vd)$ with $E_h(-K_v)$, variation of constants gives
+\[
+  |u(0)-e^{-hvd}(u(vd)-E_h(vd))|
+              \le C (|h|+1/R)v|d|.
+\]
+Indeed before contact $|u|\ge cR$ and $|h||d|$ is bounded. The affine preimage is at distance at least $c\eta v|d|$ from the exterior by the disk inclusion and the lower Lipschitz estimate. This is impossible for $R$ sufficiently large. Thus the genuine shift reaches the child domain with either sign.
+
+\head{The path to zero.}
+Every point $s$ in a domain can be joined to zero there by a path of length at most $C|s|$. To see this, enlarge $-K$ by a disk of radius $\tau B$ with $\tau$ sufficiently small. The exponential remains bi-Lipschitz. For $u$ inside the larger image and outside the original one, start at its preimage and follow the outward normal from the closest point of the original convex body. Since that body contains zero, at distance $t$ traveled the image modulus is at least $c(|u|+t)$. Exit at the larger boundary, follow it to maximum modulus and continue radially outward. The boundary has length $O(B)$ and modulus at least $c B$. If already outside, travel radially until first contact with that boundary, if any, and finish as above.
+
+The integral of $|\dd u|/|u|^{3/2}$ is at most $C|u_{\rm start}|^{-1/2}$. Lifting the path gives the assertion. It follows that a primitive of a bounded holomorphic input, normalized at zero, costs at most $C/\sqrt R$ times its norm. One may use a fixed path locally in the mesh by compactness. The estimating path need not vary analytically.
+
+\clearpage
+\sct{524\quad Finite inversion of the signed shift}
+Write $\Delta d(s)=d(s)-d(X(s))$ and $g=V G_0$ for one slow source. Put $g_\chi(s)=(g(s)+\chi g(-s))/2$ for $\chi=\pm1$. Take $a=1/2$, $w_\pm(t)=a+t e^{\pm i\theta}$ and
+\[
+ K_+(w)=\pi\cot(\pi w),\quad K_-(w)=\pi\csc(\pi w),\qquad
+ H_\chi^\pm=K_\chi\pm i\pi{\bf1}_{\chi=+1}.
+\]
+The signed kernels have residues $\chi^n$ at the integers. They acquire the factor $\chi$ after a unit shift. The modified kernels on their respective rays are bounded by $C_\theta e^{-\pi t\sin\theta}$. For $T\ge1$ the same bound holds on the unit horizontal end segments at $t=T$.
+
+Use the sum $I_T[g]$ of integrals of $H_\chi^\pm(w)g_\chi(\Phi_w s)\dd w/(2\pi i)$, for both parities, inward on the upper ray from $w_+(T)$ and outward to $w_-(T)$ on the lower. Define
+\[
+ P[g](s)=\int_{\Phi_a s}^0 g_+(v)\frac{\dd v}{V(v)},\qquad
+ A_T[g]=g+P[g]+I_T[g].
+\]
+The primitive integrand is holomorphic at all roots since $V$ is odd and divides $g$. Its path is in the source domain of Section 523. In particular the primitive is even. We have
+\[
+                  \Delta A_T[g]=g-\operatorname{caps}_T[g].
+\]
+Indeed close the two rays with their unit translates and the horizontal end segments. The unmodified kernels give the pole term $g(X(s))$. The added constants on the outer edges contribute $-\int_a^{a+1}g_+(\Phi_w s)\dd w$, by closing each constant term separately along the real interval. The primitive difference gives the opposite integral. The local difference adds $g(s)-g(X(s))$. The remaining end integrals are the indicated caps, bounded by $C e^{-\pi T\sin\theta}\|G_0\|$. At short lengths we use the defining terms directly.
+
+
+\clearpage
+\sct{525\quad How the lengths add}
+Apply the preceding construction recursively. Expand $G,J$ only in the delayed corrections $(d,b)$, with coefficients depending analytically on $(s,h)$. Each monomial gives an ordered product of child terms evaluated at $X(s)$. For the slow row multiply by $V$ and use the three outputs in Section 524, counting the ray integrands with their own integration variables. For the fast row use only the local output, including the separate unary term $r_0 b(X(s))$.
+
+Charge one unit per child edge and add all child charges. Add zero for a local output, $a$ for the primitive endpoint and $a+t$ for a ray integrand. This dominates the total geometric length. The primitive uses the whole domain of its source, including all descendants. Passing to either sign incurs no extra length.
+
+Fix $0<\lambda<\pi\sin\theta$. Sum absolute uniform bounds for individual terms with weight $e^{\lambda l}$, where $l$ is the charge. Integrate over the continuous ray variables. The bounds are on each tree's own permitted domain. The local slow term gains $O(R^{-3/2})$ from $V$, the primitive gains $O(R^{-1/2})$ by Section 523 and the weighted ray bound has the finite factor
+\[
+             e^{\lambda a}\int_0^\infty e^{-(\pi\sin\theta-\lambda)t}\dd t .
+\]
+The Taylor coefficients of $J$ are uniformly small after removing a fixed exponential in their degree, by Section 520 and Cauchy. The fast unary term has weighted cost $r_0e^\lambda<1$.
+
+Consequently a majorant through tree height $n$ satisfies, starting at zero,
+\[
+ M_{n+1}=r_0 e^\lambda M_n+
+          \frac{\epsilon_R}{(1-C e^\lambda M_n)^2},\qquad\epsilon_R\to0.
+\]
+Fix a small positive bound with $C e^\lambda M_*<1/2$ and then make $R$ large. Induction keeps $M_n\le M_*$. This also bounds the sum of source norms with the root operation omitted, even after removing the factor $V$ from slow sources. All outputs vanish at $s=0$. The uniformity in the number of vertices follows from the single convex hull bound at each vertex.
+
+\clearpage
+\sct{526\quad The residual at a finite length}
+Write $D_m=(d_m,b_m)$ for the sum through total charge $m$. For a bounded disk of seeds sufficiently far right, evaluate at the Section 421 coordinate $s$. All terms are holomorphic on
+\[
+          |h|\le D_*/(m+C_0),\qquad D_*=(2\pi-\kappa)/(1+2\eta).
+\]
+Indeed at $h=0$ the seed preimage has real part larger than $R+2$. This persists with slack for small $h$. Enlarge $C_0$ to ensure injectivity of $E_h$ on the union of those preimages and $-K$. The latter has real parts at most $R$. Successive sums differ by $O(e^{-\lambda m})$ on the next disk by Section 525.
+
+For positive $h$ in this range the same starting condition holds at all subsequent real shifts of the seed. In Section 421 notation,
+\[
+ |1+h s^{-2}|=e^{h\Re Y}|U|^{h\sigma/(1+h\sigma)}>e^{hR},
+\]
+whereas every obstacle gives at most $e^{hR}$.
+
+\head{Checking the actual step.}
+Group by the root source, with child charges and the unit shifts totaling $l_0$. In evaluating the nonlinear right sides with the truncated inputs, products with $l_0>m$ cost $O(e^{-\lambda m})$ by the source sum. Apply the domains to the individual children at the delayed site. No joint domain of length above budget is needed. For $l_0\le m$ the fast row matches exactly. The slow row uses $T=m-l_0-a$ if $T\ge1$. The caps left by Section 524 cost $O(e^{-\lambda(m-l_0)})$ times the source bound. For smaller remaining lengths bound the defining terms separately. Reserve a fixed extra unit in $C_0$ for the translated contour. See \texttt{Trees110.md}, Part 4, for the path homotopy and the short-length cases.
+
+Every retained term also admits $|s|<c/\sqrt{m+C_0}$ since each obstacle has modulus $O(m+C_0)$. The residual vanishes at $s=0$. Schwarz's lemma therefore gives total residual at most
+\[
+          C e^{-\lambda m}\min(1,C\sqrt{m+C_0}|s|).
+\]
+
+\clearpage
+\sct{527\quad Selection of the physical expansion}
+At the shifted sites $s_j$, $x=\Re Y+j$, positive mesh and bounded spatial height give
+\[
+ |s_j|\asymp e^{-hx/2}\big((1-e^{-hx})/h\big)^{-1/2},\qquad
+ |V(s_j)|\le C x^{-3/2},\qquad \sum_{j\ge0}|s_j|\le C h^{-1/2}.
+\]
+Split at $hx=1$. On the small correction bidisk the slow derivative row sum is at most $1+C|V(s_j)|$ and the fast row sum stays strictly below one. Hence all return products are bounded by $\exp(C\sum |V(s_j)|)$. Starting with zero corrections at infinity converges by summability of the inhomogeneous term. For fixed $h>0$ this gives the physical solution since its state discrepancy at the right is $O_h(|s|^2)$ and $|V|\asymp_h|s|$ there. Both normalized corrections vanish at infinity. At criticality the shared finite prefix and the critical tube give the same selection.
+
+Choose $m=\lfloor c/h\rfloor$ with $0<c<D_*$. The residual sum in Section 526 costs $O(e^{-\lambda m}\sqrt{m+C_0}/\sqrt h)$, smaller than every fixed power of $h$. The fixed regular chain and simple stationary solve preserve the comparison. They act holomorphically on the shrinking disks for large $m$ by convergence to the critical seed. Indeed split the summable increments at a fixed large index to obtain uniform convergence there to the limit at zero, identified by the positive comparison.
+
+Thus the scalar approximants have increments $O(e^{-\lambda m})$ on $|\epsilon|\le D'/(m+1+C_0)$ for each $D'<D_*$. Here the change of variable is tangent to the identity. Cauchy bounds the fixed-order Taylor remainders at $h\sim c/m$ by summing $C_N h^N e^{-\lambda j}(j+1+C_0)^N$ with $c<D'$. This identifies the coefficient limits with the physical expansion. The derivative Borel contour of each increment costs
+\[
+ C(m+1+C_0)\exp(-\lambda m+|t|(m+1+C_0)/D').
+\]
+Normal summation gives the disk $|t|<\lambda D'$. Let $\theta$ approach $\pi/2$, $\eta,\kappa$ approach zero and the two rates approach their upper limits. The disks exhaust $|t|<2\pi^2$.
+
+\clearpage
+\sct{528\quad Nonreal boundary points}
+Let $T\nu$ be inside the rectangle, $|\nu|=1$. Choose $1<\gamma<a_0/\pi$ with $q=\max(|\Re\nu|,|\Im\nu|/\gamma)$ satisfying $Tq<2\pi^2$. Use the norm
+\[
+    N(w)=|\Im w|+\gamma|\Re w|,\qquad |\Im(\nu w)|\le q N(w).
+\]
+Charge real and ray pieces by this norm. Take $\beta>q/(2\pi)$ with $T\beta<\pi$. Choose the tilt close enough to vertical and $\eta$ small enough that
+\[
+ q+2\eta<2\pi\beta,\qquad
+ T\beta<\lambda<
+ \min\left(\frac{a_0}{\gamma},
+       \frac{\pi\sin\theta}{\sin\theta+\gamma\cos\theta}\right).
+\]
+Both ray budgets end at the same height. These choices keep the fast and oscillatory weighted sums finite.
+
+Use the union of the disk $\Re(\nu/v)\ge\beta$ with a small disk $|v|\le b$ about zero, scaled by $v=(m+C_0)h$. To check the spatial geometry write $M=m+C_0$. Even with a small added collar of width proportional to $M$, differences $w$ in the convex hull obey
+\[
+            |w|\le C M,\qquad |\Im(\nu w)|\le(2\pi\beta-\sigma_1)M
+\]
+for some $\sigma_1>0$. If $|h|M\le b$, take $Cb<\pi$. Otherwise for every nonzero integer $n$,
+\[
+ |hw-2\pi i n|\ge |h|\big(2\pi |n|\Re(\nu/h)-|\Im(\nu w)|\big)
+                      \ge b\sigma_1 .
+\]
+Thus the difference quotient remains uniformly bounded away from zero, and the domain and primitive proofs apply with changed constants. The details are in \texttt{Directions110.md}.
+
+On the boundary $\Re(\nu/v)\le\beta$, so the contour increments converge normally near $[0,T\nu]$ by $T\beta<\lambda$. For the physical parameter the kernel differs by the bounded analytic multiplier of Section 512. The neighborhoods can be convex and agree on overlaps through zero. This proves the rectangle and completes Theorem~\ref{disk110}.\hfill$\square$
+
+\clearpage
+\sct{529\quad A signed coefficient law after averaging}
+A second singularity at $-A$ could affect the coefficients at every order. An explicit positive averaging procedure removes that ambiguity.
+
+\begin{theorem}[Positive averages]\label{average110}
+Fix a permitted junction parameter $p$ in Theorem~\ref{passage109} and $0<\beta<2\arcsin(p)/\pi$. Put
+\[
+ a_k=\frac{k A^k B_{k+1}}{k!},\qquad
+ W_{n,k}=\frac{n}{\beta k}[z^n]\big(1-(1-z)^\beta\big)^k
+                  \quad(1\le k\le n).
+\]
+These weights are positive, sum to one at each $n$ and give
+\[
+            \sum_{k=1}^n W_{n,k} a_k
+                =-\lambda_\epsilon+O_\beta(n^{-\beta/2}).
+\]
+Every fixed finite block of weights has mass tending to zero.
+\end{theorem}
+
+\head{Proof.}
+Write $w=1-(1-z)^\beta$ and $f(x)=B_\epsilon(Ax)$. All positive Taylor degrees of $w$ have positive coefficients, summing to one. Use $-\log(1-w)=-\beta\log(1-z)$ for the row sum. The average equals $(n/\beta)[z^n]f(w(z))$ and $|w|<1$ on the closed disk except at one. Near one take $\pi/2<\phi<\pi$ with $\beta\phi<\arcsin p$. Section 513 gives on $|\arg(1-z)|\le\phi$
+\[
+     f(w(z))=\lambda_\epsilon\beta\log(1-z)+C+O(|1-z|^{\beta/2}).
+\]
+Elsewhere compactness allows a slight extension beyond the circle. The remainder coefficient costs $O(n^{-1-\beta/2})$. Indeed indent at distance $1/n$ from one and integrate on the two rays, where $|z|\ge1+c|1-z|$. The indentation gives the same bound and the outer arc is exponentially small. For each fixed $k$ the same proof applied to $w^k-1$ gives $W_{n,k}=O_k(n^{-\beta})$. See \texttt{Average110.md}.\hfill$\square$
+
+The rate here may be very slow. This theorem does not give an asymptotic for single coefficients. By Section 514 the omitted weighted radius is now exactly $\min(2\pi b,2\pi^2)$, with the two locations $0,1/\pi$ at the unique threshold $b=\pi$.
+

@@ -1,0 +1,37 @@
+\clearpage
+\sct{662\quad The real two-point estimation problem}
+
+The scalar step in Section 651 is an exact estimation problem of
+its own. Here the feasible set is given by inequalities, with no
+regularity restriction on an estimator $A:\mathbb R\to\mathbb R$.
+
+\begin{theorem}[Real two-point minimax bound]\label{pick122}
+Take $0\le t<1$, $0\le d\le1$. Suppose $u,x,D$ are real,
+\[
+ |u|\le1,\qquad |x|\le1,\qquad
+ |u-x|\le t(1-xu),\qquad |x-D|\le d .
+\]
+Then the estimate $A(D)=(1-t^2)D/(1+td)^2$ has
+$|u-A(D)|\le (t+d)/(1+td)$. Conversely, every uniform error
+bound for any estimator on this set is at least $(t+d)/(1+td)$.
+\end{theorem}
+
+\head{Proof.}
+The first one-sided constraint gives $u\le(x+t)/(1+tx)$,
+as $1+tx>0$. At $x=d$ the tangent of this fractional map
+has slope $\lambda=(1-t^2)/(1+td)^2$. Its gap above the map is
+\[
+ \frac{t(1-t^2)(x-d)^2}{(1+td)^2(1+tx)}.
+\]
+Use $D\ge x-d$, then replace all three variables by their negatives.
+For the reverse implication put $b=(t+d)/(1+td)$. The triples
+$(b,d,0)$ and $(-b,-d,0)$ are admissible since
+$d\le b\le1$ and $b-d=t(1-db)$. One of the errors at zero
+data must be at least $b$.\hfill$\square$
+
+The Lean declaration \texttt{Filter122.Support.real\_minimax}
+covers the complete statement, including $t=0$ and $d=1$.
+The same file checks the passage from $|g(t)|^2$ to the
+square of its projection in Section 651. The analytic reduction
+in that section and the construction of the circular witnesses
+remain separate arguments.

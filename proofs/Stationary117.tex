@@ -1,0 +1,317 @@
+
+\clearpage
+\sct{578\quad When a tail budget leaves the head free}
+
+Theorems 150--158 survive the line checks in \texttt{Gauge117.md}, \texttt{Optimal117.md} and \texttt{Tail117.md}. One implementation issue affects how a positive answer from the old posterior test may be interpreted. We first give two exact recovery results. They have complete Lean proofs in \texttt{FreeHead117.lean} and \texttt{Envelope117.lean}. Their application to the physical observations requires additional arguments.
+
+Let $J,T$ be arbitrary index sets. In each head row let $P_j(t)$ be either $t\ge0$ or $t>0$, fixed independently. Write $m_j,d_k$ for real margins, $y_j$ for observations, $x_j$ for the unknown head and $z$ for the tail. The signs of interest are oriented so that larger values are favorable.
+
+\begin{theorem}[Exact recovery with an unconstrained head]\label{head117}
+Let $E$ be a real inner product space, $v_j,w_k\in E$, $B\ge0$. Observe $x_j+\langle v_j,z\rangle=y_j$ for $j\in J$, with $\|z\|\le B$. Each tail admits exactly one head. The attainable values of $x_j$ fill the closed interval $y_j\pm B\|v_j\|$. Every compatible pair satisfies
+\[
+ P_j(m_j+x_j)\quad(j\in J),\qquad d_k+\langle w_k,z\rangle>0\quad(k\in T)
+\]
+if and only if
+\[
+ P_j(m_j+y_j-B\|v_j\|)\quad(j\in J),\qquad d_k>B\|w_k\|\quad(k\in T).
+\]
+\end{theorem}
+
+\head{Proof.}
+Subtract the observed tail functionals to obtain the unique head. For any $v$ the functional values are bounded by $B\|v\|$ in absolute value. Every $t$ in this range is attained by $tv/\|v\|^2$ when $v\ne0$ and by zero otherwise. Applying this fact to each adverse endpoint proves both implications. The different adverse endpoints need not occur together.\hfill$\square$
+
+\head{Why compatibility matters for total energy.}
+Take $N=226$, $r^N=.999$, $B=1$, $y_{225}=27/20$ in Section 573. The squared row length is below $\sum_{\ell\ge1}\ell^{-2}<5/3$, so the minimum energy exceeds $1.09$. The old 24-term interval could straddle the budget and return a vacuous pass. The new \texttt{posterior117.py} checks conjugate symmetry and a sufficient upper bound for feasibility. It separates proved inconsistency from unresolved data. For a tail budget all real observations are feasible by the theorem.
+
+\clearpage
+\sct{579\quad Recovery with a coordinate envelope}
+
+\begin{theorem}[Sharp comparison for signed rows]\label{boxrow117}
+Let $e_a,w_{ja}\ge0$ for $a\in T$, $j\in J$. Suppose every row $\sum_a w_{ja} e_a$ is summable. Choose $\delta_j\in\{-1,1\}$ and observe
+\[
+ x_j+\sum_a w_{ja}\delta_j z_a=y_j,\qquad |z_a|\le e_a .
+\]
+The row sums converge in the unordered sense and each allowed tail admits a unique head. Every compatible pair satisfies
+\[
+ P_j(m_j+x_j)\quad(j\in J),\qquad d_a+z_a>0\quad(a\in T)
+\]
+if and only if
+\[
+ P_j\Big(m_j+y_j-\sum_a w_{ja}e_a\Big)\quad(j\in J),
+ \qquad e_a<d_a\quad(a\in T).
+\]
+\end{theorem}
+
+\head{Proof.}
+Absolute domination proves convergence and bounds every adverse row by $\sum_a w_{ja}e_a$. Solve each head equation by subtraction. To attain a specified adverse row choose $z_a=\delta_j e_a$ for all $a$ and solve the remaining head equations as well. For the tail tests take $z=-e$. These choices prove necessity, including the endpoint conventions. The same bounds give sufficiency.\hfill$\square$
+
+\head{Application to the interior grid.}
+Retain the notation of Sections 573--576. For derivative energy starting at $N$, the tail is the real square-summable vector $(u_a)_{a\ge N}$. A retained row $j$ has alias norm $\eta_j$. By Theorem~\ref{head117}, its possible $u_j$ fill $y_j\pm B\eta_j$, and each later $u_a$ fills $[-B,B]$. Orient row 225 by negation and permit equality there. The others keep their signs. The low polynomial fits the discarded rows.
+
+If any $T_a\le B$ for $a\ge N$, every reading admits a failure. Otherwise the sharp centered tolerance, as an infimum over failures, is
+\[
+ \delta_N^{\mathrm{tail}}(r)=
+ \min_{225\le j<N}\frac{r^j}{j}\,[T_j-B\eta_j]_+ .
+\]
+The equality convention for a positive minimum is the one in Section 574. It is safe at the minimum exactly when 225 is the unique minimizing row. Here every retained head competes, including those with $T_j>B$.
+
+\clearpage
+\sct{580\quad Two different optimal sampling radii}
+
+\begin{theorem}[Optimal circle with a tail budget]\label{circle117}
+Take $N=2048$ and $B=224381$. The unique maximizing $q=r^N$ and the optimal centered tolerances lie in the following open intervals.
+\[
+\begin{array}{c|cc}
+\text{derivative budget}&q&\text{tolerance}\\ \hline
+\text{total}&(.040155811,.040155813)&(4.39824697,4.39824714)\\
+\text{tail}&(.040671218,.040671220)&(4.36845400,4.36845418)
+\end{array}
+\]
+Only 225 and 2047 bind in each case. More generally let $B=\gamma N^3/D$ for $\gamma_0\le\gamma\le1$ with $\gamma_0>0$ fixed. Uniformly on this interval, for any maximizing tail-budget radius,
+\[
+ \max_r\delta_N^{\mathrm{tail}}(r)=\frac{S_0}{1+\gamma}
+       +O\left(\frac{\log N}N\right),\qquad
+ N^2r_{\rm opt}^N=\frac{DS_0}{1+\gamma}
+       +O\left(\frac{\log N}N\right).
+\]
+\end{theorem}
+
+\head{Proof.}
+The independent integer calculation in \texttt{optimal117.py} uses the printed amplitude balls directly. It bounds the first hidden threshold between $224381.60385490$ and $224381.60396848$. Use the derivative test of Section 574, now with $C_a=B\eta_a$ for the tail case. On their respective brackets the other rows exceed $4.39961$ and $4.37156$. The high row increases up to the right endpoint and the low row decreases while positive from the left endpoint. The endpoint reversals therefore give global uniqueness. See \texttt{Optimal117.md} for the rounding and tail bounds.
+
+For $C=N^2r^N$ on a positive compact interval, repeat the proof of Section 575. The alias debit at a fixed row is $\gamma C/D+O((\log N)/N)$. For $x=j/N\ge1/2$ it is $O(1/N)$. The decreasing lower bound $x^2 C^x N^{2(1-x)}/D$ now reaches $x=1$. The odd one of $N-2,N-1$ attains this endpoint to $O((\log N)/N)$. Thus the leading tolerance is the positive part of $\min\{S_0-\gamma C/D,C/D\}$. Escape to zero or infinity is excluded as before, uniformly since $\gamma\ge\gamma_0$. A positive interior maximum exists for large $N$. The two affine slopes are bounded away from zero in absolute value, so the uniform error also controls displacement of any maximizer from the intersection.\hfill$\square$
+
+\clearpage
+\sct{581\quad A sharp tail envelope without differentiation}
+
+Set $N=2048$, $q=r^N=.041$, $s(a)=(a+1)(a+2)/D$ and
+\[
+ U(a)=U_{a+4}^*/b,\quad e_a=w_{a+4}x_{a+4}/b-U(a),\quad
+ m_j=T_j/j,\quad \sigma_{225}=1,\quad \sigma_j=-1\quad(j>225).
+\]
+The observations satisfy $\sigma_j d_j\le4.34$ throughout the retained grid. This is a hypothesis on the combined readings of Section 576.
+
+\begin{theorem}[Sharp exponent at tolerance 4.34]\label{decay117}
+Let $t_*=U(N)\in(1.3381221,1.3381223)$. In the unrestricted comparison class, the conditions
+\[
+ |e_a|\le t(N/a)^p\quad(a\ge N),\qquad 0\le t<t_*,
+\]
+together with the readings force onset at 230 for every such $t$ exactly when $p\ge p_*$, where $3.15495<p_*<3.15499$. The strict amplitude threshold cannot be closed. At the smaller reading tolerance 3.81 even the constant bound $|e_a|\le1$ suffices, with sharp constant one.
+\end{theorem}
+
+\head{Proof.}
+Let $A_j(p)=\sum_{\ell\ge1}q^\ell s(j+\ell N)(N/(j+\ell N))^p$ and $G_j=\sum_{\ell\ge1}q^\ell\Gamma_{j+\ell N}$. The alias in $d_j/r^j$ is the sum of the signed errors multiplied by $q^\ell s(j+\ell N)$ and the known $G_j$. Theorem~\ref{boxrow117} gives the limiting head allowances
+\[
+ r^j(m_j+\sigma_j G_j-t_* A_j(p)).
+\]
+For $p\ge1$, $(a/N)^p U(a)$ is minimized at $N$. On each parity $a|U'(a)|<.5$ from the differentiated reciprocal products and $U(a)>1$. The first odd competitor passes by direct comparison. Each head allowance is strictly increasing with $p$. The first row equals 4.34 at $p_*$, and all other rows exceed 4.34 already at 3. The checks in \texttt{tail117.py} bound the first 12 terms and the geometric remainder for $p\ge2$.
+
+For $p<p_*$ take $t$ close enough to $t_*$ and finitely many negative aliases at their bounds in row 225. Fit the first reading to 4.34 and the others to zero. Then $h_{225}>m_{225}$. At $t=t_*$ the isolated error $e_N=-t_*$ hides a zero at order 2052. For $p=0,t=1$ the quadratic geometric sum gives allowances above 3.81. Any larger constant permits a hidden zero at a sufficiently large $\ell N+1$ since $U(a)\to1$ on odd degrees.\hfill$\square$
+
+\clearpage
+\sct{582\quad A contour test using only the first slopes}
+
+Keep the signed tolerance 4.34 at $r^N=.041$. Let $g$ be the leading-log-subtracted function of Section 541, and let $E_0$ denote its outer normalized $L^2$ norm modulo polynomials of degree at most 2050. Assume the contour hypotheses including the outer joins and the two derivative bounds of Section 541 on the full segments. The following test concerns the original physical signs.
+
+\begin{theorem}[First slopes and an interior grid]\label{slopes117}
+If $P_++P_-\le1000 b$ and the signed readings satisfy the grid inequalities, any row of the table suffices for onset at 230.
+\[
+ \begin{array}{c|ccc}
+ \rho&1.0005&1.001&1.006\\ \hline
+ \text{upper bound on }E_0&5\cdot10^5&10^6&2\cdot10^{11}
+ \end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $u_0(a)=1$ on odd indices and $1+2K/b$ on even ones. At $a\ge N$ multiply the coefficient bound in Section 541 by $(a+3)/b$. The polynomial costs nothing since $k=a+3\ge2051$. Cauchy--Schwarz on the circle gives
+\[
+ |w_{a+4}x_{a+4}/b-u_0(a)|\le D_a=
+ \frac{1000}{a+2}+\frac{(a+3)E_0}{b\rho^{a+3}} .
+\]
+Each row has $D_N<1$ and $\rho>1+1/(N+3)$, so the bound decreases and the tail signs follow. Let $J_a=U(a)-u_0(a)$, $W_j=A_j(0)$, and $f_j=q s(N+j)$. For the upper test at 225, the geometric term helps and $J_a$ decreases within a parity. The adverse debit after radial division is at most
+\[
+ f_j(D_{N+j}+J_{N+j})+
+ (W_j-f_j)(D_{2N+j}+J_{2N+j}).
+\]
+For the lower tests $j\ge226$, $J_a>577/(a+2)$ helps. Use instead
+\[
+ W_j\left(D_{N+j}-\frac{577}{N+j+2}\right)+10^{-35},
+\]
+since $D_a-577/(a+2)$ decreases. The check in \texttt{tail117.py} verifies $r^j(m_j-\text{debit})>4.34$ in every row. This proves the assertion.\hfill$\square$
+
+The first slopes and outer bounds are still missing at these radii. An alternative in \texttt{Tail117.md} uses the eleven-term contour at $\rho=1.00155$ with $E\le7\cdot10^{10}$ modulo degree 2049 and $\sup Q\le2.1\cdot10^{39}$. It yields the envelope with $p=3.156$. Both approaches still require the physical readings.
+
+\clearpage
+\sct{583\quad A uniform bound for the regular spatial chart}
+
+The first sign decision is a question about the coefficient of the stationary time. Direct evaluation of the analytic summand through degree 1001 and Horner evaluation on both grids reproduce the previous checks. Using the printed endpoint intervals gives the two stationary sign boundaries
+\[
+ -174.0755241\ \pm 6.94\cdot10^{-8},\qquad
+ -93.8875637\ \pm 7.60\cdot10^{-8}.
+\]
+The checks in \texttt{gauge117.py} bound the input parameters on complex mesh disks as well. Write $f_i$ for the two regular chart coefficients at spatial degree $i$ in Section 420, in width excess and center. Let $|f_i|_\delta$ here denote the sum of the two separate suprema on $|\epsilon|\le\delta$.
+
+\begin{theorem}[Two finite chart domains]\label{spatial117}
+With the regular normalization and exact pole removal of Section 420,
+\[
+ \sum_{i=1}^{641}|f_i|_{.002}(.010)^i<.050,\qquad
+ \sum_{i=1}^{641}|f_i|_{.005}(.014)^i<.068 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Work on the nonzero mesh circle of radius $\delta$. Put $\zeta=-\sqrt{1-\epsilon}$. At degree $n\ge2$ the determinant of the two-row system is
+\[
+ (\zeta^n-\zeta)\{d_1+d_2(\zeta+\zeta^n)\}.
+\]
+The absolute lower bound on the brace is positive throughout the disk by the rectangle checks. For the first factor write $v=(n-1)\log(1-\epsilon)/2$. Use $|e^v-1|$ for odd $n$, $|e^v+1|$ for even $n$. The half-argument hyperbolic functions have positive lower bounds after division by the simple zero where appropriate, since $|v|<\pi$. Thus the raw recurrences have no further poles.
+
+The detailed Cramer bounds are in \texttt{Radius117.md}. Keep the quadratic and cubic tensors separately. Bound the higher terms by the exponential series, using the integral form of $\sinh(\alpha w)/w$. At degree three use $|\epsilon C_3|<.209$. The nonnegative recurrences in \texttt{radius117.py} give raw component sums $Y_i$. For $L=-\log(1-\delta)$ the inner substitution has absolute norm bounded by
+\[
+ X=1.60s/(1-s^2/(2\delta-L))
+\]
+at the indicated spatial radius $s$, since $|h|\ge2\delta-L$ on the circle and $|\beta|\le1$. The two checks bound $\sum Y_i X^i$. Apply the maximum principle to each regular coefficient after pole removal. The majorants are coefficientwise, so the sum of individual suprema is allowed.\hfill$\square$
+
+\clearpage
+\sct{584\quad Three ranges for the stationary equation}
+
+In the mesh algebra modulo $\epsilon^{K+1}$ use the weighted sum norm at radius $a$. Put $J=2450$, $M=2^{17}$, $a_0=2^{-18}$, $r=2^{-24}$. Use the regular time and signed state argument from Section 550. For $|y|_a\le3$ the large root satisfies $|u_j-j|_a\le .02j$ and $|s_j|_a\le1.02/\sqrt j$ whenever $ja\le.00935$ and $a\le a_0$. The actual three choices are
+\[
+\begin{array}{c|r|r|c|l}
+ &l& K&a&\text{sites}\\\hline
+ \text{first calculation}&269&62&a_0J/j&j\ge J\\
+ \text{far tail}&641&228&rM/j&j\ge M\\
+ \text{intermediate}&139&228&r&J\le j\le M .
+\end{array}
+\]
+
+\head{Bounds used below.}
+The full proof is in \texttt{Bridge117.md}. Here $l$ is spatial degree. Take $v=.20$ except on the far tail where $v=.009$. In the critical moving frame let
+\[
+ b_j=(1.02/(v\sqrt j))^{l+1},\qquad W_j=10^9 j b_j.
+\]
+The first computation checks the absolute chart on .23 and its variation on .04 through 62. In the intermediate range Cauchy on the .002 mesh disk adds at most
+\[
+ .05\frac{(r/.002)^{63}}{1-r/.002}(.23/.010)^{139}<10^{-90}
+\]
+on .23. The far tail uses Theorem~\ref{spatial117} on .010 directly. The analytic residual on the actual spatial argument costs at most $2\cdot10^5 b_j$ by exact spatial cancellation. The normalized current inverse costs less than 3.
+
+At a common spatial argument the shift differs from the critical shift by at most $.012a+.000021/j$. The two framed matrices change by at most $\Delta=980a+.04/j$. Consequently the derivative of backward transport costs at most
+\[
+ \frac{1+5.21/j+2.5\Delta}{1-2.5\Delta}
+ \le1+6/j+5100a\le1+54/j.
+\]
+In either moving range $(l-1)/2-K\ge72$. This gives
+\[
+ (1+54/j)(1+1/j)^K W_{j+1}\le (1-10/j)W_j.
+\]
+The second factor pays for reembedding the delayed error. The force costs less than $.001W_j/j$. The polynomial seeds on increasing terminal sites give the selected physical jets by the dyadic identification of \texttt{InfinityCheck114.md}. The exponent left after the loss of eight powers there is positive in both ranges. Only the finite charts need a common mesh disk.
+
+\clearpage
+\sct{585\quad A longer certified prefix}
+
+\begin{theorem}[Opposite signs through order 50]\label{prefix117}
+For the regular physical coefficients of Section 420,
+\[
+             (-1)^n B_n<0\qquad(3\le n\le50).
+\]
+In particular $N_{\rm alt}\ge51$.
+\end{theorem}
+
+\head{Proof.}
+Use the first range of Section 584. The starting error is $W_J<10^{-252}$. The verifier \texttt{chain117.py} constructs the degree-269 chart, computes a trial position and refines its first 17 entries. The proposal can be inaccurate. The calculation then checks both original equations and the affine response throughout a fresh trajectory. Details of the source precision and branch selection are in \texttt{Bridge117.md}.
+
+On a position perturbation ball of radius $d=10^{-160}$ or zero, start with error $10W_J+10^{-285}+10^6 d^2$ in the finite frame. For an incoming error of radius $v$ the linear transfer is $U_i$ from Section 551. Charge a local nonlinear and arithmetic error at most
+\[
+ 2E_i=2\{10^{-285}+10^{19}(v+d)^2\}.
+\]
+The original regular equations and slope recenterings are checked to $10^{-300}$. The inverse norms and strict negative determinants ensure the same inverse branch as before. On paired steps use $\|U_iU_{i+1}\|$ before taking separate norms and charge $2\|U_i\|E_{i+1}+2E_i$. The program also retains the one-step alternative. Both final state errors are below $10^{-240}$.
+
+The centered two-equation residual is below $10^{-175}$ and the proposed stationary inverse costs less than 10. The predicted affine error over the ball costs at most
+\[
+ 3000\cdot10^{-240}+10^{20}(10d)^2.
+\]
+Cauchy on the half ball gives a contraction. Including the checked prediction rounding below $10^{-250}$, the Newton prediction encloses the position after an enlargement by $4\cdot10^{-236}$. Restoring the factor $-h/2$ gives the regular coefficient interval with additional error $4\cdot10^{-236}a_0^{1-n}$. The verifier checks its strict sign after the position correction at each listed order.\hfill$\square$
+
+The small radius is costly. Even a very accurate position in the sum norm loses more than five decimal digits per order in this conversion. A longer finite trial without the entire terminal and rounding calculation cannot certify the next sign.
+
+\clearpage
+\sct{586\quad Direct enclosure at the disputed order}
+
+\begin{theorem}[A finite bound for the stationary residual]\label{direct117}
+In the notation of Theorem~\ref{gauge116}, $|S_{225}|<2\cdot10^{1445}$.
+\end{theorem}
+
+\head{Proof.}
+Use the far range in Section 584. At $M$ its error is below $10^{-305}$. At the same time argument the degree-641 and degree-139 charts differ by at most
+\[
+ (|s_M|/.23)^{140}+
+ \frac{.05}{1-r/.002}
+ \left\{(r/.002)^{63}+(|s_M|/.010)^{270}\right\}<10^{-147}.
+\]
+The first term uses the finite chart through degree 269 and order 62. The second pays for all omitted mesh orders and for spatial degrees beyond 269. On the intermediate range use
+\[
+ H_j=10^{-90}(J/j)^9 e^{-6500r(j-J)}.
+\]
+It exceeds $10^{-128}$ at $M$. There is no change of radius here and $(1+6/j+5100r)H_{j+1}\le(1-1/j)H_j$. The log of $j b_j/H_j$ is convex, so the two endpoint tests control the force throughout. At $J$ the state error is at most $10^{-90}$ in the moving frame.
+
+For the remaining steps lift the checked polynomial centers of Section 585 to degree 228 by zero padding and work at $r$. Padding does not preserve products. At every regular site the missing orders of an expression bounded at $a_0$ cost at most its norm times $(r/a_0)^{63}=2^{-378}$. Use the product of each padded inverse and its actual defining matrix to validate the inverse after lifting. The full estimates, including the independent terminal chart bound and width elimination, are in Part 6 of \texttt{Bridge117.md}. At even sites propagate
+\[
+ c_J=10^{-87},\qquad
+ c_i=(\|U_i U_{i+1}\|_{a_0}+10^{-16})c_{i+2}+10^{-77}.
+\]
+The checks give $c_i<10^{-60}$, hence an error below $2\cdot10^{-57}$ at site one. The lifted stationary inverse gives a position error below $10^{-50}$ about a polynomial of degree 62. Consequently the coefficient of $h\Omega_*/2$ at degree 229 costs at most $10^{-50}r^{-228}$ including the high terms of $h/\epsilon$. Multiply by $w_{229}/b$ and subtract the eleven-term comparison to obtain the bound.\hfill$\square$
+
+This direct enclosure contains both sides of the sign boundary near $-174.0755241$. It gives no decision at order 229. The new lower bound and Theorem 139 still leave the actual onset open.
+
+\clearpage
+\sct{587\quad A verified sign test for all admissible completions}
+
+Take $N>225$, $J=\{225,\ldots,N-1\}$, $T=\{N,N+1,\ldots\}$. Use the nonnegative weights, independent row signs, nonnegative envelope, summability and observations of Theorem~\ref{boxrow117}. For each compatible $x,z$ form a real sequence
+\[
+ X_n=\begin{cases}
+ 0 & n<229,\\
+ -(m_{225}+x_{225})&n=229,\\
+ m_{n-4}+x_{n-4}&230\le n<N+4,\\
+ d_{n-4}+z_{n-4}&n\ge N+4.
+ \end{cases}
+\]
+The initial zeros are arbitrary for this test. The sequence is already oriented by the desired alternating phase. Say its onset is 230 when 230 is the least natural number from which all entries are strictly positive.
+
+\begin{theorem}[Exact onset for every completion]\label{assembly117}
+All compatible completions have onset 230 if and only if, with $L_j=m_j+y_j-\sum_{a\in T} w_{ja}e_a$,
+\[
+ L_{225}\ge0,\qquad L_j>0\quad(225<j<N),\qquad d_a>e_a\quad(a\ge N).
+\]
+\end{theorem}
+
+\head{Proof.}
+For a single completion the least index is 230 exactly when $X_{229}\le0$ and $X_n>0$ for every $n\ge230$. The condition on the predecessor excludes every smaller starting index, including when that entry vanishes. Substituting $j=n-4$ gives the head conditions with weak inequality at 225 only, and the strict tail conditions starting at $N$. For $N=226$ the strict head range is empty. Apply Theorem~\ref{boxrow117}, including the adverse completions in its necessity proof.\hfill$\square$
+
+The file \texttt{Assembly117.lean} imports the least-index equivalence in \texttt{Onset115.lean} and the envelope result in \texttt{Envelope117.lean}. It checks this equivalence with the index ranges as written. An application must still establish the data equations and bounds. For example in Section 581 the retained row weights after radial division are $q^\ell s(j+\ell N)$ on matching aliases and zero elsewhere. Subtract the known geometric alias, orient the first head by negation, and use $d_a=U(a)$ in the tail. The resulting entries for $n\ge229$ are positive multiples of the physical signed coefficients for the actual completion. The criterion does not supply these readings.
+
+\clearpage
+\sct{588\quad The exact loss in a single order}
+
+At $r=2^{-24}$ the radius required to locate $S_{225}$ within one unit by a single position error is between $1.56136\cdot10^{-1495}$ and $1.56138\cdot10^{-1495}$. Indeed the functional on a position perturbation $Y$ is
+\[
+       L(Y)=\frac{w_{229}}{2b}
+          \sum_{i=0}^{228}\frac{Y_i}{229-i},
+         \qquad Y_i=[\epsilon^i]Y .
+\]
+The two negative signs from $Z=-\epsilon$ and the stationary term cancel. The norm of the functional in the sum norm at radius $r$ is exactly $w_{229}r^{-228}/(2b)$. The pure degree-228 monomial attains it even with all earlier coefficients fixed. The reciprocal is the radius above. This is sharp for that information alone. The monomial need not satisfy the physical equations.
+
+\head{A test that retains the directions.}
+In real coefficient coordinates let $F(X)=0$ comprise the high-order terminal, regular and stationary equations in any fixed order, with an invertible approximate inverse $P$ of the full derivative at a proposal $X_c$. Include the position as coordinates. On a box $|u|\le v$, with $v>0$ componentwise, verify
+\[
+ |I-P F'(X_c+u)|\le R,\qquad
+ |PF(X_c)|+Rv\le v,\qquad Rv<v
+\]
+entry by entry. The weighted maximum norm makes $u\mapsto u-PF(X_c+u)$ a contraction of the box. Its solution satisfies
+\[
+ \left|L(u)+LPF(X_c)\right|\le |L|Rv,
+\]
+where the row $L$ vanishes outside the position coordinates. This follows by integrating the derivative on the segment to the root. The root must still be identified with the physical branch.
+
+With independent bounds $|\Delta F|\le d$ on an additive input error constant in $X$, include $|P|d$ in the self-map test and add $|LP|d$ in the output test. For the linear part the latter charge is sharp by choosing the error signs after forming the row. Solving the transposed system for this one row retains cancellations before taking absolute values. The test and its rational examples are given in \texttt{Direction117.md}. No enclosure of the actual high-order residuals at this accuracy is assumed.

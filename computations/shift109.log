@@ -1,0 +1,10 @@
+PASS transformed degree 60 input and frame norms
+PASS inverse norm below 5/2 and scaled first row excess below 5
+PASS defect below 4e-25 times (5 abs(xi))^61
+PASS tangent-fast frame, determinant >6, entries <7, delayed fast column after inversion <1/6
+PASS character 1 9600 internal residuals < 1e-112, two joins < 1e-87
+PASS character -1 9600 internal residuals < 1e-112, two joins < 1e-87
+PASS phase-corrected shift difference times exp(46 pi)/2 in (.1060943,.1060944) + i (.0260907,.0260908)
+PASS tails, forcing, discarded odd harmonics, Im of upper jump coefficient in (-.03928,-.03927)
+PASS phase-corrected midpoint in (.10609434544,.10609434545)+i(.02609072040,.02609072041), error below 4.2e-9
+PASS positive signed lower bound > 241 and < 242

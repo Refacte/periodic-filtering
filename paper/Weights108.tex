@@ -1,0 +1,39 @@
+\clearpage
+\sct{485\quad Beyond the first determinant threshold}
+Use $R_0=\mathfrak b(S_{\cdot,0})$, $H_*=\mathfrak b(\mathcal H)$ and $D_0=\min(R_0,H_*)$, allowing infinity. Each row below is a fixed nonzero real linear row. The detailed proof is in \texttt{AllWeights108.md}.
+
+\begin{theorem}[All positive weights]\label{allweights108}
+For every $b>0$ and every such row $L$,
+\[
+ \begin{aligned}
+ R_S(b)=R_{LS}(b)&=\min(2\pi b,R_0),\\
+ R_V(b)=R_{LV}(b)&=\min(2\pi b,D_0).
+ \end{aligned}
+\]
+The logarithmic limit and local zero measure of Theorems~\ref{zeros107}--\ref{transverse107} hold throughout the union of the strip with the open disk of radius $R_0$. At each fixed position the vector radii are $R_0,D_0$. At sufficiently large fixed positions one observation $LS_k$ recovers the centered radius, and two consecutive observations of $LV$ recover the second radius jointly.
+\end{theorem}
+
+\head{Proof.}
+A finite analytic substitution preserves a common Borel disk by the convolution simplex with bounded slots, whose volume is $1/(p-1)!$. Thus analytic changes with analytic inverses preserve the joint radius. All centered sites correspond by such changes. Solve
+\[
+                 \Psi(\epsilon,V_0+t_0\Delta)=0
+\]
+for $\Delta=\Omega-\omega$, including the original constants in $V_k=S_k-t_k\Delta$. The derivative in $\Delta$ is nonzero. Hence $V_0$ has radius $D_0$ even at a tie. For the forward chain $G_k$, $Q_k=\partial_S G_k$ at criticality satisfies $Q_k t_0=t_k$. Thus the map from $V_0$ to $V_k$ has derivative $Q_k$ too, since the two displacement terms cancel. It is locally invertible.
+
+The fixed-site argument also works for ordinary convergence. Convergence of $V_0$ is equivalent to joint convergence of $S_0$ and the physical series.
+
+\clearpage
+\sct{486\quad Observability and forward growth}
+At equilibrium $P=-C^{-1}E$ has eigenlines spanned by $u=(1,\chi)^t$ and $v_f=(1,\chi-2\alpha)^t$. On the orbit,
+\[
+ P_k=P+d_kP_1+O(x^{-1}),\qquad d_k=\pm A x^{-1/2}
+\]
+with alternating sign. Neither eigenline is preserved by $P_1$. For $u$ use the nonzero quadratic coefficient in Section 470. For $v_f$ the two columns $C v_f,CP_1v_f$ have opposite first signs and positive second entries, as checked in Part 2 of \texttt{AllWeights108.md}. Thus $L,LP_k^{-1}$ are independent eventually, giving analytic recovery from consecutive observations. For $S$ one can instead pair the scalar with the stationary condition. The forward image of $\ker\Lambda$ has direction tending to $v_f$ with nonzero alternating correction of order $x^{-1/2}$ in the other coordinate, by the ratio recurrence in that same proof. This gives single-observation recovery.
+
+For a radial direction $\nu$ and $T<R_0$ choose $\theta>|\Im\nu|/(2\pi)$ and set $\ell(t)=\theta\Re(\bar\nu t)$. Extend the estimate of Section 457 to $T$. Whenever the strip estimate alone is insufficient, choose an overlap length $R'<T$ with
+\[
+             |\Im\nu|R'/(2\pi)<a<\theta R'.
+\]
+Start with a smaller slope on the strip side. In the remaining range the forward linear steps on any finite prefix have bounded gain for given initial data and forcing after weighting by $e^{-x\ell(t)}$, since $\ell(t)>a$ with a fixed gap on a narrow wedge. Apply the split simplex of Section 459 directly on each radius to the known fixed-position transforms. The unknown supremum on the added length $d$ costs at most $C\sqrt d$ times itself, uniformly in the prefix, because the short slots use only the initial bound. Absorb and repeat.
+
+The subharmonic argument propagates any deficit back into the strip. This gives the extended indicator, hence the centered radius by Section 466 and the fixed observations. Subtract $t_k\Delta$ for $V$, using those observations for the upper cap.\hfill$\square$

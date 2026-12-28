@@ -1,0 +1,4 @@
+Measured132.lean d37bd6d95d96c5099566ea1122066580feba92bc298b969ac9e2ef89614385a1
+'Filter132.Arithmetic.measured' does not depend on any axioms
+'Filter132.Arithmetic.slot_cost' does not depend on any axioms
+PASS explicit replay of Measured132, imports trusted

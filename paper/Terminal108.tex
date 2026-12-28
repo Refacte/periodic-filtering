@@ -1,0 +1,42 @@
+\clearpage
+\sct{498\quad How much uncertainty the stationary solve tolerates}
+Return to the lengths and chart of Section 442, $A=L/\pi$, $r_m=3.1/m$, now using the max norm on the terminal pair. Put $R=3.1A$ and
+\[
+ Q(v)=(e^v-1)/v,\quad g(z)=e^{-Rz}Q(Rz)^{3/2},
+ \quad \sqrt{g(z)}=\sum_{j\ge0}q_j z^j,\qquad q_0=1.
+\]
+Let $l$ be the first row of the inverse equilibrium tangent frame of Section 429. Write $K=2A^{3/2}\|l\|_1/\ell$ and $M=g(-1)$. The full proof, including the finite rational tests, is in \texttt{SharpTerminal108.md}.
+
+\begin{theorem}[Sharp terminal tolerance]\label{sharpinput108}
+Fix sufficiently small $D>0$. Let $\Delta_m(D)$ denote the supremum of input radii guaranteeing a unique simple stationary position in $|y-\omega|<D$ throughout $|\epsilon|\le r_m$ for every analytic terminal error on these closed disks of at most that norm, with all other operations exact. Then
+\[
+        m^{3/2}\Delta_m(D)=D/(KM)+O_D(m^{-1/2}).
+\]
+For $0<\eta<1$ fixed, $0<d=m^{3/2}\delta\le(1-\eta)D/(KM)$, uniformly in $n\ge2$,
+\[
+ \frac{\sup_{\|E\|\le\delta}|B_n^{(m,E)}-B_n^{(m,0)}|}
+      {d r_m^{1-n}}
+   =\frac K2\sum_{j<n}q_j^2+O_{D,\eta}(m^{-1/2}).
+\]
+Both conclusions hold for real-coefficient errors too.
+\end{theorem}
+
+\head{Proof.}
+Measure deviations from the finite orbit in units $|\dot\xi_i|$ in the local frame. While their normalized size is at most one, the derivative norm in these units is at most $1+C x_i^{-3/2}$ by Section 429. The product is bounded, so $d$ sufficiently small keeps all deviations in range.
+
+\clearpage
+\sct{499\quad Why only one terminal component survives}
+The normalized derivative has upper right entry $O(x_i^{-3/2})$ and lower right entry bounded in modulus by $q<1$. Multiplying on the right gives a bound $O(m^{-3/2})$ for the second column of the normalized product by geometric summation. The terminal frame differs from its limit by $O(m^{-1/2})$. Hence a terminal change of size $O(\delta)$ in $\ker l$ costs $O(d m^{-1/2})$ after transport.
+
+At $z=\epsilon/r_m$ the terminal proposal $Z$ has
+\[
+      m^{3/2}l\partial_y Z=
+      -\sigma_m\ell/(2 A^{3/2}g(z))+O(m^{-1/2})
+\]
+uniformly with actual terminal character $\sigma_m$. Replace the projected change exactly by a translation $s$ through $l Z(y+s)=l(Z(y)+E(y))$. The derivative estimate gives a contraction and
+\[
+       s=-\sigma_m K d\,g(z)\,l E(y)/(\delta\|l\|_1)+O(d m^{-1/2}).
+\]
+The remaining error is in $\ker l$. Divide the returned scalar residual by the unperturbed analytic unit at $y+s$. The equation becomes $y-\Omega_m+s+O(d m^{-1/2})=0$ with $\Omega_m=\omega+O(m^{-1})$. Since $|Q(v)|\le Q(\Re v)$ and $\log Q$ is convex on the real line, $\max|g|=M$ by checking both endpoints. Rouch\'e below the threshold and a maximizing constant error at $z=-1$ above it give the first claim.
+
+At the root the normalized projection of $E$ is a disk function $p$ bounded by one, and every such analytic $p$ is realized by errors independent of $y$. The gauge reduces the leading coefficient problem to $\sup|[z^{n-1}]gp|$. Replace $g$ by $(\sum_{j<n}q_j z^j)^2$. The polynomial inside the square is zero-free on the closed disk by the tail bound and the exact reductions in \texttt{terminal108.py}. Its degree-$(n-1)$ reversal divided by itself attains the circle integral upper bound $\sum_{j<n}q_j^2$. Cauchy bounds the normalized remainder uniformly in $n$.\hfill$\square$

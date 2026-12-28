@@ -1,0 +1,5 @@
+PASS primal incoming terminal, rounded integer units 1e-36 293937612124382626648431975292579421711076 142632703619541475130040846637359219895
+PASS separate transfer, mixed price and terminal thresholds
+PASS harmonic barrier, endpoint multiplier and exponential reserve
+PASS parity shifts, radial weights and finite equality examples
+PASS information counts, disk and alias constants, 56 exact invisible perturbations

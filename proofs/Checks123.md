@@ -1,0 +1,39 @@
+# Subsequent terms of the sign test
+
+This review records the estimates available at stage 123. See the [proof guide](README.md) and [latest finite comparison](Progress132.md) for subsequent results.
+
+**The first permanent onset is 230 or at least 249.** Theorem 221 gives \((-1)^n B_n<0\) for \(3\le n\le229\) and \((-1)^n B_n>0\) for \(230\le n\le247\), under the stated physical selection and analytic assumptions. In particular both \(B_{229}\) and \(B_{230}\) are positive. The separate extra premise of Theorem 229 changes the alternative to **230 or at least 252**. The exact onset remains open. No finite prefix implies the required positivity for all subsequent indices.
+
+## What survived the review
+
+The source references in the detailed reports are to the retained edition 122 files. I found no counterexample to 212–221 under their stated hypotheses. The numerical proof of 221 needed one additional argument. **Read Section 674 on page 678 together with the original proof on page 677.** None of the original readings has been changed.
+
+| Theorem | Check and decision |
+|---|---|
+| [212](../paper/Lift122.tex) | Count the unknown at the interface once. Use the signed rate variation at a common spatial argument, the smaller time disk, and the correct sum and scalar tails in different degree ranges. The independent product bound is below 559.921. The proof requires the stated initial tube. |
+| [213](../paper/Lift122.tex) | Track the residual of the combined update in the second solve, including rounding. The three-pair and five-step schedules pass separate comparisons. Neither substitutes for the [actual final residual](../paper/Speed122.tex). |
+| **[214](../paper/Window122.tex)** | Changing the norm of the delayed jet costs the full reembedding factor. The 641 tube leaves \(320-33-K\ge42\) at \(K\le245\). Transport the positive excess of the higher-order barrier from infinity before using it. Use the scalar inverse on two forcing coordinates, then substitute in the jet algebra, including the constant term. The last price at \(k=245\) is below .000538419 against .00054. At the next index that budget fails. [Independent tests](../computations/jetcheck123.log). |
+| [215](../paper/Pick122.tex) | Recompute the exact tangent slack, simultaneous reflection, zero noise and saturation. The two opposite witnesses are valid even at the endpoints. The previous abstract Lean theorem remains applicable. |
+| [216](../paper/Phase122.tex) | Check the chart switch once and the orientation of transfer products. Reverse accumulation on 30,082 blocks for each end index bounds errors by \(2.660\cdot10^{-1131}\) and \(1.873\cdot10^{-349}\). Infinite physical continuation across the left arc is not assumed. [Arc checks](../computations/arc123.log). |
+| [217](../paper/Turns122.tex) | At 305 distinct sites direct substitutions verify 216 comparisons without interpolation. At degree 202 the neighboring gap above \(2.53519\cdot10^{-15}\) before the remaining approximation charges is the smallest. Convexity remains an analytic input. [Direct replay](../computations/direct123.log). |
+| [218](../paper/Sharper122.tex) | Price the real projection of rectangular noise. At order 248 the upper price is below .000539439. The obstruction at 253 involves the specified disk class. It does not rule out using stronger analytic information. |
+| **[219](../paper/Project122.tex)** | The oriented jumps must be shared within each parity. Use the full probability normalization and one simultaneous Bessel estimate. Independent determinant proposals on a rational grid pass 655 targets for each of three rows. The relative charges are below .86, .963 and .982. All six measured coefficients pass. The continuation and both physical norms still need proof. [Arithmetic](../computations/normcheck123.log). |
+| **[220](../paper/Norm122.tex)** | The single-coordinate witness is admissible with finite support. Equality at the threshold works for the open ball. A closed ball at that radius admits a zero. Independent power comparisons put \(t_{246}\) between 4.1832 and 4.1836. Sharpness here concerns the full comparison class. |
+| **[221](../paper/Result122.tex)** | The printed interval parsed at reader precision need not contain its writer-precision counterpart. Exact dyadic tests show a loss on 429 of 430 standard coordinates and seven of eight narrow ones. Each loss is below \(2\cdot10^{-1261}\). Adding the respective physical transport error fits inside the checked padding in both cases. [Repair](../paper/Recover123.tex) and [new readout](../computations/third123.log). |
+
+The new integer Fourier calculation takes the decimal centers as exact rational numbers, bounds their errors separately and uses the scalar monotonicity bounds in place of a reconstructed gauge polynomial. It agrees on orders 26–247 and uses the earlier certified prefix for 3–25. The three readers share input trajectories and analytic assumptions. A separate [node 106 rerun](../computations/alternate123.py) checked the final trajectory with different regular and fold formulas. There was no second complete 215-path run.
+
+## What advances the onset problem
+
+**The direct sign test on pages 686–688 is the shortest remaining route.** Take \(m=n-2\) and the normalized residual \(d_m\) of Section 669. With falling factorials define
+\[
+ Z_m=\frac{(m)_{11}}{2(246)_{10}}\,d_m,\qquad
+ u_m=Z_m-Z_{m-2},\qquad u_m^-=\max(0,-u_m).
+\]
+The two parity limits cancel, leaving \(u_m=O(m^{-2})\). The constant in this estimate is not controlled on the needed range. The change of variables makes the signed quantity a prefix sum plus a known positive margin. Its worst loss at a fixed length is attained by spreading a downward change uniformly across the prefix.
+
+* [Theorems 226–227](../paper/Walk123.tex). Either \(\|u^-\|_2\le1491\) or \(u_m\ge-407\) for every \(m\ge245\) is sufficient. The optimal open radii with only the two anchors 243 and 244 are about 1491.808 and 407.8849. The active odd indices are 261 and 279, corresponding to nine and eighteen increments. The 16 directly resolved differences at 229–244 all lie in \((-10,0)\). They establish no upper bound on the losses thereafter.
+* [Theorem 228](../paper/Energy123.tex), pages 689–690. A two-sided bound \(\|u\|_2\le289.87\) implies \(\mathcal D_{246,4.21}<24.2469\). Complete squares backwards with \(\lambda=.006109\), paying for the infinite tails after 1199 and 1200 by their masses and first moments. Conversely an explicit comparison sequence has cost below 289.906 and weighted norm above 24.247. The bracket for the sufficient norm implication has relative width below .013%. The witness gives \(30.494<X_{247}<30.495\), inside the **original** reading in [allorders122](../computations/allorders122.log). Its positive increments are harmless for the signs. Sharpness does not extend automatically to smaller comparison classes with additional information. [Evidence](../computations/green123.log) and [checker](../computations/green123.py).
+* [Theorems 224–225](../paper/Euler123.tex), pages 683–685. A different Euler difference estimate has sharp constant \(2/11\). A forcing norm of at most 110 suffices. A simpler positive moment argument fails. The four-by-four parity Hankel matrix starting at 227 fails positive semidefiniteness for every real geometric amplitude. For amplitudes at least .0485 this holds at starts 227 through 230. Later starts and signed measures are separate questions.
+
+To seek the physical estimate, bound the normalized boundary integral in Section 684 for the high modes of \((1-z^2)(\theta)_{11}D_*/(2b(246)_{10})\), where \(\theta=z\,d/dz\). The normalized \(L^1\) bound 407 would suffice, even after subtracting a polynomial of degree at most 244. A one-sided estimate may suffice with a weaker absolute bound. Neither this integral nor the physical energy has been certified. Retain the previous eventual upper bound of Theorem 139.

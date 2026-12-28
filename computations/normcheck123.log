@@ -1,0 +1,12 @@
+PASS threshold 245 42081 42084 over 10000 and gap > .011
+PASS threshold 246 41832 41836 over 10000 and gap > .011
+PASS projection 5e20 1.5e31 4 maximum [0.8590937 +/- 8.96e-8] raw [3.559875 +/- 4.09e-7]
+PASS projection 1e21 1e31 1.12 maximum [0.962419 +/- 4.11e-7] raw [2.806852 +/- 6.98e-7]
+PASS projection 5e20 1.9e31 1.12 maximum [0.981498 +/- 4.50e-7] raw [4.422454 +/- 8.46e-7]
+PASS square 227 value [-0.28013 +/- 2.50e-6] slope [-1314.479 +/- 4.98e-4]
+PASS square 228 value [-0.103110 +/- 8.59e-7] slope [-557.6999 +/- 4.78e-5]
+PASS square 229 value [-0.02994 +/- 3.33e-6] slope [-233.4980 +/- 4.88e-5]
+PASS square 230 value [-0.00059 +/- 1.07e-6] slope [-96.46571 +/- 4.17e-6]
+PASS pivot [10, -89, 164, -86] value [-0.01644 +/- 4.59e-6] slope [610.6375 +/- 6.43e-6]
+PASS pivot [10, -86, 158, -83] value [-0.01118 +/- 4.56e-6] slope [-50.90393 +/- 1.34e-6]
+PASS Euler seed and sufficient radius 110 conditional on physical norm

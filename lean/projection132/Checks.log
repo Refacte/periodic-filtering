@@ -1,0 +1,41 @@
+PASS Fold132.lean ddbaf70dfe166b327cbb711712fdb444f65e4d49cf7f3d7e966c637dbbbc4073
+'Filter132.Fold.center_row' does not depend on any axioms
+'Filter132.Fold.fold_correction' depends on axioms: [propext, Quot.sound]
+'Filter132.Fold.truncated_inverse' depends on axioms: [propext, Quot.sound]
+'Filter132.Fold.newton' does not depend on any axioms
+'Filter132.Fold.doubled' depends on axioms: [propext]
+'Filter132.Fold.strip_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Abel132.lean 9c0fe621694eae46c41220a3aaa75d13dd112ddf14f7fe4e7c3f80c4c75b4cb1
+'Filter132.Abel.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.signed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.affine_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.convex_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.sub_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.sub_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.mass_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Abel.uniform_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Limit132.lean 79b15c738078073a20136a6a51c2dd3ad227ec13a6d623e162f7ca0b88ecc130
+'Filter132.Limit.absolute_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.signed_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.input_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.impulse_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.site_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Limit.site_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Scalar132.lean 6e9d64ded8aa5cb45cca89c2cc14c4c5140a9ea81814c27df7a0fb6066471c73
+'Filter132.Scalar.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.disk_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.gain_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.sharp_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter132.Scalar.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS explicit replay of Fold132, Abel132, Limit132 and Scalar132, imports trusted, 36 new statements

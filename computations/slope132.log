@@ -1,0 +1,9 @@
+PASS physical inverse slope error below 8e-14 in the finite algebra
+positive multiplier 0 inside 196910069091/50000000000 3938201381821/1000000000000
+positive multiplier 1 inside 123899689/50000000 247799379/100000000
+positive multiplier 2 inside 20061/1250 802441/50000
+positive multiplier 3 inside 3843/100 769/20
+PASS weighted strip gain below 4.24 and sufficient squared input budget 1/36
+PASS mixed-sign four-slot filter tests
+PASS physical residual margins above .15 at 252 through 277 including a partial strip
+PASS reserve feedback through 521, 527, 529 below 9e-75, 1.3e-61, 3.1e-57 respectively

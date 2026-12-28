@@ -1,0 +1,160 @@
+\clearpage
+\sct{754\quad A primitive criterion on the short cut alone}
+
+Retain Theorem~\ref{collar127}, the physical continuation to
+the original collar, the prefix through 250 with its writer
+premise and $C_m,d_m$ of Section 669. In this section we need
+no continuation to 1.10. Use $s=2^{-236}$, so $R=e^s<1+\delta$.
+Let $P=\mathcal D/b$ for the primitive in Section 736.
+One may subtract any analytic model $P_0$ regular past $R$ with
+$[z^{m+1}]P_0=M_m/(m+1)$, $M_m\ge0$ for $m\ge249$.
+Write $F_t(\theta)=(P-P_0)(e^{t+i\theta})$. Use either bank
+at the two isolated cut points. Define
+\[
+ \mathcal A(V)^2=\sum_{k\ge250}(\Re\widehat V(k))^2,\qquad
+ \widehat V(k)=\int_0^{2\pi}V(\theta)e^{-ik\theta}
+                       \frac{\dd\theta}{2\pi}.
+\]
+The low Fourier modes can be removed freely.
+
+\begin{theorem}[A radial secant]\label{secant127}
+Onset is 230 if $\mathcal A((F_s-F_0)/s)\le1$.
+The same conclusion holds if the mean absolute value of the
+secant after removing any trigonometric polynomial of degree
+at most 249 is at most one.
+\end{theorem}
+
+\head{Proof.}
+Put $k=m+1$ and $J_k=b^{-1}\int_0^{R-1}G(u)(1+u)^{-k-1}\dd u$
+on the matching parity. It is strictly positive.
+Coefficient extraction on the two banks gives
+\[
+ \Re\widehat F_s(k)=e^{ks}((d_m-M_m)/k-J_k).
+\]
+At zero log radius omit $J_k$ and the exponential, by the
+boundary limit from within. A failure of $C_m+d_m>0$
+forces the secant coefficient to be at most
+$-(C_m+M_m)(e^{ks}-1)/(ks)<-1$ by Section 737. Each proposed
+norm dominates the absolute real coefficient.\hfill$\square$
+
+\clearpage
+\sct{755\quad An option with an absolute error budget per scale}
+
+A first difference across a tiny distance can be expensive to
+enclose. Second differences allow a separate budget at each
+scale. Put
+\[
+ V_h=(F_0-2F_{-h}+F_{-2h})/h,\qquad
+ V_*=(F_s-2F_0+F_{-s})/s.
+\]
+Here $h$ is a log radius step, independent of the support width.
+The multipliers are
+\[
+ g(x)=(1-e^{-x})^2/x,\qquad f(x)=2(\cosh x-1)/x .
+\]
+
+\begin{theorem}[A finite family of trace tests]\label{chords127}
+For $a=\log(1+\sqrt2)$ and $h_j=a/(250\cdot2^j)$ use $V_{h_j}$,
+$0\le j\le226$, and $V_*$. If each has $\mathcal A$ at most
+$c=g(a)=.389330648843\ldots$, onset is 230. For any of these
+bounds one may independently use mean absolute value after
+low-mode subtraction instead.
+\end{theorem}
+
+\head{Proof.}
+The real coefficients are $g(kh)(d_m-M_m)$ and
+$f(ks)(d_m-M_m)-e^{ks}J_k/s$. Thus a failure at $k$ would
+exceed the price of every test whose multiplier is at least $c$.
+The derivative of $g$ has the sign of $1+2x-e^x$, with a single
+positive change. Also $g(2a)/g(a)=(1+e^{-a})^2/2=1$.
+The interior steps cover $[250,250\cdot2^{227}]$.
+Thereafter $f(ks)\ge ks\ge250/512>c$. This proves the
+assertion.\hfill$\square$
+
+The common dyadic price is optimal for covering a real band of
+ratio two by one such multiplier. Move the left endpoint below
+$a$ and its value drops. Move it above $a$ and the right endpoint
+drops. This optimality concerns the multiplier alone. The physical
+reserves can buy additional slack.
+
+\clearpage
+\sct{756\quad How many radii are needed?}
+
+\begin{theorem}[Optimal scale count]\label{count127}
+Prescribe a common multiplier threshold $0<\tau<\max g$.
+Write $\{g\ge\tau\}=[l,u]$, $r=u/l$ and $z=f^{-1}(\tau)$.
+With one fixed exterior test $V_*$ the minimum number of interior
+tests to cover every real $k\ge250$ is
+\[
+ \max\{0,\lceil\log(z/(250s))/\log r\rceil\}.
+\]
+For integer frequencies start at $k=250$. While $ks<z$, take
+$h=l/k$ and replace $k$ by $\lfloor rk\rfloor+1$.
+The number of steps is minimal for integer coverage.
+\end{theorem}
+
+\head{Proof.}
+The series of $f$ gives strict increase from zero to infinity.
+Each interior step covers $[l/h,u/h]$, so a gapless union of
+$N$ intervals beginning at 250 reaches at most $250r^N$.
+Abutting intervals attain the bound. On integers an interval
+covering the first uncovered point cannot reach farther than the
+greedy one. Replace it by that interval and repeat on the uncovered
+suffix.\hfill$\square$
+
+Here are optimal counts of interior tests, coinciding for both
+versions at these prices. The counts use no gain from $C_m>1$
+or from the model. See \texttt{chord127.py} for directed bisection
+and the check of every integer rounding.
+\[
+\begin{array}{c|rrrrrrrrr}
+ \tau&.39&.38&.35&.30&.25&.10&.05&.01&.001\\\hline
+ N&232&183&123&85&66&35&27&17&11
+\end{array}
+\]
+Count the exterior test once more. These are numbers of functions
+of angle, not scalar samples. For instance a proof of the bound
+$.01$ for eighteen functions would suffice. The smallest radial
+steps remain very small. A larger menu lets the computation
+tolerate larger normalized errors.
+
+\clearpage
+\sct{757\quad A finite enclosure and a sharp limitation}
+
+\begin{theorem}[Panel test]\label{panels127}
+In any of the mean absolute value tests above let $V$ include
+the low-mode subtraction. Partition the circle at both banks
+and any other points. On each panel of angular length $l$
+suppose the complex midpoint value has an enclosure with
+center $v$ and radius $e$, and the variation of $V$ from the
+midpoint is bounded by $D$ times angular distance. A sufficient
+upper bound for the mean is
+\[
+ \frac1{2\pi}\sum_{\rm panels} l(|v|+e+Dl/4).
+\]
+The constant $1/4$ cannot be improved for this information.
+\end{theorem}
+
+\head{Proof.}
+Integrate the triangle inequality. The average absolute distance
+from the midpoint is $l/4$, attained in the estimate by a real
+absolute value with unit slope and zero midpoint. Bank endpoints
+are immaterial. For raw primitive value errors combine radii with
+the absolute stencil coefficients and divide by the step. One
+may instead enclose the whole difference directly.\hfill$\square$
+
+An explicit optional model has $M_m=.7354(.95)^{m-247}$
+from $m=227$ and zero earlier. Integrate the corresponding
+geometric series. The pole of its derivative lies outside $R$.
+The certified Euclidean discrepancy in $d_m$ from 227 through
+247 is below $.423$ and from 239 through 247 below $.012$.
+Neither estimate is an upper bound on an unknown later tail.
+
+Indeed adding $-Bz^{250}$ to $P$ leaves the complete physical
+jump data and every reading through $m=248$ unchanged. It
+subtracts $250B$ from $d_{249}$. Such an addition need not solve
+the physical equations. The primitive sign on the full collar
+therefore settles the cut contribution but cannot by itself
+decide onset. The price still missing is a bound for the
+actual angular differences or an equivalent independent
+constraint from the stationary equations.

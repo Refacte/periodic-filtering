@@ -1,0 +1,67 @@
+\clearpage
+\sct{494\quad The exact location at a tie}
+Keep the notation of Theorems~\ref{allweights108}--\ref{cone108}. For a fixed row, interpret an attaining sequence as in Section 472 with that row used throughout.
+
+\begin{theorem}[Classification at the threshold]\label{joint108}
+Use either the vector or any fixed nonzero real row. For the centered array put $F=R_0$, and for the omitted array put $F=D_0$. The set of limiting $x/n$ along sequences attaining the weighted exponential rate is
+\[
+ \begin{cases}
+ \{1/b\},&2\pi b<F,\\
+ \{0\},&2\pi b>F,\\
+ [0,1/b],&2\pi b=F=R_0=A_f,\\
+ \{0,1/b\},&\text{all other ties}.
+ \end{cases}
+\]
+In particular an interior location at the determinant weight for the centered array is equivalent to $R_0=A_f$.
+\end{theorem}
+
+\head{Proof.}
+Off the tie use the tilts of Section 473, now available on both sides of any positive weight. Above the threshold a tilt to $b-s$ still above it excludes $x/n\ge\eta$ for any $\eta>0$. At the tie a left tilt excludes limit points above $1/b$, and diagonal selection from below gives $1/b$. The fixed observations give zero on a subsequence. The left tilt also rules out escape to infinity.
+
+For $S$ at a tie with $R_0>A_f$, the bound of Section 489 at $0<q<1/b$ gives
+\[
+              l_S(q)\le\max(e^{a q}/R_0,J(q))<e^{b q}/R_0,
+\]
+since $a<b$ and $1+\log(bq)<bq$. For $R_0=A_f$ all inner locations attain by Theorem~\ref{cone108}. At a tie for $V$ with $D_0=R_0$ the subtraction has strictly smaller weighted rate at every positive location. When $D_0<R_0$, use the strict untied location bound for $S$ and the same strict loss for the subtraction. This proves the classification.\hfill$\square$
+
+\clearpage
+\sct{495\quad Testing the displacement itself}
+On the intervals of equality in Theorem~\ref{cone108}, including the infinite-radius case, there is a useful refinement
+\[
+ \boxed{\qquad l_{LV}(q)=\max\{l_{LS}(q),1/H_*\} .\qquad}
+\]
+The vector formula is identical. Indeed for $q>0$ the derivative $L t_k$ has size comparable to $x^{-3/2}$ if $Lu\ne0$, and to $x^{-2}$ otherwise. Differentiate the fixed critical prefix using the coordinate derivative of Section 429 and the nonzero second coefficient of Section 470. The error from the true orbit is $O(x^{-4})$ even after a spatial derivative on a smaller fixed disk by Cauchy. Thus $Lt_k\Omega_n$ has rate $1/H_*$ at each positive $q$ by taking nearest positions along any realizing subsequence of degrees. Unequal rates separate. At a tie approach through neighboring unequal rates on the same interval, using strict monotonicity of its formula and diagonal selection. At zero use the joint recovery by a fixed pair of scalar observations and the bounds as $q$ tends to zero.
+
+\head{What a spatial test can certify.}
+For example if $R_0$ is finite and the omitted rate exceeds the centered rate at some $0<q<q_c$, the physical Borel radius $H_*$ is its reciprocal and the ordinary radius is zero. Such a strict excess somewhere in the inner interval occurs exactly when $H_*<R_0$. Even if $R_0$ is unknown, on $0<q<1/a$ the universal upper bound for $S$ is $e^{a q}/A_f$ by Section 472. An omitted rate above that line gives the physical Borel radius by reciprocation as well.
+
+Equality of the two curves for all positive weights can leave a common finite obstruction. The classification distinguishes the two mechanisms at a tie but does not establish that the centered radius is finite. The intermediate interval where only an upper bound was proved in Theorem~\ref{cone108} also remains open when $A_f<R_0<\infty$.
+
+\clearpage
+\sct{496\quad Tests below factorial growth}
+For an increasing scale $w_n\to\infty$ with $w_n=O(n)$ and $w_{n+1}/w_n\to1$, write $R_w(F)=(\limsup\|F_n\|^{1/n}/w_n)^{-1}$, allowing zero and infinity. Here increasing includes nondecreasing. The detailed estimates are in \texttt{OtherScales108.md}.
+
+\begin{theorem}[Slower scales and the ordinary disk]\label{slower108}
+Take $K_n\to\infty$, $K_n=o(w_n)$. Measuring either the pair or any fixed nonzero real row by the maximum over $x\le K_n$ gives radii
+\[
+ R_w(S_0),\qquad \min(R_w(S_0),R_w(\mathcal H))
+\]
+for $S,V$ respectively. For $w_n=(n!)^{p/n}$ with $0<p\le1$ the same holds on the whole ray weighted by $e^{-b x^q}$ for $b>0$, $q>1/p$.
+
+If $S_0$ converges ordinarily then for each $\rho<2\pi$ positive the pairs $S_k$ are eventually analytic with supremum $O_\rho(x^{-1/2})$ on $|\epsilon|\le\rho/x$. For every $\rho>2\pi$, assuming only $R_0=\infty$, the log of that supremum divided by $x$ tends to $+\infty$, even for any single fixed nonzero real row. Use infinity if the required analytic extension is absent. Both assertions hold for $V$ using the corresponding assumptions on $V_0$.
+\end{theorem}
+
+\head{Proof.}
+Work in the truncated absolute coefficient norm through $n$ at $z=R/w_n$ strictly below the fixed radius in these units. An analytic substitution preserves the lower bound by domination by a geometric series, since $w_j\le w_n$ for $j\le n$. Thus Section 485 applies also to these scales, the slow variation taking care of the mesh shift. For the forward estimate split off degrees through $m=\lfloor c w_n\rfloor$ with small $c$ such that $m\le n/2$. The low part is small at $2z$ for $x\le c w_n$ by the coarse estimate in the strip proof.
+
+\clearpage
+\sct{497\quad A uniform small disk and a necessary blowup}
+The high part at $z$ starts exponentially small in $m$ and obeys $h_{k+1}\le M h_k+C 2^{-m}$ by the analytic Lipschitz estimate and the low-input tail at the doubled radius. Reinsert the actual low coefficients at each step. This stays exponentially small for $x\le\delta w_n$ with sufficiently small fixed $\delta$. The fixed observations give the reverse inequality, including zero radius. For power scales the coarse bound $(C(n+x))^n$ beyond $\delta w_n$ is killed by the stated weight since $pq>1$.
+
+If $R_0=\infty$, for every $\eta>0$ and $0<\rho'<2\pi$,
+\[
+              \|S_{j,k}\|^{1/j}\le\max(C_{\eta,\rho'},\eta j,x/\rho').
+\]
+Indeed any failure with unbounded left side has a limiting slope $x/j$ on a subsequence. For finite slopes use Theorem~\ref{cone108} and Stirling, and at infinity use Section 452 at a larger radius. Now for $x\le X$ work at $z=\rho/X$, with $(1+d)\rho<\rho'$, $d>0$. Split at $\lfloor AX\rfloor$ for large $A$, then take $\eta A<1/\rho'$. At $(1+d)z$ the low orders have a summable geometric majorant and each fixed positive order tends uniformly to zero by Section 452. Under ordinary convergence the initial high tail at $z$ costs $O(2^{-AX})$. Thus the preceding induction works up to $X$ by taking $A$ large relative to $M,d$. All truncations are uniformly bounded. Reserve a slightly larger radius and apply Section 452 to the low degrees to get the asserted power of $x$.
+
+Conversely a subsequence with supremum at most $e^{Cx}$ on the larger disks would give $|LU_k(t)|\le (x/\rho)e^{Cx+x|t|/\rho}$ by Cauchy. Near $iT$ for sufficiently large fixed $T$ this contradicts the logarithmic limit of Theorem~\ref{allweights108} on the whole plane. For $V$ add back the bounded tangent times the displacement, using its ordinary germ or its entire transform respectively.\hfill$\square$

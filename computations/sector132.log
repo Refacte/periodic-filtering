@@ -1,0 +1,10 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+PASS spatial 2001 and 870 [0.206099896053 +/- 9.48e-14] [0.1804286348 +/- 2.71e-11]
+PASS tube exponents and scalar inequalities
+k 304 infinite replacement allowance [4.57379141e-17 +/- 1.67e-26]
+k 305 infinite replacement allowance [1.04957218e-13 +/- 6.29e-24]
+k 306 infinite replacement allowance [2.40056009e-10 +/- 6.58e-20]
+k 307 infinite replacement allowance [5.47245120e-7 +/- 3.87e-17]
+k 308 infinite replacement allowance [0.00124344035 +/- 3.59e-12]
+PASS remote replacement through k=308

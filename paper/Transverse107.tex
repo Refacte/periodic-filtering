@@ -1,0 +1,43 @@
+\clearpage
+\sct{470\quad The exceptional linear projection}
+\begin{theorem}[All nonzero real rows]\label{transverse107}
+Theorem~\ref{zeros107} and the exact weighted radius in Theorem~\ref{weighted107} hold for \emph{every} fixed nonzero real row applied to the two centered components.
+\end{theorem}
+
+\head{Proof.}
+Only $L f_1(0)=0$ requires work. At criticality use $\chi=\tanh\alpha$, $\alpha=\tanh(2\alpha)$, and write $f_1(0)=A(1,\chi)^t$. We claim in excess width and center coordinates that
+\[
+      f_2(0)=A^2\left(0,\ \frac{(\chi-\alpha)^2}{\chi\sinh^2\alpha}\right)^t.
+\]
+Indeed the character shift is $-\xi+O(\xi^3)$ and the full input has no constant term in those coordinates. At degree two the current and delayed blocks therefore add as if evaluated at the same state. Their first row reduces to four times the excess width. Write $p=1+w$ and $t=\chi w+B w^2$ with $w=A\xi$, ignoring higher orders. The second row, up to a nonzero constant factor, becomes
+\[
+ \frac{e^{\alpha t}\sinh(\alpha p)}p
+       \big(H(p)-1/\chi-t\big),\qquad H(p)=p\coth(\alpha p).
+\]
+This follows from Section 353 since $4/(1-r)-2-\chi=1/\chi$. The prefactor has logarithmic derivative $\alpha(\chi+1/\chi)-1=1$ at $w=0$. Consequently $B=H''(1)/2+H'(1)-\chi$, giving the displayed expression. It is positive since $0<\chi<\alpha$. In particular $L f_2(0)\ne0$.
+
+On $|v|\le\rho<2\pi$ the proposal of Section 464 satisfies
+\[
+ x L A_k(v/x)= (L f_2(0))\,g(v)^{-1}+O_\rho(x^{-1/2}).
+\]
+The linear coefficient at the moving rate contributes only $O_\rho(x^{-1/2})$ after scaling since $L f_1(h)=O(h)$. The coordinate correction costs $O_\rho((1+\log x)/x)$ and higher powers start at the required error order.
+
+\clearpage
+\sct{471\quad A second limiting function}
+In Section 464 for this projection use $L U_k(w/x)$ itself, without division by $\sqrt x$, and replace $P$ by the derivative Borel transform of $1/g$. The low discrepancy and large degree estimates still tend to zero after an additional factor $\sqrt x$, by the exponential estimates of Section 458. The circle error is again $O_\rho(x^{-1/2}e^{|w|/\rho})$.
+
+Now
+\[
+ \frac{iz}{e^{iz}-1}
+  =\frac z2\cot(z/2)-\frac{iz}{2}
+  =1-\frac{iz}{2}-2\sum_{m\ge1}\zeta(2m)(\tau z)^{2m},
+\]
+by the logarithmic derivative of the sine product. The real part of the derivative Borel transform in this variable at $R>0$ has modulus at least
+\[
+                2\tau\,(\tau R)^{2m-1}/(2m-1)! .
+\]
+Taking $2m-1$ nearest $\tau R$ gives a lower bound $c e^{\tau R} R^{-1/2}$ at large $R$. Multiplication by $i$ relates this transform to evaluation of the original transform at $iR$. The contradiction in Section 468 therefore still applies on every subsequence. The upper estimates were already uniform for a fixed projection. This gives both conclusions.\hfill$\square$
+
+\head{Fixed and moving observations.}
+The exceptional row annihilates the leading remote term exactly. This changes the limiting function under rescaling and leaves the zero density and weighted radius unchanged. It does not give a lower bound on a single coefficient sequence with the spatial position fixed. The distinction is essential to the application to $\mathcal H$.
+

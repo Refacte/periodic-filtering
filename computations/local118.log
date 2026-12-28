@@ -1,0 +1,6 @@
+PASS critical inverse [1.04700 +/- 5.67e-7]
+PASS all six partial derivative bounds on the Banach balls
+PASS exponential time, adjacent shift and common argument
+PASS moving tube at J [1.10445e-116 +/- 1.32e-122] chart mismatch [2.18506e-61 +/- 2.58e-67]
+PASS critical inverse [1.04700 +/- 5.67e-7]
+PASS moving-frame error below 1e-58, degree 229 and both radii

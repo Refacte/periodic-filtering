@@ -1,0 +1,287 @@
+\clearpage
+\sct{880\quad A sharp sampling rule for the finite response}
+
+The finite stationary alternative permits a direct numerical
+question. We first answer it for all bounded analytic inputs,
+independent of the physical equations. For background on
+Blaschke products in optimal recovery see
+\href{https://doi.org/10.1007/BF02576413}{Dyn, Micchelli
+and Rivlin, Calcolo 24 (1987)}. We include the argument
+to specify exactly the noise model and normalization.
+
+\begin{theorem}[Minimax recovery on one circle]\label{sampling132}
+Let $0<r<1$, $1\le k<L$. Read $L$ values of any analytic
+$f$ bounded by one on the open unit disk, at points of
+modulus $r$, each with arbitrary complex absolute error at
+most $\epsilon$. The least worst error in $[z^k]f$, over
+deterministic rules even with adaptive angles, is
+\[
+ \frac{s+\eta}{1+s\eta},\qquad
+ s=r^L,\quad\eta=\min(1,\epsilon/r^k).
+\]
+For $\eta<1$ take equally spaced values $y_i$ at
+$r\zeta^i$, $\zeta=\exp(2\pi\mathrm i/L)$, and return
+\[
+ \frac{1-s^2}{(1+s\eta)^2}\,
+ \frac{\sum_{i=0}^{L-1}y_i\zeta^{-ki}}{Lr^k}.
+\]
+For $\eta=1$ return zero.
+\end{theorem}
+
+\head{Proof.}
+Follow the deterministic rule on zero readings. Make a
+finite Blaschke product $B$ with the resulting nodes as
+zeros, counted with multiplicity, normalized by $B(0)=s$.
+Then
+\[
+ \pm z^k(\eta+B(z))/(1+\eta B(z))
+\]
+are indistinguishable on this transcript and have opposite
+target coefficients of the displayed size. This also works
+at $\eta=1$ by taking the constant quotient one. For that
+case Cauchy proves the upper bound.
+
+\clearpage
+\sct{881\quad Balancing aliasing and noise}
+
+\head{Proof continued.}
+Average $f(\zeta^i z)\zeta^{-ki}$ over $i$. The result has
+modulus at most one and equals $z^k h(z^L)$ since $k<L$.
+The order-$k$ Schwarz lemma gives $|h|\le1$. Our target is
+$h(0)$ and the unscaled Fourier estimator after division by
+$r^k$ gives $h(s)$ within $\eta$. Put $u=|h(s)|$. By
+Schwarz--Pick, $h(0)$ lies in the disk with center
+$(1-s^2)h(s)/(1-s^2u^2)$ and radius
+$s(1-u^2)/(1-s^2u^2)$, with the constant case understood.
+For $\alpha=(1-s^2)/(1+s\eta)^2\le1-s^2$ the error
+of the scaled estimator is at most
+\[
+ \frac{s+u}{1+su}-\alpha u+\alpha\eta
+ \le\frac{s+\eta}{1+s\eta}.
+\]
+Indeed the difference from the upper bound is exactly
+$s(1-s^2)(u-\eta)^2/((1+su)(1+s\eta)^2)$ in its favor.
+This proves optimality.\hfill$\square$
+
+\head{Optimal radius.}
+For $0<\epsilon<1$ the unique minimizer lies where
+$\eta<1$ and
+\[
+ Ls/(1-s^2)=k\eta/(1-\eta^2).
+\]
+Differentiate the sum of the inverse hyperbolic tangents
+with respect to $\log r$. The left side increases strictly
+and the right side decreases strictly, with opposite infinite
+endpoint limits for the derivative. For $L>k$ and
+$\epsilon=e^{-pk}$ the optimized error lies between
+$\epsilon^{L/(L+k)}$ and $2\epsilon^{L/(L+k)}$,
+by comparison with $\max(s,\eta)$ and balancing the two.
+These bounds apply to the whole disk class. Arbitrary node
+radii, stochastic noise and lower bounds restricted to the
+physical solutions are outside this claim.
+
+\clearpage
+\sct{882\quad One transform for an entire stationary block}
+
+\begin{theorem}[A linear number of circle readings]\label{samplingblock132}
+For $K\to\infty$ there is a single finite stationary chain
+of length $12K$, terminal degree $36K$, for all
+$K-2\le k<2K$. Use $6K$ equally spaced values of its
+transformed position on radius $.14e^{-4.5}/(12K)$ with
+absolute errors at most $e^{-27K}$. Then the weighted
+coefficients $G_k$ are recovered within $O(e^{-1.5K})$,
+and the square root of each parity debit over the block
+within $O(4^{-K})$.
+\end{theorem}
+
+\head{Proof.}
+The stationary alternative of Section 879 uses terminal
+$n=12K$ here. At $k\le2K$ the bounds before the final
+sum increase with $k$ since $A(n+1)/(.14 k)>1$.
+The error is therefore $O(e^{-1.5K})$. The finite
+transformed position is uniformly bounded on radius
+$R=.14/(12K)$ by the same shrinking-disk argument.
+Use the ordinary normalized Fourier sum, which need not
+attain the exact minimax constant. After scaling the disk
+to one, the coefficient error before weighting is at most
+\[
+ O(e^{-27K}/(1-e^{-27K}))+e^{-27K+4.5k}.
+\]
+The first term sums the Cauchy bounds on aliases.
+The factor $W_k/R^k$ increases through $2K$ and is
+$O(\sqrt K\exp(2K\log(6\mathrm e A/.14)))$ there.
+Since $\log(6\mathrm e A/.14)<7.741$, both charges are
+$O(e^{-1.5K})$. Allow both boundary entries when taking
+differences. The norm loss is at most $O(K)$, proving
+the last assertion.\hfill$\square$
+
+This counts samples, with a prescribed accuracy per value.
+It is not a bit complexity estimate or an effective constant
+for the first block. The following separate fixed-order
+calculation uses the original 429-point grid.
+\clearpage
+\sct{883\quad A separate effective replacement calculation}
+
+For an actual finite sign result return to the analytic and
+execution assumptions of Sections 858--862. The preceding
+asymptotic constants are not used. We give the changes to
+the two upper estimates. Details of both calculations are
+in \texttt{RadiiReview132.md}.
+
+\begin{theorem}[Effective replacement through slot 308]\label{sector132}
+Theorem~\ref{slot129} holds for $228\le k\le308$ with
+$.03083$ in place of $.02678$.
+\end{theorem}
+
+\head{Proof.}
+In Section 592 retain the common angle in each Cramer
+quotient. For $z=-e^{h}$ with local $h=\log(1-\epsilon)/2$,
+$q=z^{n-1}$ and $x=zq$, the first row is
+$(P,Q)=(2+\chi+(2-\chi)x,x-1)$, and the determinant
+is $\Delta_0(1-q)(1-rzx)$, with $r=e^{-4\alpha}$.
+Use the old lower bound for $|\Delta_0|$ and
+$1-|r|\,|zx|$ for the last factor. Bound the four ratios
+with numerators $Q,xQ,P,xP$ separately on closed arcs.
+The product term in the first residual has factor $Q$,
+including in the center calculation. The complex change
+of $\chi$ from $\tanh(.957504)$ is bounded by
+$e/\cos^2 e$ if $|\alpha-.957504|\le e$, by integration.
+Thus the change in $P$ costs just $|1-x|e/\cos^2 e$.
+Use removability for the interior as before.
+
+The computation in \texttt{sector132.py} with 56 arcs on
+the half-circle gives a chart sum below $.207$ at $.03085$
+through 2001 on the mesh disk $.0028$. Both shift inequalities
+of Section 858 hold with $b_0=.03083$.
+The chart costs less than $.207/(1-x_0/.0028)<.22$ at
+$x_0=2450/(4096M)$, $M=21000$. Hence the free residual
+still costs at most 100 with ratio below $.30$.
+
+\clearpage
+\sct{884\quad The infinite tube and three analytic disks}
+
+\head{Proof continued.}
+At the actual arguments Section 858 bounds the gain by
+$1+5/j$. Start with the original $j^{-320}$ barrier.
+Its gain in the moving norm is at most
+$(1+1/j)^{k+5-320}\le(1+7/j)^{-1}\le1-6/j$.
+This leaves room for the $.0006/j$ residual and excludes
+exit along the inhomogeneous continuation. Differences
+from infinity vanish and the independent identification
+uses $309<312$. For the sharper barrier beyond $M$, the
+spare exponent is at least 687 and $687(M-600)>600M$.
+Thus the $600/j$ gap still absorbs the residual. The full
+stationary correction costs at most
+$2(309)(1.5\cdot10^{10})/.81<1.15\cdot10^{13}$ per unit
+of input. The projected last step is unchanged. After the
+final scaling the replacement costs less than
+$5.48\cdot10^{-7}$ at 307 and $.001244$ at 308.\hfill$\square$
+
+\begin{theorem}[Smaller alias allowances]\label{alias132}
+The three analytic comparison problems of Section 859
+may use the following radius factors and output caps,
+in order from the shortest problem to the last difference:
+\[
+ (1.62,10^{-45}),\quad(1.22,8\cdot10^{-133}),\quad
+ (.977,9\cdot10^{-220}).
+\]
+\end{theorem}
+
+\head{Proof.}
+Keep the transfer arguments within the old derivative boxes.
+For the ordinary free residual use independent spatial
+radius $.0398$ and shift $.005$, with
+$.0398/\sqrt{.995}<.040$. The middle difference then costs
+less than $2.934\cdot10^{-138}$ at $J$. On the smallest
+disk split after 870. Use the chart sum $.181$ at $.036$
+through 870, and $.216$ at $.0305$ through 2001. The two
+geometric tails in the frame have prefactors $.76$ and
+$.95$ respectively. The split at site 18000 is unchanged.
+The converted difference costs below $9.84\cdot10^{-225}$.
+
+\clearpage
+\sct{885\quad The derivative used on the largest disk}
+
+\head{Proof continued.}
+For the shortest problem the new spatial input is below
+$.02526$. This terminal is inserted at $J$ directly.
+No derivative on the transfer disk $.024$ is used there.
+For the product tail of Section 640 take the derivative at
+the held state on the reference circle of twice the base
+radius. A unit perturbation changes each physical component
+by at most three. The exponential integral bounds the first
+and second partials of $f_\pm$ by six and seven times the
+exponential majorant. In particular the ordinary second row
+after preconditioning costs at most
+$3000\cdot3\cdot2\cdot6 e^{3.2}(1+.03)<10^7$.
+At the terminal the position disk $.001$ gives
+$1+3(1000)$. At the fold the denominator exceeds 1.6
+in modulus, the width variation is below 15, and the
+second row costs at most $(3.9+5.2+1)16\cdot7 e^{6.3}<10^7$.
+The first rows are smaller.
+
+Apply Cauchy to the product on a constant input, using
+$10^7$ and $1.4\cdot10^{10}$ for the derivative and the
+retained inverse. Its tail factor at $g=1.62$ is
+$(g/2)^{230}/(1-g/2)$. Keep the nonlinear variation
+allowance of Section 861 separately. The right defect is
+below $.000660$, the gain below $10^{-9}$ and the projected
+charge below $1.30\cdot10^{-46}$. The arithmetic for all
+three problems is in \texttt{alias132.py}.\hfill$\square$
+
+\head{Joint cost.}
+At frequency $k$ the alias bound before the final
+normalization in the scaled variable is the sum of
+\[
+ \frac{C}{g^k((g/(4096r_s))^{429}-1)},\qquad
+ r_s=6381510\cdot10^{-12},
+\]
+over the three pairs $(g,C)$. After normalization it is
+below $1.76\cdot10^{-7}$ at 307 and $3.83\cdot10^{-5}$
+at 308. The measurements are charged separately.
+
+\clearpage
+\sct{886\quad Direct evidence from a fresh stationary grid}
+
+\begin{theorem}[A longer interval of favorable innovations]\label{grid132}
+Under the physical, analytic and execution hypotheses of
+Section 880, using the validated records of \texttt{circle132},
+\[
+ X_{229}<0,\quad X_n>0\ (230\le n\le308),\quad
+ z_k-r_kz_{k-2}>.47027\ (252\le k\le307).
+\]
+Thus $\sum_{k=252}^{307}e_k=0$, and permanent onset is
+either 230 or at least 310.
+\end{theorem}
+
+\head{Proof.}
+Repeat all 215 independent positions on the original grid.
+Use 1365 digits for the final proposal and 1420 digits for
+the validation. The time residual allowance is $10^{-1360}$,
+the component radii twice that amount. Include the full
+terminal rectangle before recentering. Keep all 20999
+regular sites and the fold. Use the three raw charges in
+Section 862. Their weighted mean after propagation is below
+$3.5\cdot10^{-1355}$. The integer witness in
+\texttt{Measured132.lean} checks the mean and an amplification
+inequality using $2\pi^2<19.7393$ and $b>4503063779$.
+
+The calculation in \texttt{read132.py} charges the analytic
+addition, the held polynomial tail, the measurement error
+and both preceding effective bounds. It agrees with the
+cyclic logarithm and held-polynomial calculations in all
+81 frequencies. At $k=307$ the measurement costs less
+than $.22$. The outward enclosures give
+\[
+ 20.32638<X_{307}<20.32643,\qquad
+ 20.06600<X_{308}<20.44249 .
+\]
+Clear positive denominators using the scaled entries and
+the parity constant as in Section 862. The complete table,
+including the signs from 229, and the interval implications
+are checked in \texttt{Readings132.lean}.\hfill$\square$
+
+The first 36 entries of the block beginning at 272 cost
+zero. The enclosure of $X_{309}$ still contains zero.
+The earlier asymptotic estimates do not settle that order.
+

@@ -1,0 +1,64 @@
+\clearpage
+\sct{474\quad How accurately must a terminal pair be supplied?}
+Changes of length in a midpoint experiment can change high orders for more than one reason. We give a sharp estimate in an analytic input model. It does not assume independent roundoff errors or identify the error of a particular implementation.
+
+Use the degree-$m$ chart and distance $N_m=\lfloor Am\rfloor$ of Section 442, with $r_m=3.1/m$ in $\epsilon$. Include the fixed extra regular steps from the fold to the distant seed. Parameterize the terminal proposal by the original fold variable $y$ in a sufficiently small fixed closed disk about $\omega$. All stepped arguments are translates of $y$. Add a holomorphic vector $E(\epsilon,y)$ to the terminal pair on this disk and $|\epsilon|\le r_m$, with supremum at most $\delta$. Only the terminal data change. Keep the analytic terms of Section 420 fixed and perform every subsequent operation exactly.
+
+\begin{theorem}[Sharp sensitivity in an analytic input norm]\label{sensitivity107}
+For all sufficiently large $m$, all $n\ge2$, and $0<\delta\le m^{-4}$, the stationary solve exists on this parameter disk. The worst change in the degree-$n$ coefficient of the finite regular part satisfies
+\[
+ \boxed{\quad
+ \sup_{\|E\|_\infty\le\delta}
+       |B_n^{(m,E)}-B_n^{(m,0)}|
+           \asymp \delta\,m^{3/2} r_m^{\,1-n}.
+ \quad}
+\]
+The comparison constants do not depend on $m,n,\delta$. Real-coefficient inputs suffice for the lower bound.
+\end{theorem}
+
+\head{Proof.}
+On the full disks the abscissas satisfy $x|h|\le3\pi/2$ with strict margin eventually, and the moving frames and their inverses are uniformly bounded. At the terminal position the unperturbed pair differs from the fixed degree-ten chart by $O(m^{-11/2})$. In frame units the full-disk tube has radius comparable to $x^{-4}$ by Sections 430 and 442. Increase its fixed prefactor to include every perturbation. The normalized gain is still at most $1-1/x$ sufficiently far out since the extra derivative cost is $O(x^{-4})$. The normalized forcing is $O(x^{-3/2})$. A larger fixed starting abscissa can be used if necessary, absorbing any remaining regular steps into the fixed continuation.
+
+\clearpage
+\sct{475\quad A perturbation attaining the scale}
+Consequently the joins between terminal inputs also stay in the transported tubes. By Section 430 the derivative of the transport to the fixed distant position has norm at most $C m^{3/2}$ after undoing its normalization. Integrating on these joins gives a change at most $C m^{3/2}\delta$ in the returned pair uniformly on the spatial disk. This tends to zero. On a smaller fixed spatial disk the implicit regular maps and simultaneous stationary solve have uniformly bounded derivatives because the unperturbed inputs approach the critical ones uniformly by the telescoping argument of Section 442. Hence the perturbed position exists there and changes by at most $C' m^{3/2}\delta$. The regular part multiplies this change by $-h/2$. Cauchy on the parameter disk gives the upper bound.
+
+\head{Exact translation.}
+Write $Z_m(\epsilon,y)$ for the finite terminal proposal. It is analytic on a slightly larger fixed spatial disk with
+\[
+                     \|\partial_y Z_m\|\le C_0 m^{-3/2}
+\]
+uniformly on the parameter disk. Indeed the derivative of the terminal chart with respect to $\xi$ is bounded. Take a slightly larger circle in $\xi$ within the strict terminal ratio margin and use the $O(m^{-1/2})$ bound of Section 431 with the constants of Section 442. The full-disk coordinate estimate gives $|\dot\xi|=O(m^{-3/2})$.
+
+Fix a sufficiently small positive constant $\kappa$ and take
+\[
+ s(\epsilon)=\kappa\delta m^{3/2}(\epsilon/r_m)^{n-1},\qquad
+ E=Z_m(\epsilon,y+s(\epsilon))-Z_m(\epsilon,y).
+\]
+Since $|s|=O(m^{-5/2})$ the whole segment stays in the enlarged disk. The derivative bound gives $\|E\|_\infty\le\delta$. The perturbation has real coefficients. Every regular step is autonomous and the stationary equations depend on $y$ only through the delayed input. Thus the finite stationary position becomes exactly $\Omega^{(m)}-s$. The regular part changes by $h s/2$. Its degree-$n$ coefficient changes by $\kappa\delta m^{3/2}r_m^{1-n}/2$, as required. This example does not need a first-order approximation.\hfill$\square$
+
+\clearpage
+\sct{476\quad Precision on two different scales}
+If $\delta=2^{-p_n}$, the worst coefficient error in Theorem~\ref{sensitivity107} has base-two logarithm
+\[
+    -p_n+(n-1)\log_2(m/3.1)+\tfrac32\log_2 m+O(1).
+\]
+In particular for $m=12n$, controlling it by a fixed geometric tolerance $D^n$, $D>0$, costs
+\[
+          n\log_2 n+n\log_2(12/(3.1D))+\tfrac12\log_2 n+O(1)
+\]
+bits of absolute terminal accuracy. For a tolerance $n!30^{-n}$ the cost at the same length is only
+\[
+                    n\log_2(360\mathrm e/3.1)+O(1)
+\]
+bits, by Stirling. These bounds are for the additional perturbation. Section 443 controls the separate truncation error on the factorial scale.
+
+Use instead $m=\lceil C n\log n\rceil$ with $C>1/.49$. The unperturbed tail has zero ordinary root limit by Section 431 with the improved constants of Section 442. For errors in the prescribed range the same is guaranteed uniformly over perturbed inputs if and only if
+\[
+        p_n/n-\log_2 n-\log_2\log n\longrightarrow+\infty .
+\]
+Necessity also follows by taking opposite signs of the attaining input, so a deterministic truncation offset cannot help the worst case. These are input precision statements. They do not give a bound on the number of arithmetic operations or a working precision sufficient to evaluate every intermediate expression.
+
+\head{A numerical warning.}
+The earlier exploratory code combines a radius-bearing interval with midpoint proposals when forming the logarithmic normalization. The measured error of the proposed constant relative to its exact value $1/2$ persists under increases of arithmetic precision alone. The separate test \texttt{GaugeCheck107.py} isolates this behavior. See \texttt{Growth107.md} for the controlled comparison. These diagnostics do not enter the analytic proofs.
+

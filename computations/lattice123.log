@@ -1,0 +1,6 @@
+PASS standard and narrow erosion. Positive losses: standard 429 narrow 7
+narrow 0 [3.028e-25 +/- 4.49e-29] True
+narrow 53 [1.083e-24 +/- 1.47e-28] True
+narrow 107 [8.915e-25 +/- 1.07e-29] True
+narrow 214 [6.227e-25 +/- 1.93e-30] True
+3910 [3.72474e-16 +/- 1.85e-22]

@@ -1,0 +1,76 @@
+\clearpage
+\sct{833\quad A smaller angular constant by a half disk}
+
+\head{Sharpening of Theorem~\ref{lens129}.}
+For the physical problem we obtain
+\[
+ b\|V\|_\infty\le e^{1.75 n_*},\qquad
+ b^2\sum_{k\ge250}h_k^2\le e^{3.5 n_*}.
+\]
+The same sign conclusion holds from $1+K_2$, where
+$K_2=2^{160} n_*$. This still leaves a large finite interval.
+
+First start the directional sum of Section 823 at $l=n_*/1024$.
+The changed seed price is bounded by
+$57344(1+2^{200})P^{-87019}<S^{-2.9}/8$.
+No high-line or physical-ray index changes.
+The first exponent in that section is $4(l+C_0)$, below
+$.004n_*$. All the preliminary factors and the geometric
+sum together fit the bound $e^{.01n_*}$ on the directional
+region. On either endpoint disk use $e^{43Y}$ for $U_\pm$.
+Indeed the initial circle in Section 823 costs less than
+$e^{42Y}$ since $2A<40$ and $\log(M^{10}Y)<Y$.
+The initial first moment uses the smaller exponent $1.1AdY$,
+and all remaining terms use the convergent sums in
+\texttt{CollarReview129.md}, Part 6.
+
+Put $w=v+3d^2/8$ and $a=d(1-d)$.
+Use the half disk $\Re w>0$, $|w|<a$, within $|v|<d$.
+The diameter lies in the directional region since
+\[
+ (1-3d^2/8)^2+a^2<R^2,\qquad 1-3d^2/8<1-d^2/4.
+\]
+There the local log term costs at most $200e^{350+Dd}$
+as in Section 818. Thus $\log|U_\pm|\le.015n_*$
+on this diameter.
+
+\clearpage
+\sct{834\quad A bound on the entire exposed arc}
+
+\head{Proof continued.}
+The harmonic measure of the semicircle is
+\[
+ H=\frac2\pi\arg\frac{a+iw}{a-iw}
+   =\frac2\pi\arctan\frac{2a\Re w}{a^2-|w|^2}.
+\]
+The fraction inside the argument maps into the first quadrant
+and has the required limits on both boundary pieces.
+As in Section 818 use the maximum principle to majorize
+$\log|U_\pm|$ by $.015 n_*+43YH$.
+
+On the exposed arc $|1+v|=R$, $\Re v>-d^2/4$ we have
+$|v|^2<.751d^2$ and
+\[
+ 2\Re w=d^2-|v|^2+d^4/64,\qquad
+ a^2-|w|^2\ge d^2-|v|^2-3d^3>0.
+\]
+Hence $2a\Re w/(a^2-|w|^2)<1.001d$ and $H<.64d$.
+Using $dY=n_*/16$, the analytic cost is at most
+$e^{1.735 n_*}$. The two log terms and their subtractions
+cost less than $e^{.01 n_*}$ by the explicit Cauchy
+estimate in Section 819. This proves the claimed bound,
+even with $1.74$ replacing $1.75$. Bessel and
+$sK_2>1.99 n_*$ give the two remaining conclusions
+exactly as before. In Section 821 the tail from $K_2$
+is bounded by $e^{-.4 n_*}$ using $3.5$ in place of $216$.
+
+\head{Limitation.}
+For $272\le j\le2^{157}n_*$ the changes of Section 823
+still preserve the stated $1.75$ angular bound.
+Indeed the smaller directional estimate and Cauchy on
+$1-2\delta$ give $|[x^j]f|\le e^{.76n_*}$.
+The change costs at most $2e^{1.01n_*}$ on $|x|\le R$,
+and at most $2e^{.76n_*+32Y}$ on the two endpoint disks.
+The angular bound follows by addition, since the jumps
+are unchanged. The original bounds of Theorem~\ref{wider129}
+persist. This comparison preserves no stationary equation.

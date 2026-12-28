@@ -1,0 +1,97 @@
+\clearpage
+\sct{638\quad A common stationary branch on the scalar disk}
+
+Use $r=2^{-12}$, $R=2r$, $J=2450$, $M=21000$ and the physical and analytic hypotheses of Sections 605--608. Write $x_i,y,T$ for the dyadic state, position and fold-center proposals of Section 607. Use the constant finite frame $P$ there. Write the unknowns as
+\[
+ x_i+Pe_i\ (1\le i\le J),\qquad Y=y+\delta,\qquad T+\nu ,
+ \qquad z=((e_i),\delta,\nu)
+\]
+with maximum norm. The terminal input at $J$ is the exact finite return from $F_{2001}$ at $M$, evaluated at the unknown $Y$.
+
+\begin{theorem}[Scalar stationary branch]\label{scalarfold121}
+For $|\epsilon|\le r$ there is exactly one solution in $\|z\|\le10^{-36}$ with this selected return. It is holomorphic and satisfies $\|z\|<10^{-37}$. Its Taylor jet through 229 is the stationary solution for the finite substitute of Section 606.
+\end{theorem}
+
+\head{Proof.}
+First sharpen the scalar comparison in Section 627. All the time and transport arguments apply jointly in the mesh and a scalar position of modulus less than three. Indeed one may use a constant position polynomial, and the invertible triangular system gives local joint holomorphy. Uniqueness in the tube identifies the branches.
+
+At $M$ one has $|hv|<5.14$. For $|\zeta|\le5.14$,
+\[
+ |1/E(\zeta)|\le\max\left\{\frac{5.14}{1-e^{-1}},
+             \frac{e^{1/2}2.57}{\sin(2.57)}\right\}<8.14 .
+\]
+Use the first bound for $|\Re\zeta|\ge1$. In the strip use the hyperbolic sine factorization, $|\sinh(x+it)|^2=\sinh^2 x+\sin^2 t$ and decrease of $\sin t/t$ on $[0,2.57]$. Hence $|s_M|<.0198$. In Section 627 replace .023972 by .0198 only in the first term of the homotopy estimate. After multiplication by three the physical difference of the returned state from $F_{641}(s_J)$ is below $10^{-65}$.
+
+\clearpage
+\sct{639\quad A reference map at twice the mesh radius}
+
+Continue the proof of Theorem~\ref{scalarfold121}. Write $\mathcal F$ for the equations. For regular rows below $J$ multiply the unscaled residual $(g+G,f-F)$ by the degree-229 polynomial representative of $Q_i=P^{-1}C_i^{-1}$ from the jet solve of Section 607. Here $C_i$ is the current derivative at the proposal and retained rate. Use the terminal row $P^{-1}(x_J+Pe_J-\text{finite return})$. Keep the two raw fold residuals $f-F,D_0$ with $D_0=(2+\chi-T_{\rm new})f_T+w f_w$ after eliminating the width.
+
+Define $\mathcal L$ by retaining the rate through degree 62 in the ordinary and fold equations and using the retained chart through spatial degree 269 and mesh degree 62 at $J$, with the \emph{exact} time there. Put $b=.001$, $H_*=10^9$. Then
+\[
+ \|\mathcal L\|\le H_*\quad (|\epsilon|\le R,\ \|z\|\le b),\qquad
+ \|\mathcal F-\mathcal L\|<10^{-60}\quad (|\epsilon|\le r,\ \|z\|\le b).
+\]
+Indeed each $Q_i$ costs below 3000. Even with an extra rate disk $b$, $|\alpha|<1$, $\Re\chi>.72$, $|\chi|<.8$ and $|e^{-4\alpha}|<.03$ by Section 608. Both physical coordinates cost below 1.1. The fold denominator has modulus above 1.6, hence $|w|<5.2$ there. By the exponential integral, $f$ and its two partials cost at most $6e^{6.3}$ there and $6e^{3.2}$ at regular sites. The omitted rate costs below $6\cdot10^{-83}$, allowing Cauchy on the extra disk.
+
+The time bound .029 and retained chart bound one on .034 apply at $R$. At $r$ the terminal difference costs at most
+\[
+ 3(10^{-65}+.22(.024/.040)^{270}+10^{-92})<10^{-60}.
+\]
+Only the reference equations need the larger disk.
+
+\clearpage
+\sct{640\quad Evaluating a jet inverse without assuming multiplicativity}
+
+Continue the proof of Theorem~\ref{scalarfold121}. Use the weighted jets at $R$. Let $A$ be the affine matrix of Section 607, with regular rows $e_i-U_i e_{i+1}$, terminal row $e_J-p_J\delta$ and fold row $H e_1+t\nu$. Brackets here mean Taylor projection through 229. We have
+\[
+ \|[\mathcal L(0)]\|<3.5\cdot10^{-48},\quad
+ \|[D_z\mathcal L(0)]-A\|<10^{-76},\quad
+ \|A^{-1}\|<L=1.4\cdot10^{10}.
+\]
+The first two inequalities use the checked residuals of Section 608. Only the terminal time needs a correction. Its position shift costs $a<2\cdot10^{-80}$. The retained composition is bounded by one on a half-unit position disk. The slope correction in the finite frame costs at most $3(8a/(1-2a)^2+500\cdot10^{-89})$ by Cauchy and the time slope estimate.
+
+For any right side of norm one, before the position response the states cost $c=270000+1.66\cdot10^8$. Elimination gives $(\delta,\nu)$ cost at most $8(1+10c)$ and final state cost at most $c+.09\cdot8(1+10c)$. This proves the third inequality in the induced operator norm.
+
+For a constant right side $u$ let $B(\epsilon)u$ be the polynomial representative of $A^{-1}u$. Thus $\|B\|\le L$ on $R$. The low coefficients of $D_z\mathcal L(0)Bu-u$ cost at most $10^{-76}L\|u\|$. For the rest use the full product on $R$, bounded by $H_*L\|u\|/b$. On $r$ the tail costs at most $2^{-229}$ times that bound. This step applies to each constant input uniformly, without summing a separate norm for every column.
+
+\clearpage
+\sct{641\quad The right inverse and the output row}
+
+Continue the proof of Theorem~\ref{scalarfold121}. Put $\tau=10^{-36}$. On $r$, $\|\mathcal F(0)\|<4\cdot10^{-48}$ by the same tail estimate. For $\|z\|\le\tau$,
+\[
+ \|D_z\mathcal F(z)B-I\|
+ \le L(10^{-76}+2^{-229}H_*/b+10^{-60}/b+16H_*\tau/b^2)
+ <10^{-9}.
+\]
+The last term bounds variation of the full derivative (the same $H_*$ bounds $\mathcal F$ on $r$) by Cauchy on two direction disks of radius $b/3$. The bound also holds after averaging on segments. All matrices are square, hence $D_z\mathcal F(0)$ and $B$ are invertible, as are the row preconditioners. The inverse at zero costs at most $L/(1-10^{-9})$. The Newton map frozen there contracts with gain below $10^{-9}$ by the same derivative variation. Its step at zero costs below $6\cdot10^{-38}$.
+
+Thus there is a unique root in the ball and it is holomorphic by invertibility. At mesh zero the previous finite jet solution lies in this ball by Section 606 and the smaller state and displacement bounds of Section 597. The scalar branches agree, so the invertible constant Jacobian identifies all subsequent slots recursively. This proves the theorem.\hfill$\square$
+
+\head{A posteriori use.}
+For any candidate in this ball, let $d_O,d_J,d_F$ bound the three groups of residuals of $\mathcal F$ and $d$ their maximum. The averaged inverse gives error at most $1.5\cdot10^{10}d$ in $z$. For $h_e\delta/2$ it gives the sharper bound
+\[
+ 7.7\cdot10^7d_O+88000d_J+4.008d_F+8d .
+\]
+Indeed on a residual vector the first 230 slots of the stripped row of $B$ are the signed rows of Sections 597 and 608, with fold column bounded by $.501\cdot8$. The product tail and inverse correction together cost at most $.501 L(2^{-229}+10^{-9}/(1-10^{-9}))d<8d$.
+
+\clearpage
+\sct{642\quad Sampling with the position solved at every node}
+
+\begin{theorem}[Coupled scalar samples]\label{scalarsample121}
+Take $N>229$ equispaced samples at radius $0<\rho<r$. At each node supply a candidate in the ball of Theorem~\ref{scalarfold121}. At its position require the branch guard and small-error hypothesis of Section 627 with tolerance $\eta_s$, including the terminal value at $M$ and the normalized regular residuals through $J$. Require the same tolerance on the unscaled residuals below $J$ and on both raw fold rows. For $k=228,229$, exact discrete Fourier reconstruction of $h_e\delta/2$ gives the coefficient in $\epsilon/r$ with error at most
+\[
+ 1.4\cdot10^{21}\eta_s(r/\rho)^k+
+ .501\cdot10^{-37}\frac{(\rho/r)^N}{1-(\rho/r)^N}.
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $G=4.68\cdot10^{10}$. By Section 627 at this scalar position the terminal state error at $J$ costs at most $3G(4+2(M-J))\eta_s$. Thus one may take
+\[
+ d_J=9G(4+2(M-J))\eta_s,\qquad
+ d_O=3000\eta_s,\qquad d_F=\eta_s.
+\]
+Substitution in Section 641 gives the nodal factor. Each higher alias of the true finite solution pays the geometric bound from Theorem~\ref{scalarfold121}. The nodal factor pays $(r/\rho)^k$ once. This proves the estimate.\hfill$\square$
+
+Add the trial term $h_e y/2$ exactly, apply the multipliers of Section 597 and include the cutoff discrepancy from Section 606. Each of the four rows of Section 628 then gives error below $10^{-59}$ per stationary readout under the new hypotheses. The inequalities are verified in \texttt{transfercheck121.py}. Numerical evaluation of each sample, its residuals and the final reconstruction requires its own rounding bounds. These sufficient tolerances do not establish the two signs.

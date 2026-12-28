@@ -1,0 +1,21 @@
+jet 113 order 40 bits 920
+original constant minus 1/2 [-5.6997718e-83 +/- 4.87e-91]
+normalized constant minus 1/2 [5.6412324e-277 +/- 2.46e-285]
+difference at 1 [-5.0586892e-82 +/- 3.24e-90]
+difference at 10 [1.9230652e-76 +/- 1.16e-84]
+difference at 40 [3.7637829e-56 +/- 1.86e-64]
+difference at 40 [3.7637829e-56 +/- 1.86e-64]
+jet 171 order 60 bits 1300
+original constant minus 1/2 [-5.6997718e-83 +/- 4.87e-91]
+normalized constant minus 1/2 [-1.1453696e-391 +/- 1.73e-399]
+difference at 1 [-5.0586892e-82 +/- 3.24e-90]
+difference at 10 [1.9230652e-76 +/- 1.16e-84]
+difference at 40 [3.9529934e-56 +/- 2.06e-64]
+difference at 60 [3.4072654e-42 +/- 4.50e-50]
+jet 263 order 85 bits 2150
+original constant minus 1/2 [-5.6997718e-83 +/- 4.87e-91]
+normalized constant minus 1/2 [-4.8820172e-647 +/- 4.81e-655]
+difference at 1 [-5.0586892e-82 +/- 3.24e-90]
+difference at 10 [1.9230652e-76 +/- 1.16e-84]
+difference at 40 [5.9342783e-56 +/- 4.40e-64]
+difference at 85 [-3.0306148e-25 +/- 2.53e-33]

@@ -1,0 +1,216 @@
+\clearpage
+\sct{650\quad The analytic information in a stationary sample}
+
+Set $w=\epsilon/r$ and
+\[
+ P(w)=h_e(\epsilon)\big(Y(\epsilon)-y(\epsilon)\big)/2 .
+\]
+This scalar $P$ is independent of the earlier notation for a
+matrix frame. In this section $Y$ is always the finite stationary
+branch. There is a useful stronger uniform bound
+\[
+ |P(w)|<1.81\cdot10^{-55}<B=2\cdot10^{-55}
+ \quad (|w|\le1).
+\]
+Indeed at the origin of the correction variables use the three
+separate residuals of Section 643. Only the terminal equation
+requires the $10^{-60}$ allowance for the changed return. The
+others have rate cost below $10^{-69}$ by the extra rate circle.
+Thus $d_O,d_F<1.2\cdot10^{-63}$ and $d_J<1.002\cdot10^{-60}$.
+Apply the signed output row of Section 641.
+
+\begin{theorem}[Four samples leave both signs undetermined]\label{ambiguity121}
+Keep the disk bound $B$, reality on the real axis, the exact
+four values of $P$ from Section 648 including the conjugate,
+and even the exact coefficients of $P$ through degree 227.
+In this information class the two stationary readouts at
+225 and 226 can be prescribed independently throughout
+$[-1000,1000]^2$, keeping all other contributions fixed.
+\end{theorem}
+
+\head{Proof.}
+Let $D$ be the four sample sites in $w$ and put
+$A(w)=\prod_{a\in D}(w-a)/(1-\bar a w)$. It has real
+coefficients, norm at most one, $|A(0)|=.6144^4>.14$,
+and $|A'(0)|\le1$. Add $w^{228}A(w)(u+vw)$.
+By Sections 597 and 622 the two changes needed in the slots of
+$P$ are below $2\cdot10^{-135}$ in magnitude, using the lower
+multipliers $3\cdot10^{671},10^{674}$ and leaving even the
+finite replacement differences fixed. Solve the two triangular
+equations successively. One gets $|u|<2\cdot10^{-134}$ and
+$|v|<2\cdot10^{-133}$, within the strict slack above.
+See \texttt{points121.py}.\hfill$\square$
+
+This class discards the higher equations. The perturbations
+are not alternate solutions of the stationary system.
+
+\clearpage
+\sct{651\quad Exact recovery radius for noisy circular data}
+
+\begin{theorem}[Optimal filter for a single Taylor slot]\label{optimal121}
+Suppose $f$ is holomorphic on the unit disk with $|f|\le B$,
+$B>0$. Observe its values at $a\omega^j$, $0<a<1$,
+$\omega=e^{2\pi i/N}$, $0\le j<N$, each with absolute error
+at most $\eta$. For $0\le k<N$ put $t=a^N$ and
+$d=\eta/(Ba^k)$. The least possible worst absolute error on
+$[w^k]f$, over all estimators, is
+\[
+ B\,\frac{t+d}{1+td}\quad(d<1),\qquad B\quad(d\ge1).
+\]
+For $d<1$ multiply the ordinary discrete coefficient estimate
+by $(1-t^2)/(1+td)^2$. The conclusion holds also for real
+Taylor coefficients with conjugate data.
+\end{theorem}
+
+\head{Proof.}
+Divide by $B$. Project by the character $\omega^{-kj}$,
+so $N^{-1}\sum_j\omega^{-kj}f(\omega^jw)/B=w^k g(w^N)$.
+The maximum principle on circles tending to one gives $|g|\le1$.
+The target is $g(0)$ and the normalized discrete estimate
+$D=(NBa^k)^{-1}\sum_j\omega^{-kj}\mathrm{data}_j$
+has error at most $d$ about $g(t)$.
+
+For a unit complex $\zeta$ put $x=\Re(\zeta g(t))$.
+The disk automorphism sending $g(t)$ to zero and the Schwarz
+lemma at $t$ give
+\[
+ \Re(\zeta g(0))\le
+ \frac{(1-t^2)x+t(1-|g(t)|^2)}{1-t^2|g(t)|^2}
+ \le \frac{x+t}{1+tx}.
+\]
+For the first inequality complete the square in
+$|g(0)-g(t)|\le t|1-\overline{g(t)}g(0)|$.
+The middle expression decreases with $|g(t)|^2$ for fixed $x$,
+so use $x^2$. Unimodular constants follow directly.
+
+\clearpage
+\sct{652\quad Sharpness and the best radius}
+
+Conclude the proof of Theorem~\ref{optimal121}. For $d<1$ put
+$\lambda=(1-t^2)/(1+td)^2$. The tangent inequality has exact gap
+\[
+ \frac{d+t}{1+td}+\lambda(x-d)-\frac{x+t}{1+tx}
+ =\frac{t(1-t^2)(x-d)^2}{(1+td)^2(1+tx)}\ge0 .
+\]
+Since $\Re(\zeta D)\ge x-d$, take the supremum over $\zeta$
+to obtain $|g(0)-\lambda D|\le(t+d)/(1+td)$.
+Set $b=(t+d)/(1+td)$. The two inputs
+\[
+ \pm B w^k\frac{b-w^N}{1-bw^N}
+\]
+both allow zero data and their target coefficients are $\pm Bb$.
+For $d\ge1$ use $\pm B w^k$ and the zero estimator.
+The witnesses are real, and the real projection of the estimate
+retains the bound. The tangent identity and interpolation
+condition are checked in \texttt{Tangent121.lean}.\hfill$\square$
+
+For $0<\eta<B$ and $0<k<N$, optimizing the radius gives the
+unique solution on $d<1$ of
+\[
+ \frac{Nt}{1-t^2}=\frac{kd}{1-d^2}.
+\]
+Indeed minimize $\operatorname{arctanh}t+
+\operatorname{arctanh}d$ in $\log a$. Its derivative increases
+from negative to positive infinity. For two slots use the
+larger index, since the noise charge is monotone and both
+estimators can be applied to the same data.
+
+For $1\le N\le k$ two noiseless tests already give a lower
+bound $B\max(t,1-t^2)$. Use both signs of $B w^l
+(w^N-t)/(1-tw^N)$ with $l=k$ and $l=k-N$. The cost of allowing
+a second, smaller index therefore does not create an exception
+to the dimension obstruction in the next calculation.
+
+\clearpage
+\sct{653\quad How many stationary samples suffice}
+
+Use Section 650 with noise $\eta=1.4\cdot10^{21-p}$ as in
+Section 642. Reserve $10^{-60}$ for the finite replacement.
+Put $E=9\cdot10^{-60}/(1.2\cdot10^{674})$. The following results
+are about the two coefficients of $P$ in the full bounded
+analytic class and exact reconstruction arithmetic.
+
+\begin{theorem}[Sharp sample counts for the two slots]\label{counts121}
+In the class of Theorem~\ref{optimal121} with the indicated
+$B,\eta$, the least common number of equispaced samples on a
+single circle giving errors below $E$ in slots 228 and 229 is
+as follows. The last column gives a sufficient radius in the
+original variable $\epsilon$. Ordinary discrete estimates suffice
+at these radii.
+\[
+\begin{array}{r|r|r}
+ p&N&10^{12}\rho\\\hline
+808&2899&142305849\\
+850&1627&93340886\\
+875&1290&72617264\\
+940&838&37776341\\
+1000&634&20714022\\
+1117&429&6381510\\
+1250&314&1678957\\
+1450&230&247648
+\end{array}
+\]
+\end{theorem}
+
+\head{Proof.}
+At the stated $a=\rho/r$, $k=229$,
+$B\{d+t/(1-t)\}<E$. At one fewer point it suffices to treat
+$N>k$. Success requires $d,t\le E/B$, hence
+$B(d+t)\le E(1+(E/B)^2)$. But the minimum of $d+t$, attained
+at $a=(k\eta/(NB))^{1/(N+k)}$, violates this inequality.
+For smaller $N>k$ the error cannot decrease at any fixed $a$.
+For $N\le k$ use Section 652. See \texttt{radius121.py} for
+outward tests.\hfill$\square$
+
+These are sharp counts for the stated information class.
+The upper bounds transfer to the physical calculation subject
+to the residual tests. Its equations give more information
+than the disk class, so the lower bounds need not transfer.
+
+\clearpage
+\sct{654\quad From a verified grid to a physical sign}
+
+Use the $N=429$ line of Section 653. At a representative node
+$i=0,\ldots,214$, compute the regular chart in both components
+through degree 2001. At $M$ the sum in Section 625, with radius
+$\rho=6381510\cdot10^{-12}$, gives spatial weight below .00724.
+Retain this weight for the chart error. The time solve, branch
+test and sweep in Sections 648--649 apply, now with a smaller
+phase range. The mesh error in the returned trajectory includes
+only the uncertainty of evaluating the mesh point.
+
+In \texttt{grid121.py} the chart radius sum must be below
+$10^{-1190}$. Require time residual below $10^{-1160}$,
+terminal state error below $10^{-1150}$ and unscaled regular
+residuals below $10^{-1130}$. With the raw fold tolerance
+$10^{-1120}$ the signed estimate of Section 641 gives
+\[
+ 88008(3C\,10^{-1129})+
+ 7.7\cdot10^7(3000\,10^{-1130})+4.008\,10^{-1120}
+ <10^{-1107}.
+\]
+Here $C$ is as in Section 649. Include this error when storing
+the stripped correction. The positive real test gives
+$P(\rho/r)$ between $2.21362$ and $2.21364$ times $10^{-80}$.
+
+\head{Reconstruction.}
+For $k=228,229$ take the discrete coefficient in $w$ with the
+conjugate terms paired. Include a tail of
+$B a^{429}/(1-a^{429})$ with $a=\rho/r$. Before applying the
+signed multiplier of Section 597 add the known term
+\[
+ [w^k]\,h_e y/2 =
+ \frac{r^k}{2}\sum_{l=0}^{62}\frac{[\epsilon^l]y}{k+1-l}.
+\]
+Adding the analytic gauge contribution of Theorem~\ref{gauge116}
+gives a positive multiple of $(-1)^{k+1}B_{k+1}$ up to the
+separate cutoff error. All normalization and gauge uncertainties
+must be retained. See \texttt{reconstruct121.py} for the two
+interval tests and \texttt{StationReview121.md} for scope.
+
+\head{Remaining mathematical test.}
+The complete circle has not been evaluated. Even a nonpositive
+first result and strictly positive second result would still
+require strict positivity at every subsequent order. The site
+classification and the scalar germ comparison cannot supply
+those inequalities.

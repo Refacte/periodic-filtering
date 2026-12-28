@@ -1,0 +1,7 @@
+successful rows 215 required 188
+regular peak index 158 peak <= 30 mean <= 17 units 1e-1221
+terminal peak index 46 peak <= 1164 mean <= 921 units 1e-1218
+fold peak index 75 peak <= 11 mean <= 4 units 1e-1220
+shift squared peak index 205 peak <= 84 mean <= 65 units 1e-2336
+stripped peak index 41 peak <= 13869 mean <= 10977 units 1e-1212
+PASS old positions, new positions, five corruptions per node and both upper prices

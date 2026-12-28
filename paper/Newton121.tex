@@ -1,0 +1,26 @@
+\clearpage
+\sct{643\quad Five inexact Newton steps suffice}
+
+Let $\mathcal U$ be the equations of Section 639 without preconditioning, using the physical state difference in the terminal row and the same variables $z$. At a fixed scalar mesh start at $z_0=0$. The return to $J$ and its derivative are taken at the current position.
+
+\begin{theorem}[A uniform inexact solve]\label{newton121}
+Under Theorem~\ref{scalarfold121}, the root $z_*$ satisfies $\|z_*\|<2\cdot10^{-50}$ on $|\epsilon|\le r$. Let $z_{j+1}=z_j+s_j$ and require
+\[
+ \|\mathcal U(z_j)+D\mathcal U(z_j)s_j\|\le10^{-p_j},\qquad
+ (p_0,\ldots,p_4)=(100,160,270,500,940).
+\]
+Then $\|z_5-z_*\|<5\cdot10^{-927}$ and $\|\mathcal U(z_5)\|<10^{-918}$.
+\end{theorem}
+
+\head{Proof.}
+The estimates of Section 639 allow the variable radius .01, keeping the extra rate disk .001. Physical coordinates remain below 1.1 since $1+3(.01)<1.1$. The bound $10^6$ suffices for $\mathcal L$ on $R$ and $\mathcal F,\mathcal U$ on $r$ since $3000\cdot2\cdot6e^{3.2}<10^6$ and $(3.9+5.2)6e^{6.3}<10^6$.
+
+At $r$ use the residuals of Section 597 with the same dyadic proposals. Even allowing a factor nine to change frames, the reference jet residual costs below $4\cdot10^{-66}$, including the time shift. Add $2^{-229}10^6$ for its tail and $10^{-60}$ for the change of equations. The averaged inverse of Section 641 proves the claim at zero.
+
+Each linear residual costs at most $3000\cdot10^{-p_j}$ after preconditioning. Thus $s_j$ differs from the exact Newton correction by at most $4.5\cdot10^{13-p_j}$. Two Cauchy disks as before give a Hessian bound $1.6\cdot10^{11}$. Hence, with $a_j=\|z_j-z_*\|$,
+\[
+ a_{j+1}\le1.2\cdot10^{21}a_j^2+4.5\cdot10^{13-p_j}.
+\]
+Iteration stays in the original ball and gives the stated error. The last raw derivative costs below $2\cdot10^8$ by Cauchy. See \texttt{newtoncheck121.py}.\hfill$\square$
+
+The tolerances include errors in the linearization, return and rounded updates. The exponents specify residual tests. Working precisions must also cover cancellation.

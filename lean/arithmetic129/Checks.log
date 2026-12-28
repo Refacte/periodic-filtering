@@ -1,0 +1,4 @@
+Measured129.lean d42ab2ad866bb404e2b81651f38757973661177cc885606a4016f6fafb0e2e73
+'Filter129.Arithmetic.measured' does not depend on any axioms
+'Filter129.Arithmetic.return_price' does not depend on any axioms
+PASS explicit replay of Measured129, imports trusted

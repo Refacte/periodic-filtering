@@ -1,0 +1,4 @@
+PASS disk, tail, linear chain and uniform sampling exponents [7.740479278 +/- 1.41e-10]
+PASS 200 inverse-row identities including cancellation lost in unsigned estimates
+PASS 1440 exact circle recovery and equality checks
+PASS repeated-angle indistinguishability on four test grids

@@ -1,0 +1,87 @@
+\clearpage
+\sct{685\quad A finite test for a weighted infinite sum}
+
+Retain the symbols of Section 683. Set
+\[
+ w_{245}=0,\qquad
+ w_m=(m/246)^{8.42}/\phi_m^2\quad(m\ge246).
+\]
+Then $\mathcal D_{246,4.21}^2=\sum_{m\ge245}w_m Z_m^2$.
+Here $w_m$ denotes a new squared weight.
+
+\begin{theorem}[A narrow interval for the energy threshold]\label{energy123}
+With the two fixed anchors of Section 683, $\|u\|_2\le289.87$
+implies $\mathcal D_{246,4.21}<24.2469$, and consequently
+onset at 230 under the physical hypotheses. In the real
+comparison class the weighted norm implication fails for some
+$\|u\|_2<289.906$, even with the extra interval constraint at
+245 from the original \texttt{allorders122.log}.
+\end{theorem}
+
+\head{Proof.}
+On each parity use $\lambda=.006109$. Stop at $M=1199,1200$
+respectively. Since $w_{M+2k}/w_M\le(1+2k/M)^{-13}$, write
+\[
+ S=w_M M/24,\qquad T=S+w_M M^2/528 .
+\]
+The sum and first moment of the remaining weights, starting at
+$k=1$, are bounded by $S$ and $T$. Integrate the majorant
+and its product with $1+x$ from zero. On $[k-1,k]$ the latter
+dominates $k(1+2k/M)^{-13}$. Hence
+\[
+ \sum_{k\ge1} w_{M+2k}Z_{M+2k}^2
+ \le 2S Z_M^2+2T\sum_{k\ge1}u_{M+2k}^2 ,
+\]
+by Cauchy--Schwarz on the first $k$ increments. Here
+$2T<\lambda$.
+
+Start with $g_M=2S$ and descend by twos with
+\[
+      A_m=w_m+g_m,\qquad
+      g_{m-2}=\lambda A_m/(\lambda-A_m).
+\]
+All comparisons $A_m<\lambda$ pass with outward rounding.
+
+\clearpage
+\sct{686\quad Completing squares and testing the converse}
+
+Conclude Theorem~\ref{energy123}. The exact slack at one step is
+\[
+ g_{m-2}Z_{m-2}^2+\lambda u_m^2-A_m Z_m^2
+ =\frac{((\lambda-A_m)Z_m-\lambda Z_{m-2})^2}{\lambda-A_m}.
+\]
+Telescope down to each anchor. The verified upper bound is
+\[
+ \mathcal D_{246,4.21}^2
+ \le g_{243}Z_{243}^2+g_{244}Z_{244}^2+\lambda\|u\|_2^2 .
+\]
+The coefficients $g_{243},g_{244}$ are below .005029 and
+.003639. Using the unrounded enclosures at the stated budget
+gives strictly less than $24.2469^2$ by \texttt{green123.py}.
+
+For the converse recompute the descent with terminal load zero.
+Use dyadic proposals from the equality recursion
+$u_m=g_{m-2}Z_{m-2}/\lambda$ in increasing order. In detail,
+multiply the midpoint of $g_{m-2}$ by that of the current
+$Z_{m-2}$, divide by $\lambda$, and use the midpoint of this
+result as the increment. Update the entire interval for $Z_m$.
+Use zero increments beyond the respective last sites.
+
+The checker sums the squared increments and the weighted squared
+states separately. The first sum is below $289.906^2$ while the
+second, even with both tails omitted, exceeds $24.247^2$.
+The first odd state stays within the cited enclosure. Constant
+continuations of $Z$ on the two parities give
+$d_m=O(m^{-11})$.\hfill$\square$
+
+\head{What the converse means.}
+The comparison witness has large positive states. Its existence
+bounds the usefulness of this particular sufficient norm test.
+It does not disprove positivity or the physical estimate.
+The relative width of the threshold bracket is below $.013\%$.
+The calculation leaves $\|u\|_2$ itself to be estimated for the
+physical problem.
+
+The file \texttt{Bellman123.lean} checks the square identity,
+the minimizing step, telescoping over arbitrary finite sections
+and the final budget implication given the numerical hypotheses.

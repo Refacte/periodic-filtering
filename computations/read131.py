@@ -1,0 +1,129 @@
+"""Fresh exact positions. Three Fourier methods and separate charges."""
+from flint import arb as B,acb as C,ctx
+from math import factorial
+from evidence129 import P,audit,price,Q,sys
+from evidence131 import verify
+import json,hashlib,gzip
+from aliasprice131 import aliases
+assert __debug__
+part='--partial' in sys.argv
+data=verify(P(sys.argv[1]) if len(sys.argv)>1 else P('circle131'),complete=not part)
+if part:
+    old=audit(P('circle129'),mutate=False)
+    print("TEST ONLY. All charges included for",len(data),"new centers plus",len(old)-len(data),"old centers")
+    old.update(data)
+    data=old
+assert list(data)==list(range(215))
+raw=gzip.decompress(P('jets118.gz').read_bytes())
+assert hashlib.sha256(raw).hexdigest()=='c4a5196e906b9ebd5fd57b3ad38a4d45288c73ad38516c6f20e2d533d7564dbb'
+low=json.loads(raw)[-1]
+del raw
+assert low[0]==0 and len(low[1])==63
+ctx.prec=340
+coeff=[B(u).mid()*2**(18*i) for i,u in enumerate(low[1])]
+N=429
+charges=[price(row) for row in data.values()]
+q=(2*sum(charges)-charges[0])/N
+ctx.dps=1660
+def convert(x):return B(x.numerator)/x.denominator
+mean=convert(q)
+r=B('6381510e-12')
+J,M=2450,21000
+H=[]
+residual=[]
+for i,(_,_,_,h,(x,y)) in data.items():
+    w=C(B(2*i)/N).exp_pi_i()
+    z=w*r
+    u=C(convert(x),convert(y))
+    assert u.is_exact() and ((i==0)==(u.imag==0))
+    lowval=coeff[-1]
+    for v in reversed(coeff[:-1]):lowval=lowval*z+v
+    residual.append(-(1-z).log()/(2*z)*(u-lowval))
+    H.append((w.conjugate(),-u*(1-z).log()/(2*z)))
+assert sum(abs(v)*B(4096)**(-i) for i,v in enumerate(coeff))<2
+ht=C.dft(residual+[u.conjugate() for u in residual[:0:-1]])
+assert len(ht)==N and all(u.imag.contains(0) for u in ht)
+poly=B(4096)**62*r**N/(1-r**N)
+assert poly<B('1e-2004')
+A=2*B.pi()**2
+d=B('4503063780.4878928094','1e-8')
+X={}
+def fixed(k,fac):
+    assert k<=279 and 320-k-28>=13 and (320-k-28)*(J-10)>10*J and k+1<312
+    assert 2*(k+1)*B('1.5e10')/B('.81')<B('1.04e13')
+    eta=(B(M)/J)**(k+5)*2*M*(B('1.155')/(B('.02768')*B(M).sqrt()))**2002
+    assert 9*eta<B('1e-56') and 18*eta*B('1.04e13')<B('1e-600')
+    def alias(g,cap):
+        return B(cap)/(B(g)**k*((B(g)/(4096*r))**N-1))
+    return tuple(fac*4096**k*t for t in (eta*18*88008/B('.81'),sum(alias(g,cap) for g,cap in aliases)))
+print('mean bound',mean.str(10))
+for n in range(229,281):
+    k=n-1
+    h0=(H[0][1].real+2*sum((a**k*x).real for a,x in H[1:]))/N
+    lo=B('.15060864')/(n*B(n).sqrt()*B('.20290')**n)
+    hi=B('.15443108733')/(n*B(n).sqrt()*B('.202895118378028313')**n)
+    fac=A**k/(factorial(k-3)*226*227*d)
+    center=fac*(lo.union(hi)+(-1)**k*h0/r**k+B(0,poly))
+    amp=fac/r**k
+    c,l=fixed(k,fac)
+    fee=c+l+amp*mean
+    X[n]=center+B(0,fee)
+    print(n,'center, remote, alias, measured, lower, upper',center.str(12),*[v.str(7) for v in [c,l,amp*mean]],X[n].lower().str(12),X[n].upper().str(12))
+# Different Fourier path: transform raw ordinates on the full grid.
+# Apply h(z)/(2z) by a cyclic convolution, no logarithms in this route.
+from evidence129 import pair,positions
+ctx.dps=1660
+def raw_transform(xy):
+    t=[C(convert(x),convert(y)) for x,y in xy]
+    values=t+[v.conjugate() for v in reversed(t[1:])]
+    assert len(values)==429 and all(v.is_exact() for v in values)
+    hat=C.dft(values)
+    assert all(a.imag.contains(0) for a in hat)
+    width=max(abs(z).upper() for z in values)*r**260/(2*(1-r))
+    assert width<B('1e-1330')
+    weights=[r**l/(2*l+2) for l in range(260)]
+    def read(k):
+        return B(0,width)+sum(hat[(k-l)%N].real*u for l,u in enumerate(weights))/N
+    return read
+
+new=raw_transform([v[-1] for v in data.values()])
+old=raw_transform([pair(i,row) for i,row in enumerate(positions)])
+for k in range(228,280):
+    h0=(H[0][1].real+2*sum((a**k*x).real for a,x in H[1:]))/N
+    assert new(k).overlaps(h0) and abs(new(k)-h0)<B('1e-1325')
+    third=ht[k].real/N+r**k*(sum(v/(2*(k-l+1)) for l,v in enumerate(coeff))+B(0,poly))
+    assert third.overlaps(h0) and abs(third-h0)<B('1e-1325')
+print('PASS 52 logarithmic vs cyclic vs held polynomial transforms')
+import contextlib,io
+with contextlib.redirect_stdout(io.StringIO()):
+    import adverse126 as cut
+ctx.dps=100
+z={};y={};s=[B(0),B(0)]
+for k in range(250,280):
+    c=1+(2*cut.K/cut.b if k%2==1 else 0)
+    m=k-1
+    g=226*227*X[k+1]/(m*(m-1))
+    z[k]=g/c-1
+    y[k]=g-(cut.C(m)+cut.geo(m))
+    if k<252:continue
+    rr=B(k-21)/(k+3)
+    v=z[k]-rr*z[k-2]
+    t=y[k]-rr*y[k-2]
+    s[k%2]+=max(B(0),-t.lower())**2/(1-rr*rr)
+    print('centered',k,z[k].lower().str(9),z[k].upper().str(9),'diff lower',v.lower().str(9),'unshifted price through k',s[k%2].str(9))
+
+if not part:
+    assert q<Q("5e-1234")
+    assert X[229]<B("-4.30") and X[230]>B("16.88")
+    assert all(v>0 for n,v in X.items() if 230<=n<=278)
+    assert all(1<=1+(2*cut.K/cut.b if k%2==1 else 0)<B('1.000001') for k in range(250,278))
+    assert all(z[k]-B(k-21)/(k+3)*z[k-2]>0 for k in range(252,278))
+    assert X[279].contains(0)
+    assert A**277/(factorial(274)*226*227*d*r**277)<B('9e1232')
+    print('PASS measured signed interval 229, 230..278 and centered differences at 252..277, X279 inconclusive')
+    assert q<Q("9.1e-1235")
+    assert B("24.01208")<X[273]<B("24.01210")
+    assert B("23.20389")<X[278]<B("23.35298")
+    assert min((z[k]-B(k-21)/(k+3)*z[k-2]).lower() for k in range(252,278))>B(".8237")
+    assert B(277*276)/(226*227)*(1+B(257)/281*z[276])<B("21.859")
+    print("PASS Section 862 and next zero-cost threshold")

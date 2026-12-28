@@ -1,0 +1,2 @@
+PASS 128-step blocks with 948 decimal digits, certified endpoint radius below 1e-870
+PASS both exact decimal intervals contain the tighter terminal values

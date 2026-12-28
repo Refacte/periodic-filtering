@@ -1,0 +1,119 @@
+\clearpage
+\sct{461\quad Sharpness when the whole orbit is measured}
+For the centered orbit of Section 451 put $U_k(t)=\mathcal B S_{\cdot,k}(t)$, $x=1+k$, $\tau=1/(2\pi)$. The next statement gives an exact radius, with a spatial weight specified before taking the limit. This order matters.
+
+\begin{theorem}[Exact weighted Borel radius]\label{weighted107}
+For every $0<b<a$,
+\[
+ \boxed{\quad
+ \limsup_{n\to\infty}
+ \left(\frac{\sup_{k\ge0} e^{-b(1+k)}\|S_{n,k}\|}{n!}\right)^{1/n}
+ =\frac{1}{2\pi b} .\quad}
+\]
+More precisely for every nonempty open disk $G$ compactly contained in $|\Im t|<2\pi a$,
+\[
+ \limsup_{k\to\infty}\ \sup_{t\in G}
+ \big(x^{-1}\log\|U_k(t)\|-\tau|\Im t|\big)=0 .
+\]
+No lower bound for a fixed position is implied by this equality.
+\end{theorem}
+
+\head{Proof.}
+On each compact part of the strip the expression in parentheses is bounded above by $o(1)$ uniformly. Away from zero this follows from the wedge bounds of Section 457 with arbitrarily small strict margins and a finite cover. At zero and nearby, (2) of \texttt{StripOrbit107.md} gives
+\[
+             \|U_k(t)\|\le C x e^{Cx|t|}+C
+\]
+for small $|t|$, by splitting the sum at $j=x$. Taking a sufficiently small fixed disk handles the origin.
+
+The reverse inequality requires two controls near the origin. One is a quantitative bound on the real axis. The other compares a shrinking neighborhood with a single explicit entire function. We give the details to preclude inferring the lower bound from the singularities of the formal coordinate alone.
+
+\clearpage
+\sct{462\quad A real-axis bound with a power saving}
+For real $t$ sufficiently small we claim
+\[
+        \log\|U_k(t)\|\le C\log(2x)+C x |t|^{1+\delta},
+                  \qquad \delta=1/10.
+\]
+The coarse estimate suffices for $|t|<1/x$. Otherwise set $H=|t|^{-1/10}$, so $x\ge H^{10}$. We can take $H$ large. Use the union $K$ of the unit disk and the disk with diameter from $0$ to $\operatorname{sgn}(t)H$, in the variable $v=x\epsilon$. On its outer boundary $\Re(t/v)\le |t|/H$.
+
+\head{Uniform coordinate.}
+Let $g(v)=(e^v-1)/v$, $g(0)=1$. The distance of $K$ from each nonzero $2\pi i j$ exceeds $c/H$, by subtracting the radius $H/2$ from the distance to the center of the second disk. The same holds on a slight enlargement using diameter $2H$ and central radius $2$. There $|g|\ge c'/H^2$ and $|g'/g|\le C H$. Indeed on $|\Re v|\le1$ use periodicity and the simple zeros of $e^v-1$, treating zero by removability. Off this band the bounds follow directly. The log from zero therefore has modulus at most $C H^2$ by radial integration.
+
+Use the direct chart at $m=\lfloor x/H^4\rfloor$ and the fold through $N=\lfloor\eta m\rfloor$ with fixed small $\eta>0$. Its shift from $\omega$ is $O(H/x)$ by the factorial bound. To see analyticity of the coordinate put $u=xg(v)e^w$, $|w|\le1$, and
+\[
+       V=h(x+\Omega_{\le N}+\sigma\log u)/(1+h\sigma).
+\]
+Then $V-v=O(H(H^2+\log x)/x)$ and $\partial_w V=O(H/x)$. These differences are small enough to use the log of $g$ above on the joining segment. In particular the segment remains in a neighborhood with the same distance bounds.
+
+\clearpage
+\sct{463\quad The uniform proposal and the rescaled limit}
+The fixed point $u=(e^V-1)/h$ is equivalent near $w=0$ to
+\[
+ w=\log\frac{V}{hx}+\log g(V)-\log g(v).
+\]
+The first quotient is $1+O((H^2+\log x)/x)$ also at zero. The right side is $o(1)$ and its $w$ derivative is $O(H^2/x)$ uniformly. Thus $\sqrt m|\xi|=O(1/H)$ and $m|h|=O(H^{-3})$. The direct polynomial $A_k$ is analytic near $K$ in $v$, bounded by $C H/\sqrt x$ by Section 421.
+
+The comparison on small circular disks in Section 452 works with this smaller $m$. In fact for $1\le j\le N$ its discrepancy divided by $x^j$ is at most
+\[
+ C\sum_{l\ge m} e^{-\lambda l}[C_0(1+l/x)]^j\le C' e^{-\lambda' m}.
+\]
+This is the same defect argument, now with $m/x\le H^{-4}$ and $j\le\eta m$. Choose $\eta$ small after $C_0,\lambda$ and use $(1+l/x)^j\le e^{\eta l}$. The transformed discrepancy costs $C x\exp(-\lambda' m+x|t|)$, bounded by $C x$ since $|t|=H^{-10}$. For $j>N$, $x\le C H^4j$. The two tails have coefficient bounds $(C H^4 j)^j$ by the coarse bound and Cauchy on $|v|=1$. Their transforms cost $O(H^4)$ since $H^4|t|=H^{-6}$. The contour in Section 458 has length $O(H)$ and $|v|\ge1$ there. This proves Section 462.
+
+\head{The limiting function.}
+Let $P=\mathcal B(g^{-1/2})$ in the variable $v$. This is entire, with maximum modulus of exponential type exactly $\tau$. Indeed $g^{-1/2}$ has radius $2\pi$ by its first simple zeros in the denominator. Cauchy bounds in the original disk give type at most $\tau$. A bound $C e^{\tau'|w|}$ with $0<\tau'<\tau$ would give original coefficient root growth at most $\tau'$ by Cauchy on radius $(j-1)/\tau'$ and Stirling, which is impossible.
+
+\clearpage
+\sct{464\quad Why a strict improvement cannot be local}
+For any fixed $0<\rho<2\pi$ and fixed $T>0$, on $|w|=T\log x$,
+\[
+ x^{-1/2}U_k(w/x)=\pm f_1(0) P(w)+O_\rho(x^{-1/2}e^{|w|/\rho})+o(1)
+\]
+with nonzero vector $f_1(0)$ and the appropriate character. Indeed use the direct proposal of Section 452 on $|v|\le\rho$ with common argument through $\lfloor c x\rfloor$. Its product with $\sqrt x$ equals $\pm f_1(0)g(v)^{-1/2}+O_\rho(x^{-1/2})$ by the coordinate estimate and the fixed prefix of the chart. The log correction costs $O_\rho((1+\log x)/x)$. Transform by the circle integral. As in Section 458 the low discrepancies are exponentially small even with the factor $e^{|w|}$, and the large degrees contribute $o(1)$ since $|w|/x\to0$.
+
+Suppose now there is a uniform strict saving on an open disk in Section 461. By reflection take a smaller open disk in the upper half strip. There
+\[
+        u_k(t)=x^{-1}\log\|U_k(t)\|-\tau\Im t
+\]
+is subharmonic and uniformly negative for all large $k$. This strict inequality propagates to every compact subset of the open upper half strip, with a possibly smaller saving. To check this, take the upper semicontinuous regularization of the decreasing tail suprema $\sup_{k\ge m}u_k$. Each regularization is subharmonic by local upper bounds. Their decreasing limit is subharmonic or identically minus infinity. It is at most zero everywhere and strictly negative on the smaller disk. The strong maximum principle and compactness give the assertion. Equivalently one can propagate a strict deficit by overlapping mean-value disks.
+
+In a rectangle $|\Re t|<R$, $0<y=\Im t<R$ within the strip the top has a strict deficit and the other edges have upper bound $o(1)$. Comparison with a negative multiple of $\cos(\pi\Re t/(2R))\sinh(\pi y/(2R))$ plus $o(1)$ gives $u_k(t)\le -D y+o(1)$ on a smaller closed upper half disk, for some $0<D<\tau$.
+
+\clearpage
+\sct{465\quad Passing to circles of logarithmic size}
+The additive $o(1)$ just obtained is too large on the shrinking circles. Fix a small radius $r_1$ within the smaller disk. On its upper half define
+\[
+ B(t)=\frac{\Re((-it)^{1+\delta})}{\cos((1+\delta)\pi/2)}
+           + C_\delta r_1^\delta y,\qquad
+ J(t)=\Im\frac{2r_1 t}{r_1^2-t^2}.
+\]
+The first is harmonic using the right half-plane branch, equals $|t|^{1+\delta}$ on the diameter and is nonnegative on the arc for $C_\delta$ sufficiently large. This follows by scaling to the unit arc and using strict positivity of its first term near both ends. The second is positive in the interior, zero on the open diameter and at least one on the open arc. For $|t|\le r_1/2$ it is $O(y/r_1)$.
+
+Section 462 and the arc estimate allow comparison with
+\[
+ u_k(t)\le -D y+C\log(2x)/x+C B(t)+o(1) J(t),
+\]
+using a nonnegative $o(1)$ on the arc. The two corner values cause no problem by upper semicontinuity and the diameter estimate. First take $r_1$ small to absorb $C C_\delta r_1^\delta y$ and then take $k$ large to absorb $o(1)J(t)$ on the inner half disk. By reflection,
+\[
+ \log\|U_k(t)\|
+ \le (\tau-D/2)x|\Im t| + C\log(2x)+C x|t|^{1+\delta}.
+\]
+On $|t|=T\log x/x$ choose $T$ sufficiently large that the logarithmic term costs less than $D x|t|/4$ eventually. Next choose $\rho$ in Section 464 close enough to $2\pi$ that $1/\rho-\tau<1/(4T)$. The rescaled estimate gives a strictly smaller exponential type for $P$ on the circles of radii $T\log x$. Their consecutive radii differ by $o(1)$, so the maximum principle extends the saving to all large radii. This contradiction proves the disk assertion.
+
+\clearpage
+\sct{466\quad Spatial weight and the fixed-position question}
+For $R<2\pi b$, the compact upper bound in Section 461 gives
+$\sup_{|t|\le R,k} e^{-b x}\|U_k(t)\|<\infty$. Thus the weighted series has radius at least $2\pi b$. If its radius were larger, take a small disk in its domain intersecting the strip strictly above $\Im t=2\pi b$, still below $\Im t=2\pi a$. On a smaller such disk uniform convergence of the weighted series would imply
+\[
+                 x^{-1}\log\|U_k(t)\|\le b+O(1/x).
+\]
+The series agrees there with the continued functions by uniqueness in the intersection of the strip and the disk of convergence about zero. This contradicts the disk assertion. Changing from $(n-1)!$ to $n!$ does not change the radius.\hfill$\square$
+
+\head{A false route to divergence.}
+Even the exact sharp radius in the spatial norm does not locate the large terms at a fixed position. As a control take $x=1+k$ and
+\[
+               Z_k(\epsilon)=x^{-1/2} g(x\epsilon)^{-1/2}.
+\]
+Each series converges ordinarily on $|\epsilon|<2\pi/x$. But in the same weighted norm the Borel radius equals $2\pi b$ for every $b>0$. Indeed maximize $e^{-bx}x^{n-1/2}$ first at the continuous optimum $(n-1/2)/b$ and then at a nearest positive integer, with ratio tending to one. Stirling and the exact radius of $g^{-1/2}$ give the claim.
+
+This control and the physical result identify the precise loss caused by allowing the observation position to drift. A lower bound establishing physical divergence must survive the return to the fixed delayed input in Theorems~\ref{centered107} and \ref{continue107}, or act on the scalar displacement directly.
+

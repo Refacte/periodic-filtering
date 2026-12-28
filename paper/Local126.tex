@@ -1,0 +1,127 @@
+\clearpage
+\sct{729\quad A larger physical interval}
+
+\begin{theorem}[Short chart and assembled inverse]\label{local126}
+Retain the hypotheses of Sections 708--711 and the verified
+inputs of Sections 591, 605--608 and 638--641. Then on both
+parities
+\[
+ |q_s|\le10^{350+138(11+s)} .
+\]
+The positivity and derivative conclusions of Theorem 241
+hold up to $h_1=10^{-820}$. The density bounds of Theorem 247
+hold with $h_1$ and $r_1=10^{-1250}$ in place of $h$ and $r$.
+Under the remaining hypotheses of Theorem~\ref{edge126}
+its conclusions hold for every fixed $10^{-180000}\le h\le h_1$.
+\end{theorem}
+
+\head{Proof.}
+We price the low degrees separately and vary the terminal
+condition in the assembled system. Details and estimates are in
+\texttt{JetReview126.md}, Parts 2--3. Use
+\[
+ m=10^{130}n,\quad L=2n+1000,\quad
+ \rho_n=10^{-5}/m,\quad\Delta_n=10^{-12L}.
+\]
+Use $|\epsilon|\le\rho_n$ throughout. At fixed spatial argument
+of modulus at most .25, the variation in the first 60 degrees
+and their first derivative costs at most
+\[
+ .207(.25/.040)^{60}\,241(2/.007)|\epsilon|
+ <10^{55}|\epsilon| .
+\]
+This uses the analytic bound of Section 591. In particular
+the change in the entire spatial defect on .2 costs below
+$10^{60}|\epsilon|$. Schwarz and vanishing through degree 60
+bound the new defect by $5\cdot10^{-25}(5|s|)^{61}$.
+
+At the ends use Section 710 with $D=10^{50}$.
+The ratio $8D\sqrt{L/m}<10^{-12}$ permits the new $\Delta_n$.
+For the last $m/20$ steps take the long chart on its shrinking
+argument disk. Keep its entire translated time and its own
+fast coordinate. Geometric damping controls this last fast
+coordinate. A change back to the short chart would introduce
+a larger algebraic discrepancy.
+
+\clearpage
+\sct{730\quad Replacing one row at site 2450}
+
+At $J=2450$ in the real incoming comparison the weighted
+increments sum to less than $10^{-74}$, so the displacement
+in time is less than $10^{-72}$. For $|s_J|\le.021$ first
+compare degrees 61 through 221 at zero mesh and then use the
+analytic bound for the rest. This gives
+\[
+ (.021/.23)^{61}+.207(.021/.040)^{222}<10^{-60}.
+\]
+Here the larger critical radius on the first block is essential.
+The variation of this difference at fixed argument costs below
+$10^{-120}$. Including the transported state and the old terminal
+error, the charge after preconditioning is below
+\[
+ 3(10^{-67}+10^{-60}+10^{-120}+10^{-65})<10^{-58}.
+\]
+Cauchy on the trial ball of radius .001 keeps the right inverse
+defect below $2\cdot10^{-9}$ on the $10^{-36}$ ball.
+Use the mixed Cauchy bound for the unmultiplied derivative
+variation before applying the frozen inverse on the left.
+The gain is below $10^{-8}$ and the initial step below
+$8\cdot10^{-38}$. The averaged inverse costs at most
+$1.5\cdot10^{10}$.
+
+For identification compare at each fixed order with a fixed
+long enough spatial truncation, removing the weight last.
+Cauchy on a smaller position disk supplies the derivatives
+needed in the stationary equations. The amplitude approximants
+cost below $10^{300}$ and consecutive differences below
+$10^{-10000-20n}$ on the smaller mesh disk. Cauchy gives
+$10^{350+136j}j!$ for each amplitude coefficient.
+Convert as in Section 708. Beyond the cubic the derivative
+costs at most $10^{2421}u^3$. For Section 724 the $W$ tail
+on $1000h$ costs at most $10^{2440}(1000h)^3$ and the
+$W'$ tail at most $10^{2440}(1000h)^2$. These give
+$h\,{\rm Lip}(\omega)<10^{-13}$. Retain the old long-arc
+estimate beyond $1000h$. The other scale inequalities in
+Sections 723--728 persist.\hfill$\square$
+
+\clearpage
+\sct{731\quad A sharper form of the support transition}
+
+\begin{theorem}[Rounding the support edge]\label{round126}
+Under Theorem~\ref{edge126}, also with the fixed widths
+in Theorem~\ref{local126} under its additional hypotheses, put
+\[
+ J_m=T/2+a\big((2+h)(1+h)/4\big)^{1/3}T^{1/3}-2-13h/2 .
+\]
+For all sufficiently large $m$ at fixed $h$,
+\[
+ \lfloor J_m-10^{-12}\rfloor\le N_m\le
+                  \lceil J_m+10^{-12}\rceil-1 .
+\]
+\end{theorem}
+
+\head{Proof.}
+See \texttt{TailReview126.md}, Part 4, for details of both
+degree parities. For $N=2d+1+\beta$, $\beta=0,1$, compress
+with weight $t^\beta$ and degree $d$. For $\beta=1$ include
+the node zero. Its weight is strictly positive by applying the
+original functional to the square of the polynomial of the
+other nodes normalized at zero. The comparison measure is now
+$t^\beta(1-t)^\alpha\dd t$. The Jacobi entries change by
+$O(1/\alpha)$ and the adjacent edge gap is at most $100/\alpha$.
+Subtract $\omega(q)$ at the unweighted mean $q$. By the variance
+bound in Section 726 the quotient perturbation before maximizing
+costs at most $4\cdot10^{-16}(\lambda_{d+1}-q)$. This gives
+edge error below $10^{-13}/\alpha$ including the contour errors.
+
+With $k=2(d+1)+\alpha+\beta+1=N+\alpha+2$, the scaled Airy
+coefficient on $1\le z\le\epsilon^{-1/2}$ differs from $z$
+by $O_h(\epsilon(1+z^2))$. Pair the normalized solution with
+the decaying limit in the Wronskian identity. Its exponential
+decay gives slope error $O_h(\epsilon)$ at one, hence the
+largest zero is $b-a\epsilon+O_h(\epsilon^2)$. Subtracting $L$
+gives $4(N-J_m)/(m(1+h)^3)+O_h(m^{-4/3})$ for bounded offsets.
+The signed margins at the two rounding tests dominate the
+physical quotient error.\hfill$\square$
+
+This does not decide a possible integer inside the narrow band.

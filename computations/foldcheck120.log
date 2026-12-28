@@ -1,0 +1,4 @@
+PASS two time disks and omitted rate
+PASS tightened infinite error after norm change [7.403420e-75 +/- 3.33e-82]
+PASS projected two-slot error [2.40077928e-69 +/- 4.87e-78]
+PASS two stationary bounds

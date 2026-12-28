@@ -1,0 +1,26 @@
+PASS direct cycle and cubic, normalized gauge radii < 1e-70 through 1001
+PASS gauge exceptions 1,3 and increasing positive normalization from 4 through 1001
+normalized 229 [0.1506086464493390488047832 +/- 2.41e-26]
+index 229 gauge [139.408447505168528 +/- 2.63e-16] boundary [-174.0755241 +/- 6.94e-8]
+index 230 gauge [59.6275092835285988 +/- 2.48e-17] boundary [-93.8875637 +/- 7.60e-8]
+PASS norm 0 [154.19435401420993 +/- 5.09e-17]
+PASS norm 1 [203.84786743682949 +/- 3.65e-16]
+PASS norm 2 [34728.183987377978 +/- 3.31e-13]
+PASS norm 3 [45911.316581986947 +/- 3.56e-13]
+PASS direct Horner included in all 2048 outer rectangles
+PASS direct Horner included in all 2048 tuned rectangles
+rate [1.340e-58 +/- 2.82e-62] free [3.190e-59 +/- 2.21e-63] inv [4.201 +/- 2.18e-4]
+PASS rate contraction [4.0753e-42 +/- 4.03e-47]
+cycle [3.658e-45 +/- 3.90e-49] [2.930e-45 +/- 3.96e-49] inv [5.377 +/- 3.05e-4]
+PASS cycle contraction [1.3314e-27 +/- 4.22e-32] [1.3358e-27 +/- 4.75e-32]
+log mult [1.279e-27 +/- 2.54e-31] inv [0.4209 +/- 2.82e-6]
+PASS multiplier contraction [4.7629e-23 +/- 1.65e-28]
+disk .001 u [0.002467371363 +/- 3.72e-14] alpha error [0.001229787910 +/- 3.73e-14] beta error [0.0009425509298 +/- 3.35e-14]
+T error [0.0003255990029 +/- 4.03e-14] he error [0.0005015704439 +/- 1.51e-14] ell [1.563896748 +/- 4.85e-10] ell error [0.003104708034 +/- 1.52e-13] sigma [1.886047845 +/- 3.89e-10]
+disk .002 u [0.004940860857 +/- 4.90e-13] alpha error [0.002462702106 +/- 3.67e-13] beta error [0.001889290809 +/- 6.64e-14]
+T error [0.0006522755203 +/- 4.44e-14] he error [0.001006301705 +/- 4.23e-13] ell [1.567022980 +/- 1.36e-10] ell error [0.006230939414 +/- 3.35e-13] sigma [1.891193921 +/- 4.01e-10]
+disk .01 u [0.02495464108 +/- 1.92e-12] alpha error [0.01244205285 +/- 2.89e-13] beta error [0.009619320741 +/- 1.52e-13]
+T error [0.003305633200 +/- 3.78e-13] he error [0.005161660657 +/- 4.74e-13] ell [1.592840429 +/- 3.68e-11] ell error [0.03204838859 +/- 4.23e-12] sigma [1.933846005 +/- 1.15e-11]
+disk .05 u [0.1319174810 +/- 1.01e-11] alpha error [0.06597967233 +/- 2.66e-12] beta error [0.05329359913 +/- 7.10e-13]
+T error [0.01782293423 +/- 2.42e-12] he error [0.02966484489 +/- 6.38e-13] ell [1.748951385 +/- 2.94e-10] ell error [0.1881593443 +/- 4.44e-11] sigma [2.196915111 +/- 2.42e-10]
+PASS complex disk estimates at radius .001

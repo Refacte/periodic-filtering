@@ -1,0 +1,11 @@
+auxiliary 19000 projected [2.017971480e-55 +/- 3.68e-65]
+auxiliary 18500 projected [4.698852333e-55 +/- 1.77e-65]
+sum [2.214043674603e-80 +/- 3.99e-94] peak order 0
+PASS Fourier center and arbitrary noise interpolants, held term, null factors
+273 center, measured, split alias, shorter alias, replacement [24.096909748 +/- 1.63e-10] [47323.758799 +/- 4.03e-7] [4.5430393588 +/- 4.07e-11] [7.3107534140e-5 +/- 1.33e-16] [0.0059821157992 +/- 3.50e-14]
+273 component 0 [1686.96943 +/- 1.70e-6] unit price [7.05844951e-8 +/- 4.99e-17]
+273 component 1 [45636.7894 +/- 3.30e-5] unit price [0.00396841647 +/- 3.30e-12]
+273 component 2 [6.48741863e-7 +/- 1.80e-16] unit price [1.62185466e-7 +/- 2.06e-16]
+fixed 274 [0.018396750 +/- 3.14e-10] [15.354439 +/- 8.87e-8]
+PASS independent exact held addition and signed interval through order 272
+PASS prescribed-clock and distributed residual tests [2.327305497e+10 +/- 1.32]

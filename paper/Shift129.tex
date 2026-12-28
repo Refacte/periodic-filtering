@@ -1,0 +1,243 @@
+\clearpage
+\sct{827\quad Eliminating the extra angular reading}
+
+In Theorem~\ref{weighted129}, $S_1$ can in fact be dispensed
+with, even for signed data. We give a construction. This
+concerns exact moment information and does not assume that
+closely spaced roots can be recovered accurately in fixed
+precision.
+
+\begin{theorem}[Recovering the translation]\label{gauge129}
+Let $a$ be a real absolutely summable sequence and $N\ge3$.
+From $S_2,\ldots,S_N$ alone one can form a real number $g_N$
+such that, in any ordering,
+\[
+ |g_N-S_1|\le 20N^5\sum_{i>N-2}|a_i|.
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the monic Jensen polynomial
+\[
+ J_N(x)=N![z^N]e^{xz}\prod_i(1+a_i z).
+\]
+The known polynomial
+\[
+ N![z^N]\exp\left(xz+
+  \sum_{j=2}^N(-1)^{j+1}S_j z^j/j\right)
+       =J_N(x-S_1)
+\]
+has all roots real. Take $g_N$ to be the midpoint of a
+closest consecutive pair of its ordered roots with multiplicity,
+breaking ties from the left.
+
+Indeed, for a finite list $J_N=\prod_i(1+a_i\partial_x)x^N$.
+For a monic real-rooted polynomial with roots $z_i$, the
+zeros after $1+u\partial_x$ are the eigenvalues of
+$\operatorname{diag}(z_i)-u{\bf1}{\bf1}^{\mathsf T}$
+by the determinant expansion. Ordered roots are nondecreasing
+in each input root, nonincreasing in $u$, and move by at most
+$N|\Delta u|$ at degree $N$ by the variational principle.
+Changing the input roots by at most $\epsilon$ changes the
+outputs by at most $\epsilon$, by translation. The ordered
+roots converge for summable inputs and the coefficients give
+the displayed limit. Truncating after $N-2$ entries moves
+each root by at most $E=N\sum_{i>N-2}|a_i|$.
+
+\clearpage
+\sct{828\quad A separation estimate for the truncated polynomial}
+
+\head{Proof continued.}
+Write $F(t)=\prod_{i\le N-2}(1+a_i t)$ with degree
+$m\le N-2$. For $m\ge1$ put
+$G_u(t)=(1+u\partial_t)^N F(t)$. For $u\ne0$ all its
+roots are simple and any two are at distance at least
+$|u|/(4N^2)$. The same assertions hold with $N-1$ operators.
+
+First take $F(t)=t^m$ and $u=1$. For $l=N$ or $N-1$,
+$Q=(1+\partial_t)^l t^m$ has real negative roots by the
+matrix formula and its positive coefficients. Direct expansion
+gives
+\[
+ tQ''+(l-m+1+t)Q'-mQ=0 .
+\]
+No root is repeated by this equation, and their reciprocal
+moduli sum to $Q'(0)/Q(0)=m/(l-m+1)\le m$.
+Between consecutive roots at distance $h<1$, let
+$B=\max|Q'|$. Then $|Q|\le hB$, $1/|t|\le m$ and
+$|Q''|\le4N^2 B$. Since $Q'$ vanishes somewhere in the
+interval, $h\ge1/(4N^2)$. Scaling proves the general $u$
+bound for this input.
+
+For arbitrary real-rooted $F$ of degree $m$ use
+\[
+ T_F q(x)=\frac1{m!}\sum_{j=0}^m q^{(m-j)}(0)F^{(j)}(x).
+\]
+This commutes with translations since the expression is
+symmetric in $q,F$ after expansion at zero.
+It takes $(1+u\partial)^l t^m$ to $(1+u\partial)^l F$.
+We show directly that it preserves real roots and cannot
+decrease the least spacing between roots of an input of
+degree $m$. For $m=1$ the spacing statement is vacuous.
+
+\clearpage
+\sct{829\quad Polarization and the minimum spacing}
+
+\head{Proof continued.}
+For monic $q(t)=\prod_{i=1}^m(t+s_i)$ the image is the
+symmetric multi-affine polarization of $F$ at
+$x+s_1,\ldots,x+s_m$. This follows by expanding, since
+the coefficient of the elementary symmetric function of
+degree $j$ in the shifts is $F^{(j)}(x)/(j!\binom mj)$.
+
+For completeness this polarization is nonzero when all
+arguments are in the open upper half-plane. To split off
+one of $b$ remaining equal arguments $z$, replace $f(z)$ by
+\[
+ f(z)+(w-z)f'(z)/b .
+\]
+This identity holds for symmetric multi-affine evaluation
+by differentiating on the diagonal. With earlier arguments
+fixed in the upper half-plane, assume the remaining diagonal
+polynomial has no zero there and degree at most $b$.
+For a nonconstant such polynomial, $L=f'(z)/f(z)$ satisfies
+\[
+ -\Im L\ge(\Im z)\sum_\lambda |z-\lambda|^{-2}
+             \ge(\Im z)|L|^2/b ,
+\]
+summing over roots with multiplicity. Thus $w=z-b/L$ is not
+in the upper half-plane. A constant needs no estimate.
+This proves the assertion by induction, and real coefficients
+give real-root preservation. Lower input degrees follow by
+sending missing real roots to infinity after normalization.
+
+For $0<h$ below the input spacing, $q(x+h)$ strictly
+interlaces $q(x)$, so each real linear combination is real
+rooted. This follows also from the positive residues of
+$q(x+h)/q(x)$ at its simple real poles. The same pencil
+property holds for $P=T_Fq$ by translation and linearity.
+The quotient $P(z+h)/P(z)$ therefore has no real value
+in the upper half-plane, since the two polynomials are
+linearly independent. Its imaginary part is negative
+by the expansion $1+mh/z+O(z^{-2})$ at infinity.
+
+\clearpage
+\sct{830\quad Why the closest pair locates the shift}
+
+\head{Proof continued.}
+For generic such $h$ there are no common zeros. A real
+pole must be simple with positive residue, by approaching
+it along upper rays. Hence $P$ is simple. If an output
+gap were smaller than the least input gap, take $h$ just
+larger than that output gap and still smaller than the
+least input gap. The residue at the left endpoint of
+the gap would be negative. This proves the spacing claim.
+
+Let $J$ be the truncated Jensen polynomial.
+Then $G_{1/X}(0)=J(X)/X^N$ for $X\ne0$.
+At a crossing the derivative in $u$ cannot vanish, since
+it equals $N$ times the derivative in $t$ of
+$(1+u\partial_t)^{N-1}F$ at zero. Vanishing would give a
+double root there. Consequently all nonzero roots of $J$
+are simple.
+
+The ordered roots of $G_u$ are nonincreasing and
+$Nm$-Lipschitz in $u$ by iterating the matrix comparison.
+Two different crossings must use different indices,
+since a plateau at zero would make $G_u(0)$ identically
+zero. For nonzero distinct roots $X,Y$ of $J$, evaluate
+at $u=1/X$ and follow the index which crosses at $1/Y$.
+The spacing bound gives
+\[
+ Nm|1/X-1/Y|\ge 1/(4N^2|X|),\qquad
+ |X-Y|\ge |Y|/(4N^4).
+\]
+Interchange the two roots as well. If $m=0$ there are
+only zero roots.
+
+The truncated list has at least two zeros. Hence the closest
+gap in the full list is at most $2E$. Its two indices give
+a truncated gap at most $4E$. Both truncated entries are
+within $16N^4 E$ of zero, also if one of them is zero.
+Restoring the tail and then the translation proves the
+claimed estimate.\hfill$\square$
+
+\clearpage
+\sct{831\quad The weighted rate with only the original moments}
+
+\begin{theorem}[No extra linear datum]\label{missing129}
+Theorem~\ref{weighted129} holds with $\rho_d$ in place of
+$\rho_d^+$, using only $M_0,\ldots,M_{2d}$.
+\end{theorem}
+
+\head{Proof.}
+Use $N=2d+2$. The data give $S_2,\ldots,S_N$.
+Apply the determinant test with $g=g_N$.
+The function to be truncated is now
+\[
+ \exp((g_N-S_1)z)\prod_i(1+za_i).
+\]
+For the bound we can take
+\[
+ |g_N-S_1|\le B_N(A)
+   =20N^5 A C\sum_{i>N-2}i q^i=O(A N^6 q^N).
+\]
+This multiplies the lower estimate on $[0,1]$ by at worst
+$e^{-B_N(A)}$, bounded away from zero for fixed parameters.
+
+With $b_j(A)=(DA)^j\sqrt{j!}\,q^{j(j+1)/2}$ denoting
+the coefficient bound of Section 814, $b_0(A)=1$,
+replace $E_N(A)$ there by
+\[
+ e^{B_N(A)}
+ \left(E_N(A)+\sum_{j=0}^N b_j(A)
+ \frac{B_N(A)^{N+1-j}}{(N+1-j)!}\right).
+\]
+This is an upper bound on the Taylor tail by the product rule.
+For $l=N+1-j$, the exponent of $q$ in the summand is
+\[
+ j(j+1)/2+Nl
+ =(N+1)(N+2)/2+l(l-3)/2 .
+\]
+After division by $b_{N+1}(A)$ the extra sum costs at most
+$\sum_{l=1}^{N+1}(C' N^6)^l q^{l(l-3)/2}$,
+whose logarithm is $O(\log^2(N+1))$ by completing the square.
+Thus the same $-2sd^2+d\log d+O(d)$ upper bound applies.
+
+\clearpage
+\sct{832\quad Concentration when the weight budget is exact}
+
+\head{Proof continued.}
+When $L_{r+1}^*=A^2$, use the second test of Section 815
+with its same two observational inequalities. Every entry
+with $v_i<1/2$ occurs in a fixed finite set of indices,
+since $A C i q^i\to0$. Take $N$ large enough that all
+of these indices are at most $N-2$. The remaining weighted
+norm is at most $A'=2A Z^{1/4}$. The translation bound
+therefore improves to $B_N(A')$. If $Z=0$ the exact
+zero test in Section 806 applies.
+
+Keep the at most $J$ exceptional linear factors separate,
+charging $(1+A b_1^\downarrow)^J$ as before.
+Bound the other Taylor tail starting after $N-J$, with
+$A'$ and $B_{N-J}(A')$ in the preceding formula. The latter
+bounds $B_N(A')$ for large $N$, since the successive ratio
+tends to $q<1$. Every retained tail term carries a power of
+$A'$ at least $N-J+1$. Consequently the extra factor $Z$
+survives, with constants uniform as $Z\downarrow0$.
+This gives the same cancellation at the borderline budget.
+
+The examples of Section 816 already match the first power
+sum, so the lower bound needs no change. The zero-count case
+$r=0$ still follows from the unit ball test.\hfill$\square$
+
+\head{What the construction recovers.}
+The closest pair estimates a translation to the precision
+needed by this determinant bound. It need not identify
+a particular coefficient or even the exact translation.
+Real-root separation was applied to the truncated list
+only. Closely spaced roots can be numerically sensitive,
+and no floating-point complexity result follows from the
+argument. For the actual filter the known exponential
+weights apply to the normalized angular sequence in
+Section 813. Its higher moments are still needed.

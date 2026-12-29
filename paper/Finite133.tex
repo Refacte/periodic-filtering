@@ -1,0 +1,259 @@
+\clearpage
+\sct{890\quad One finite problem for the entire first block}
+
+Let $J=2450$, $M=21000$, $r=1/4096$ and $a_j=rJ/j$.
+Keep Section 839 and the corrections of Section 887.
+Truncate in mesh degree, with the coefficient sum norm
+at $a_j$ and the moving frame of Section 420 above $J$.
+For a prescribed position of norm below three, use the
+chart $F_L$ as terminal at $M$. Solve the ordinary equations
+backward and impose the two stationary equations with
+unknown position and fold parameter. Use the local branch
+constructed below. Denote the result of Sections 839 and
+855 by $G_k^{[L]}$, with the same gauge and $W_k$.
+
+\begin{theorem}[Finite determination to a prescribed error]\label{finite133}
+For $250\le k\le543$ the single stationary jet through 543
+with spatial degree 6751 gives
+\[
+ |G_k-G_k^{[6751]}|<1.2\cdot10^{-29}.
+\]
+In each parity the square roots of the two debit sums over
+$272\le k\le543$ differ by less than $1.31\cdot10^{-26}$.
+Thus a verified upper bound $.707$ on each finite square
+root suffices for this block in Theorem~\ref{restart130}.
+No lower physical jets are needed as inputs.
+For the degree-2001 terminal, the replacement costs in $X_{k+1}$
+are below $1.87\cdot10^{-6}$ for $228\le k\le321$ and
+$.00405$ at 322.
+\end{theorem}
+
+\head{Proof.}
+We use three bounds on the sum of both absolute spatial
+series at fixed mesh, with the indicated mesh and spatial
+radii. The third has the same 45 initial slots as the first.
+\[
+\begin{array}{rrrr}
+ L&D&R&\text{upper sum}\\ \hline
+ 2001&.003&.03251&.333\\
+ 870&.006&.0364&.185\\
+ 6751&.000885&.01554&.085
+\end{array}
+\]
+The middle row will be used only for alias estimates.
+The calculations are in \texttt{sector133.py} and
+\texttt{reach133.py}. We give the changes next.
+
+\clearpage
+\sct{891\quad A common angle for every spatial degree}
+
+\head{Proof continued.}
+Use Section 883 with 96 closed arcs on the upper half-circle.
+For each consecutive group of twelve arcs bound the four
+Cramer ratios separately in every row. A convolution at
+this stage uses only the bounds for that group, because
+every factor has the same mesh argument. Keep the smaller
+of each valid ratio bound and its earlier angle-independent
+bound. Round the nonnegative recurrences up on denominator
+$2^{768}$. Over the eight groups the greatest bound on
+the sum is below $.332619$. Conjugation covers the other
+half. The last two rows use the ordinary ungrouped
+recurrence of Section 592 with positive determinant bounds.
+For the last row the earlier auxiliary lower floor $.005$
+is dropped. The actual lower enclosure in every division
+must still be strictly positive. The tests for interior
+poles and the removable zero are unchanged.
+
+The passage to mesh jets needs care. Write $b_l(z)$ for
+the vector of the two coefficients of spatial degree $l$,
+with the two coordinates summed in absolute value.
+If the grouped result bounds
+$\sum_l\|b_l(z)\|_1 R^l$ by $C$ on $|z|=D$, then
+\[
+ \sum_l\|[z^i]b_l\|_1R^l\le C D^{-i}.
+\]
+Indeed take Cauchy's integral at each degree, then take the
+sum inside the integral of the absolute values. The maximum
+over groups is taken after summing the spatial bounds.
+This gives $C/(1-a_j/D)$ for the mesh norm, without
+a loss of eight or a separate angular maximum for every
+degree. For the short chart this is below $.37$ on the
+whole range and $.337$ from $M$ onward. For the long
+chart it is below $.09$ from $M$ onward.
+
+\head{Clock.}
+For $j\ge J$ the current spatial argument has norm at most
+$1.187/\sqrt j$, improved to $1.155/\sqrt j$ for $j\ge M$
+by Part 3.3 of \texttt{ReachReview124.md}. These are the
+actual arguments, distinct from the independent disks
+used to bound residual coefficients.
+
+\clearpage
+\sct{892\quad Three bounds on the inhomogeneous term}
+
+\head{Proof continued.}
+Use the following independent spatial radius $d$, shift
+radius $u$, gain bound, residual bound $H$ and bound $\rho$
+on the actual ratio. Cases I and II use $F_{2001}$, on
+$[J,M)$ and $[M,\infty)$ respectively. III uses $F_{6751}$
+on $[M,\infty)$.
+\[
+\begin{array}{crrrrr}
+ &d&u&\text{gain}&H&\rho\\ \hline
+ {\rm I}&.03248&.0015&.003&100&.74\\
+ {\rm II}&.03248&.0012&.0024&26&.25\\
+ {\rm III}&.015536&.0004&.00055&100&.514
+\end{array}
+\]
+For each row set $x=a_J$ or $a_M$ at its left endpoint,
+$h_*=x/(1-x)$ and $D_*=(1-2\log(1-u))/(1-2h_*)$.
+Then
+\[
+ (d^2+h_*)D_*e^{h_*D_*}<u,\qquad
+ \frac{2(d^2+h_*)e^{h_*D_*}}{(1-u)(1-2h_*)}
+ <\text{gain},\qquad d/\sqrt{1-u}<R .
+\]
+For the three mesh sums $t$ on the preceding page the
+normalized residual rows are bounded by
+\[
+ 2(2.8t+(1+t)t),\qquad
+ 1.06^2 e^{1+2t}(3.8+t)1.03
+\]
+by the exponential integral. Both are below $H$.
+Cauchy in the free spatial variable in the mesh algebra
+now gives, after the inverse charge of two,
+\[
+ \frac{2H q_j}{1-\rho},\qquad
+ q_j=\left(\frac{\gamma}{d\sqrt j}\right)^{L+1},
+ \quad\gamma=1.187,\ 1.155,\ 1.155
+\]
+respectively. The vanishing through $L$ here uses the
+exact shifted argument of this chart.
+
+\clearpage
+\sct{893\quad Constructing the upper solution directly}
+
+\head{Proof continued.}
+Use walls $R_j=cj q_j$ in moving norm with
+$c=6,.2,.2$ in the three cases. For derivatives keep the
+original degree-641 comparisons of Sections 626--627.
+Both actual spatial arguments at the current norm cost
+at most $.024\sqrt{J/j}$ in I and II, and $.008\sqrt{M/j}$
+in III, including the shift factor $(1-2.02/j)^{-1/2}$.
+The remaining spatial terms cost at most $t$ times the
+642nd power of the corresponding ratio to $R$.
+This and the walls are inside the existing $.001/j$
+reserve, even allowing conversion of the frame and the
+delayed norm. Hence the inverse bound two and the
+homogeneous bound $1+33/j$ apply on these segments.
+
+The wall exponents are 1000 and 3375. For mesh degrees
+through 543 the spare powers after the norm change are
+at least $424$ and $2799$. Thus the homogeneous ratio
+is at most
+\[
+ (1+1/j)^{-b}\le\frac1{1+b/j}\le1-\frac gj,
+ \qquad (b,g)=(424,360),\ (2799,2400)
+\]
+respectively, since $b(j-g)>gj$. This pays for the forcing
+because $cg>2H/(1-\rho)$. At $M$ the short wall drops,
+so it remains a supersolution. In a backward step use
+inhomogeneous continuation inside the tube. The strict
+inequality prevents first exit and the invertible current
+derivative continues the branch.
+
+Start at any later cutoff with its chart. Differences at
+a fixed site tend to zero as that cutoff tends to infinity,
+by the spare powers. To identify the limit use Section 873
+with fixed spatial degree $L$, or compare two nested cutoffs
+on $|Z|\le c_*/n$ as there. The degree requirement
+$k+1<(L-1)/2-8$ holds for both charts. Substitution of
+a prescribed position uses the finite chain rule. This
+argument avoids propagating an old $j^{-320}$ datum
+through 543 slots.
+
+\clearpage
+\sct{894\quad Two terminal equations in the same coordinates}
+
+\head{Proof continued.}
+For $J\le j<M$, transport the differences from $M$ with
+the signed gain of Section 887, paying also $(1+1/j)^k$.
+The short-terminal return is inside the short wall. The
+long-terminal return starts within the much smaller wall
+III of the selected orbit. Both are in the same derivative
+box on the common part. Indeed the perturbation of the
+selected orbit propagates inside another copy of wall I
+by the homogeneous estimate, with room at the junction.
+Put
+\[
+ \eta_{k,L}=(M/J)^{k+5} R_M^{[L]},
+\]
+where $R_M^{[L]}$ is wall II or III. The constant-frame
+difference at $J$ between the selected and either truncated
+return at a common position is at most $9\eta_{k,L}$.
+
+Use the scalar solution $Y(T)$ of Section 660 with the
+degree-2001 terminal as reference. Let $E_\infty,E_d$ be
+the selected and deeper returns minus the reference return
+in the terminal equation. Uniformly on $\|Y\|_r<3$ these
+cost at most $D=9(\eta_{k,2001}+\eta_{k,6751})$, whereas
+their difference costs at most $9\eta_{k,6751}$. Both
+$\eta$'s are below $10^{-705}$ for $228\le k\le543$.
+
+Each $T\mapsto E(Y(T))$ is a contraction on the jet ball
+of radius $10^{-56}$ because
+\[
+ L_k=\frac{2(k+1)1.5\cdot10^{10}}{.81}<2.1\cdot10^{13},
+ \qquad 2D L_k<10^{-600}.
+\]
+Indeed Section 661 gives $\|Y(T)\|_r<2$ and Cauchy on
+position lines of radius $1/2$ gives $2D$. At degree zero
+the selected branch is the same by uniqueness, and the
+higher slots are fixed by the same regular elimination
+and stationary Jacobian. This constructs the deeper
+finite solution as well as the physical one.
+
+\clearpage
+\sct{895\quad Reading the last coefficient}
+
+\head{Proof continued.}
+The two fixed points differ by at most
+$9\eta_{k,6751}/(1-2D L_k)$. The fixed point for the
+selected return alone has norm at most $9\eta_{k,2001}$.
+Only at this point use Section 789, summing both columns
+but taking a single output coefficient. With the common
+gauge canceled this gives
+\[
+ |G_k-G_k^{[L]}|\le
+ W_k\,4096^k\frac{18\cdot88008}{.81}\,\eta_{k,L}\,b_L,
+ \quad b_{2001}=1,\quad b_{6751}=1.001.
+\]
+Truncation to a smaller order commutes with the fixed
+point by uniqueness. The right side for the deeper
+terminal is less than $1.156\cdot10^{-29}$ even at 543.
+For the short chart use instead the $X$ multiplier
+$W_k(k-1)(k-2)/(226\cdot227)$, including the lower slots
+as in Section 788. See \texttt{finite133.py} for all
+316 checks and the integer comparisons in
+\texttt{Terminal133.lean} at the top orders.
+
+Form the finite differences from the same computation,
+including both predecessor slots. Since $c_k\ge1$ and
+$0<r_k<1$, the absolute error in each difference is
+below $2.4\cdot10^{-29}$. The negative part is
+1-Lipschitz and $(1-r_k^2)^{-1}<k$. The reverse triangle
+inequality gives the stated norm bound by multiplying by
+544. Finally
+\[
+ (.707+1.31\cdot10^{-26})^2<4095/8192 .
+\]
+This proves the theorem.\hfill$\square$
+
+A separate fallback uses the unsigned $1+28/j$ on the
+common part. It increases the upper bounds on the single
+coefficients by $(M/J)^{23}$, still leaving the deeper
+$G$ error below $3.4\cdot10^{-8}$. Neither estimate
+includes numerical errors in solving the finite equations.
+The following result controls signed sums at intermediate
+cuts as well.
+

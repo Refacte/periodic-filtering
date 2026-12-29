@@ -1,0 +1,96 @@
+\clearpage
+\sct{913\quad How large can the common inverse radius be?}
+
+There is a sharp limit on the method of
+Theorem~\ref{analytic133}. Put $a=4\alpha(0)$ and
+\[
+ \mathcal S=2\pi\mathrm i\mathbb Z\ \cup\
+           (-2a+2\pi\mathrm i\mathbb Z).
+\]
+For a common weight $E_j=\exp(jH(jh)/2)$ with $H(0)=0$,
+the limiting symbol uses $Q(v)=(vH(v))'$. At $v=jh$
+the two limiting parities have inverse poles given
+jointly by
+\[
+ we^{Q(v)}\in\mathcal S-v .
+\]
+
+\begin{theorem}[Optimal common boundary radius]\label{optimal133}
+Among bounded domains $D$ with $D\cap\mathcal S=\{0\}$
+and functions $Q$ holomorphic on a neighborhood of
+$\overline D$ with $Q(0)=0$,
+\[
+ \sup_{D,Q}\min_{v\in\partial D}
+     \operatorname{dist}(v,\mathcal S)e^{-\Re Q(v)}=a .
+\]
+The same supremum holds with $D$ star-shaped about zero
+and $Q=(vH)'$ as above.
+\end{theorem}
+
+\head{Proof.}
+Use $\mathcal D,\phi$ from Theorem~\ref{analytic133}
+with $a$ in place of $a_0$. The conformal radius now
+equals $4\tanh(a/2)=a$ by the critical equation.
+The interiors of $D_r$ with their associated weights
+give lower bounds $ar$ for all $0<r<1$.
+
+For the upper bound define a function on the entire plane
+by
+\[
+ V(v)=\begin{cases}
+ \log|v/\phi(v)|,&v\in\mathcal D,\\
+ \log\operatorname{dist}(v,\mathcal S),&v\notin\mathcal D .
+ \end{cases}
+\]
+Use $V(0)=\log a$ and $-\infty$ at the other lattice
+points. In the half-strip zero is a nearest lattice point.
+Thus $V$ majorizes the log distance and the two formulas
+agree on the boundary.
+
+\clearpage
+\sct{914\quad The sign of the boundary jump}
+
+\head{Proof continued.}
+Inside the half-strip $V$ is harmonic. Elsewhere away
+from its boundary, the log distance is locally a minimum
+of finitely many harmonic functions, away from the
+other lattice points, which are excluded throughout.
+To check superharmonicity across a straight side, use
+the unit normal pointing out of the half-strip. The
+exterior minus interior normal derivative is
+\[
+ |\phi'(v)|-\frac{2b}{|v|^2},
+\]
+where $b$ is the distance of the side from zero. Indeed
+the nearest point changes from zero to its reflection,
+and the normal derivative of $\log|\phi|$ at the
+boundary is $|\phi'|$.
+
+On $v=x\pm\pi\mathrm i$, $x>-a$, differentiation gives
+\[
+ |\phi'(v)|=\tfrac12\left(\frac1{\cosh(x/2)}-
+                \frac1{\cosh(x/2+a)}\right)
+ \le\frac{2\pi}{x^2+\pi^2},
+\]
+using $\cosh(x/2)\ge1+x^2/8$. On $v=-a+\mathrm i y$,
+$|y|<\pi$,
+\[
+ |\phi'(v)|=\frac{\sinh(a/2)\cos(y/2)}
+                 {\sinh^2(a/2)+\sin^2(y/2)}
+ \le\frac1{\sinh(a/2)}<\frac{2a}{a^2+\pi^2},
+\]
+by $3.829<a<3.84$. Thus both jumps are nonpositive.
+The piecewise gradients are bounded at the corners.
+Integrating by parts on each region gives a nonpositive
+distributional Laplacian, with no corner mass.
+
+If the boundary hits another lattice point the bound
+is trivial. Otherwise $V-\Re Q$ is superharmonic on a
+neighborhood of $\overline D$. Its minimum on the
+boundary is at most its value $\log a$ at zero, proving
+the claim.\hfill$\square$
+
+This is an obstruction for a common contour enclosing
+only the removable resonance. It does not bound the
+growth rate of the actual chart from below, nor does it
+exclude different contours for the two parities.

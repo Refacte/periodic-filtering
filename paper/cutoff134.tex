@@ -1,0 +1,242 @@
+\clearpage
+\sct{948\quad What the common inverse controls inside the contour}
+
+The sharp radius of Theorem~\ref{optimal133} limits the
+spatial estimate. When the clock is included it is necessary
+to control an interior value as well. We quantify the
+resulting limit on shortening the chain by this method.
+
+Use $\mathcal S,a,\mathcal D,\phi,V$ from Sections 913--914,
+in particular $a=4\alpha(0)=4\tanh(a/2)$. For an admissible
+pair $D,Q$ in Theorem~\ref{optimal133} write
+\[
+ b=\min_{v\in\partial D}
+   \operatorname{dist}(v,\mathcal S)e^{-\Re Q(v)}.
+\]
+Take $b>0$, and use $H(v)=\int_0^1 Q(sv)\,{\rm d}s$
+whenever the whole segment lies in $D$.
+
+\begin{theorem}[Strict interior comparison]\label{hurdle134}
+For every $v\in D$ one has
+\[
+ \log b+\Re Q(v)<V(v).
+\]
+On each admissible segment this gives
+$\log b+\Re H(v)<\int_0^1 V(sv)\,{\rm d}s$.
+Both estimates are sharp simultaneously on all compact
+subsets of the half-strip $\mathcal D$. In particular no
+bounded domain attains the preceding supremum $a$.
+\end{theorem}
+
+\head{Proof.}
+The weak inequality follows by the minimum principle
+as in Section 914. Equality anywhere would make
+$V-\Re Q$ constant throughout $D$, by the strong minimum
+principle. The jumps of the outer minus inner normal
+derivative in Section 914 are strictly negative on every
+open side. On a horizontal side use
+$4/(8+x^2)<2\pi/(\pi^2+x^2)$. On the vertical side use
+the strict bound there. Thus $D$ can meet no side, even
+at a corner by openness. Connectedness and $0\in D$ give
+$D\subset\mathcal D$.
+
+\clearpage
+\sct{949\quad Defining the test for a shorter chain}
+
+\head{Proof continued.}
+On the positive real axis the first exit $x$ from the
+bounded domain lies inside $\mathcal D$. There
+$V(x)=\log x-\log|\phi(x)|>\log x$, contradicting the
+constant equality by continuity and the definition of $b$.
+For sharpness use the interiors of $D_r$ as $r\uparrow1$,
+with $Q(v)=\log(v/(a\phi(v)))$. The minimum is exactly
+$ar$ and the gap is $-\log r$ throughout the domain,
+also after integration. Every compact subset and its
+radial segments eventually lie inside.\hfill$\square$
+
+\head{Which method is being optimized?}
+Fix a site cutoff $n_k=\max(j_0,\lceil dk\rceil)$, $d\ge1$,
+a mesh disk of radius $c/(n+1)$ at each comparison, $0<c<2\pi$,
+and degree $\lceil qn\rceil$, $q>0$. Take one bounded
+inverse domain and weight as above with $|v|\le qc$ inside
+$D$. Let $T=t^2<b$ be the squared coefficient radius.
+The limiting test from Section 912 for a spatial circle
+enlarged by $\exp(\beta/q)$, $\beta>0$, is
+\[
+ \max_{\substack{|v|\le c\\0\le u\le q}}
+ \frac{u e^{2\beta/q}}{\mathrm e T}
+ \left|\frac v{e^v-1}\right| e^{-\Re H(uv)} < 1.       \tag{I}
+\]
+Here $u$ is spatial degree divided by site index, and
+the clock quotient is continued at zero. The exponent
+after extraction and weighting is
+\[
+ d\beta-\log(d\mathrm e A/c),\qquad A=2\pi^2.         \tag{II}
+\]
+We optimize (I)--(II). The obstruction below
+applies even if all coefficient estimates are granted free
+of charge. For sufficiency we prove them by the conformal
+construction. This comparison does not impose a lower
+bound on an actual solution or on other approximation
+methods.
+
+\clearpage
+\sct{950\quad The sharp asymptotic cutoff for this test}
+
+Put $s=\sinh(a/2)$ and define, for $c>0$,
+\[
+ w(c)=a-2\operatorname{arsinh}\frac{s}{2e^c-1},
+ \quad g(c)=\frac{w(c)}{2(e^c-1)},\quad
+ B(c)=\frac1c\int_0^c g(x)\,{\rm d}x.
+\]
+Set $F=B-g$ and $N(c,d)=dB(c)-\log(d\mathrm e A/c)$.
+
+\begin{theorem}[Threshold for circular extraction]\label{cutoff134}
+There is a unique $c_*\in(.30,.35)$ with
+$N(c_*,1/F(c_*))=0$. Put $d_*=1/F(c_*)$ and
+$q_*=w(c_*)/c_*$. Then
+\[
+\begin{split}
+ .3229607288058110&<c_*<.3229607288058111,\\
+ 3.994801980321&<d_*<3.994801980323,\\
+ 3.24893873308&<q_*<3.24893873310 .
+\end{split}
+\]
+Test (I) can give a positive exponent (II) exactly for
+$d>d_*$. Under the hypotheses of Theorem~\ref{four133},
+with degrees $\lceil q_* j\rceil$, both remote conclusions
+there hold for every $d>d_*$ and $0<\tau<N(c_*,d)$.
+\end{theorem}
+
+\head{Proof.}
+Test at $u=q$, $v=-c$, and write $w=qc<2a$ since
+$-2a\in\mathcal S$. Theorem~\ref{hurdle134} gives
+\[
+ 2c\beta < w\log(1-e^{-c})+
+ \int_0^w\big(V(-y)-\log y\big)\,{\rm d}y .
+\]
+For $0<y<a$ the integrand is $-\log|\phi(-y)|$.
+It decreases strictly from infinity to zero. For
+$a\le y<2a$ it is $\log((2a-y)/y)\le0$.
+
+\clearpage
+\sct{951\quad An upper bound from one mesh angle}
+
+\head{Proof continued.}
+Hence the unique maximizing endpoint solves
+$-\phi(-w)=1-e^{-c}$. The half-plane map of Section 907
+gives exactly $w=w(c)$. The maximum tends to zero at zero
+since $w(c)=O(c)$ and the singularity is logarithmic.
+Its derivative in $c$ is $2g(c)$ because the endpoint
+term cancels. Consequently $\beta<B(c)$.
+
+The derivative $w'(c)$ is positive and decreasing. Indeed
+it is the product of $4s$, $e^c/(2e^c-1)$ and
+$((2e^c-1)^2+s^2)^{-1/2}$. Thus $w(c)/c$ and $g(c)$
+decrease strictly and $B(c)\le g(0)=a/2$ by continuation.
+In particular $F>0$, and
+\[
+ B'=-F/c,\qquad c\partial_c N=1-dF,\qquad
+ \frac{\mathrm d}{\mathrm dc}N(c,1/F(c))=-gF'/F^2.
+\]
+On $[.30,.35]$ we verify $F'>.5$ below. The opposite
+signs at the displayed endpoints for $c_*$ prove existence
+and uniqueness. Hence $N(c,d_*)$ has maximum zero on
+that interval. Outside it, up to $2\pi$, we verify
+$N(c,d_*)<0$. Also $N(c,1)\le a/2-1-\log\pi<0$.
+Convexity in $d$ excludes a positive exponent throughout
+$1\le d\le d_*$. For $d>d_*$, $N(c_*,d)>0$ since its
+$d$ derivative at $d_*$ equals $g(c_*)>0$.
+
+\head{Reducing the full test to that angle.}
+Use the conformal construction with $a$ in place of $a_0$.
+All estimates in Theorem~\ref{analytic133} hold on each
+fixed $D_r$. The limiting vertical separation is strict
+on that compact set since $\Re v>-a$ there. Choose $r$
+near one so the disk of radius $1.06$ is contained in it.
+For fixed mesh angle, $u e^{-\Re H(uv)}$ increases with
+$u>0$ by the positive lower bound for
+$1-\Re(uvH'(uv))$ in Section 909.
+
+\clearpage
+\sct{952\quad Attaining every strictly smaller rate}
+
+\head{Proof continued.}
+Use $q=q_*$ and $c=c_*$. As in Section 911 the minimum
+of $\Re H(qv)+\log|(e^v-1)/v|$ is at $v=-c$.
+Here are the margins. For the coefficients of $H$,
+\[
+ h_1=\frac1{4\sinh a},\quad
+ h_2=\frac1{144}-\frac{\cosh a}{24\sinh^2a},\quad
+ h_3=\frac{1+\cosh^2a}{192\sinh^3a}.
+\]
+Section 910 still gives $|Q|<2$ on radius four.
+With $R=1.06$ and $x=R/4$, the higher angular cost
+for $H$ is bounded by
+\[
+ 4|h_2|R^2+9|h_3|R^3+
+ 2x^4(4-3x)/(1-x)^2 < .085.
+\]
+For the clock use $.2\sum_{j\ge2}j^2(.175)^j<.039$.
+Their sum is below $.15$, while the linear harmonic has
+coefficient at least $c/2>.15$. The derivative and minimum
+principle argument of Section 911 applies.
+
+Theorem~\ref{hurdle134} now shows that any
+$\beta<B(c_*)$ with $\beta>0$ passes (I) by taking
+$r$ near one and $T<ar$ near $a$. In the consecutive
+comparison the ceiling and clock add uniform $o(1)$
+inside the maximum. To bound the tail beyond fixed
+degree $L$, retain $L+1$ powers of the square root
+of the expression in (I), at cost
+$O_L((j/n)^{(L+1)/2})$ at spatial degree $j$.
+The other powers give a summable geometric factor against
+$j^{1/4}$. This recovers the fixed-degree tube estimate.
+Use $\exp(\beta n/m)$ for degree $m$ and the smaller
+radius in nested differences as in Section 912. The
+degree gap is bounded. Thus transport and summation
+give every $\tau<N(c_*,d)$ by choosing $\beta$ sufficiently
+close to $B(c_*)$. The ratio condition holds since one
+may keep $\beta>1.62$ and $d>3.99$.
+
+\clearpage
+\sct{953\quad Certifying the one-variable optimization}
+
+\head{Proof continued.}
+Here are details of the outward arithmetic in
+\texttt{cutoff134.py}. Put $p=1-e^{-c}$, $\lambda=a^2/8-1$.
+Differentiating $w$ in $p$ gives
+\[
+ \frac{{\rm d}w}{{\rm d}p}
+ =\frac a{(1+p)\sqrt{1-2\lambda p+p^2}} .
+\]
+Use the Legendre polynomials $P_j$ and
+$C_j=P_j(\lambda)-C_{j-1}$ with $C_{-1}=0$.
+The generating function gives
+\[
+ B(c)=\frac a{2c}\sum_{j\ge0}\frac{C_j p^{j+1}}{(j+1)^2}.
+\]
+Indeed $2c B(c)$ is the integral of $w$ against
+$\mathrm dp/p$. The bound $|P_j(\lambda)|\le1$ follows
+by averaging $(\lambda+\mathrm i\sqrt{1-\lambda^2}
+\cos\theta)^j$ on $[0,\pi]$, whose generating function
+is the stated inverse square root by the half-angle
+substitution. Thus the series tail from $j=m$ before
+the factor $a/(2c)$ is at most
+$p^{m+1}/((m+1)(1-p))$.
+
+Use $m=50$ for $c<1$ and 200 otherwise. The script
+isolates $a$ by the critical equation. It tests
+$F'=-F/c-g'>.5$ on 500 closed intervals of width $.0001$.
+It then checks the two endpoint signs for $c_*$ and
+encloses $d_*,q_*$ by substitution. In particular
+$1.62657011315<B(c_*)<1.62657011316$.
+For $0<c\le.1$ use $B\le a/2$. On every remaining
+exterior interval $[l,h]$ use $d_+ B(l)-
+\log(d_- \mathrm e A/h)$ with the displayed bounds
+$d_\pm$ for $d_*$. Recursive bisection certifies strict
+negativity on 97 intervals covering $[.1,.30]$ and
+$[.35,6.29]$.\hfill$\square$
+
+This threshold is asymptotic. It supplies no effective
+first site for the finite order-543 computation.

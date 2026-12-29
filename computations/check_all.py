@@ -17,7 +17,7 @@ def run(f):
 if __name__=='__main__':
  os.chdir(Path(__file__).resolve().parent)
  if not __debug__:raise RuntimeError('Enable assertions')
- suite=Path('Suite132.log').read_text().splitlines()
+ suite=Path('Suite136.log').read_text().splitlines()
  names=[a.split()[1] for a in suite]
  if len(sys.argv)>1:
   ns=sys.argv[1:]

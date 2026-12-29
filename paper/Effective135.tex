@@ -1,0 +1,157 @@
+\clearpage
+\sct{970\quad A chart with explicit constants at every higher degree}
+
+For the remaining question it is useful to separate two
+types of stationary error. We can price the replacement
+of infinity, even in the signed sums, with no ineffective
+starting order. We still need information on the signs
+of finite solutions. Keep the selection, chart and analytic
+hypotheses of Sections 839 and 887. Use the exact chart
+$F_L$ with both fields and without constant terms.
+
+\begin{theorem}[Uniform spatial chart]\label{raw135}
+For each integer $L\ge4002$ the regular coefficients
+through spatial degree $L$ are holomorphic on a neighborhood
+of $|\epsilon|\le d=3/L$. At each such mesh
+\[
+ \sum_{i=1}^L\|[\xi^i]F_L\|_1
+       \left(\frac{.70}{\sqrt L}\right)^i < .113 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Use the raw fields and composition of \texttt{Wide118.md} and Section
+937. Write $p_i=\lfloor(i-1)/2\rfloor$ and $D=.001548$.
+A raw entry $f_i$ includes the unit initial normalization
+of \texttt{wide118.py}. At mesh modulus $d$ measure it by
+\[
+   |f_i|(t\sqrt d)^i(D/d)^{i/2-p_i}
+   =|\epsilon^{p_i} f_i|(t\sqrt D)^i D^{-p_i}.
+\]
+Sum the two entries. Through 4001 this sum over all rows
+is at most $.199\,t/1.25$ for $0<t\le1.25$.
+Indeed the raw majorant \emph{before} composition in
+Section 937 has input $X\ge1.25\sqrt D$ on $D$, since
+$1.5608(.02464)/\sqrt{D-.02464^2}>1.25$.
+The scaled entries are regular. Use the maximum principle
+for the weighted sum, by fixing the dual phases at the
+point in question. Do not sum unrelated angular maxima.
+
+\clearpage
+\sct{971\quad Paying for each small denominator with parity}
+
+\head{Proof continued.}
+For $4002\le i\le L$ put
+$v=(i-1)d$, $w=(i-1)(-\log(1-d))/2$, so
+$v\le3$, $w<1.502$. The pencil factorization of
+\texttt{ChartReview118.md}, with $\mu=\sqrt{1-\epsilon}$,
+$\chi=\tanh\alpha$, has determinant at zero shift of modulus
+above $2.09$, with fast factor of modulus above $.895$
+throughout. The slow factor is $1-(-\mu)^{i-1}$ and
+can vanish only at zero mesh and odd $i$, simply there.
+Thus the scaled fields remain regular by induction.
+Indeed for a nonlinear product of degrees summing to
+$i$, the excess in the weights $j/2-p_j$ over $i/2-p_i$
+is at least zero for even $i$ and one for odd $i$.
+Each odd index counts a half, each even index one.
+This also proves the pole bound at zero.
+
+On the mesh circle let $Q,P$ be the upper prices for
+the two Cramer ratios with numerators $|x-1|$ and
+$|2+\chi+(2-\chi)x|$ at $x=(-\mu)^i$, respectively.
+Divide by the modulus of the determinant at $x$.
+Include $d/D$ for odd $i$, paid by the product as above.
+The bounds are
+\[
+\begin{array}{c|cc}
+ &Q&P\\\hline
+ i\text{ even}&.51&2.43\\
+ i\text{ odd}&.70&.86
+\end{array}
+\]
+Indeed before dividing by $2.09(.895)$ the even prices
+are bounded by $\tan(w/2)+d/\cos(w/2)$ and
+$4.03/((1+e^{-w})\cos(w/2))$. For odd $i$ use
+\[
+ \frac dD\frac{2.002}{v/4},\qquad
+ \frac dD\left(\frac{1.503}{v/4}+1.27(1.001)\right)
+\]
+since $1-\exp(-.499v)\ge v/4$. These are the two
+elementary angle estimates of \texttt{wide118.py}.
+
+\clearpage
+\sct{972\quad An invariant bound for the high rows}
+
+\head{Proof continued.}
+With $y$ the nonnegative series of measured entries
+use the following coefficientwise majorant in the high rows:
+\[
+ H(y)=3.5y^2+2y^3+\frac{2y^4}{1-y/4}.
+\]
+Here are details for the original two fields $A,T$.
+The absolute quadratic coefficients of the second
+nonlinear row, including the delayed charge
+$|e^{-4\alpha}x|<.102$, are bounded by
+$1.17,.56,1.17$ in order $A^2,AT,T^2$.
+The cubics are bounded by $.66$ each. Multiply by
+$P+Q\le2.94$. The first row adds at most $2.4Q$ on
+$AT$ by the four linear entries $u_0,u_1,v_0,v_1$ of
+\texttt{wide118.py}. In particular $2.94(.56)+2.4(.70)<7$.
+From degree four on, the exponential integral majorant
+of that proof gives the numerator constant at most
+\[
+ \frac{2.94}{24}
+ [1.55(1.102)+1.18(1.27+.102(2.76)+4(1.102))]<2 .
+\]
+All these bounds are verified on a complex parameter box
+in \texttt{uniform135.py}.
+
+Take $t=.70$. The low sum is below $.112$, and at
+$.71$ it is below $.114$. Products of low rows alone
+contributing to degrees above 4001 thus cost at most
+$H(.114)(70/71)^{4002}<10^{-24}$. The others cost at most
+$.89$ times the sum of the preceding high rows, as
+$H'(.113)<.89$. Induct on the running last degree using
+$.001$ as high budget. All products are nonlinear and
+contain no constant, so the last input row is never needed.
+This gives a strict bound $.113$ with both fields included.
+
+\clearpage
+\sct{973\quad Returning to the regular coordinate}
+
+\head{Proof continued.}
+For $R=.70/\sqrt L$, composition in Section 937 costs
+a raw argument bounded by
+\[
+ 1.564 R\left(1-\frac{R^2}{2d+\log(1-d)}\right)^{-.501}
+ < .70\sqrt d .
+\]
+The inequality uses $2d+\log(1-d)\ge .999d$.
+The weights $(D/d)^{i/2-p_i}$ can only increase the
+bound. This proves the estimate on the circle, since
+truncating the majorant never increases its sum.
+At nonzero mesh in the disk use formal composition degree
+by degree, which does not need a common spatial radius
+for the untruncated raw substitution. At mesh zero use
+the removable regular chart of Section 420. Apply the
+same vector maximum principle to finish the proof.
+\hfill$\square$
+
+\head{Why the spatial powers matter.}
+At $n\ge M=192K$ take $K\ge270$, $L=24K+1$ and
+$|\epsilon|\le.55/n$. For $|Y|<3$ at the prescribed
+clock we have $|s_n|\le1.155/\sqrt n$ by Section 891,
+since $.55<J/4096$, $J=2450$. Let $M_0=21000$.
+For $F_L-F_{2001}$ the terms through 4001 cost at most
+$.199(.325)^{2002}(M_0/n)^{1001}$.
+At each higher degree $i$ use the theorem at $L'=i$:
+\[
+ .113\left(\frac{1.155\sqrt i}{.70\sqrt n}\right)^i
+ \le .113(.585)^{i-100}
+       (i/4002)^{50}(M_0/n)^{50}.
+\]
+Indeed $i\le L$ and $1.155^2(4002)<.70^2 M_0$.
+The ratio of these last bounds is below $.60$.
+Thus even after conversion at cost four the difference
+is below $10^{-899}(M_0/n)^{50}$.
+A small constant without decay in $n$ would not suffice.

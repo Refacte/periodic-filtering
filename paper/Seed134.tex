@@ -1,0 +1,86 @@
+\clearpage
+\sct{937\quad Retaining more of the raw spatial coefficients}
+
+The estimates in Section 928 keep 45 signed inputs
+before switching to the absolute recurrence. It helps
+to postpone that switch. Here the spatial coefficients
+are those of the same exact charts.
+
+\begin{theorem}[Two refinements of the scalar solver]\label{seed134}
+In Theorem~\ref{scheme134} the degree-4401 row holds
+unchanged at degree 4001. Its terminal replacement
+error alone is below $1.02\cdot10^{-32}$ in $G$.
+For degree 2351 and $N=489$ require also a mean
+stripped price at most $10^{-1614}$. Through $K=369$
+replace the two error columns by $.006127$ for the
+finite problem and $.00614$ for the physical one.
+\end{theorem}
+
+\head{Proof.}
+For raw degree $i$ retain the Taylor terms through order
+$m-1$ of the two fields multiplied by
+$\epsilon^{\lfloor(i-1)/2\rfloor}$. The proof of
+\texttt{Wide118.md} applies. On radius $.027$ the slow
+pencil has no other zero since $90(-\log .973)/2<\pi$,
+and the fast factor remains separated as tested in
+\texttt{wide118.py}. The parity count on a nonlinear
+product pays for a division at odd degrees. On that
+circle bound the pole-scaled fields individually by
+$W_i$ from the raw majorant with spatial argument $.001$.
+At mesh radius $D$ add $W_i(D/.027)^m/(1-D/.027)$ to
+the absolute Taylor sum. The data are
+\[
+ \begin{array}{r|rrr|rrr}
+ L&i_{\max}&m&\max W_i\ \text{below}&D&R&C\\ \hline
+ 2351&65&144&10^{65}&.00264&.03078&.218\\
+ 4001&91&176&10^{91}&.001548&.02464&.199
+ \end{array}
+\]
+The actual $W_i$ are used separately. On the target
+circles repeat the eight grouped recurrences of Section
+928. See \texttt{reach134.py} and \texttt{spatial134.py}.
+
+\clearpage
+\sct{938\quad An extra eight slots on the intermediate grid}
+
+\head{Proof continued.}
+Use the following data in Section 929, in the same order:
+\[
+ \begin{array}{r|rrrr}
+ L&t&d&\rho&g\\ \hline
+ 2351&.221&.03076&.26&500\\
+ 4001&.204&.02462&.325&1300
+ \end{array}
+\]
+The shift and derivative tests, spatial divisions, spare
+powers and fixed-point bounds are repeated for each row.
+For 4001 this gives at most $1.004\cdot10^{-32}$ in $G$
+and $5.74\cdot10^{-32}$ in $X$, or $2.90\cdot10^{-11}$
+and $1.66\cdot10^{-10}$ with the unsigned transfer.
+The change on the third disk is below $10^{-350}$,
+so Sections 934--936 apply. For the intermediate chart
+the signed replacement through 369 costs less than
+$3.857\cdot10^{-6}$ in $G$.
+
+For this latter case change the two auxiliary terminals
+of Section 917 from degree 870 to 917. Neither is used to
+generate an ordinate. With 45 signed inputs the bound at
+$D=.00625$, $R=.0364$ is below $.185$. Retain the weaker
+mesh radius $.006$ throughout. Every use of degrees above
+641 in the derivative and held estimates is covered by
+the same cap. Replace both spatial defect powers and the
+first differing spatial power by 918 in Section 918.
+The middle cap can now be $10^{-155}$, the other two
+are unchanged. Indeed the unrounded middle and last
+projections are below $3.79\cdot10^{-157}$ and
+$3.48\cdot10^{-254}$ before changing the final degree
+from 2001 to 2351.
+
+For $270\le k\le369$ the alias sum is at most
+$3.085\cdot10^{-5}$ and the mean price costs at most
+$.006096$. The held term remains below $10^{-2000}$.
+Together these give the stated error.\hfill$\square$
+
+The powers and top-order integer prices are also checked
+in \texttt{Scalar134.lean}. The proof of the chart bounds
+and the arithmetic of actual trajectories remain separate.

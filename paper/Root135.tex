@@ -1,0 +1,85 @@
+\clearpage
+\sct{961\quad A signed error bound before squaring}
+
+On a parity window $I=\{j,j+2,\ldots,k\}$ with $j\ge272$
+include the predecessor by writing $I^*=I\cup\{j-2\}$.
+For nonnegative deficits $a_i,\widehat a_i$ put
+$h_i=a_i-\widehat a_i$ and
+$F(a)=\sum_{i\in I}d_{r_i}(a_{i-2},a_i)$,
+with $r_i=(i-21)/(i+3)$. Here $F$ takes deficits directly.
+
+\begin{theorem}[Sharp uniform transfer to the debit root]\label{root135}
+On every such window,
+\[
+ \left|\sqrt{F(a)}-\sqrt{F(\widehat a)}\right|^2
+ \le \sum_{i\in I^*}\frac{i-7}{24}h_i^2 .
+\]
+On the shortest windows of Sections 954--955, if
+$|h_i|\le\delta/i$ throughout $I^*$, the absolute
+root error is at most $\delta\sqrt{(\log2)/48}$.
+This constant is sharp for abstract deficit paths.
+\end{theorem}
+
+\head{Proof.}
+The edge root is the minimum of
+$(b-sa)_+/\sqrt{1-s^2}$ over $0\le s\le r$.
+Use a minimizing predictor for the approximate edge.
+With $x_-:=(-x)_+$, the increase in its root is at most
+\[
+ \frac{(h_i)_++r_i(h_{i-2})_-}{\sqrt{1-r_i^2}} .
+\]
+For $w_i=(i-7)/24$ we have
+$1/w_i+r_i^2/w_{i-2}\le1-r_i^2$, since
+\[
+ \frac{(i+3)^2}{i-7}+\frac{(i-21)^2}{i-9}
+ =2i-20+\frac{100}{i-7}+\frac{144}{i-9}<2(i-9).
+\]
+Thus Cauchy bounds the square of this allowance by
+$w_i(h_i)_+^2+w_{i-2}(h_{i-2})_-^2$.
+An interior slot pays for opposite signs on its two
+edges. Sum, use the Euclidean triangle inequality and
+exchange the paths to obtain the first claim.
+
+\clearpage
+\sct{962\quad The critical scale for independent errors}
+
+\head{Proof continued.}
+Shortest windows have $k<2j-8$. By the midpoint
+inequality for $1/x$ on intervals of width two,
+\[
+ \sum_{i\in I^*}1/i\le \tfrac12\log((k+1)/(j-3))
+ <\tfrac12\log 2.
+\]
+This proves the uniform bound including the predecessor.
+
+For sharpness let $k\to\infty$ on one parity.
+Set $\widehat a_{j-2}=1/2$,
+$\widehat a_i=r_i\widehat a_{i-2}$ and
+$h_i=\pm10^{-4}/i$ with signs alternating from a
+negative predecessor. All approximate deficits exceed
+$10^{-4}$ since the product is above $r_j/4096$
+by minimality. The approximate debit vanishes.
+On a negative step the actual debit is zero as well.
+On a positive step $a_i>r_i a_{i-2}$ and
+$a_{i-2}>r_i a_i$, since
+$(1-r_i^2)\widehat a_{i-2}>23\cdot10^{-4}/i$
+and the perturbation in the latter inequality costs
+less than $3\cdot10^{-4}/i$. Hence the debit is
+\[
+ \frac{10^{-8}}{1-r_i^2}
+ \left(\frac1i+\frac{r_i}{i-2}\right)^2
+ =\frac{10^{-8}}{12i}(1+O(1/i)).
+\]
+These steps occur every fourth integer and $j/k\to1/2$,
+so the debit sum tends to $10^{-8}(\log 2)/48$.
+\hfill$\square$
+
+\head{Use with a stationary approximation.}
+The bound on $h_i$ follows from
+$|G_i-\widehat G_i|\le c_i\delta/i$ by taking positive
+parts. Thus the hypotheses of Section 956 with the test
+replaced by
+$\sqrt{F(\widehat a)}+.12017\delta\le\sqrt{4095/4097}$
+suffice, with no variation test. Both the approximation
+and $\delta$ may depend on the window. The physical
+inequalities still require proof.

@@ -1,0 +1,2 @@
+PASS 480 rational hull tests including 160 exact terminal witnesses
+PASS zero and redundant constraints, first-factor reset and boundary equality

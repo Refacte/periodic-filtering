@@ -1,0 +1,78 @@
+\clearpage
+\sct{922\quad Sharp testing of a box of finite responses}
+
+A coefficient bound is used twice, as an output and as
+the next input. Maximizing the two costs independently
+can demand incompatible values of that coefficient.
+For each parity allow intervals $[a_i^-,a_i^+]$ for the
+nonnegative deficits $a_i=(1-G_{k_i}/c_{k_i})_+$, including
+the predecessor. A product of these intervals is called
+a box. Take $0<r_i<1$ on the steps. Write $d_r(a,b)$ for
+the optimized cost of Section 920 in deficit variables.
+
+\begin{theorem}[Exact test on independent intervals]\label{box133}
+The largest sum of optimized costs over the box is the
+larger of the two final entries of the recurrence
+\[
+ V_0^-=V_0^+=0,\qquad
+ V_i^\sigma=\max_{\tau\in\{-,+\}}
+ \big\{ V_{i-1}^\tau+d_{r_i}(a_{i-1}^\tau,a_i^\sigma)\big\}.
+\]
+It takes four cost evaluations per transition and constant
+working storage. With rational endpoints and ratios this
+uses rational arithmetic. For a correlated set of inputs
+inside the box it gives a sufficient upper bound.
+\end{theorem}
+
+\head{Proof.}
+The useful variables are the \emph{squares} of the
+deficits. We have the exact representation
+\[
+ d_r(a,b)=\max_{0\le t\le1}
+ \left(t b^2-\frac{t r^2}{1-(1-r^2)t}a^2\right).
+\]
+Indeed let $c=1-(1-r^2)t$, so $r^2\le c\le1$.
+For $b\le ra$ the expression is nonpositive and $t=0$
+attains zero. For $a<rb$, subtract the expression from
+$b^2-a^2$ and multiply by $c$. The result is
+$(1-t)(c b^2-a^2)\ge0$, with equality at $t=1$.
+
+\clearpage
+\sct{923\quad An obstruction to pricing transitions separately}
+
+\head{Proof continued.}
+In the remaining region use
+\[
+ c(b-ra)^2-(1-r^2)t(c b^2-r^2a^2)=(c b-ra)^2.
+\]
+Here $b>0$ and $r^2\le ra/b<1$. Choose $c=ra/b$
+to attain equality. Thus the sum of the costs is convex
+in all the squared variables jointly, being a sum of
+maxima of linear functions. Maximizing one coordinate at
+a time can move a maximizer to a vertex. Squaring maps each
+nonnegative interval onto the interval with the respective
+squared endpoints. The recurrence now maximizes over these
+vertices by conditioning on the last choice.\hfill$\square$
+
+\head{Example.}
+Take consecutive deficits $0,x,1/2$, $0\le x\le1/2$,
+and last ratio $1/2$. The separate maxima add to $1/2$,
+above the allowable $4095/8192$. The two vertex sums are
+$1/4$ and $1/3$. The whole interval therefore passes.
+The same calculation with the last ratio $r$ gives
+$1/4$ and $1/(2(1+r))$, so the effect persists at the
+large ratios of the first block.
+
+\head{Application.}
+Enclose $G_k$ using a finite solve and its residual
+allowance, including output rounding. After outward
+division by $c_k$, if the resulting interval is $[l,h]$,
+take $[(1-h)_+,(1-l)_+]$. This already includes the
+coefficient errors. Do not add a second norm allowance for
+the same error. The file \texttt{boxes133.py} implements
+the recurrence and compares it with enumeration. The
+operation count omits the cost of obtaining the intervals
+and the growth of rational numerators and denominators.
+The test certifies the block exactly for the box when its
+value is at most the threshold. Failure on a box cannot
+by itself disprove a sign of the physical sequence.

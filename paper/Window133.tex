@@ -1,0 +1,45 @@
+\clearpage
+\sct{889\quad A local calculation of the critical row}
+
+\head{Recovering a row from nearby critical transfers.}
+There is a separate way to avoid the exact incoming row at
+late sites. Keep the true critical clock. For $j\ge2482$ let
+$w_j$ be the least integer $w\ge0$ with
+$.016(.024)^w\le\eta_j$. Start the ratio in Section 867 at
+zero at $j-w_j$ and iterate to $j$ with the critical polynomial
+transfer $T^c$. Call the result $\beta_j^\#$ and write
+\[
+ p_j^\#=-2\varepsilon_j(1,\beta_j^\#)P(s_j)^{-1}
+        \partial_Y f(s_j),\qquad
+ L_j^\#=\varepsilon_j(1,\beta_j^\#)/p_j^\# .
+\]
+
+\begin{theorem}[Local critical rows]\label{windowweight133}
+One has $w_j\le j-J$ and $w_j=O(\log j)$. In row sum norm,
+\[
+ \|L_j-L_j^\#\|<5 j^3\eta_j,\qquad
+ \sum_{j\ge2482}\|L_j-L_j^\#\|<6.1\cdot10^{-41}.
+\]
+\end{theorem}
+
+\head{Proof.}
+In fact $w_j\le4\lceil\log_2 j\rceil$, since $.024^4<2^{-20}$ and $.016<3\cdot10^{-17}36^{20}$. The window condition at $j=2482$, $w=32$, persists when both
+indices increase by one since $\eta_j/\eta_{j+1}<1.009$.
+On $|\beta|\le.016$ both ratio maps have denominator
+above $.99994$ and image in $(-.00067,.00067)$ by Section
+869. Subtract their fractions. A change in the incoming
+ratio costs at most $.024$ times its size, since
+$(.023+.016\cdot.0035)/.99994<.024$. A change in transfer
+costs at most twice its norm. Thus an incoming error $e$
+at $i$ gives an error below $.024e+62\eta_i$ at $i+1$.
+Induction gives a final error at most
+$.016(.024)^{w_j}+70\eta_j\le71\eta_j$.
+
+Use the tangent argument of Theorem~\ref{weight133}.
+The frame inverse costs below three, $\|f'\|<2.23$ by
+the $.27$ coefficient bound, and $|\partial_Ys_j|<j^{-3/2}$.
+Thus $|p_j^\#-1/A_j|<(6.096+6\cdot71\cdot2.23j^{-3/2})\eta_j
+<8\eta_j$. This gives $1/p_j^\#<.71j^{3/2}$.
+Subtract the two rows using $A_j<.7j^{3/2}$.
+The sum bound follows by integrating $j^{-17}$ after the
+first term. See \texttt{windowweight133.py}.\hfill$\square$

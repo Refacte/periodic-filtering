@@ -1,0 +1,91 @@
+\clearpage
+\sct{920\quad Dropping the cost of a favorable predecessor}
+
+At a single transition write $x=z_{k-2}$, $y=z_k$,
+$r=r_k$. Put $a=x_-$, $b=y_-$, with $x_-=\max(0,-x)$.
+For $0\le s\le r$ let
+\[
+ D_s(x,y)=\frac{(sx-y)_+^2}{1-s^2},\qquad
+ D^*(x,y)=\min_{0\le s\le r}D_s(x,y).
+\]
+
+\begin{theorem}[Optimal local contraction]\label{reset133}
+In Theorem~\ref{restart130} one can replace each $e_k$ by
+\[
+ D^*(x,y)=
+ \begin{cases}
+  0,& b\le ra,\\
+  b^2-a^2,& a<rb,\\
+  (b-ra)^2/(1-r^2),&\text{otherwise}.
+ \end{cases}
+\]
+The same uniform threshold is sharp over the comparison
+sequences of that theorem. In particular a verified
+$G_k\ge c_k$ suffices for zero cost regardless of the
+preceding slot.
+\end{theorem}
+
+\head{Proof.}
+If $y\ge0$, choose zero. If $x\ge0>y$, zero is optimal
+and the cost is $b^2$. Otherwise minimize
+$(b-sa)_+^2/(1-s^2)$. For $b\le ra$ use $s=r$.
+When $b>ra$ there is no clipping. The identity
+\[
+ (b-sa)^2=(1-s^2)(b^2-a^2)+(a-sb)^2
+\]
+proves optimality at $s=a/b$ if $a<rb$.
+In the remaining case the derivative has the sign of
+$sb-a$ and the minimum is at $r$. The formulas coincide
+on the relevant boundaries.
+
+Use these minimizing factors instead of the prescribed
+ones in Sections 856--857. The full parity product can
+only decrease. For a zero factor the variance identity
+still follows by telescoping products of later factors
+without any division by an earlier factor.
+
+\clearpage
+\sct{921\quad The finite observable that matters}
+
+\head{Proof continued.}
+For a prefix with product $p=0$ the outgoing value is
+at least $-\sqrt{4095/8192}>-1$, and in a complete
+block this exceeds the required incoming lower bound.
+For $p>0$ the strict inequalities of Section 857 apply.
+All previously free transitions beyond the eventual
+cutoff stay free. The adversarial sequences there have
+no larger cost after minimization, proving the same
+sharpness statement.\hfill$\square$
+
+\head{Finite approximation.}
+For fixed factors in the allowed intervals the square
+root of the sum of costs is Lipschitz with the constant
+used in Section 895. Taking an infimum over the same
+set of factors for both data sets preserves this bound.
+In particular the finite tests in Sections 890 and 899
+also apply with the optimized cost. Factors may be
+chosen from the data provided the final cost is bounded
+outward. No factor changes the physical coefficients.
+
+\head{A second way to combine signed responses.}
+With the original factors retained, fix one parity and
+a group of steps from $i+2$ to $k$. Write $p_{l,k}$ for
+the product of factors strictly after $l$ through $k$.
+Then
+\[
+ z_k-p_{i,k}z_i=\sum_{l=i+2,i+4,\ldots,k}p_{l,k}\Delta_l .
+\]
+The quantities $C_{m,l}^{\rm fin}$ and $B_{m,l}$ of
+Section 896 may be summed with exactly these coefficients,
+adding their error bounds with the same weights. The
+grouped debit is bounded above by the sum of the individual
+debits by Section 838. Conversely the grouped debit is
+the least possible sum consistent with its two endpoints,
+by taking proportional drops for a loss and a free last
+increase for a gain. It cannot be used to certify skipped
+signs unless those signs are known separately.
+
+The optimized cost needs no skipped-sign argument.
+It suffices to control the deficits below the parity
+reserve and their transitions. An upper bound on a
+sequence of favorable peaks is irrelevant to this test.

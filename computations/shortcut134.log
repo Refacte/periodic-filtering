@@ -1,0 +1,4 @@
+PASS starts 272 273 maximizing suffix 273 537 weight between 4.19299551433 4.19299551434
+PASS starts 323 324 maximizing suffix 323 637 weight between 4.18756071726 4.18756071727
+PASS starts 370 371 maximizing suffix 371 733 weight between 4.18375640830 4.18375640831
+PASS twelve-factor threshold and shortest-window comparison with direct queue through 2048

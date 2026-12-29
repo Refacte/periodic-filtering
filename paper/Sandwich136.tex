@@ -1,0 +1,171 @@
+\clearpage
+\sct{999\quad A two-sided comparison at every finite end}
+
+Use the assumptions and notation of Sections 855--856,
+939--940 and 982--983. Take $h=370,371$ on the respective
+parities. Write $p_{h-2}=1$, $p_k=r_kp_{k-2}$ and
+$w=\widehat z$ with $w_{h-2}=5.7809$.
+
+\begin{theorem}[A bound on the finite forecast]\label{sandwich136}
+For arbitrary predictions with
+$|\Delta_k-\widehat\Delta_k|\le10^{-7}(370/k)^{14}$
+on the interval in question, at every end $k$ we have
+\[
+ 0<z_k-w_k<.047 p_k\le\frac{17.484}{k+3}.
+\]
+In particular, $G_k\ge .047 c p_k$ implies $w_k>-1$.
+This applies to independently chosen signed cuts or
+to differences from the finite scalar observations
+of Sections 977--979 and 990--991 with $K\ge k$.
+\end{theorem}
+
+\head{Proof.}
+The lower inequality is Theorem~\ref{bank135}.
+For the upper one, the last two upper endpoints of
+\texttt{read135.log} give
+\[
+ z_{368}\le\frac{1787581622(226)(227)}
+                  {10^8(367)(366)}-1<5.8274,\quad
+ z_{369}<5.7872 .
+\]
+For the second use $1786771036$ with factors $368,367$.
+Here $c\ge1$. Thus $.047-(z_{h-2}-5.7809)>.0005$.
+Apply the same reserve induction to $.047p_k-(z_k-w_k)$.
+It has the opposite signed error and enough initial
+margin. Finally $p_k(k+3)=p_{k-2}(k-21)$ decreases
+from $h+1\le372$. This proves all inequalities.
+\hfill$\square$
+
+The lower half of this argument alone uses the
+one-sided hypothesis of Section 982. Reversing it
+requires the other side as well. The product in that
+section gives decay of order $k^{-12}$, considerably
+faster than the last displayed majorant.
+
+\clearpage
+\sct{1000\quad Positive finite forecasts on the entire far tail}
+
+\begin{theorem}[Uniform lower bounds after a finite index]\label{stop136}
+Retain the hypotheses of Theorems~\ref{tail136} and
+\ref{sandwich136}, including the cut and jet inputs
+of Sections 812 and 820. Set
+\[
+ N=(7/4+d)\,2^{159}N_0,\qquad N_0=P^{82000}.
+\]
+For every $k\ge N$ on either parity, even when the
+predictions are selected separately at each step,
+\[
+ y_{k-1}>0,\qquad z_k>576/k,\qquad
+ w_k>558/k,\qquad \widehat\Delta_k>11000/k^2 .
+\]
+\end{theorem}
+
+\head{Proof.}
+Let $m=k-1$. By the angular estimate the outer term in
+$y_m$ costs at most $k\exp(1.75N_0-sk)/b$.
+Since $sN>(1.75+.99d)N_0$ and
+$12\log N+\log 72+2s<.99d N_0$, we have
+\[
+ k^{12}\exp(1.75N_0-s(k-2))<1/72
+\]
+first at $N$ and then by monotonicity.
+For the cut integrate up to $1/k\le\delta$ in Section 812.
+It gives $bJ_k\ge1/(72k^{12})$. Thus $y_m>0$.
+The two outer contributions to a difference cost
+less than $1/k^2$ together. The cut contribution is
+nonnegative by Theorem~\ref{adverse129}.
+
+The first nonconstant reserve term exceeds $577/m$.
+Its contribution to the difference exceeds $11540/k^2$
+since $(m-2)/m-r_k>20/m$ and the predecessor
+is larger than $577/m$. The other nine contributions
+are nonnegative by Section 855. Divide by $c$ with
+$1\le c<1.000001$ to obtain $z_k>576/k$ and
+$\Delta_k>11539/(1.000001k^2)$. Now use Section 999
+and $10^{-7}(370/k)^{14}<1/k^2$.
+\hfill$\square$
+
+\clearpage
+\sct{1001\quad Eliminating accumulated errors for coherent inputs}
+
+A separate issue is what data to retain between calls
+of the finite solver. Let $g_i$ be a single assigned value
+of $\widehat G_i/c$ at each index. The orders, terminal
+choices and samplers used for distinct $i$ can differ.
+Use the same assigned value when an index recurs.
+Take $\widehat\Delta_k=(g_k-1)-r_k(g_{k-2}-1)$.
+Then the whole forecast has the exact representation
+\[
+ 1+w_k=g_k-p_k(g_{h-2}-6.7809).
+\]
+Indeed both sides agree at the start and, after subtracting
+one, solve the same first-order recurrence.
+In particular a lower bound $C_k$ on $g_k$ and an
+upper bound $D$ on $g_{h-2}$ give the sufficient test
+\[
+ C_k\ \ge\ p_k(D-6.7809).
+\]
+This test requires no intermediate lower estimates
+to certify that particular end. It holds with equality
+permitted when applying Section 982. If
+$|g_i-G_i/c|\le3^{-i}$, the two neighboring errors
+cost at most $10\cdot3^{-k}$ even with different
+solver orders. This fits the same envelope by the
+ratio test from 370. With an independently recomputed
+predecessor at each step the two-sided theorem still
+works, but this exact cancellation need not hold.
+
+\head{Scope.}
+Theorem~\ref{stop136} proves a lower bound for the
+actual finite recurrence without testing its entries
+beyond the cutoff, under the stated analytical inputs.
+It shortens the earlier cutoff of Section 835 by
+$P^{35020}$ at the original seed. This ratio does
+not make enumeration practical. To use the forecast
+route to prove permanent onset, it remains to prove
+$w_k\ge-1$ for $370\le k<N$, on both parities, or
+supply the physical signs directly. The direct route
+does not require the margin $.047cp_k$.
+
+\clearpage
+\sct{1002\quad Which parts of the bound depend on the seed?}
+
+There is a second, stronger version conditional on
+the moved-seed identification in \texttt{Splice136.md}.
+That argument uses a new site $T=P^{11000}$, keeps
+the same high lines and obtains
+\[
+ b\|V\|_\infty\le \exp(1.75P^{36000}).
+\]
+Under those inputs, replace $N_0$ in Section 1000
+by $P^{36000}$. The proof there uses only this angular
+bound and the original lower cut and reserve estimates.
+Thus the cutoff ratio relative to Section 835 becomes
+$P^{81020}$. This further conclusion is separable
+from the fixed-site argument of Sections 995--998.
+
+The issue in a change of seed is identification.
+The critical orbit on the new track has to be the
+physical one. The resulting sectorial limit and the
+germ used in the directional comparison have to refer
+to that same branch. The finite truncations obtained
+by moving the seed do not have to agree order by order
+at a fixed truncation cost. In particular one cannot
+move a starting index in the entire terms of the
+moment formula by telescoping their log multipliers.
+
+\head{Audit notes for Sections 961--983.}
+The line reviews in \texttt{CostReview136.md},
+\texttt{SignReview136.md} and \texttt{RawReview136.md}
+give the estimates and stress tests. In Section 965
+the degree-371 start applies to the interpolating
+part $H$ alone, since the signed monomial starts at
+370. The compression in Section 976 uses the earlier
+power seven for the degree-$2K+40$ comparison.
+Using power 33 in that particular argument loses the
+decay required for identification. The same power
+33 suffices for the separate quantitative telescope.
+At a moving cut the frame conversion in Section 978
+precedes extraction. The single reserve of Section 982
+pays for both neighbors in a signed prediction. None
+of these comparisons gives a new measured trajectory.

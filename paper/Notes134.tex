@@ -1,0 +1,41 @@
+\clearpage
+\sct{927\quad What survives the tests of the stationary comparison}
+
+We continue the onset question in the notation of Section 887.
+All sign conclusions retain the physical identification,
+holomorphic chart and outward evaluation assumptions there.
+For the detailed audits of Theorems 336--350 see
+\texttt{TubeReview134.md}, \texttt{ConformalReview134.md}
+and \texttt{CostReview134.md}.
+
+\head{Terminal and trial.}
+In Section 893 both arguments are needed at the current
+mesh radius. The tail check for the delayed one includes
+the factor $(1-2.02/j)^{-1/2}$. In Section 897 multiply
+the small coefficient multiplier by the full parenthesis
+before reverting to $Y$. Both checks are included in
+\texttt{tubeaudit134.py}. The $1+5/j$ transfer of Section
+894 uses the narrow bounds for exact trajectories.
+The same exponent with the wider proposal guards
+requires a new estimate, given below. The comparison
+in Section 899 prices feedback on the whole jet, then
+reads a single coefficient.
+
+\head{Inverse radius.}
+In Section 914 the distributional comparison is on the
+plane punctured at the other lattice points. Including
+them would add positive point masses. The boundary jumps
+are strictly negative. This leads to a strict interior
+comparison and a sharp cutoff within one asymptotic
+method in Sections 948--953.
+
+\head{Measured margins.}
+The six-place endpoints in \texttt{Readings133.lean}
+alone give lower bounds $.482723$ and $.19725346$ for
+the two differences in Section 925. For the group,
+use the actual weight $1+r_{322}+r_{322}r_{320}$ on
+the $1.23\cdot10^{-6}$ allowance, at cost below
+$.000003424$. This recovers the final $.19725$ and
+$.48272$ response claims even with these endpoints.
+The finer intermediate figures there use the full
+interval computation. See \texttt{Margins134.lean}.

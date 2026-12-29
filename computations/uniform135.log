@@ -1,0 +1,5 @@
+quadratic, cubic [1.1276 +/- 3.94e-6] [0.48323 +/- 3.55e-6] [0.58126 +/- 4.82e-6] [0.51335 +/- 2.92e-6] [0.075008 +/- 3.80e-7] [0.35536 +/- 1.44e-6] [0.16060 +/- 4.08e-6]
+PASS Cramer factors across the two parities
+PASS normalized 4001-prefix, separated nonlinear tail and composition
+PASS upper tube, large-terminal defect and transfer
+PASS all K >= 270 including every signed cut and the predicted position

@@ -1,0 +1,5 @@
+PASS derivative box changes and prescribed position
+PASS lower inverse, correction and feedback
+d 28 orders 1427 errors [1.38312591e-8 +/- 3.63e-17] [7.90540226e-8 +/- 1.92e-17] [1.10017701e-6 +/- 4.86e-15]
+d 5 orders 1448 errors [4.99351039e-30 +/- 1.61e-39] [2.85409361e-29 +/- 1.36e-38] [3.97197771e-28 +/- 3.77e-37]
+PASS sufficient residual tolerances, no measured order-543 solve

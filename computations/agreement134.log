@@ -1,0 +1,9 @@
+PASS uniform signed remainder price 369 47/20000000000
+PASS uniform signed remainder price 543 61/10000000000000000000000000000000000000
+PASS 100 independent Gaussian vs ball Fourier sums, difference < 1e-1660, amplified < 1e-48
+PASS 53 overlapping intervals for two different spatial truncations, n = 271 through 323
+PASS shared real angle, degrees 2351 and 4001, position difference < 1e-1200
+PASS 744-point synthetic frequency 0 including the Nyquist endpoint, 274 slots
+PASS 744-point synthetic frequency 372 including the Nyquist endpoint, 274 slots
+PASS three incomplete synthetic grids rejected
+PASS manufactured full-precision scores for 274 orders including +3 at 542 and -1 at 543

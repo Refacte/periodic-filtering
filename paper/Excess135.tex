@@ -1,0 +1,164 @@
+\clearpage
+\sct{957\quad A sharp budget with a sustained allowance}
+
+Fix a parity and number its steps consecutively.
+Use $x_0=0$ and arbitrary nonnegative deficits $x_i$.
+Write $0<r_i<1$, $\alpha_i=(1-r_i)/(1+r_i)$ and
+$d_i=d_{r_i}(x_{i-1},x_i)$ as in Section 922.
+For $0<a<1$ put
+\[
+ H_a(x)=\frac{x^2-a^2}{2}+\int_a^x\sqrt{z^2-a^2}\,{\rm d}z
+ \quad (x\ge a).
+\]
+Take $H_a(x)=0$ below $a$. Set
+\[
+ B(a)=H_a(1)
+ =\frac{1-a^2+\sqrt{1-a^2}-a^2\log((1+\sqrt{1-a^2})/a)}2.
+\]
+The evaluation follows by $z=a\cosh t$.
+
+\begin{theorem}[Sustained allowance and excess]\label{excess135}
+If every interval $(l,m]$ satisfies
+\[
+ \sum_{l<i\le m}(d_i-a^2\alpha_i)\le B(a),
+\]
+then $x_m<1$ for all $m$. At a given end $m$ only the
+intervals ending there are required. Any one choice of $a$
+suffices for that end.
+\end{theorem}
+
+\head{Proof.}
+Consider a single edge $x\to y$ with $y\ge a$.
+Write $d=d_r(x,y)$ and $\alpha=(1-r)/(1+r)$.
+We claim
+\[
+ H_a(y)-H_a(x)\le d-a^2\alpha ,
+\]
+strictly for $x<a$. When $x\ge y$, take $t=1/(1+r)$
+in Section 922. Then
+\[
+ d\ge\frac{y^2-x^2}2+\alpha\frac{x^2+y^2}2.
+\]
+The integral from $x$ to $y$ is nonpositive, proving the
+claim in this case.
+
+\clearpage
+\sct{958\quad The rising edge and the strict start}
+
+\head{Proof continued.}
+Suppose $a\le x<y$ and put $m=(x+y)/2$,
+$b=\sqrt{m^2-a^2}$, $h=y-x$. On $[x,y]$ the integrand
+is bounded above by $(mz-a^2)/b$, since squaring after
+clearing $b$ leaves $a^2(m-z)^2\ge0$. Integration bounds
+the integral by $hb$.
+If $x\ge ry$, then
+\[
+ d=\frac{(y-rx)^2}{1-r^2}
+  =\frac{y^2-x^2}{2}+\alpha m^2+\frac{h^2}{4\alpha}.
+\]
+After subtracting $a^2\alpha+(y^2-x^2)/2+hb$ the
+remainder is $(h-2\alpha b)^2/(4\alpha)$.
+If $x<ry$, then $d=y^2-x^2$ and
+$h>2\alpha m\ge\alpha(m+b)$. Thus
+$h(m-b)\ge\alpha a^2$, giving the same bound.
+
+Finally let $x<a\le y$. The proved cases at predecessor
+$a$ give $d_r(a,y)\ge a^2\alpha>0$. Hence an attaining
+slope $t$ in Section 922 is positive and $\psi_r(t)>0$.
+Keeping that slope and replacing $a$ by $x$ increases
+the dual value by $\psi_r(t)(a^2-x^2)>0$, whereas
+$H_a(x)=H_a(a)=0$. This proves strictness.
+
+If $x_m\ge1$, sum from the last predecessor below $a$,
+which exists because $x_0=0$. The excess on that
+interval is strictly above $H_a(x_m)\ge B(a)$, a
+contradiction.\hfill$\square$
+
+For $a=0$ use the strict budget $<1$, by taking $t=1$
+on the full prefix. Equality then fails for a single jump
+from zero to one.
+
+\clearpage
+\sct{959\quad Sharpness for each sustained rate}
+
+\begin{theorem}[Optimal excess at fixed rate]\label{sharpExcess135}
+Fix $0<a<1$. On any prescribed mesh with
+$\delta_i=-\log r_i\to0$ and $\sum_i\delta_i=\infty$,
+every larger constant than $B(a)$ in
+Theorem~\ref{excess135} permits a finite failure, even
+after arbitrarily many prescribed zeros. This includes
+the physical caps as comparison sequences.
+\end{theorem}
+
+\head{Proof.}
+Let $C>B(a)$ and take $T$ just above $\operatorname{arcosh}(1/a)$
+so that
+\[
+ H_a(a\cosh T)=a^2\left(\frac{e^{2T}-1}{4}-\frac T2\right)<C .
+\]
+From the last prescribed zero iterate
+$x_i=r_i x_{i-1}+a(1-r_i)$. Using the cap gives
+$d_i\le a^2\alpha_i$. At a late node the state is
+$a-\varepsilon$ with $\varepsilon$ tending to zero by
+divergence of the sum. From that node start time at
+zero and sample, at the given increments,
+\[
+ x(t)=a\cosh t-\varepsilon e^{-t}.
+\]
+Stop at the first sample $T'\ge T$. Each step $s\to t$
+has cap cost exactly
+\[
+ \frac{(x(t)-e^{s-t}x(s))^2}{1-e^{2(s-t)}}
+ =\frac{a^2}4(e^{2t}-e^{2s}).
+\]
+This is at least $a^2\delta_i/2\ge a^2\alpha_i$ as
+$\alpha_i=\tanh(\delta_i/2)$. Hence any interval excess
+is at most the total cap excess on the sampled arc.
+As the start recedes, $T'\to T$ and
+$\sum_{\rm arc}\alpha_i\to T/2$ by
+$\alpha_i/\delta_i\to1/2$. This total therefore tends
+to $H_a(a\cosh T)<C$, while $x(T')$ tends to
+$a\cosh T>1$. A return to zero is free.\hfill$\square$
+
+\clearpage
+\sct{960\quad An interval test for stationary errors}
+
+For fixed $a$, the largest excess ending at step $i$,
+including the empty interval, is obtained by
+\[
+ L_0=0,\qquad L_i=\max(0,L_{i-1}+d_i-a^2\alpha_i).
+\]
+Every nonempty suffix extends a previous suffix.
+For independent deficit intervals one can keep one value
+per endpoint by Theorem~\ref{box133}. Initialize both to
+zero and set
+\[
+ L_i^\sigma=\max\bigl(0,\max_\tau
+  \{L_{i-1}^\tau+d_{r_i}(x_{i-1}^\tau,x_i^\sigma)
+  -a^2\alpha_i\}\bigr).
+\]
+This maximizes over both the suffix and its box in linear
+arithmetic time and constant working storage. For rational
+inputs the updates are rational. A certified lower bound
+on $B(a)$ suffices. See \texttt{excess135.py}.
+
+Use the restart in Section 955 and the physical hypotheses
+of Sections 855--856 and 939. Thus $x_i=(1-G_k/c)_+$,
+starting the steps at $k=370,371$ on the two parities,
+and $\alpha_i=12/(k-9)$. For squared deficit errors
+$e_i=x_i^2-\widehat u_i$ as in Section 956, now in
+consecutive numbering, assume
+$\min(e_{i-1},e_i)\le E$ with $E\ge0$.
+By Theorem~\ref{translation134} it suffices to use
+\[
+ d_{r_i}(\sqrt{\widehat u_{i-1}},\sqrt{\widehat u_i})
+ +(e_i-e_{i-1})_+ -(a^2-E)\alpha_i
+\]
+in place of $d_i-a^2\alpha_i$. Alternatively, with
+$\Delta_k=z_k-r_k z_{k-2}$ of Section 855, use
+\[
+ \frac{(\Delta_k)_-^2-a^2(1-r_k)^2}{1-r_k^2}.
+\]
+A pass through the last step below the cutoff suffices
+for onset at 230 since all subsequent actual debits vanish.
+Neither alternative supplies the required physical inputs.

@@ -1,0 +1,131 @@
+\clearpage
+\sct{934\quad A scalar stationary solver through degree 543}
+
+A second method avoids the long jets in Sections 899
+and 932 altogether. It needs a transform of a scalar
+stationary solution on one circle. The two variables
+are still determined simultaneously at the fold.
+Write $\rho=59/10^7$. For a fixed spatial degree $L$
+take all $N$ samples at $\epsilon=\rho\omega^j$,
+$\omega=\exp(2\pi\mathrm i/N)$. Use the conjugate samples
+by reflection. The real samples have weight one and the
+other representatives weight two.
+
+\begin{theorem}[Scalar order certificate]\label{scheme134}
+Assume the branch and arithmetic hypotheses of Section 887.
+At each representative use the terminal $F_L$ at the
+proposed position, including the clock error, the branch
+tests of Section 705 and the ordinary and fold tests of
+Section 762. Require the three raw residual bounds there
+to be at most $10^{-p}$ separately.
+For $270\le k\le K$ use the nominal output
+\[
+ \widehat G_k=W_k\left(
+ q_{k+1}+\frac{(-1)^k}{N\rho^k}
+ \sum_{i=0}^{N-1}\omega^{-ik}
+ \frac{-\log(1-\rho\omega^i)}{2\rho\omega^i}
+ \widehat Y_i\right).
+\]
+Here $q_{k+1}$ denotes the analytic gauge in the convention
+of Theorem~\ref{gauge116}. Before output rounding the
+following strict bounds apply:
+\[
+\begin{array}{rrrr|rr}
+ L&K&N&p& |G_k^{[L]}-\widehat G_k|&
+             |G_k-\widehat G_k|\\ \hline
+2351&361&489&1600&2\cdot10^{-9}&3.72\cdot10^{-7}\\
+4401&543&744&2320&10^{-21}&1.01\cdot10^{-21}\\
+6751&543&744&2320&10^{-14}&1.01\cdot10^{-14}
+\end{array}
+\]
+The last two rows need 373 independent paths apiece
+if run separately. They give two alternative certificates.
+Ordinates cannot be exchanged between them.
+\end{theorem}
+
+\clearpage
+\sct{935\quad The terminal perturbation on a fourth disk}
+
+\head{Proof.}
+The first two rows use Theorem~\ref{switch134}.
+For 6751 compare to 4401 on $|4096\epsilon|\le.31$.
+Use Section 860, now with
+$h_0=.31/(4096-.31)$ and $h_0(M+32)<\pi$.
+At fixed position $|Y|<3$ the displacement has positive
+real part there and
+\[
+ |s_M|^2\le h_0/(1-e^{-Mh_0})<.009752^2 .
+\]
+The first 4401 spatial coefficients cancel identically.
+In Section 918 retain the product bound
+$2\cdot10^9$ on the smaller disk. Thus the bound on
+the fourth stripped term is
+\[
+ 36(2\cdot10^9)88008
+ \frac{.085}{1-.31/(4096\cdot.000885)}
+ \left(\frac{.009752}{.01554}\right)^{4402}<10^{-874}.
+\]
+For the position argument, use the perturbation of
+the degree-2001 reference already established for 4401,
+then add the new discrepancy. The combined feedback
+coefficient is below $10^{-280}$ by Section 930.
+When subtracting the two fixed points allow the reciprocal
+$1/(1-10^{-280})$ as well. The unrounded fourth bound
+is below $10^{-876}$ before that charge.
+This proves the additional analytic comparison.
+
+In all three cases apply the pointwise price
+$23900000000R_i+11500000T_i+4F_i$ of Section 762.
+Only the terminal state used to certify $T_i$ changes.
+Indeed the equations between $J$ and $M$ agree and the
+chosen branches are within the same derivative reserve.
+On the sample circle $|s_M|<.00724$ by Section 705,
+so all extra spatial terms fit the reserve already at
+the terminal. The position perturbation enters only
+through the terminal equation of the scalar reference.
+The extra defect there is negligible by Cauchy on
+position lines of radius $1/2$ and Section 930.
+For 6751 include the fourth term.
+
+\clearpage
+\sct{936\quad Separating transform, rounding and replacement}
+
+\head{Proof continued.}
+Alternatively, in the pointwise projection step one can
+retain the entire terminal discrepancy at the proposed
+position. This differs from the discrepancy at the true
+position by at most $10^{-280}$ times the position
+error after allowing the inverse. Absorb it before the
+final rounding in Section 762. That rounding has strict
+slack in all three coefficients. The signed terminal
+estimates and the raw pointwise inverse have separate uses.
+
+For each disk with factor $g$ and cap $C$ charge
+\[
+ W_k4096^k\frac{C}{g^k((g/(4096\rho))^N-1)}.
+\]
+Here $k<N$, so the only contaminating frequencies are
+$k+lN$, $l\ge1$. The derivative of the logarithm does
+not occur. The held position polynomial has degree 62
+and absolute sum below two at $1/4096$. Multiplying it
+by $-\log(1-\epsilon)/(2\epsilon)$ gives an extra alias
+of at most $W_k4096^{62}\rho^N/(1-\rho^N)$.
+For the measured errors add
+$W_k\rho^{-k}(23900000000+11500000+4)10^{-p}$.
+The outward sums in \texttt{scheme134.py} verify each
+order. The largest individual alias in the degree-4401
+test is below $2.706\cdot10^{-23}$, the largest measurement
+charge below $2.044\cdot10^{-25}$.
+Now apply Theorems~\ref{compact134} and~\ref{finite133}
+for the physical comparison.\hfill$\square$
+
+\head{Numerical scope.}
+The proposed positions are exact dyadics. The computation
+of the scaled score, including its gauge, still needs
+outward rounding. The implementation also computes a
+second transform, applying the logarithmic Taylor
+coefficients by cyclic convolution to the raw position
+transform. The interval intersection must exist.
+The error test does not need every Newton iteration to
+be accurate. It needs the final residuals and the branch
+identification. Details are in \texttt{Solver134.md}.

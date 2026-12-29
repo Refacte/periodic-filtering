@@ -1,0 +1,4 @@
+PASS separate maxima 1/2 joint 1/3 threshold 4095/8192
+PASS dual identity and exact maximizing slope in 1089 cases
+PASS 64 exact endpoint enumerations plus interior samples through four steps
+PASS synthetic length 272, last-slot failures and parity separation

@@ -1,0 +1,13 @@
+PASS unique Fourier root, power residual, log series tail and Machin bounds
+PASS 215 exact nodes and mean < 3.10685e-1355
+n 307 interval x1e8 2032638574 2032642275 charges x1e10 3 9 185005
+n 308 interval x1e8 2006600524 2044248859 charges x1e10 5473 1760 1882409439
+n 309 interval x1e8 -188894753856 192918347487 charges x1e10 12434404 382259 19090642250454
+PASS exact signs, minimum centered lower margin > 47027483/100000000 at k 307
+PASS containment in all 80 Lean table rows
+309 price decomposition x1e10 19084137994656 6504249495 6304
+309 prices x1e10 lower 19084137994655 6504249494 6303
+309 interval excluding errors (x1e9) 20117968152 20117968153
+309 minimum displacement at cost cap 1e-1356 61447107/1000000
+minimum, maximum regular bound x1e1370 72009 259855
+all PASS

@@ -1,0 +1,6 @@
+successful positions 215 complete True tested corruptions 1075
+regular peak index 183 peak <= 34184 mean <= 19209 units 1e-1439
+terminal peak index 46 peak <= 11568 mean <= 9162 units 1e-1439
+fold peak index 31 peak <= 140739 mean <= 42949 units 1e-1439
+stripped peak index 183 peak <= 81711 mean <= 45920 units 1e-1429
+PASS individual allowances and primary node prices

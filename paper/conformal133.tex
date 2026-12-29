@@ -1,0 +1,241 @@
+\clearpage
+\sct{907\quad A domain adapted to both resonances}
+
+We can improve the previous change of weights. The region
+used below assigns a larger effective radius to the inverse
+series while keeping the nonlinear products summable.
+Put $a_0=3.829$ and
+\[
+ \mathcal D=\{v:\Re v>-a_0,\ |\Im v|<\pi\},\qquad
+ \phi(v)=\frac{\tanh(v/4)}{\tanh((v+2a_0)/4)},\qquad
+ R=4\tanh(a_0/2)>3.8298.
+\]
+Use
+\[
+ Q(v)=\log\frac{v}{R\phi(v)},\quad
+ H(v)=\int_0^1 Q(sv)\,\mathrm ds,\quad
+ E_j(h)=\exp(jH(jh)/2).
+\]
+The logarithm has value zero at zero. Here $H$ is a weight
+function, distinct from the stationary multiplier. For
+$0<r<1$ let $D_r=\{v\in\mathcal D:|\phi(v)|\le r\}$.
+
+\begin{theorem}[Conformal weights]\label{analytic133}
+In the coefficient estimate of Theorem~\ref{domain133}
+use these new weights and $D_r$ instead of $D$.
+Then the series converges for $0<t<\sqrt{Rr}$.
+\end{theorem}
+
+\head{Proof.}
+The map $v\mapsto\sinh((v+a_0)/2)$ takes $\mathcal D$
+conformally onto the right half-plane. Indeed
+$u=e^{(v+a_0)/2}$ ranges over $\Re u>0,\ |u|>1$.
+Given $(u-1/u)/2$ in the right half-plane, exactly one
+root has modulus above one, and it has positive real part.
+Sending $\sinh(a_0/2)$ to zero by the half-plane to disk
+map gives exactly $\phi$, with $\phi'(0)=1/R$.
+In particular $D_r$ is compact.
+
+\clearpage
+\sct{908\quad The inverse series on a level curve}
+
+\head{Proof continued.}
+Since $\mathcal D$ is convex, the Schwarz lemma applied to
+$\phi(s\phi^{-1}(z))$ for $0<s<1$ gives
+$|\phi(sv)|\le|\phi(v)|$. Thus the radial logarithmic
+derivative $\Re(v\phi'/\phi)$ is nonnegative. It is harmonic,
+with removable value one at zero, hence positive throughout.
+On $D_r$ it is at least some $\eta>0$, with $\eta\le1$.
+In particular the parameter sets $jh\in D_r$, $|h|\le\delta$
+are nested.
+
+The ordinary pencil has the same removable zero as in
+Theorem~\ref{domain133}. No fast zero enters since
+$8\Re\alpha(h)>(1+1/j)a_0$ at $j\ge2$ for small $\delta$.
+The large row boundary is separated from zero and both
+limiting resonances. Thus the small starting radius follows
+as before, since $D_r$ and the weight exponent are bounded
+for fixed $r$.
+
+Now $(vH(v))'=Q(v)$, so at fixed gap $2p$ the leading
+coefficient multiplier is $e^{pQ(v)}$. On $\partial D_r$
+the slow and fast singularities of the modified limiting
+inverse have moduli at least
+\[
+ |v| e^{-\Re Q(v)}=Rr .
+\]
+Indeed $|\Im v|<\pi$ and $8\alpha(0)>2a_0$ still hold. Here $\tanh(a_0/2)>a_0/4$
+and $\alpha(0)$ solves $\tanh(2\alpha)=\alpha$.
+Fix any $t^2<R_1<Rr$. Compactness gives an inverse
+coefficient bound $C R_1^{-l}$ on all sufficiently late
+boundaries. The cancellation of each fixed positive gap
+in Section 875 applies. For the remaining gaps the weight
+ratio costs at most $\exp(C_r(j-i))$ from the derivative
+of $jH(jh)/2$. Use a fixed spatial Cauchy constant $b_r$
+large enough that $t^2 e^{1+2C_r}/b_r^2<1$. The circles
+$b_r/\sqrt j$ are admissible for all large $j$.
+This gives the same summable column bound.
+
+\clearpage
+\sct{909\quad How much of the factorial is spent?}
+
+\head{Proof continued.}
+For $v\in D_r$, the identity $vQ'(v)=1-v\phi'/\phi$
+implies $\Re(vH'(v))\le1-\eta$ by averaging. Thus at
+$j=\sum i_l$ and $v=jh$, integration along each radius
+gives
+\[
+ \log\left|E_j\big/\prod_l E_{i_l}\right|
+ \le\frac{1-\eta}{2}\sum_l i_l\log(j/i_l).
+\]
+Split this last sum by starting with a largest input $M$
+and adding the others successively. When adding $i$ to
+a total $b\ge M$ the contribution is
+\[
+ D(b,i)=(b+i)\log(b+i)-b\log b-i\log i.
+\]
+Stirling's inequalities give
+$\binom{b+i}i\ge c i^{-1/2}\exp D(b,i)$
+with absolute $c>0$. The product of these binomials
+is the full multinomial. The net factor per additional
+input is consequently bounded by
+\[
+ C i^{1/4}\exp(-\eta D(b,i)/2)
+ \le C i^{1/4}\max(2,1+M/i)^{-\eta i/2}.
+\]
+Use the previous bootstrap with convergence assumed
+at $t\,2^{-\eta/4}$. Summing the last bound against
+$(a'_i+b'_i)t^i$ costs $o(1)$ as $M\to\infty$, since
+$i^{1/4}2^{-\eta i/4}$ is bounded. If all inputs are
+bounded, the compact weight bound costs at most a fixed
+exponential before division by the factorial root.
+The same two absorptions and finitely many iterations
+for fixed $r$ prove the claim.\hfill$\square$
+
+As $r$ approaches one the constants can grow. The argument
+gives no convergence statement at $t^2=R$.
+It suffices to fix $r<1$ so large that $Rr>3.829$ and
+$D_r$ contains the closed disk of radius $1.06$.
+
+\clearpage
+\sct{910\quad Keeping the chart and clock angles together}
+
+Set $c_0=.32,\ q=13/4$. The appropriate distortion for
+$|v|\le c_0$ and $0\le b\le q$ is
+\[
+ \Re H(bv)+\log\left|\frac{e^v-1}{v}\right|
+ \ \ge\ -.0062+\log\frac{1-e^{-c_0}}{c_0}.                 \tag{*}
+\]
+To check this, write $H(v)=\sum h_jv^j$, $s=1.06$. Then
+\[
+ 0<h_1<.010871,\qquad h_2>.00513,\qquad
+ \sum_{j\ge3}|h_j|s^j<.00039,\qquad
+ \sum_{j\ge2}j^2|h_j|s^j<.028.
+\]
+These scalar bounds are checked by \texttt{conformal133.py}.
+For details put $S(z)=\sinh(z)/z$, $u=e^{-a_0-v/2}$.
+Compute the series through degree nine of
+\[
+ Q(v)=\log\cosh(v/4)-\log S(v/4)+
+ \log\frac{1-u}{1+u}-\log\tanh(a_0/2).
+\]
+On $|v|\le4$ this formula extends the germ with
+$|Q|<2$. Indeed the logarithms of $\cosh$ and $S$ cost
+at most $-\log(2-\cosh 1)$ and $-\log(2-\sinh 1)$.
+For the last pair use $|u|\le e^{2-a_0}$ and the
+same logarithmic majorant on $1\pm u$.
+For $j>9$ take $|h_j|\le 2/(4^j(j+1))$.
+
+The logarithm of the clock quotient equals
+$v/2+\log S(v/2)$. The latter logarithm has modulus
+below $.2$ on radius $2$ and starts at degree two.
+On radius $c_0$ the absolute coefficients of those
+degrees weighted by $j^2$ sum to at most
+$.2\sum_{j\ge2}j^2(.16)^j<.031$.
+
+\clearpage
+\sct{911\quad The resulting remote estimate}
+
+The real part of the combined series on $v=c_0e^{\mathrm i\theta}$
+decreases for $0<\theta<\pi$. Its first harmonic has
+coefficient at least $.16$, and the angular derivative
+from later terms has modulus at most
+$(.028+.031)\sin\theta$ by $|\sin(j\theta)|\le j\sin\theta$.
+Use symmetry and the harmonic minimum principle. At the
+minimum $v=-c_0$,
+$H(-bc_0)\ge-(.010871)^2/(4\cdot.00513)-.00039>-.0062$,
+proving $(*)$.
+
+\begin{theorem}[A remote bound from four times the order]\label{four133}
+In Theorem~\ref{short133}, use terminal degree
+$m_j=\lceil13j/4\rceil$ at site $j$. The two conclusions
+for the remote sum and for the independent solve hold
+for $d\ge4$ with
+\[
+ 0<\tau<1.6281d-\log(d\mathrm e A/.32).
+\]
+In particular $\tau=.004$ works at $d=4$ and $\tau=.70$
+at $d=4.5$.
+\end{theorem}
+
+\head{Proof.}
+Use $|Z|\le c_0/(n+1)$ in the consecutive comparison.
+The same fixed point estimates as before apply, since
+$|h(i+Y)|\le .321$ at all distant indices $i\le n+1$
+and the clock quotient remains in a compact part of the
+right half-plane. At site $n$ put $v=nh$ and $m=m_n$
+or $m_{n+1}$. Uniformly on these disks
+\[
+ |v|\le c_0+o(1),\quad
+ n|\xi_n|^2=\left|\frac{v}{e^v-1}\right|+o(1),\quad
+ m/n=q+o(1).
+\]
+Use Theorem~\ref{analytic133} at $t^2=3.829$, with the
+fixed level set specified above. All $jh$ for $j\le m$
+are then admissible.
+
+\clearpage
+\sct{912\quad Schwarz estimation on a moving spatial circle}
+
+\head{Proof continued.}
+For fixed mesh take the spatial radius
+$|\xi_n|\exp(1.6282n/m)$. Both arguments lie within
+this radius times $1+O(1/n)$ by the shift expansion.
+By Stirling each spatial term of degree $j\le m$ costs
+at most
+\[
+ C j^{1/4}
+ \left(\frac jm
+ \frac{(m/n)\exp(2\cdot1.6282n/m)}
+      {\mathrm e\,3.829}
+ \,n|\xi_n|^2\,e^{-\Re H(jh)}(1+O(1/n))\right)^{j/2}.
+\]
+The factor multiplying $j/m$ inside parentheses is at
+most a constant strictly below one eventually. Indeed
+$(*)$ applies with $b=j/n$, up to a uniform $o(1)$ by
+compactness, and
+\[
+ \frac q2\log\left(
+ \frac{\mathrm e\,3.829}{q}
+ \frac{1-e^{-c_0}}{c_0}e^{-.0062}\right)>1.6282.
+\]
+Consequently the fixed-prefix tail and defect argument
+of Theorem~\ref{domain133} applies. For the nested
+difference take the smaller of the two spatial radii.
+The degree gap is bounded. Schwarz then gives
+$O(e^{-1.6282n})$ for both the defect and the nested
+difference. The polynomial transport loss leaves exponent
+$1.6281$. Summing the Cauchy bounds exactly as in
+Theorem~\ref{short133} proves the assertions.
+\hfill$\square$
+
+\head{Block consequence.}
+Use length $\lceil9.2K\rceil$, degree $m_{\lceil9.2K\rceil}$,
+$L=\lceil2.45K\rceil$ samples of the independent solve
+at radius $.32e^{-6.06}/\lceil9.2K\rceil$, with errors at
+most $e^{-27K}$. Apply Section 882. The terminal exponent
+at $d=4.6$ exceeds $.84$, twice the weight logarithm
+$\log(4.6\mathrm e A/.32)$ is below $13.297$, and
+the alias and noise exponents are at least $14.847$ and
+$14.88$. This retains the errors $O(e^{-1.5K})$ and
+$O(4^{-K})$ there, still only asymptotically.

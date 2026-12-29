@@ -1,0 +1,5 @@
+PASS rectangular inverse distances [3.6410713526 +/- 2.90e-11] [3.6263771214 +/- 4.62e-11] [3.6568193942 +/- 6.96e-12]
+PASS nonlinear exponent and unweighted spatial radius [0.25993964365 +/- 1.21e-12] [3.1321469367 +/- 2.36e-11]
+PASS weight derivative factors, 9900 majorants, 288 weighted inverse convolution identities
+PASS clock, terminal and cutoff exponents [1.569455823 +/- 4.34e-10] [0.028212349229 +/- 1.50e-13] [0.70221145401 +/- 4.53e-12] [0.97498945949 +/- 4.27e-12]
+PASS stationary sampling exponents for 10K sites and ceil(2.6K) readings

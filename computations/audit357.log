@@ -1,0 +1,4 @@
+PASS only next diagnostic changes, 100 boxes and 98 gaps, minima x1e8 678092765 369 28848543 369
+2V/lambda upper, scaled ceil x1e44 2351 369 234086928124559209639409056926383815
+2V/lambda upper, scaled ceil x1e44 4001 543 609056347
+PASS Gaussian integer dot 370 and rational multiplier. Lower floors x1e8 674201689 2799524683

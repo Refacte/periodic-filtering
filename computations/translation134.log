@@ -1,0 +1,4 @@
+PASS old six-place table. Reserve >8, direct >.48272 and grouped >.197250036 after weighting
+PASS unrounded log endpoints and exact even reserve support both finer printed margins
+PASS sharp dyadic constant between 4.27229695027 and 4.27229695028
+PASS 1296 signed profiles including both corners, interior slopes, overlaps and flat minima

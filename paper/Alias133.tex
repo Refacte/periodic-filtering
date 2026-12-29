@@ -1,0 +1,129 @@
+\clearpage
+\sct{917\quad Smaller alias bounds at the new sampling radius}
+
+For the new measurements put $N=429$ and $\rho=.0000059$.
+Keep the analytic comparison of Section 859, with two
+changes. The two auxiliary terminals now use degree 870.
+Their sites remain $J$ and 18000. The last terminal is
+still the degree-2001 chart at $M$.
+
+\begin{theorem}[Three comparison disks]\label{alias133}
+The stripped finite displacement relative to the held
+polynomial splits into the three holomorphic terms of
+Section 859 with the following radius factors and bounds
+in order of increasing terminal site:
+\[
+ (1.67,1.4\cdot10^{-45}),\qquad
+ (1.22,2\cdot10^{-148}),\qquad
+ (.977,2\cdot10^{-240}).
+\]
+For $228\le k\le322$ the alias error in $X_{k+1}$ on the
+new grid is below $.033$, and below $.00020$ through 321.
+\end{theorem}
+
+\head{Proof.}
+All scalar checks here are in \texttt{alias133.py}.
+See also \texttt{UpgradeAudit133.md}. The clock estimate
+of Section 859 at the first site for the largest disk
+is now below $.02546$. This disk substitutes the terminal
+at $J$ directly. No upper transfer estimate on that
+larger spatial disk is needed. At the two smaller radii
+the common transfer argument still costs less than $.02397$.
+For the middle disk use the site-dependent lower bounds
+on the real clock in the bins of \texttt{alias133.py}.
+The delayed input is below $.024$ and the derivative boxes
+apply with the rate increment $.00037$. The two terminal
+degrees agree through 641. On the actual transfer arguments
+the additional terms are bounded by
+\[
+ 6(.20)(.024/.0364)^{642}<10^{-116}.
+\]
+At $J$ on the largest disk allow the rate increment $.00052$
+and use the separate chart bounds $.221$ at $.04$ through
+641 and $.199$ at $.0364$ through 870. The three spatial
+ranges in the held comparison are treated separately.
+
+\clearpage
+\sct{918\quad Two differences and the projected inverse}
+
+\head{Proof continued.}
+For the auxiliary residual use independent radius $.03630$
+and displacement $.005$. The delayed argument is below
+$.0364$. The free residual costs below 100 and vanishes
+through 870. Charging each middle bin through its right
+endpoint gives total error at $J$ below $4.60\cdot10^{-154}$.
+On the smallest disk compare first at 18000. With the
+transfer product $P<2\cdot10^9$ and $w=.015554$ the
+converted error costs at most
+\[
+ 9P\left(.95(w/.0305)^{871}+
+ 2(3000)(200000)(w/.03630)^{871}\right).
+\]
+Here the first term is the entire difference of the two
+charts at $M$, and the second accounts for the shorter
+chart residuals. After projection the middle and small
+costs are below $1.215\cdot10^{-148}$ and
+$1.936\cdot10^{-240}$ respectively.
+
+For the larger disk let $B$ denote the inverse polynomial
+and $D$ the reference derivative at the held point.
+On the circle of radius $2r$ they cost at most
+$L=1.4\cdot10^{10}$ and $10^7$ by Sections 640 and 885.
+For a constant unit input $u$, subtract the polynomial
+through 229 of $DBu$ from $DBu$ itself. The subtracted
+polynomial differs from $u$ by at most $10^{-76}L$.
+The remainder vanishes to order 230 and its supremum on
+the larger disk is at most $(10^7+1)L$.
+By Schwarz its cost at $gr$ is at most
+\[
+ (g/2)^{230}(10^7+1)L .
+\]
+This step does not sum a geometric series. The rate,
+terminal and state corrections in Section 885 then give
+a right defect below $.137$ at $g=1.67$. Use $\delta=.15$
+for the next bound. The inverse costs at most
+$L/(1-\delta)<1.7\cdot10^{10}$. The residual step costs
+less than $10^{-37}$, and the nonlinear gain is below
+$10^{-9}$ in the same local ball.
+
+\clearpage
+\sct{919\quad Which part of the inverse reaches the output?}
+
+\head{Proof continued.}
+Write $\ell_0$ for the stripped output functional.
+Use $77000000$, $88000$ and $4.008$ for the ordinary,
+terminal and fold inputs to the low part of $\ell_0B$,
+as in Sections 608 and 641. The tail of the projected
+polynomial product costs at most
+\[
+ H=.501 L(g/2)^{230}/(1-g/2).
+\]
+For the perturbed derivative $\widetilde D$ put
+$E=\widetilde D B-I$. The row of the corrected inverse
+is $\ell_0B(I+E)^{-1}$. Use the three individual prices
+on the identity term and the sum of all three on the
+mixed term. The additional cost times the maximum input
+norm is given by the factor
+\[
+ H+(77088004.008+H)\frac{\delta}{1-\delta}<14000000 .
+\]
+At $g=1.22$ the corresponding factor is below eight.
+The held residual interpolation of Sections 859 and 885
+with these prices gives a first output below
+$1.373\cdot10^{-45}$. The smaller disks use the same
+branch by local uniqueness.
+
+For a term with disk factor $g$ and cap $C$, the
+coefficient charge is bounded by
+\[
+ \frac{W_k(k-1)(k-2)4096^k}{226\cdot227}
+ \frac{C}{g^k((g/(4096\rho))^{429}-1)}.
+\]
+Sum the three terms. Their combined cost at 322 is
+below $.032377$, including the middle contribution
+below $.008606$.\hfill$\square$
+
+The comparison uses the degree-2001 finite problem.
+Neither the higher terminal degree of Section 890 nor
+a measured ordinate at the old radius may be substituted
+into this Fourier sum.

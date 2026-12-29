@@ -1,23 +1,33 @@
 # Sharp relative bounds for recursive low-pass filtering on periodic grids
 
-**Henry Shin · Research preprint · Version 3.0.0 · 28 December 2026**
+**Henry Shin · Research preprint · Version 4.0.0 · 29 December 2026**
 
-[Read the paper](periodic-filtering.pdf) · [Computational certificates](computations/README.md) · [Lean verification](lean/README.md) · [Release files](https://github.com/Refacte/periodic-filtering/releases/tag/v3.0.0)
+[Read the paper](periodic-filtering.pdf) · [Computational certificates](computations/README.md) · [Lean verification](lean/README.md) · [Lean addendum](lean-addendum/README.md) · [Release files](https://github.com/Refacte/periodic-filtering/releases/tag/v4.0.0)
 
 How much accuracy is lost when a filter has only a finite window of freely chosen taps, followed by a recurrence? The paper studies minimax recovery of a continuous-time low-pass output from noisy samples. Sampling times can be irregular within a period. The target can be a positive mixture of exponential kernels.
 
 The comparison removes the unavoidable noise floor from both risks. A general finite construction has a uniform relative guarantee. For one exponential kernel on the integer grid, the optimal stride can be analyzed more precisely.
 
-## What changed in version 3.0.0
+## What changed in version 4.0.0
 
-This 890-page preprint adds Theorems 107–335. The first part develops the filter design. The second part studies a small-mesh expansion associated with the one-pole problem. Its regular power series diverges even though its first terms can be useful. The [proof guide](proofs/README.md) links the arguments, subsequent corrections and numerical certificates.
+The [1,014-page paper](periodic-filtering.pdf) adds Theorems 336–387 on pages 891–1,014. For the filtering algorithm itself, start with pages 1–31. The [proof guide](proofs/README.md) gives the assumptions, corrections and open questions.
+
+* **Where do the signs stand?** Under the identification and certificate hypotheses of §§839, 887 and 939, the signed coefficient at 229 is negative and those from 230 to 370 are positive. Permanent positivity begins at 230 or at an index at least 372. **The first unresolved sign is 371.** The remote tail bound leaves a finite range unproved.
+* **Which data support this?** The shorter 489-node grid has all 245 independent representatives. The order-543 computation has seven of 373. The [ledger guide](computations/README.md) separates the two. The proposed refinement of Theorem 387 is a design without new measurements.
+* **Which new results stand on their own?** Theorem 377 characterizes the exact minimum of a signed recurrence subject to every interval budget. Theorem 378 gives a linear scan in the arithmetic model. Theorem 386 gives a sharp sampling count in the independent disk class defined there. Its lower bound has that class as its domain.
+
+The [standalone Lean addendum](lean-addendum/README.md) proves the two-wall characterization and signed attainment, with further results on suffix constraints and conditional forecast bounds. The operation count in Theorem 378 and full physical certificate remain outside the formal proof.
+
+## Earlier results in version 3.0.0
+
+The [890-page third release](https://github.com/Refacte/periodic-filtering/releases/tag/v3.0.0) added Theorems 107–335. The first part develops the filter design. The second part studies a small-mesh expansion associated with the one-pole problem. Its regular power series diverges even though its first terms can be useful. The [proof guide](proofs/README.md) links the arguments, subsequent corrections and numerical certificates.
 
 | Question | Result | Pages |
 |---|---|---|
 | Does the regular series for the physical filter converge? | It has ordinary radius zero and exact Gevrey order one. Its derivative Borel transform has radius $2\pi^2$. | 508–533 |
 | Do the coefficients eventually alternate? | The two endpoint contributions give eventual alternation and an effective sufficient bound. See also the [qualification for Theorem 137](proofs/Checks113.md). | 534–558 |
 | How much can distant errors affect the signed response? | A sharp norm bound and an exponentially small tail beyond six times the order. The tail estimate is asymptotic and leaves the finite range to be bounded. | 867–886 |
-| Does permanent alternation start at 230? | Theorem 335 gives a negative signed coefficient at 229 and positive ones at 230 through 308 under the hypotheses of Section 880. The interval at 309 contains zero. Permanent onset is either 230 or at least 310. | 887–890 |
+| Does permanent alternation start at 230? | Theorem 335 gives a negative signed coefficient at 229 and positive ones at 230 through 308 under the hypotheses of Section 887 (reference corrected in v4). The original interval at 309 contained zero. At that stage the alternatives were 230 or at least 310. | 887–890 |
 
 The last result uses 215 independent representatives of a 429-point grid. The [computation guide](computations/README.md) distinguishes replay on those records from regenerating the trajectories. The [Lean statement map](lean/StatementMap.csv) identifies the verified parts and remaining hypotheses. For open questions in intermediate sections, consult the later results and corrections in the proof guide.
 
@@ -56,9 +66,9 @@ python -B -S tie91.py
 python -B -S reproduce.py -j 2
 ```
 
-The first command checks the cubic signs and shift bounds. The second runs the standard-library checks against the included transcripts. The [computations guide](computations/README.md) also describes seven optional numerical examples, including a high-precision direct solution at the threshold. The [Lean companion](lean/README.md) includes 248 regular modules, 16 supplementary source files and 1,783 distinct declaration reports, with a pinned mathlib revision. Of 335 numbered results, 29 have complete abstract matches, 223 have verified components and 83 have related checks. This is partial formal coverage. It leaves the physical interpretation, analytic arguments and numerical enclosures to be checked separately.
+The first command checks the cubic signs and shift bounds. The second runs the standard-library checks against the included transcripts. The [computations guide](computations/README.md) also describes seven optional numerical examples, including a high-precision direct solution at the threshold. The [Lean companion](lean/README.md) includes 248 regular modules, 48 supplementary source files and 2,154 distinct declaration reports, with a pinned mathlib revision. In that directory alone, 32 of 387 numbered results have complete abstract matches, 254 have verified components and 101 have related checks. With the addendum, the complete abstract matches rise to 33. This is partial formal coverage. It leaves the physical interpretation, analytic arguments and numerical enclosures to be checked separately.
 
-For the expanded verification, install the dependencies in [the computation guide](computations/README.md) and run `python -B check_all.py` inside computations. This replays 293 transcripts, including all 116 from version 2.0.0. The extended cutoff stress test is a separate diagnostic.
+For the expanded verification, install the dependencies in [the computation guide](computations/README.md) and run `python -B check_all.py` inside computations. This replays 350 transcripts, including all 293 from version 3.0.0. The extended cutoff stress test is a separate diagnostic.
 
 To rebuild the paper, run pdfLaTeX three times from the paper directory.
 
@@ -69,15 +79,16 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The release includes the [paper](https://github.com/Refacte/periodic-filtering/releases/download/v3.0.0/periodic-filtering-v3.0.0.pdf), a [complete source and verification bundle](https://github.com/Refacte/periodic-filtering/releases/download/v3.0.0/periodic-filtering-v3.0.0.zip), and [SHA-256 checksums](https://github.com/Refacte/periodic-filtering/releases/download/v3.0.0/SHA256SUMS.txt). To check the signed release and the downloaded bundle, run these commands in the download directory with GitHub CLI.
+The release includes the [paper](https://github.com/Refacte/periodic-filtering/releases/download/v4.0.0/periodic-filtering-v4.0.0.pdf), a [complete source and verification bundle](https://github.com/Refacte/periodic-filtering/releases/download/v4.0.0/periodic-filtering-v4.0.0.zip), the [standalone Lean addendum](https://github.com/Refacte/periodic-filtering/releases/download/v4.0.0/periodic-filtering-lean-addendum-v4.0.0.zip), and [SHA-256 checksums](https://github.com/Refacte/periodic-filtering/releases/download/v4.0.0/SHA256SUMS.txt). To check the signed release and the downloaded bundle, run these commands in the download directory with GitHub CLI.
 
 ```sh
-gh release verify v3.0.0 -R Refacte/periodic-filtering
-gh release verify-asset v3.0.0 periodic-filtering-v3.0.0.zip -R Refacte/periodic-filtering
+gh release verify v4.0.0 -R Refacte/periodic-filtering
+gh release verify-asset v4.0.0 periodic-filtering-v4.0.0.zip -R Refacte/periodic-filtering
+gh release verify-asset v4.0.0 periodic-filtering-lean-addendum-v4.0.0.zip -R Refacte/periodic-filtering
 ```
 
 ## Status and citation
 
 This is a preprint for independent scrutiny. It has not been peer reviewed. OpenAI Codex assisted with mathematical development, computation, drafting and literature searches. Numerical diagnostics are distinguished from the interval certificates.
 
-Henry Shin. *Sharp relative bounds for recursive low-pass filtering on periodic grids*. Research preprint, version 3.0.0, 2026. [Versioned release](https://github.com/Refacte/periodic-filtering/releases/tag/v3.0.0).
+Henry Shin. *Sharp relative bounds for recursive low-pass filtering on periodic grids*. Research preprint, version 4.0.0, 2026. [Versioned release](https://github.com/Refacte/periodic-filtering/releases/tag/v4.0.0).

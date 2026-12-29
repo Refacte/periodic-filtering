@@ -1,0 +1,133 @@
+PASS Boxes133.lean 8e65ebbb2c45f0a9460107668af2e1c214d13d62caf7919800493dc0afed6212
+'Filter133.Boxes.sharp_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.choose_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.box_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.attain_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.dual_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.dual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Boxes.affine_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Intervals131.lean 8d25f7d3a24d2ba34f5619b55b3ae9830a341ab20659961e87a4baaca1e1f6d5
+'Filter131.Intervals.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.variance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.clear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.margin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.debit_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.cost_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.free_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.budget_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_free_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.seq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter131.Intervals.gap_gt_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Readings133.lean 2242af902ca689a818d5c782dce7010ab5eb2371b3d0869a37b3f22663f08d2f
+'Filter133.Readings.last_endpoints' depends on axioms: [propext]
+'Filter133.Readings.last_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.lower_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.interval_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.certified_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter133.Readings.exact_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Compact134.lean 6edd08b829dcb95825b04ef4556a88d25415b649fd5125e896f0dc676d999b29
+'Filter134.Compact.intermediate' does not depend on any axioms
+'Filter134.Compact.full_signed' does not depend on any axioms
+'Filter134.Compact.full_unsigned' does not depend on any axioms
+'Filter134.Compact.intermediate_switch' does not depend on any axioms
+'Filter134.Compact.full_switch' does not depend on any axioms
+'Filter134.Compact.walls' does not depend on any axioms
+'Filter134.Compact.terminal_weights' does not depend on any axioms
+PASS Cutoff134.lean f4566ca59fef2ec009d3ea1efd2c180a3f0a00ee15e619d5b8c126de94fc19d7
+'Filter134.Cutoff.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.score_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.test_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Cutoff.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Guard134.lean 1baa542b90b9369a8f5f65129b3becf322d90a3ee9b10d81dd33a88cb9946177
+'Filter134.Guard.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Guard.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Guard.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Guard.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Guard.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Margins134.lean 11640df97cf25f6913f5013a70a48bad41051f58fd755886f48a07cd10cb57c9
+'Filter134.Margins.direct_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.direct_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.reset_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.grouped_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.group_endpoints' depends on axioms: [propext]
+'Filter134.Margins.group_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.grouped_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.reserve_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Margins.reserve_last' depends on axioms: [propext]
+'Filter134.Margins.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rolling134.lean 71dc0f52ad87317f71626ae205b377c60c155a175003d57618439070be63b5d8
+'Filter134.Rolling.theta_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.test_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.head_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.rolling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Rolling.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Scalar134.lean b56725e5f43743b63f0da941deaf5def1ecb01ec0404ac1c376a6c4123755237
+'Filter134.Scalar.full_terminal' does not depend on any axioms
+'Filter134.Scalar.full_switch' does not depend on any axioms
+'Filter134.Scalar.late_terminal' does not depend on any axioms
+'Filter134.Scalar.full_alias' does not depend on any axioms
+'Filter134.Scalar.full_measurement' does not depend on any axioms
+'Filter134.Scalar.late_alias' does not depend on any axioms
+'Filter134.Scalar.late_measurement' does not depend on any axioms
+'Filter134.Scalar.late_rounding' does not depend on any axioms
+'Filter134.Scalar.tails' does not depend on any axioms
+PASS Shortcut134.lean 220f7c19d29cff94386838d4f3037a56d2d7bf3f1ff01ce75c0ecc3d85444290
+'Filter134.Shortcut.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.pencil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.end_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Translation134.lean 9661b4a808392a1daa9ba14e036f9158e0298d0929bb6de6579e90ee422a45df
+'Filter134.Translation.slope_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.slope_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.linear_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.path_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.exact_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.ratio_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Translation.doubling_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Attain134.lean 3afaf0f7d88d77b1bae01ad435abae2b081a77ded72573162c61229b0eceecc9
+'Filter134.Attain.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.support_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.edge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.join_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.join_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.join_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.join_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.read_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.exact_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.upper_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Attain.constant_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS explicit replay including imported Boxes133, Intervals131, Readings133, Mathlib trusted, 120 statements

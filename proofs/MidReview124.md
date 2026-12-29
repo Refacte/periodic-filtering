@@ -1,6 +1,6 @@
 # Theorems 222 and 229 | Sign reconstruction and the proposed dyadics
 
-[Independent check](../computations/mid124.py) · [Transcript](../computations/mid124.log) · [Recovered proposed positions](../computations/positions124.csv) · [Original observations](circle122) · [Original arithmetic discussion](Center123.md)
+[Independent check](../computations/mid124.py) · [Transcript](../computations/mid124.log) · [Recovered proposed positions](../computations/positions124.csv) · [Original observations](../computations/circle122/) · [Original arithmetic discussion](Center123.md)
 
 **Result.** Theorem 222 passes. In Theorem 229 the assertion about the midpoint can be derived under the pinned writer execution model. There is also a minor distinction between the ideal and stored constant frames in Section 687. The direct calculation below covers the exact stored frame. Under the physical hypotheses of Theorem 221 and the specified arithmetic model, the positive signs extend through 250. The least permanent onset is 230 or at least 252. Order 251 remains inconclusive by this calculation.
 

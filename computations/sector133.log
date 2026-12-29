@@ -1,0 +1,13 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+sector 0 to 12 price [0.308304194 +/- 1.19e-10]
+sector 12 to 24 price [0.332618814 +/- 2.97e-10]
+sector 24 to 36 price [0.288059401 +/- 2.66e-10]
+sector 36 to 48 price [0.254352561 +/- 3.48e-10]
+sector 48 to 60 price [0.240004418 +/- 2.17e-10]
+sector 60 to 72 price [0.235445030 +/- 1.50e-10]
+sector 72 to 84 price [0.231721440 +/- 1.32e-10]
+sector 84 to 96 price [0.229431238 +/- 1.25e-10]
+PASS secondary 870 chart at .0364 [0.1843341 +/- 3.69e-8]
+PASS remote shift and independent residual
+PASS sector certificate

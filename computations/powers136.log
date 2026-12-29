@@ -1,0 +1,3 @@
+site, analytic start 30000 82000 delayed exponent -6180 matching margin 99
+site, analytic start 11000 36000 delayed exponent -6600 matching margin 799
+PASS scaled constants, harmonic price and logarithmic slack

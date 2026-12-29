@@ -1,0 +1,18 @@
+PASS Shortcut134.lean 220f7c19d29cff94386838d4f3037a56d2d7bf3f1ff01ce75c0ecc3d85444290
+'Filter134.Shortcut.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.pencil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter134.Shortcut.end_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Bank135.lean fa284b293cf7ba474b31c1e59a89a8df4bd8f412c818b6a68aceeb88c05cc874
+'Filter135.Bank.fee_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filter135.Bank.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS explicit replay including imported Shortcut134, Mathlib trusted, 15 statements

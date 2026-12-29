@@ -1,0 +1,9 @@
+reference correction at 21000, first new slot 4402 [3.910832761e-1242 +/- 3.30e-1252]
+reference correction at 21000, first new slot 4004 [2.273413590e-1438 +/- 1.49e-1448]
+row 60 18 upper spatial ratio and decay exponent [0.5106698642 +/- 6.97e-12] [12.08494240 +/- 1.99e-9]
+row 80 12 upper spatial ratio and decay exponent [0.3611554184 +/- 4.47e-11] [12.19333281 +/- 4.13e-9]
+row 100 10 upper spatial ratio and decay exponent [0.2949289376 +/- 4.58e-11] [12.20779923 +/- 3.58e-9]
+PASS reference, degree jumps, analytical increments, aliases and observation margins
+shrinkage and dynamic maximum [0.100000 +/- 1e-11] [0.09654094529 +/- 3.88e-12]
+shrinkage and dynamic maximum [0.0100000 +/- 3e-12] [0.1228577085 +/- 3.96e-11]
+PASS both smaller circles with the stated absolute tolerances

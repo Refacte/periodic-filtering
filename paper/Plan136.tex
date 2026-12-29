@@ -1,0 +1,175 @@
+\clearpage
+\sct{1007\quad An information bound for this sampling argument}
+
+\begin{theorem}[Sharp count in the class defined by the disk bounds]\label{info136}
+Take the sum of independent real-coefficient analytic
+functions with the respective radii and modulus bounds of
+Sections 1003--1004. Use the reference disk, the correction
+disk and one disk per intermediate increment. With values
+in $|Z|\le.18/M$ the minimum worst-case number of nodes
+for recovering the weighted coefficients $270$ through $K$
+within $3^{-K}$ is $K+1$. Count the distinct nodes including
+their conjugates. No lower coefficients are supplied.
+This holds for deterministic adaptive sampling even with
+exact data. The upper bound allows the last tolerance in
+Section 1006.
+\end{theorem}
+
+\head{Proof.}
+The upper argument in Section 1006 uses only these
+bounds for extraction. No replacement cost is needed.
+For the converse run on zero. Given at most $K$ nodes
+including conjugates form the real monic polynomial $Q$
+with these roots, padding to degree $K$ by zeros.
+On a disk of radius $D$ it costs at most $(D+.18/M)^K$.
+
+When $M\le252000$, $K\le4200$. Use just the reference
+part, $D=.977/4096$, height $H_0=1/2$. Then
+$K(D+.18/M)<1.05$.
+Otherwise let $n+1=\lceil M/12\rceil$ and take just that
+increment, $D=.55/(n+1)$, $H_0=\tfrac12\exp(-12K(n+1)/M)$.
+It exists since $21000<n+1\le M$, and $H_0\ge e^{-K-.2}/2$.
+Now $K(D+.18/M)\le6.78/60$.
+In both cases the two permissible inputs
+$\pm H_0 Q/(D+.18/M)^K$ return zero at all queried nodes.
+Their top weighted coefficients have magnitude at least
+\[
+ \frac{H_0}{5\cdot10^9}\left(\frac{19}{K(D+.18/M)}\right)^K
+ >3^{-K}.
+\]
+This proves necessity.\hfill$\square$
+
+This lower bound uses no stationary equations. In particular
+it is not a lower bound on every physical solver.
+
+\clearpage
+\sct{1008\quad Keeping the lower observation precision}
+
+For the finite forecast one can also use $K+1$ samples
+with tolerance $10^{-6K}$ on radii $.005/M$ in the
+first two rows of Section 990 and $.006/M$ in the
+third. The weaker conclusion $|\widehat G_k-G_k|<.95^K$
+suffices for predictions formed at the same budget
+$K\ge k$ in both slots.
+
+To see this, repeat Section 1006 with $p=2$,
+$u=1/36,1/36,1/30$ and $.93$ replacing $.32$.
+The reference terms have bases $1.03uCx^2<.93$.
+For the correction the new $B$ is below 3200, so
+$2B/\mathrm e<1235\log 10$. The largest increment base
+before paying for the sum is at most
+\[
+ 30010(.33/6)^2 e^{-2}/30 < .42 .
+\]
+Thus the summed price is below $.84^K$. The noise
+base $1.03 C10^{-6}/u$ is below $.93$ in each row.
+The replacement error still costs less than $.30^K$,
+giving $5(.93)^K<.95^K$ in total.
+For $k\ge370$ we have
+\[
+ 2(.95)^k<10^{-7}(370/k)^{14}
+\]
+by testing at 370 and taking consecutive ratios.
+This suffices in Section 999. In this application take
+the difference from two entries of a common output.
+Separate predecessor budgets can also be used if their
+two actual errors fit the displayed envelope.
+
+\head{Interpretation.}
+The count is for scalar observations before exploiting
+real symmetry. It includes no cost for certifying them.
+At $K=543$ the small grids here use different chains and
+radii from the recorded first batch. They need new
+observations and far more digits than the intermediate
+calculation. No old observation can simply be reassigned
+to a new node.
+
+\clearpage
+\sct{1009\quad A smaller task for the first missing sign}
+
+Return specifically to $k=370$, spatial degree 2351 and
+the certification assumptions of Sections 887, 930,
+938 and 963. Write $E_i=23900000000R_i+11500000T_i+4F_i$
+and order the stored representatives by decreasing
+$E_i$ times multiplicity, one at zero and two otherwise.
+Use $\rho=59/10^7$ and $N=489$.
+
+\begin{theorem}[Selective refinement at the old radius]\label{repair136}
+Replace just the first 166 in this order by new certified
+positions on the same branch at the same nodes.
+If their total weighted contribution to the measurement
+price in $G_{370}$ is at most $.01$ and the new nominal
+readout before gauge is at least $6.64$, then $X_{371}>0$
+and $w_{370}>-1$ for every prediction of Section 999.
+For the same nominal threshold no selection of 165
+suffices by this additive error budget, even with zero
+replacement prices.
+\end{theorem}
+
+\head{Proof.}
+The unit of price is $W_{370}\rho^{-370}/489$, times
+the weighted sum of $E_i$. Dropping the largest terms
+minimizes the remaining charge. The 79 retained
+representatives cost less than $6.565$. Retaining 80
+costs more than $6.661$. These are comparisons with
+the actual rational costs, not uniform caps.
+
+At this one additional order use the unsummed
+spatial estimate of Section 929 and the three alias
+bounds of Section 938 with the actual exponent 370.
+The spare power $(2351-1)/2-370-33=772$ still fits
+the wall with $g=500$. The spatial price is below $.007244$, the alias price
+below $.005557$, and the held and gauge charges together
+below $10^{-14}$. Thus $G_{370}>6.64-6.565-.01-.013=.052$.
+This exceeds $.047 c p_{370}$. Apply Section 999.
+The retained cost alone proves the last assertion.
+\hfill$\square$
+
+The revised center must be evaluated again.
+The old one is not a bound on the revised one.
+The list and tests are in \texttt{repair136.py}.
+
+\clearpage
+\sct{1010\quad Balancing radius and precision for one coefficient}
+
+Here is an alternative if starting a fresh grid.
+Consider the same order and degree, restricting
+$0<\rho\le .000006381510$ and $N>370$.
+Use the same physical and pointwise certification
+premises, now required on the selected grid.
+For a mean price cap $E=5.066\cdot10^{-1615}$ the
+observation and alias budget is
+\[
+  W_{370}\left(
+ E\rho^{-370}
+ +\sum_j\frac{C_j D_j^{-370}}{(D_j/\rho)^N-1}\right),
+\]
+where $4096D_j=1.67,1.22,.977$ and
+$C_j=1.4\cdot10^{-45},10^{-155},2\cdot10^{-240}$.
+Keep the spatial, gauge and held terms separate.
+
+For $N=489$, $\rho=5957\cdot10^{-9}$, the two
+prices are below $.799$ and $.612$. Including the
+other terms the price is below $1.419$.
+At $N=490$, $\rho=5984\cdot10^{-9}$ the total price
+is below $.270$. Thus centers above $1.47$ and $.32$
+respectively suffice even for the forecast margin
+at this step. These are design thresholds.
+They predict neither the new mean nor the new center.
+
+For $N\le488$ the displayed budget cannot drop below
+$7.60$ at this mean cap. Indeed each alias term
+decreases with $N$. Replace $N$ by 488 and drop
+the subtraction of one in each denominator. The
+result has the form $a\rho^{-370}+b_0\rho^{488}$.
+It is minimized at
+$(370a/(488b_0))^{1/858}$. Direct interval evaluation
+there gives the stated lower bound.
+This is a limitation of this particular price formula.
+It is not an obstruction using the full equations.
+
+\head{Status.}
+All stored estimates through $X_{370}$ survive.
+No new measurements are included here.
+The first open sign is still $X_{371}$,
+and exact onset at 230 remains unresolved.

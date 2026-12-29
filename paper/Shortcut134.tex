@@ -1,0 +1,124 @@
+\clearpage
+\sct{954\quad The exact suffix for the physical ratios}
+
+Use the indices of Section 855. Each window below contains
+every second step from $j$ through $k$, including both
+endpoints, and uses the predecessor at $j-2$.
+For each parity take its first step $h$ to be 272 or 273.
+Keep $\rho=2^{-12}$. Write $I_k$ for the shortest window
+of Theorem~\ref{rolling134} ending at $k$.
+
+\begin{theorem}[Exact suffix and sharp weight sum]\label{shortcut134}
+The first step of $I_k$ is
+\[
+ j=\max\left(h,\ \max\{i\in\mathbb Z:
+          i\equiv k\pmod2,\ 2i\le k+12\}\right).
+\]
+For these windows the exact maximum of the coefficient
+of $E$ in Theorem~\ref{translation134} is
+\[
+ \max_k\sum_{i\in I_k}\frac{1-r_i}{1+r_i}
+ =6\sum_{v=132}^{264}\frac1v
+ \in(4.19299551433,4.19299551434).
+\]
+It is attained at $j=273,\ k=537$.
+\end{theorem}
+
+\head{Proof.}
+Put $Q(x)=\prod_{d=1,3,\ldots,11}(x^2-d^2)$.
+For $x\ge262$,
+\[
+ Q(2x-1)<4096\,Q(x)<Q(2x).
+\]
+Indeed all factors are positive and $4x-1>3d^2$.
+Also $Q(x+2)/Q(x)=(x+13)/(x-11)$ by factoring
+into twelve linear terms. Thus
+\[
+ \prod_{i=j,j+2,\ldots,k}r_i=\frac{Q(j-10)}{Q(k-8)}
+ \le 2^{-12}\quad\Longleftrightarrow\quad k\ge2j-12
+\]
+by strict increase of $Q$ and integrality.
+The initial window is also admissible, giving the formula.
+No products of rational caps are needed in the queue.
+
+\clearpage
+\sct{955\quad Which window costs the most?}
+
+\head{Proof continued.}
+By minimality the window omitting $j$ has product above
+$2^{-12}$. Thus $k<2j-8$, also true for a single step.
+Each weight is $12/(i-9)$. For odd $j$, put $j-9=2m$.
+Then $m\ge132$ and the sum is at most
+\[
+ H_m=6\sum_{v=m}^{2m}\frac1v .
+\]
+This decreases strictly since
+$1/(2m+1)+1/(2m+2)<1/m$.
+For even $j$ put $j-9=2m-1$. Now $m\ge132$ and
+the upper bound is $12\sum_{v=m}^{2m-1}1/(2v-1)$.
+It is strictly below $H_m$ by
+\[
+ \sum_{v=m}^{2m-1}\frac1{2v(2v-1)}
+ <\frac14\left(\frac1{m-1}-\frac1{2m-1}\right)
+ <\frac1{4m}.
+\]
+Here the first inequality telescopes after replacing the
+denominator by $4v(v-1)$. The last follows from
+$m^2<(m-1)(2m-1)$ for $m\ge3$.
+At $k=537$ the first step is 273 by the formula.
+All odd terms through the upper limit occur, proving
+equality. See \texttt{shortcut134.py}.\hfill$\square$
+
+\head{Restarting with the observed reserve.}
+Section 939 gives zero deficits through steps
+368 and 369. Start at $h=370,371$ respectively.
+The proof is unchanged with these initial steps. Now
+$m\ge181$ in both cases, and the maximum is $H_{181}$
+at $j=371,\ k=733$, with
+\[
+ 4.18375640830<H_{181}<4.18375640831.
+\]
+These maxima concern the sums of weights. They do not
+assert attainability of any error pattern by a stationary
+trajectory.
+
+\clearpage
+\sct{956\quad A test with a signed approximation error}
+
+For each required window $I_k$ after the restart take any
+nonnegative estimates $\widehat u_i$ of the squared
+deficits $u_i=(1-G_i/c_i)_+^2$, including the predecessor.
+Let $e_i=u_i-\widehat u_i$. Write
+\[
+ \widehat F_k=\sum_{i\in I_k}
+ d_{r_i}(\sqrt{\widehat u_{i-2}},\sqrt{\widehat u_i}),
+ \qquad V_k=\sum_{i\in I_k}(e_i-e_{i-2})_+.
+\]
+Suppose $E_k\ge0$ and $\min(e_{i-2},e_i)\le E_k$
+on each of these edges. With the hypotheses of Sections
+855--856 and 939, a sufficient condition for permanent
+onset at 230 is
+\[
+ \widehat F_k+V_k+4.183757 E_k
+ \ \le\ 4095/4097
+\]
+on every shortest window ending before the cutoff.
+One may bound each of the three terms from above.
+The estimates may even be chosen separately for different
+windows, provided each comparison covers the same physical
+path on that window.
+
+Indeed apply Theorem~\ref{translation134} on each window
+and use the bound from Section 955.
+Theorem~\ref{rolling134} gives strict positivity on the
+remaining indices. The verified head supplies the signs
+back to 230 and the negative sign at 229. Without the
+restart the same test applies with $4.193$ in place of
+$4.183757$ and with the two original initial steps.
+
+The error appears through its upward variation and
+the smaller of the two errors on each step. A bound on
+the individual magnitudes alone does not control this
+variation uniformly in the window length.
+The inequality is a sufficient condition. No such
+uniform physical input is assumed verified here.

@@ -1,0 +1,50 @@
+\clearpage
+\sct{888\quad Concentrating the signed weights}
+
+\head{A projection from the critical tangent.}
+Keep the exact rows of Theorem~\ref{velocity132}, including
+$\beta_j$. Let $\eta_j=3\cdot10^{-17}(36/j)^{20}$ and
+differentiate the degree-60 chart at the true critical clock.
+For $j\ge j_0$ put
+\[
+ p_j=-2\varepsilon_j(1,\beta_j)P(s_j)^{-1}
+             \partial_Y f(s_j),\qquad
+ d_j^*=\frac{\ell}{p_j-j\eta_j},\qquad
+ \lambda_j^*=\ell A_j/d_j^* .
+\]
+\begin{theorem}[Concentration by a tangent estimate]\label{weight133}
+The denominator is positive. The new weights $\lambda_j^*$
+increase strictly to one with $1-\lambda_{j_0}^*<2\cdot10^{-45}$.
+Theorems~\ref{signed132} and~\ref{energy132} hold with these
+weights and the corresponding new scalar inputs, tails,
+mixture and $B_{m,k}^*$. In the latter test the two sufficient
+budgets may be taken as $.49$ and $10^{42}$ respectively.
+\end{theorem}
+
+\head{Proof.}
+The selected upper branch at zero mesh agrees as a germ
+with the appropriate character at $j+Y$. On the position
+circle of radius one the weight of \texttt{Infinity100.md}
+is at least $j$, so Cauchy bounds the derivative error by
+$\eta_j$. The frame inverse has norm below three by the
+constant-frame conversion in \texttt{TangentReview132.md}.
+Substitute in the exact tangent identity of Section 870,
+holding the row fixed. Since $|\beta_j|<.016$, this gives
+$|p_j-A_j^{-1}|<8\eta_j$. Consequently
+\[
+ (j-8)A_j\eta_j<1-A_j(p_j-j\eta_j)<(j+8)A_j\eta_j .
+\]
+The upper endpoint decreases below the preceding lower one,
+since $A_{j+1}/A_j<1+2/j$ and
+$(1+2/j)(j+9)/(j-8)<1+20/j\le(1+1/j)^{20}$.
+The original weights give $A_j\le d_j/\ell<.7j^{3/2}$
+using $\ell>1.56$ and $v_j<1.02j$. This proves the initial
+bound and convergence. Now repeat the two Abel arguments
+with $d_j^*$ and $\lambda_j^*$. The terminal term is
+unchanged. The new budget costs at most
+$.49+2\cdot10^{-45}10^{42}<4095/8192$.
+See \texttt{weight133.py} for constants.\hfill$\square$
+
+This change concentrates the mixture. It still requires
+the first signed tail computed with $d_j^*$, and does
+not certify a rounded approximation to the exact row.

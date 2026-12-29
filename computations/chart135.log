@@ -1,0 +1,18 @@
+chart 2351 361 PASS shifts, walls, reciprocal, clock and residual prices
+chart 4401 543 PASS shifts, walls, reciprocal, clock and residual prices
+chart 2351 369 PASS shifts, walls, reciprocal, clock and residual prices
+chart 4001 543 PASS shifts, walls, reciprocal, clock and residual prices
+terminal 361 5 PASS G < 3.70e-7 X < 9.32e-7 post < 1.501e-7
+terminal 543 5 PASS G < 7.58e-31 X < 4.33e-30 post < 6.14e-31
+terminal 543 28 PASS G < 2.19e-9 X < 1.25e-8 post < 1.193e-9
+terminal 369 5 PASS G < 3.857e-6 X < 1.016e-5 post < unused
+terminal 543 5 PASS G < 1.004e-32 X < 5.74e-32 post < unused
+terminal 543 28 PASS G < 2.90e-11 X < 1.66e-10 post < unused
+PASS signed transfer, scalar disk, derivative, determinant, first-exit margins
+PASS sample clock and residual charges with the reciprocal
+alias 361 489 PASS finite < 2e-9 physical < 3.72e-7 signed root < 1.44e-6
+alias 543 744 PASS finite < 1e-21 physical < 1.01e-21 signed root < 1.30e-22
+alias 543 744 PASS finite < 1e-14 physical < 1.01e-14 signed root < unused
+alias 369 489 PASS finite < .006127 physical < .00614 signed root < .0241
+alias 543 744 PASS finite < 1e-21 physical < 1.01e-21 signed root < 1.30e-22
+PASS signed root squared factor below .12017^2

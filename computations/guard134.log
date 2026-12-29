@@ -1,0 +1,3 @@
+PASS critical rectangle and analytic derivative inputs
+PASS averaged determinant and inverse norm
+PASS first exit and all 18550 upper guard replacements

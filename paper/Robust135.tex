@@ -1,0 +1,40 @@
+\clearpage
+\sct{981\quad Simultaneous interval constraints do not raise the minimum}
+
+Let $0<r_i<1$ and fix $z_0$ and all real predictions
+$\widehat\Delta_i$ independently of the errors in
+Section 968. Write $p_i=\prod_{l=1}^i r_l$, $T_i=p_i^{-2}$,
+$S_0=0$ and $S_i-S_{i-1}=b_i\ge0$. Put
+$h_i=b_i/(T_i-T_{i-1})$.
+
+\begin{theorem}[Exact robust signed test]\label{robust135}
+Suppose $h_i$ is nonincreasing and $B\ge0$. Impose
+\[
+ \sum_{i=l+1}^u\frac{(\eta_i)_-^2}{1-r_i^2}
+ \le B+S_u-S_l\qquad(0\le l<u\le n).
+\]
+For each $1\le m\le n$ the exact minimum of $z_m$
+is still the suffix minimum of Theorem~\ref{signedHull135},
+using $B_l=B+S_m-S_{l-1}$. All minima together take
+linear arithmetic work, counting square roots.
+The minimum of this list is the exact worst value over
+all paths and ends. This includes $b_i=a^2\alpha_i$.
+\end{theorem}
+
+\head{Proof.}
+The moving-index proof of Section 969 uses only
+monotonicity of $h_i$ for locating the first segment.
+For the largest minimizing $j$ there, the loss is
+\[
+ p_m\sum_{i=1}^j (T_i-T_{i-1})\sqrt{h_i}
+  +\sqrt{(1-p_m^2 T_j)(B+S_m-S_j)} .
+\]
+Store the prefix sum. In the attaining path the costs
+are $b_i$ through $j$ and $(T_i-T_{i-1})g_m(j)$ later
+through $m$. Here $g_m(j)\ge h_{j+1}$ by the weighted
+average and minimality, or by $B\ge0$ if $j=m-1$.
+All excesses above $b_i$ are thus nonnegative through
+$m$ and sum to $B$ by hull contact. Every earlier interval
+passes. Extend by zero error after $m$, preserving every
+constraint. Separate attaining paths suffice.
+\hfill$\square$

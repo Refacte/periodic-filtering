@@ -1,0 +1,43 @@
+# Effective stationary comparison and its scope
+
+[Spatial proof](../paper/Effective135.tex) · [Cut and chain](../paper/Chain135.tex) · [Sampling](../paper/Sample135.tex) · [Final recurrence](../paper/Bank135.tex) · [Constants](../computations/uniform135.py)
+
+The inputs include the analytic identification of the regular chart, the stationary branch, the clock estimates, the frame and the lower solution in §§420, 592, 626–627, 660–661, 839, 873, 887 and 890–895. The new argument does not improve the asymptotically best circular constant. It gives a completely specified comparison with an effective start, at a substantially larger chain length. The direct finite output and the prescribed signed trial are different constructions.
+
+## Raw chart and its possible singularities
+
+In §§970–972 the symbol X of the old majorant is a spatial argument, unrelated to a physical sign. The input from [spatial134](../computations/spatial134.py) is precisely the raw weighted sum computed by [wide118](../computations/wide118.py) after the changes of [sector133](../computations/sector133.py). The recurrence for the majorant is in raw powers before composition. One common argument on the mesh circle is used throughout each product. At D=.001548 its input exceeds $1.25\sqrt D$. Pole scaling and the maximum principle give the same low-row cap for every smaller mesh on the rescaled argument. For a finite sum of moduli this follows by taking a scalar linear combination of modulus-one coefficients aligning the entries at an arbitrary interior mesh. Maximizing every coordinate separately before summing would be an invalid shortcut.
+
+Here is a more explicit check on the high-row factors. Use $\zeta=-\sqrt{1-\epsilon}$, $x=\zeta^i$ and
+$$
+ \Delta(x)=\Delta(0)(1-x/\zeta)(1-e^{-4\alpha}\zeta x).
+$$
+The formula and entry names are from [ChartReview118](ChartReview118.md), parts 1 and 2. At mesh radius $d=3/L$ the upper logarithmic radius is $d/(1-d)$, the lower one at least $2d+\log(1-d)\ge .999d$. Thus $i|h|/2<1.502$ and $(i+1)|h|/2<1.503$. The exponential arguments of the slow factor cannot encounter another resonance. At zero a nonlinear product with two or more factors has sufficient extra power to pay a single odd pole. This is why an even term is weighted by $D/d$ but an odd one only by its square root. Only use this reasoning through $i=L$.
+
+At even i, write $y=\exp(-(i-1)h/2)$, so $x=\mu y$, and use $|(y-1)/(y+1)|\le\tan(w/2)$. For example this follows from the alternating imaginary Taylor series for the hyperbolic tangent at imaginary argument, or the ratio of its absolute Taylor series bounded by the tangent series. The common denominator costs at most the reciprocal of $(1+e^{-w})\cos(w/2)$, after removing the other two factors. At odd i, $x=-\mu y$ and
+$$
+ |1-y|\ge(1-e^{-.499v})\max(1,|y|).
+$$
+To see the radial lower bound, replace y by its inverse if necessary. For $y=e^{-u}$, $\Re u\ge0$, $|u|<\pi$, the reciprocal $1/(1-e^{-u})$ has modulus at most $1/(1-e^{-|u|})$. Equivalently, at fixed $|u|$, the squared distance decreases as $\Re u$ increases. Its derivative has the sign of $\cos b-e^{-a}-a\sin b/b$ for $u=a+\mathrm i b$. This is nonpositive since $\cos b\le\sin b/b$, $e^{-a}\ge1-a$ and $0\le\sin b/b\le1$. The argument includes imaginary mesh directions. Consequently each pole-scaled entry price has a uniform bound, independent of i and L.
+
+The second row uses the seven derivatives of the current and delayed fields on the full rate box. Nonlinear terms in the first row are a single mixed product. After the cancellations in Cramer's rule the coefficients multiplying it are $Q(|u_0|+|u_1x|+|v_0|+|v_1x|)$, including the parity factor. See [Wide118](Wide118.md). The derivative bound .89 is applied to the scalar nonnegative majorant between the low sum and the sum through the **previous** degree. It is no assumption about the unknown high rows. The low-only contribution starts after 4001, so the ratio 70/71 is raised to 4002. The regular composition is a finite formal identity at every nonzero mesh. The origin uses the earlier removability result.
+
+## Cutting the chain
+
+The chart theorem alone on its terminal circle would allow a fixed small tail with no spatial decay. In §973 the theorem is applied again at each intermediate degree i, permitted because the coefficient is triangular and .55/n lies in every required disk. The retained power 100 gives $(21000/n)^{50}$. The remaining bound is summable with ratio below .60. It dominates the $n^{33}$ cost on the entire common trajectory, including when K is arbitrarily large. A bound independent of n at the terminal cannot be propagated this way.
+
+For §§974–976 all comparison disks shrink with the upper cutoff n. They fit the old scalar disks since .55<2450/4096. In the degree-2001 chart tube one may bound the discarded powers by .37 times $(.024/.03251)^{642}(J/j)^{321}$ and the walls by their values at the left endpoint times the corresponding inverse powers. Even the first term at J is less than $10^{-84}$. On the remote half use the .25 ratio for the reference residual. The new terminal displacement costs less than $10^{-899}(21000/n)^{50}$, before ordinary propagation. Along the segment the state perturbation remains far inside the stated derivative reserve. The bound 33 is deliberately conservative and does not rely on transporting a high-order jet through the old fixed wall.
+
+Compare solutions at a **common free position**. The small error at J and Cauchy on position lines make the perturbation of the reference lower system a contraction. Compare two stationary fixed points by dividing the fixed-position difference by one minus the feedback bound. The factor 1.001 pays this cost. Only then apply the projected output bound. The constants already include both input columns. In comparing n and n+1, keep L fixed and take a common mesh disk of radius .55/(n+1). The delayed chart at n is then exactly the proposed terminal at n+1. The chart vanishes in the spatial defect through L, so the error at n costs $126q_n$ after the current inverse. The comparison to identify the limit at fixed K is different from the quantitative estimate. Only that identification uses the older ineffective constant and the smaller identification disks. There is no demand for a uniform analytic germ of the physical series.
+
+For §978 insert the predicted position, keeping its mesh polynomial fixed throughout the comparison. This relies first on the true position estimates from consecutive **stationary** differences. The larger terminal changes the top slot only in the trial of §896. When estimating this slot do the frame conversion before extraction. In particular the scalar coefficient difference cannot in general be multiplied by a frame frozen at zero before bounding lower terms. With absolute cut m and $n\ge m$, $m^{3/2}(n/m)^{33}\le(n/J)^{33}$, since $m\ge51840$. The direct integral bound for the remaining decreasing power gives even $(M/m)^{11K-32}$. The displayed exponent in the paper is weaker. Continue the trial below M before applying the second summation by parts. Discarding the second sum would confuse the projection error with the scalar response. The uniform bound controls this trial, with exact lower jets, and is not a claim about arbitrary trial states.
+
+## Scalar and signed readings
+
+The scalar mesh nodes of §979 are in the Z convention. The older reader works in epsilon and includes a parity conversion. The observation tolerance concerns the complex position divided by a before the transform. A working precision or an approximate Newton stop is insufficient without an enclosure. The estimate includes the analytic gauge exactly, and does not include numerical rounding in the final Fourier sum.
+
+Section 982 is a one-sided propagation theorem. The normalized error concerns $\Delta_k$, so errors of two neighboring G observations must first be added after their respective normalizations. For a fixed finite horizon the bound also follows from the invariant in [Bank135](../lean/bank135/Bank135.lean). If k is the next index in that proof and $d$ is the current true-minus-forecast difference, then
+$$
+ \mathcal P(k-10)d\ge\frac{10^{-7}370^{14}}{2(k-1)}.
+$$
+The right side is strictly positive. The step uses exactly the gap between the two consecutive fractions to pay the error. This is stronger than telescoping a non-strict asymptotic estimate. It verifies domination and leaves one indispensable hypothesis for onset, namely the lower bound on the forecast. A conditional bound on the error between the two recurrences by itself cannot establish that hypothesis.

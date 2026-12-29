@@ -16,6 +16,7 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 groups = {
+    'arithmetic133': 1, 'endpoints133': 1, 'formal133': 8, 'formal134': 9, 'dots134': 4, 'formal135': 4, 'bank135': 1, 'formal136': 4,
     ".": 248, "arithmetic128": 1, "arithmetic129": 1, "arithmetic131": 1,
     "arithmetic132": 1, "endpoints131": 2, "endpoints132": 1, "formal130": 4,
     "observations129": 1, "projection132": 4,
@@ -64,14 +65,14 @@ for group in groups:
         # Dependency modules appear in more than one transcript.
         require(all_reports.setdefault(name, reported) == reported, name)
 require(sources.keys() == all_reports.keys(), "missing transcript")
-require(len({n for report in all_reports.values() for n in report}) == 1783,
+require(len({n for report in all_reports.values() for n in report}) == 2154,
         "unexpected declaration count")
 
 with (root / "StatementMap.csv").open(encoding="utf-8", newline="") as f:
     rows = list(csv.DictReader(f))
-require([int(r["theorem"]) for r in rows] == list(range(1, 336)), "theorem order")
+require([int(r["theorem"]) for r in rows] == list(range(1, 388)), "theorem order")
 require(Counter(r["evidence"] for r in rows) ==
-        {"complete": 29, "component": 223, "related": 83}, "scope totals")
+        {"complete": 32, "component": 254, "related": 101}, "scope totals")
 for row in rows:
     name = row["checked_declaration"]
     path = root.parent / row["lean_source"]
@@ -81,5 +82,5 @@ for row in rows:
     tex = root.parent / row["tex_source"]
     label = "\\label{" + row["label"] + "}"
     require(tex.parent == root.parent / "paper" and label in read(tex), (tex.name, label))
-print("PASS 264 Lean source digests, 1783 declaration reports, 248 replay targets")
-print("PASS 335 map rows with paper labels and declaration locations")
+print("PASS 296 Lean source digests, 2154 declaration reports, 248 replay targets")
+print("PASS 387 map rows with paper labels and declaration locations")

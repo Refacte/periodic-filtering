@@ -1,0 +1,32 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+chart sector 2351 0 12 [0.201067300 +/- 4.60e-10]
+chart sector 2351 12 24 [0.201151670 +/- 4.59e-10]
+chart sector 2351 24 36 [0.201011282 +/- 4.69e-11]
+chart sector 2351 36 48 [0.200732612 +/- 4.09e-10]
+chart sector 2351 48 60 [0.200527203 +/- 4.27e-10]
+chart sector 2351 60 72 [0.200447656 +/- 3.29e-10]
+chart sector 2351 72 84 [0.200359117 +/- 2.13e-10]
+chart sector 2351 84 96 [0.200288477 +/- 2.54e-10]
+chart sector 4401 0 12 [0.151409710 +/- 3.53e-10]
+chart sector 4401 12 24 [0.151451951 +/- 2.46e-10]
+chart sector 4401 24 36 [0.151428934 +/- 5.27e-11]
+chart sector 4401 36 48 [0.151315169 +/- 1.21e-10]
+chart sector 4401 48 60 [0.151222636 +/- 4.17e-10]
+chart sector 4401 60 72 [0.151206057 +/- 3.43e-10]
+chart sector 4401 72 84 [0.151162514 +/- 3.28e-10]
+chart sector 4401 84 96 [0.151108687 +/- 2.70e-10]
+PASS clocks, tubes and small-disk projection 2351 [7.54773732e-558 +/- 4.05e-567]
+L K transfer 2351 361 5
+exact G X debit [3.69848780e-7 +/- 1.68e-16] [9.31723059e-7 +/- 4.69e-16] [1.38953624e-5 +/- 4.85e-14]
+post G X debit [1.50009088e-7 +/- 1.31e-16] [3.77902899e-7 +/- 1.61e-16] [5.63589971e-6 +/- 2.48e-15]
+PASS exact and post for all orders to 361
+PASS clocks, tubes and small-disk projection 4401 [3.62454564e-296 +/- 4.73e-306]
+L K transfer 4401 543 5
+exact G X debit [7.57562025e-31 +/- 2.45e-40] [4.32992577e-30 +/- 3.32e-39] [6.02586006e-29 +/- 3.49e-38]
+post G X debit [6.13586322e-31 +/- 1.36e-40] [3.50701744e-30 +/- 3.08e-39] [4.88063708e-29 +/- 1.81e-38]
+L K transfer 4401 543 28
+exact G X debit [2.18595911e-9 +/- 3.71e-18] [1.24940802e-8 +/- 1.60e-17] [1.73877297e-7 +/- 1.19e-16]
+post G X debit [1.19290793e-9 +/- 7.89e-19] [6.81819128e-9 +/- 4.43e-18] [9.48872304e-8 +/- 4.26e-17]
+PASS exact and post for all orders to 543
+PASS conditional bounds, no signs inferred

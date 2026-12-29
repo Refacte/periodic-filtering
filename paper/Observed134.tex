@@ -1,0 +1,129 @@
+\clearpage
+\sct{939\quad The original prediction factors on a longer interval}
+
+Take the physical and arithmetic hypotheses in Section
+887. Use all 245 representatives on 489 roots in
+\texttt{circle134}, at degree 2351 and radius $59/10^7$.
+No earlier trajectory enters this transform.
+
+\begin{theorem}[Measured signs and continued trials]\label{observed134}
+On these hypotheses
+\[
+ X_{229}<-4.30,\qquad X_n>0\quad(230\le n\le370).
+\]
+If there is a least permanent index, it equals 230 or
+is at least 372. For $270\le k\le369$ we have $G_k/c_k>6.7809$.
+For $272\le k\le369$ keep the original factor
+$r_k=(k-21)/(k+3)$. Take $N=M$ and the continued trial
+of Section 896 at degree 2351. Uniformly in $m\ge j_0$,
+\[
+ \min\{\Delta_k,C_{m,k}^{\rm fin},B_{m,k}\}>.288484.
+\]
+Both parities have zero cost on this interval, also
+with independent variation over the recorded boxes.
+\end{theorem}
+
+\head{Proof.}
+The terminal, ordinary and fold bounds pass individually.
+The mean stripped price is below $5.06523\cdot10^{-1615}$.
+The direct and cyclic transforms agree to their interval
+errors. Apply Section 938, retaining the order-specific
+costs and the positive gauge. Some outward $X$ intervals
+are
+\[
+\begin{array}{r|rr}
+ n&\text{lower}&\text{upper}\\ \hline
+323&19.33928648&19.33928649\\
+324&19.28819758&19.28819759\\
+350&18.29244993&18.29244994\\
+360&18.04663538&18.04663539\\
+369&17.87581352&17.87581622\\
+370&17.85127055&17.86771036
+\end{array}
+\]
+The 53 overlapping intervals intersect those of Section
+925. This comparison does not shrink the new intervals.
+The old negative sign excludes an earlier permanent
+index, and positivity from 371 would suffice.
+
+\clearpage
+\sct{940\quad The signed bounds and the first open slot}
+
+\head{Proof continued.}
+Use both outward endpoints at scale $10^8$ in
+\texttt{read134.log}. With $c_k=c_{k-2}$ and
+$1\le c_k\le 1.000001$, the minimum lower bound on
+$\Delta_k$ exceeds $.288485$.
+Keep the same $c_k$ in the two terms of each difference.
+Apply Section 896 with the new wall of Section 929.
+For each of the following rows the last column bounds
+both response errors for the continued trial:
+\[
+\begin{array}{rr|c}
+ L& K & 2 V_{M,K}^{[L]}/\lambda_M \ \text{below}\\ \hline
+ 2351&369&2.35\cdot10^{-9}\\
+ 4001&543&6.10\cdot10^{-36}
+\end{array}
+\]
+Indeed $V_{M,k}$ increases with $k$ and $V_{m,k}$
+decreases with $m$. Use $\sqrt M<145$ and
+$2/\lambda_M<2.006$. The latter line bounds an error
+only. Subtract the first line to obtain the claims
+for the measured trial. The costs vanish since both
+predecessors are included and the lower differences are
+positive throughout.\hfill$\square$
+
+\head{Why the calculation stops.}
+At $k=370$ the normalized nominal position term lies in
+$(6.74201689,6.74201690)$. The measurement charge alone exceeds
+$27.995$ (Section 963). This prevents continuation by the same
+symmetric estimate. It gives no adverse sign.
+For the first block there remain 174 transitions through
+543. The shorter full-order solver uses $L=4001$ on
+744 roots. It still requires all 373 representatives,
+including the negative real point, for the stated
+certificate. Sections 944--947 and 954--956 concern
+the remaining windows, including later blocks.
+
+\clearpage
+\sct{941\quad A second calculation on Gaussian integers}
+
+As a separate check of the transform use $Q=2^{5600}$.
+Interpret pairs of integers in units $1/Q$. Each product
+floors both entries with error below $2/Q$ in modulus.
+The raw positions are represented exactly. For the
+proposed first root $w$, the checked data give
+\[
+ .9997<\Re w<1.0001,\quad .0126<\Im w<.0130,
+ \qquad |w|<1+3/Q .
+\]
+The rounded 489th power is within $10^4/Q$ of one.
+Summing the product errors gives $|w^{489}-1|<12000/Q$.
+Thus $||w|-1|<12000/Q$. Radial projection of $w^{489}$
+at most doubles the last power error. Arc length on a
+semicircle is at most $\pi/2$ times chord length.
+Consequently $w$ is within $10^5/Q$ of a 489th root.
+The rectangle selects $\exp(2\pi\mathrm i/489)$.
+All stored powers then have error below $2^{27}/Q$
+by telescoping.
+
+Scale each power by $59/10^7$, flooring again, and
+evaluate $\sum_{j=0}^{339}z^j/(2j+2)$ by Horner.
+The tail costs less than $1/Q$. Both arguments have
+modulus below $10^{-5}$ and both the polynomial and
+its derivative cost below one there. Hence input,
+coefficient and multiplication errors sum to less
+than $2^{32}/Q$. Multiply by the positions of modulus
+below two. Taking conjugate phases for the exact final
+dot products, with the real node counted once, the
+mean error is below $2^{40}/Q<10^{-1660}$.
+
+The implementation also compares the 100 signed sums
+with the ball calculation. Amplification costs less than
+$10^{-48}$ in absolute error. All sums are positive,
+so use $A/\rho>197392088/59$ and $b<4503063781$ for
+a lower bound. Its minimum rounded down to hundredths
+is $6.78$. Even a loss of $.011$ leaves the reserve
+intact. See \texttt{Input134.lean}, \texttt{Dots134.lean}
+and \texttt{Bands134.lean} for the integer and conditional
+proofs. The analytic and trajectory inputs are separate.

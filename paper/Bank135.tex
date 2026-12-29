@@ -1,0 +1,87 @@
+\clearpage
+\sct{982\quad Paying for all signed errors from the measured head}
+
+Use either parity with first step $h=370$ or 371. Write
+$P_{h-2}=1$ and $P_k=r_kP_{k-2}$. Suppose the real
+predictions satisfy $\Delta_k\ge\widehat\Delta_k-\delta_k$.
+They may be computed separately for every order.
+
+\begin{theorem}[A single reserve for the whole continuation]\label{bank135}
+On the hypotheses of Sections 855--856 and 939, start
+$\widehat z_{h-2}=5.7809$ and set
+$\widehat z_k=r_k\widehat z_{k-2}+\widehat\Delta_k$.
+If
+\[
+ \delta_k\le 10^{-7}(370/k)^{14},
+\]
+then $z_k>\widehat z_k$ at every step.
+This covers \emph{arbitrary} choices of the continued
+cuts of Theorem~\ref{cuts135}, or predictions from
+Theorem~\ref{sample135}, with $K\ge k$.
+Thus $\widehat z_k\ge-1$ at all steps before the eventual
+cutoff on both parities suffices for onset at 230.
+For an infinite horizon the strict power condition
+$p>13$ is sharp for absorbing errors of order $k^{-p}$
+in a fixed initial reserve.
+\end{theorem}
+
+\head{Proof.}
+The lower endpoint computation of Section 940 gives
+$z_{h-2}\ge5.78092765$. Divide the difference of
+the two recursions by $P_k$ and telescope. We need
+the total adverse cost $\sum\delta_i/P_i$ below the
+initial difference. The product cancels to
+\[
+ P_k=\prod_{l=0}^{11}\frac{h-21+2l}{k-19+2l}
+ =\frac{\mathcal P(h-10)}{\mathcal P(k-8)}
+ \ge (359/k)^{12}.
+\]
+Here $\mathcal P(x)=\prod_{l=0}^5(x^2-(2l+1)^2)$.
+Each numerator pair is at least $360^2-121>359^2$
+and each denominator pair is below $k^2$.
+The total cost is at most
+\[
+ 10^{-7}(370/359)^{12}\frac{370^2}{2(369)}
+ <.0000267 .
+\]
+Use the midpoint inequality for $1/x^2$ over intervals
+of width two, including the first step.
+
+\clearpage
+\sct{983\quad What the finite responses would need to show}
+
+\head{Proof continued.}
+For the two approximations one can even allow $2\cdot3^{-k}$
+at every step. This fits the envelope at $370$ and the
+ratio to it decreases. No consistency of the computed
+errors between steps is required. The exact multiplier
+of a predicted difference at a later end is $P_k/P_i$.
+Hence $z_k>\widehat z_k$ implies the stated sufficient
+test, using Section 855 from the cutoff onward.
+For sharpness, $P_i$ is asymptotic to a positive
+constant times $i^{-12}$. The total divided cost is
+finite for an envelope $C i^{-p}$ when $p>13$ and can
+be made arbitrarily small with $C$. For $p\le13$ take
+every error at its adverse endpoint. No finite reserve
+covers the divergence. This concerns domination by the
+forecast from a fixed restart, not necessity for signs
+or a claim about actual error sequences.\hfill$\square$
+
+\head{A practical variant.}
+With start $5.7$ the same argument permits
+$.00030(370/k)^{14}$, since $.00030(267)<.08092765$.
+In the order-543 calculation, if completed with the
+degree-4001 prices of Section 937, even the tighter
+envelope would leave room for rounding.
+For longer chains the separate sample tolerances of
+Section 979 are sufficient but very costly.
+
+\head{Remaining question.}
+The trial in Section 977 still requires lower physical
+jets. Sections 974 and 979 do not. With finite inputs
+one may now test an exact rational recurrence, allowing
+a separately enclosed rounding loss on each prediction.
+The numerical condition that remains is a lower bound
+on \emph{that recurrence}. The smallness of the analytical
+replacement error gives no such lower bound by itself.
+The first currently unverified sign is $X_{371}$.

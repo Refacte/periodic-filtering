@@ -1,0 +1,4 @@
+PASS conformal radius [3.82984696398 +/- 3.54e-12]
+PASS angular weight [0.010870801799 +/- 3.66e-13] [0.0051309320873 +/- 4.27e-14] [0.00038036158994 +/- 1.37e-15] [0.027334834004 +/- 4.78e-13]
+PASS chart exponent and remote bounds [1.6282690252 +/- 3.65e-11] [0.0040644034330 +/- 1.10e-15] [0.70033136778 +/- 3.39e-12] [0.84116246106 +/- 2.16e-12]
+PASS block exponents for ceil(9.2K) sites and ceil(2.45K) readings

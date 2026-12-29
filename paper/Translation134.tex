@@ -1,0 +1,80 @@
+\clearpage
+\sct{942\quad The exact cost of a signed error profile}
+
+For one parity let $r_1,\ldots,r_n\in(0,1)$ and
+$u_i=(1-G_{k_i}/c_{k_i})_+^2$, including the predecessor.
+Write $F(u)$ for the sum in Theorem~\ref{box133}, evaluated at
+this one path of squared deficits. Extend the supporting
+functions to \emph{signed} arguments:
+\[
+ D_r(x,y)=\max_{0\le t\le1}\{ty-\psi_r(t)x\},
+ \qquad \psi_r(t)=\frac{tr^2}{1-(1-r^2)t}.
+\]
+
+\begin{theorem}[Exact translation of the optimized debit]\label{translation134}
+For every real vector $e=(e_0,\ldots,e_n)$ the maximum of
+$F(u+e)-F(u)$ over $u,u+e\ge0$ is
+\[
+ \sum_{i=1}^n D_{r_i}(e_{i-1},e_i).
+\]
+Moreover if $E\ge0$ and $\min(e_{i-1},e_i)\le E$ on every
+edge, this maximum is bounded by
+\[
+ \sum_{i=1}^n(e_i-e_{i-1})_+
+ +E\sum_{i=1}^n\frac{1-r_i}{1+r_i}.
+\]
+For $e_i=E$ throughout, equality holds.
+\end{theorem}
+
+\head{Proof.}
+On nonnegative arguments $D_r(x,y)=d_r(\sqrt x,\sqrt y)$
+by Section 922. The maximum of linear forms is subadditive.
+This proves the upper bound by the first sum.
+For $x\le0$ the maximum is $(y-x)_+$, since $0\le\psi_r(t)
+\le t$, with an endpoint optimal. For $x>0\ge y$ take $t=0$.
+For positive $x,y$ take a maximizing slope from Section 923.
+Use endpoints at ties. Thus an interior choice forces
+$x,y>0$.
+
+\clearpage
+\sct{943\quad Simultaneous attainment on an entire path}
+
+\head{Proof continued.}
+Choose a positive base path beginning at one. With
+$(x,y)=(e_{i-1},e_i)$ on each edge, choose the successive
+ratio to be $r_i^2/2$ for $t=0$, $2/r_i^2$ for $t=1$,
+and $y/x$ otherwise. On the base path these choices
+put each endpoint slope strictly inside its optimal
+region. Every interior choice is optimal by homogeneity.
+Multiply the whole path by a sufficiently large scalar.
+The perturbed path is then positive, all endpoint slopes
+remain optimal by strictness, and every interior ratio is
+unchanged since its two entries are proportional to $(x,y)$.
+The same linear form is therefore optimal before and after
+on every edge, proving attainment. No independence of the
+two occurrences of the same input was used.
+
+Put $d=1-(1-r^2)t$. Then
+\[
+ (1-r)d-(1+r)(td-tr^2)=(1-r)(1-(1+r)t)^2.
+\]
+Thus $0\le t-\psi_r(t)\le(1-r)/(1+r)$. Split the objective
+as $t(y-x)+(t-\psi_r(t))x$ or
+$\psi_r(t)(y-x)+(t-\psi_r(t))y$. Use the smaller
+endpoint for the last term. On a constant positive error
+take $t=1/(1+r)$.\hfill$\square$
+
+\head{The sharp uniform factor.}
+For a doubling block of Section 856 the factor of $E$ is
+at most
+\[
+ S=\sum_{i=0}^{135}\frac{12}{263+2i}
+ \in(4.27229695027,4.27229695028).
+\]
+Indeed each term is $12/(k-9)$. At doubling, the step
+$k$ of parity $a$ produces $2k-a$ and $2k-a+2$, each
+costing less than half. The first full even block attains
+$S$. This is sharp over abstract profiles. To use it
+one still needs an upper control on the squared-deficit
+errors and their upward variation on each physical block.
+See \texttt{translation134.py}.

@@ -1,0 +1,125 @@
+\clearpage
+\sct{992\quad A stationary obstruction with real nodal errors}
+
+Keep the degree-2351 finite stationary system of Sections
+930 and 938 and their analytic assumptions. Let $R_i$ be
+the rational ordinary upper prices in \texttt{circle134}
+before multiplication by $23900000000$. Write $\rho=59/10^7$,
+$x=\epsilon/\rho$ and $r=2^{-12}$. Permit independent additive
+right sides in the two raw regular equations at each
+$2450\le j<21000$, with all other equations unchanged.
+We compare with the exact unforced finite solution.
+
+\begin{theorem}[Real nodal sensitivity at the next slot]\label{noise136}
+There are two opposite choices of real polynomial loads,
+of degrees 370 through 608 in $x$, with these properties.
+On the 489 roots their values are real and individually
+below $R_i$ in modulus. On the 429 roots they satisfy
+the older ordinary bounds, and they vanish on all twelve
+nodes of Section 964. Both stationary branches preserve
+every Taylor slot below 370 and admit the splitting and
+caps of Section 938. Their shifts from the unforced
+$G_{370}^{[2351]}$ have opposite signs and magnitude
+above $8.29$ each, or above $21.94$ in the $X_{371}$
+normalization.
+\end{theorem}
+
+\head{Proof.}
+Put $c_j=(x^j+x^{-j})/2$ and take the same polynomial
+up to a real sign in each equation:
+\[
+ 10^{-1625}P(x),\qquad
+ P=x^{489}(1-c_8)(c_2-\cos(4\pi/744))
+           \sum_{m=0}^{109} a_m c_m .
+\]
+Use the 110 integers in \texttt{noise136.py} divided by
+$10^6$ for $a_m$. In particular $a_{109}=7.68$.
+The extreme Laurent frequencies before the shift are
+$\pm119$. Both coefficients are $-a_{109}/8=-.96$.
+All coefficients are real.
+
+\clearpage
+\sct{993\quad Nodal checks and analytic continuation}
+
+\head{Proof continued.}
+At $x=\omega_{489}^i$ the shift factor is one. Direct
+outward cosine evaluation gives
+\[
+ \min_i(10^{1625}R_i-|P(\omega_{489}^i)|)>.00198.
+\]
+Also $4\sum|a_m|<241000$, which bounds the absolute
+coefficient sum. This suffices on the older grid, whose
+ordinary prices exceed $10^{-1450}$. The factor $1-c_8$
+annihilates the multiples of 93 on the 744 grid.
+The other factor annihilates the two shifted pairs.
+All tests concern loads evaluated on a common circle.
+Only the degree-2351 terminal is used.
+
+On $|\epsilon|\le .977r$ we have $|x|<42$. Even doubling
+for the second equation's normalization gives
+$2(241000)42^{608}10^{-1625}<10^{-632}$. At fixed
+position $|Y|<3$ use the continuation in Section 627
+starting on the degree-2351 branch of Section 930.
+The change stays within the same derivative tube since
+every partial physical displacement costs at most
+\[
+ 3(4.68\cdot10^{10})(4+2(21000-2450))10^{-632}
+ <6\cdot10^{-617}.
+\]
+This strict estimate precludes first exit throughout
+the forcing homotopy. The triangular inverse gives joint
+holomorphy. In the fixed frame at $J$ the change is below
+$2\cdot10^{-616}$, including conversion by three.
+
+Use the degree-2001 reference with terminal forcing $v$
+of Section 660. Map $v$ to the return difference at
+the resulting position, including the new loads.
+The map is below $2\cdot10^{-300}$ by Section 930.
+On the $10^{-56}$ ball its gain is below $10^{-287}$
+by the half-unit position disk and the inverse bound
+$1.5\cdot10^{10}$. Thus both fixed points persist.
+
+\clearpage
+\sct{994\quad The exact stationary response at order 370}
+
+\head{Proof continued.}
+The fixed points with and without the new loads differ
+by less than $4\cdot10^{-616}$. The stripped displacement
+changes by less than $10^{-599}$ by Section 660.
+Keep the first two summands of Section 938 unchanged.
+This extra cost fits the slack in the last summand.
+Its additional alias in $G_{370}$ costs less than
+\[
+ \frac{10^{1616}10^{-599}}{40^{370}(40^{489}-1)}
+ <10^{-359},\qquad .977r/\rho>40.
+\]
+
+Recursive uniqueness preserves the lower jets. Only
+the unforced constant inverse acts on the new coefficient
+of degree 370. The bound of Section 707 applies here.
+Indeed at zero mesh the regular states still lie within
+$4\cdot10^{-11}$ of their critical polynomials by the
+same tube. In the lower inverse the terminal change
+below $10^{-300}$ in Section 930 changes its position
+derivative by less than $2\cdot10^{-300}$ at fixed
+position. The change in the lower solution costs below
+$10^{-288}$. Thus the $6\cdot10^{-69}$ allowance of
+Section 706 still applies, with projected inverse error
+below $10^{-30}$. The initial bounds $78000,.016$ and
+the entire real row recursion of Section 707 survive.
+
+Absorb the minus sign in the row choices so that all
+responses add. Then reverse every sign.
+The absolute sum of these raw responses exceeds
+$1.56261\cdot10^{10}$. Thus the signed shift exceeds
+\[
+ .96(1.56261)(5.52694)>8.29
+\]
+in magnitude by Section 965. Multiply by
+$369\cdot368/(226\cdot227)$ for the last claim.\hfill$\square$
+
+This exceeds the nominal center in Section 963.
+The bound concerns independent equation errors about
+the exact finite branch. Neither perturbed branch
+is required to reproduce the archived proposals.
+The physical sign remains open.

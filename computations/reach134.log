@@ -1,0 +1,27 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e65 on .027 through degree 65
+chart sector 2351 0 12 [0.217572260 +/- 4.82e-11]
+chart sector 2351 12 24 [0.217573025 +/- 3.21e-10]
+chart sector 2351 24 36 [0.217571285 +/- 3.80e-10]
+chart sector 2351 36 48 [0.217568314 +/- 4.03e-10]
+chart sector 2351 48 60 [0.217566215 +/- 3.60e-10]
+chart sector 2351 60 72 [0.217565324 +/- 1.55e-11]
+chart sector 2351 72 84 [0.217564498 +/- 1.72e-10]
+chart sector 2351 84 96 [0.217563923 +/- 3.60e-10]
+PASS clocks, tubes and small-disk projection 2351 [5.43929076e-579 +/- 2.41e-589]
+terminal 369 [3.85679179710e-6 +/- 4.00e-18] [1.01532664019e-5 +/- 1.17e-17]
+PASS normalized raw coefficient bounds below 1e34 on .027 through degree 45
+chart sector 917 0 12 [0.181326599 +/- 3.46e-10]
+chart sector 917 12 24 [0.181326599 +/- 3.46e-10]
+chart sector 917 24 36 [0.181326599 +/- 3.46e-10]
+chart sector 917 36 48 [0.181326599 +/- 3.46e-10]
+chart sector 917 48 60 [0.181326599 +/- 3.46e-10]
+chart sector 917 60 72 [0.181326599 +/- 3.46e-10]
+chart sector 917 72 84 [0.181326599 +/- 3.46e-10]
+chart sector 917 84 96 [0.181326599 +/- 3.46e-10]
+917 auxiliary [3.78627296e-157 +/- 3.92e-167] [3.47822017e-254 +/- 3.28e-263]
+PASS changed disks for the same degree-2351 finite problem
+slot 368 alias [1.70894947e-7 +/- 2.47e-16] amplified 1e-1614 [6.70508091e-7 +/- 1.91e-17]
+slot 369 alias [3.08469955e-5 +/- 1.38e-14] amplified 1e-1614 [0.00609584525 +/- 2.48e-12]
+slot 370 alias [0.00555602089 +/- 4.88e-13] amplified 1e-1614 [55.2694696 +/- 8.19e-10]
+PASS price bounds through 369 assuming mean below 1e-1614

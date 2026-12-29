@@ -1,0 +1,8 @@
+parity 0 arcs 2048 degree 2,3 and remainder bounds [2.0483098 +/- 4.73e-8] [0.99877568 +/- 3.83e-10] [0.65454528 +/- 4.81e-9]
+parity 1 arcs 2048 degree 2,3 and remainder bounds [1.3627289 +/- 3.98e-8] [0.66328730 +/- 3.42e-9] [0.43122291 +/- 1.34e-9]
+PASS uniform chart in radius 1.24/sqrt(L) through degree L
+sites, degree, price 60 18 [0.1320663149 +/- 3.66e-11]
+sites, degree, price 80 12 [0.1215892015 +/- 2.27e-11]
+sites, degree, price 100 10 [0.1497911501 +/- 3.61e-11]
+PASS derivative tube, shift, scalar transfer, series and power bounds
+PASS prescribed-position substitution, scalar aliases and observations

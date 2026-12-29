@@ -1,0 +1,95 @@
+\clearpage
+\sct{932\quad A branch check using only constant terms}
+
+The residual test on jets can avoid evaluating a shifted
+clock and a critical polynomial at each interior upper site.
+
+\begin{theorem}[Constant terms identify the upper jets]\label{guard134}
+In Section 899 and its shorter variants above retain the
+lower proposal, all residual tests and the terminal chart
+at the proposed position. Take the upper propagation weights
+$p_j=(j/J)^{K+\delta}$ with $\delta=28$ or 5, under the
+respective transfer hypotheses. Suppose
+\[
+ 4p_Mu_M+2\sum_{j=J}^{M-1}p_j u_j\le10^{-10}.
+\]
+In place of the two critical boxes at each step it suffices
+to check that the constant coefficients of the proposed
+excess width and center have modulus at most $.08$ for
+$J\le j<M$. The bounds on the output are unchanged.
+\end{theorem}
+
+\head{Proof.}
+We first prove a scalar statement for a complex rate
+$|\alpha-.957504|\le.001$. Put $\chi=\tanh\alpha$,
+$P=2+\chi$, $w=1+d$. On $|d|,|T|\le.08$ the map
+\[
+ (d,T)\longmapsto (P d-wT,\ f_-(w,T))
+\]
+of Section 839 is injective and its inverse on its image
+is Lipschitz with constant 11 in maximum norm. Write
+$g=\cosh(\alpha w)$, $b=\sinh(\alpha w)/w$ locally and
+$u,v$ for the equilibrium partials of
+$f_-=e^{\alpha T}(g+(\chi-2-T)b)$ in $w,T$.
+The rectangle test in \texttt{guard134.py} gives
+\[
+ |P|<2.75,\quad|\chi-2|<1.27,\quad
+ |u|<.67,\quad |v|<1.03,\quad |Pv+u|>2.09 .
+\]
+Here $u=\alpha\sinh\alpha+(\chi-2)(\alpha\cosh\alpha-\sinh\alpha)$
+and $v=\alpha\cosh\alpha-\sinh\alpha+(\chi-2)\alpha\sinh\alpha$.
+By integration of $\alpha\cosh(\alpha t w)$ from zero to one
+and $|\alpha|<1$,
+\[
+ |g'|<1.31,\quad |g''|<1.65,\qquad
+ |b|<1.21,\quad |b'|<.66,\quad |b''|<.55 .
+\]
+
+\clearpage
+\sct{933\quad Following a solution with the measured defects}
+
+\head{Proof continued.}
+Using $e^{.08}<1.084$, the changes of the two partials
+from $u,v$ cost at most
+\[
+ \begin{aligned}
+ .084(.67)+1.084(.08)(1.65+1.27(.55)+.66)&<.32,\\
+ .084(1.03)+1.084(.08)(1.31+1.27(.66)+1.21+.66)&<.44 .
+ \end{aligned}
+\]
+Average the derivative on any segment of this bidisk.
+The first row differs from $(P,-1)$ by at most .08
+in each entry. The determinant therefore changes by at most
+\[
+ .08(.67+1.03)+2.83(.44)+1.08(.32)<1.73 .
+\]
+The adjugate costs at most 3.82 and the determinant
+modulus exceeds .36. This proves the scalar assertion.
+The matrix implication is also proved in
+\texttt{Guard134.lean}.
+
+Start now at the exact finite solution for the proposed
+position. At $M$ impose the proposed terminal state.
+At a current step continue the delayed perturbation and
+the proposed residual from zero along straight segments.
+While the two critical boxes hold, the estimates of
+Section 899 give the moving-frame discrepancy
+\[
+ D_M\le4u_M,\qquad p_jD_j\le2p_j u_j+p_{j+1}D_{j+1}
+\]
+by integration, including at every intermediate time.
+Thus $D_j\le10^{-10}$. The physical change for either
+argument at the current radius is below
+$3(1.25)10^{-10}<.0005/M$, using $(1+1/J)^{543}<1.25$.
+This fits the reserve between $.001/j$ and $.0015/j$.
+The component norms remain below .054. The current inverse
+stays bounded, so no step ends at a first exit.
+
+Finally identify the proposed state by backward induction.
+At the same delayed jet, equal residuals imply equal
+constant coefficients by scalar injectivity. Each higher
+order is then determined by the invertible current
+derivative at that constant term. The second-row
+normalization by $\alpha^2$ is a unit and makes no
+difference to identification. This proves the claim.
+\hfill$\square$

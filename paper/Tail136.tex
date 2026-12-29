@@ -1,0 +1,170 @@
+\clearpage
+\sct{995\quad An earlier bound on the actual angular trace}
+
+Set $P=2^{2^{10^8}}$, $H=P^{10000}$ and $S=P^{30000}$.
+Return to the scaled Borel problem of Sections 818--823,
+with $d=2^{-78}$, $\delta=d^2/8$, $R=1+\delta$ and
+$s=\log R$. Here $P$ is unrelated to the recurrence products.
+
+\begin{theorem}[Separating seed and mesh]\label{tail136}
+Under the critical, graph, chart, stationary and identification
+hypotheses of Sections 716--717 and 818--823 put
+\[
+ N_0=P^{82000},\qquad Y=2^{74}N_0,\qquad D=2^{13}A N_0.
+\]
+For the same physical germ and subtractions as in
+Section 833 we have
+\[
+ b\|V\|_\infty \le \exp(1.75N_0).
+\]
+In particular the trace estimate holds with $N_0$ in
+place of $P^{117020}$, keeping the same seed site and
+the same slit length.
+\end{theorem}
+
+\head{Proof.}
+We give the changes to \texttt{CollarReview129.md},
+Parts 4--7. Keep $M=S^{1000}$. All powers of $S$ here
+denote fixed powers, for example $S^{.01}=P^{300}$.
+On the real-centered track take independent input radii
+\[
+  S^{-1.51}\quad\hbox{in the seed function},\qquad
+  S^{-2.51}\quad\hbox{in the mesh}.
+\]
+Use the fixed spatial disk of radius $2^{-24}$ as there.
+At entry the critical seed error is below $S^{-18}$.
+The argument and physical fast errors therefore cost
+at most $4\cdot10^8 S^{-1.51}$.
+The time and weighted fast prices are at most
+$4\cdot10^{10}S^{-.01}$, within $10^{-4},10^{-19}$.
+Only the mesh is injected at every step. Its total
+weighted charge on the entire central block is below
+\[
+ 10S^{5/2}P^{10} S^{-2.51}=10P^{-290}<10^{-20}.
+\]
+Rate and derivative changes cost at most $2P^2|h|$ and
+$10^5P^{10}|h|$ respectively, within the original disks.
+
+\clearpage
+\sct{996\quad The two prices through the fold}
+
+\head{Proof continued.}
+Thus the central induction of \texttt{ScaleCheck114.md},
+Part 2.1, gives the bounded holomorphic map to site 100
+of norm at most two on this product. Take Cauchy on
+lines in each input on the half disks. The respective
+prices are $10S^{1.51},10S^{2.51}$.
+The remaining regular steps through the delayed inputs
+cost $(2P)^{101}$, including mesh dependence.
+Since $10(2P)^{101}<S^{.004}$, the delayed functions
+on the same spatial disk vary by at most
+\[
+ S^{1.514}\|\Delta {\rm seed}\|
+       + S^{2.514}|\Delta h|.
+\]
+Indeed on the input radii $S^{-1.72}, S^{-2.72}$ this
+is at most $2S^{-.206}=2P^{-6180}$, so the regular
+steps stay in their boxes by induction.
+
+This fits $Q^{-20}$ for $Q=P^{300}$. Use the two final
+equations of \texttt{DistantReview125.md}, Part 2, with the
+delayed functions as data. Keep the center as an unknown.
+The frozen inverse gives gain
+$Q^2(Q^{-10}+Q^{-20})<1/2$ on radius $Q^{-10}$.
+The data cost $2Q^2$ and gauge cost $10P^3$ leave
+the total Lipschitz bound below $S^3$ even when the
+two input prices are added. The critical data and
+position identification have not changed.
+
+For $c=2^{-12}$ and $l\ge N_0$, $|h|\le2c/l$,
+split at $i_0=4096S$. Part 4 gives
+\[
+ 2P^{104}e^{-i_0}+16P i_0|h|< S^{-1.72}/4,\qquad
+ |h|<S^{-2.72}/4 .
+\]
+Indeed $PS/N_0=P^{-51999}$ whereas $S^{-1.72}=P^{-51600}$.
+The graph-tail comparison at both true arguments,
+its preimage test and the consecutive increment estimate
+$S^3P^{104}e^{-l}$ are unchanged. Charging this same seed price to the mesh
+would exceed the permitted mesh budget.
+
+\clearpage
+\sct{997\quad Moving roots at the two ends}
+
+\head{Proof continued.}
+Let $n\ge N_0$, $j=\lfloor2^{-54}n\rfloor>S^2$,
+$|h|\le c/n$. Keep the outer large-root transport
+and the divided graph test of Part 5. On the last
+negative half the fast charge at exit satisfies
+\[
+ 4^{-S/2}+\tfrac{16}3\bigl(4\cdot10^{-25}(125/S)^{30}
+              +P^{10}c/N_0\bigr)<S^{-2.73}.
+\]
+Only in the two matching charts, with translation
+fixed of modulus below $.01$, use $|h|\le S^{-1.01}$.
+Indeed $|Z|\le2S$ gives $|hZ|\le2P^{-300}<2c$.
+Thus the same local logarithm contraction works with
+$|u|\le4S$ and $|hu|<1/10$.
+The moving argument is at most $10/\sqrt S$ and the chart
+bounded by $P$ throughout this larger disk. No product
+along the full orbit uses this mesh radius.
+
+The common prefix at zero mesh through degree 60
+and Cauchy at the fixed translation now cost
+\[
+ 4P(20P/\sqrt S)^{61}+2PS^{1.01}|h|<S^{-1.72}
+\]
+at the true mesh, since $1+30300-82000=-51699$.
+At $+S$ add $10^6P^{-21}S^{-3/2}$ for the incoming
+transverse field. The original argument inverse and
+time conversion give both incoming costs below $P^{-18}$.
+At $-S$ freeze the entire outgoing time in the translated
+base. Add $3S^{-2.73}$ for the fast component and divide
+by $|V_{\rm gen}|\ge1/(100 S^{3/2})$ before the normalized
+inverse. Its price including the discrepancy is below
+$200P^3 S^{-.22}<P^{-22}$.
+
+On the high lines the comparison states remain below
+$P^{-2}$. Mean-current uniqueness, argument injectivity
+and the continued logarithm identify the same small
+translation there, within $P^{-15}$. Use the reindexing
+identity there before continuation to the common strip.
+
+\clearpage
+\sct{998\quad Carrying the new start through the contour}
+
+\head{Proof continued.}
+The earlier $j>S^3$ need not hold. Only $j>S^2$ is
+used here. The residual test uses $40/\sqrt n<1/(10\sqrt j)$
+and $c/n<1/(8j)$. For $x\ge S^2$,
+\[
+ 100\pi(H+100)+100\log M+20\log(1+x)
+ <2^{18}\sqrt x<2^{-100}x .
+\]
+This pays the same edge and moving-line factors on
+$2^{-n/3}+e^{-j/2}$. In particular the vertical sides
+still cost less than one. On the rays $y\ge Y$ we have
+$j\ge2^{-72}y-2>N_0$ for $n=\lfloor2^{-18}y\rfloor$.
+The sector seed errors are exponentially small inside
+the new radii. All geometric and projection inequalities
+in Part 5 therefore keep their rates, including
+$\nu_a=3\cdot2^{-57}$ and $\nu_y=3\cdot2^{-75}$.
+Part 6 applies with these $Y,D$. Regroup only the log
+multipliers at $N_0$. They cost $e^{350+D|v|}$ on
+$|v|\le d$ and the entire terms cost $e^{43Y}$ by
+Section 833, retaining the true initial circle.
+
+In the directional calculation take $C_0=2^{200}S$
+and start at $l=N_0/1024$. For the split at $S$ the
+seed Cauchy cost is at most
+$57344(1+2^{200})P^{-51999}<S^{-1.72}/8$.
+The exponential tails fit another eighth, and the mesh
+$7/(l+C_0)$ fits $S^{-2.72}/8$. Thus Part 7 and
+Section 833 give $e^{.01N_0}$ on the directional region.
+On the half disk of Sections 833--834 the diameter price
+is $e^{.015 N_0}$ and the exposed arc has harmonic
+measure below $.64d$. Since $dY=N_0/16$, the log price
+is at most $(.015+43(.64)/16)N_0=1.735N_0$ before
+adding the logarithmic terms and subtractions, which
+cost less than $e^{.01N_0}$. This proves the claim.
+\hfill$\square$

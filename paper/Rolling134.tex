@@ -1,0 +1,174 @@
+\clearpage
+\sct{944\quad A larger budget with overlapping tests}
+
+Fix a parity. Write $a_0=0$ for the known initial deficit
+at 270 or 271 and $a_i=(1-G_k/c_k)_+$ at the subsequent
+indices. In this section $r_i$ is the cap at step $i$,
+$d_i=d_{r_i}(a_{i-1},a_i)$ as in Section 922. Use only
+caps in $(0,1)$. A window $(l,m]$ contains steps $l+1$
+through $m$ and needs the predecessor $a_l$. Write
+$P_{l,m}=\prod_{l<i\le m}r_i$ and fix $0<\rho<1$.
+
+\begin{theorem}[Overlapping sign test]\label{rolling134}
+Suppose that for every $m>0$ there is some $0\le l<m$
+such that
+\[
+  (l=0\ \text{or}\ P_{l,m}\le\rho),\qquad
+  \sum_{l<i\le m}d_i\le \frac{1-\rho}{1+\rho}.
+\]
+Then $a_m<1$ for every $m$. It suffices to test the
+shortest admissible suffix at each end. For the physical
+ratios with $\rho=2^{-12}$ the bound is $4095/4097$.
+With the physical identification and cutoff of Sections
+855--856 this implies permanent onset at 230. Tests are
+needed only through the last index strictly below the cutoff.
+\end{theorem}
+
+\head{Proof.}
+Take $\theta(u)=u^2/(\rho+u^2)$. Then
+$\psi_r(\theta(u))=\theta(ru)$. At step $i$ use
+$t=\theta(P_{i,m})$ in Section 922. The intermediate
+terms cancel and give
+\[
+ \frac{a_m^2}{1+\rho}
+ \le \sum_{l<i\le m}d_i+\theta(P_{l,m})a_l^2.
+\]
+Induct on $m$. At $l=0$ the second term vanishes.
+Otherwise it is strictly below $\rho/(1+\rho)$ since
+$\theta(\rho)=\rho/(1+\rho)$. The result follows.
+The costs are nonnegative, and after the cutoff each
+new step is free. Appending a free step to any passing
+window preserves both conditions.\hfill$\square$
+
+\clearpage
+\sct{945\quad Sharpness when the step lengths tend to zero}
+
+\begin{theorem}[Sharp overlapping budget]\label{sharpRolling134}
+Suppose $-\log r_i\to0$ and
+$\sum_i-\log r_i=\infty$. Increasing the budget in
+Theorem~\ref{rolling134} by any positive amount allows a
+failure on a finite nonnegative sequence starting at zero,
+even after any prescribed string of zeros. This applies to
+the physical caps as abstract comparison sequences.
+\end{theorem}
+
+\head{Proof.}
+Put $T=-\log\rho$. In time with successive increments
+$\delta_i=-\log r_i$, every shortest suffix that reaches
+$T$ has length below $T$ plus its first increment.
+Choose $b>1$ so close to one that
+$b^2(1-\rho)/(1+\rho)$ is below the proposed larger budget.
+Set $\lambda=b/(1+\rho)$ and extend
+\[
+ u(t)=\sqrt2\lambda e^{t-T},\qquad 0\le t<T,
+\]
+periodically with period $T$. Starting at a sufficiently
+late node, use that node as time zero. Set $A(0)=0$ and
+\[
+ A(t)=\int_0^t\sqrt2 e^{s-t}u(s)\,{\rm d}s .
+\]
+Use its sampled values as deficits. All earlier deficits
+are zero. On each sampled step from $s$ to $t$,
+Cauchy--Schwarz gives
+\[
+ \frac{(A(t)-e^{s-t}A(s))^2}{1-e^{2(s-t)}}
+ \le \int_s^t u(v)^2\,{\rm d}v .
+\]
+Taking the cap itself in the minimization gives no larger
+cost. The integral over every period is
+$\lambda^2(1-\rho^2)=b^2(1-\rho)/(1+\rho)$.
+If the first step of a tested suffix is before the new
+origin, its nonzero part has length at most $T$. Otherwise
+its excess costs at most $2\lambda^2\sup_i\delta_i$ with
+the supremum restricted to the steps after the new origin.
+Choose the origin late enough to absorb this amount.
+
+\clearpage
+\sct{946\quad From continuous peaks to discrete failure}
+
+\head{Proof continued.}
+At period ends the recursion is
+\[
+ A((j+1)T)=\rho A(jT)+\lambda(1-\rho^2).
+\]
+Its limit is $b>1$. The function is uniformly Lipschitz
+since it and its driving term are bounded. The mesh has
+unbounded cumulative time and vanishing increments,
+so sampled values exceed one. Stop at any such sample
+and return to zero in a free step. This gives a finite
+failure. For $r_k=(k-21)/(k+3)$ the two length hypotheses
+follow from $-\log r_k\sim24/k$ on each parity.
+\hfill$\square$
+
+The proof also works if the cap ratios are fixed and
+all the time increments are prescribed as above.
+It does not produce an adverse solution of the stationary
+equations. This class distinction matters. The new budget
+is nearly twice the one for disjoint blocks, but the
+new condition tests across the former boundaries.
+A large expenditure concentrated at such a boundary can
+fail the new test even when the two separate blocks pass.
+
+\head{A direct comparison.}
+Write $E=4095/8192$. On the last step of one block
+and the first of the next let the deficits be $\sqrt E$
+and $\sqrt{2E}$ with all others zero. Both costs are
+$E$, since the second cap exceeds $1/\sqrt2$.
+Their sum $4095/4096$ exceeds $4095/4097$ and the
+shortest qualifying window at the second step includes
+both. Conversely a single isolated deficit of $.8$
+costs $.64$, passing the overlapping condition and
+failing the disjoint one.
+With $P_{l,m}\le\rho$ the same proof also gives a local
+test using $(1-P_{l,m})/(1+P_{l,m})$ in place of the
+uniform threshold, by choosing the parameter of $\theta$
+separately on that window. At the initial step one can
+use the strict bound $\sum_{0<i\le m}d_i<1$ by taking
+$t=1$ throughout.
+
+\clearpage
+\sct{947\quad Testing all interval windows in linear time}
+
+\begin{theorem}[All suffix boxes]\label{queue134}
+For nonnegative deficit intervals and given $0<\rho<1$,
+all $n$ shortest-window worst costs over the corresponding
+independent boxes can be computed in $O(n)$ arithmetic
+operations and comparisons. The working storage is
+$O(1+w)$, with $w$ the largest window length.
+For rational inputs all computations can be rational.
+\end{theorem}
+
+\head{Proof.}
+For step $i$ use the two by two matrix
+$A_i(\tau,\sigma)=d_{r_i}(a_{i-1}^\tau,a_i^\sigma)$.
+Compose by $(AB)_{ij}=\max_l(A_{il}+B_{lj})$.
+Composition is associative by taking the maximum over
+all intermediate indices. The largest entry of the ordered
+product is the required cost by Theorem~\ref{box133}.
+Keep the ordinary product of the $r_i$ as well.
+
+Append each step to a queue. Discard the first step
+as long as the product without that step is at most
+$\rho$. An empty product is one. The rule never discards
+the entire queue. A discarded step can never be needed
+again because further factors are below one. If no step
+has yet been discarded, the initial predecessor remains
+available even when the product exceeds $\rho$.
+
+Use two stacks for the queue. Store on each stack its
+aggregate at each depth. New entries on the rear stack
+multiply on the right. When a front entry is needed and
+the front stack is empty, pop the entire rear stack into
+the front stack, multiplying on the left. The aggregate
+is the front product followed by the rear product,
+omitting empty stacks. The deletion test uses the current
+ordinary product divided by the front factor. Each entry
+is pushed and popped at most twice and the aggregate
+uses a bounded number of operations. See
+\texttt{rolling134.py} for the implementation and direct
+comparisons.\hfill$\square$
+
+This is an arithmetic count. It omits integer bit growth
+and the cost of obtaining the intervals. Pointwise tests
+on the supplied intervals alone may already suffice for
+some or all signs.

@@ -1,0 +1,7 @@
+370 floor initial margin bounds x1e12 46455668758 46463527333
+542 floor product and adverse endpoints x1e12 8802618059 408873144 409059048
+1024 floor product and adverse endpoints x1e12 3909013 181541 181680
+371 floor initial margin bounds x1e12 27659275 6279221128
+543 floor product and adverse endpoints x1e12 8898599291 189289 55933111
+1023 floor product and adverse endpoints x1e12 4089414 58 25732
+PASS both parities and worst error corners to 1024. Infinite induction separate.

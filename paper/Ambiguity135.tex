@@ -1,0 +1,84 @@
+\clearpage
+\sct{964\quad Two complete grids and twelve exact values}
+
+\begin{theorem}[Opposite signs with the same fixed prefix]\label{ambiguity135}
+There are two real polynomials $P_\pm$ of degree at most
+829, each bounded by $2.216\cdot10^{-80}$ for
+$|x|\le1.67/a$, agreeing with $C$ through degree 369.
+Both satisfy
+\[
+ \begin{split}
+ |P_\pm(\omega_N^i)-t_{N,i}|&\le E_{N,i}
+       \quad(N=429,489),\\
+ P_\pm(\omega_{744}^j)&=t_{744,j}\quad(j\in I),
+ \end{split}
+\]
+where $I$ consists of the multiples of 93 modulo 744
+and $1,743,371,373$. For the score of Section 839
+with held term and gauge restored,
+\[
+ G_{370}(P_-)<-5.96,\qquad G_{370}(P_+)>19.45.
+\]
+\end{theorem}
+
+\head{Proof.}
+Put $\eta=10^{-1615}$, $z_j=\omega_{744}^j$ and
+$K(u)=\sum_{h=0}^{458}u^h/459$.
+Correct $C$ by adding $\eta H$ with
+\[
+ H=x^{371}\sum_{j\in I}v_j K(x\bar z_j),\quad
+ \sum_{j\in I}K(z_i\bar z_j)v_j
+ =\frac{t_{744,i}-C(z_i)}{\eta z_i^{371}}\quad(i\in I).
+\]
+The matrix is positive definite by the first twelve
+Vandermonde columns. Uniqueness and conjugation make $H$
+real in coefficients. The outward tests in
+\texttt{ambiguity135.py} give $\sum|v_j|<.872$ and
+for every $u=\omega_{489}^i$,
+\[
+ E_{489,i}/\eta-\sum_{j\in I}|v_j|\,|K(u\bar z_j)|>2.900.
+\]
+They reduce $C$ modulo $x^{429}-1$ to check that its
+errors on the older grid are below $.020 E_{429,i}$
+with $\min_i E_{429,i}>2.59\cdot10^{-1425}$.
+
+\clearpage
+\sct{965\quad Moving the next coefficient without moving the pilots}
+
+\head{Proof continued.}
+Take $\alpha=\omega_{744}^2$, $q=.88$ and
+\[
+ f(u)=(1-u)\sum_{h=0}^{36}(qu)^h,\qquad
+ D=2.30x^{370} f(x^8) f(\alpha x^2)f(\bar\alpha x^2).
+\]
+The first factor in $f$ kills all eight roots of unity
+of order dividing eight when evaluated at $x^8$.
+The other two copies kill the four remaining nodes.
+On the unit circle $|1-u|/|1-qu|\le2/(1+q)$ by squaring.
+Hence $|D|\le 2.30(2(1+q^{37})/(1+q))^3<2.844$ there.
+Thus $P_\pm=C+\eta(H\pm D)$ satisfy all nodal bounds
+and exact values. The term $H$ starts no earlier than degree 371
+and $[x^{370}]D=2.30$. Each $f$ has absolute coefficient
+sum two by telescoping. For $R=1.67/a$ the absolute
+Taylor sum of $C$ at $R$ is below $2.215\cdot10^{-80}$.
+The extra cost is at most
+$\eta(.872 R^{829}+18.4 R^{814})$,
+giving the claimed disk bound.
+
+Write $h(z)=-y(z)\log(1-z)/(2z)$. Since 370 is even,
+the score is
+\[
+ G_{370}(P)=W_{370}\big(\rho^{-370}[x^{370}]P+
+ [z^{370}]h\big)+\gamma,
+\]
+where $0\le\gamma<2\cdot10^{-67}$ is the normalized
+gauge. Direct restoration for $C$ puts the center in
+$(6.74201689,6.74201690)$ and
+$W_{370}\eta/\rho^{370}\in(5.52694,5.52695)$.
+This proves both inequalities.\hfill$\square$
+
+Both witnesses fit the first disk of Section 938 alone.
+The fixed prefix is that of the interpolant. Neither
+the physical prefix nor satisfaction of the stationary
+equations is required. The sign of $X_{371}$ remains open
+by this test.

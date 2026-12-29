@@ -1,0 +1,88 @@
+\clearpage
+\sct{915\quad The price of the next slot with a fixed prefix}
+
+Use the observations of Section 886, with $\rho=6381510\cdot
+10^{-12}$ and $N=429$. In the notation of Section 844 set
+$C(w)=\sum_{j<N}c_j w^j$, $a=4096\rho$ and $\omega=e^{2\pi
+\mathrm i/N}$. Take the three pairs $(g_m,B_m)$ of
+Theorem~\ref{alias132}. Allow sums $P=\sum_{m=1}^3 F_m$
+of holomorphic functions, with real Taylor coefficients,
+bounded in modulus by $B_m$ on their
+respective disks, with $|P(a\omega^i)-t_i|\le E_i$ as
+in Section 844. Impose in addition
+$[w^j]P=c_j$ for $0\le j<308$. This fixes the prefix of
+the interpolant, which may differ from the physical prefix.
+
+\begin{theorem}[A sharp price interval with 308 slots fixed]\label{price133}
+Put $k=308$ and $V=\bar E/a^k$.
+For these data the set of possible coefficients $[w^k]P$
+contains $c_k+[-.99959747 V,.99959747 V]$ and is contained
+in $c_k+[-.99959754 V,.99959754 V]$.
+\end{theorem}
+
+\head{Proof.}
+Write $\langle\cdot\rangle$ for the nodal mean. Set
+$H(z)=1+\sum_{j=1}^3\lambda_j z^j$, with
+\[
+ 10^{16}(\lambda_1,\lambda_2,\lambda_3)
+ =-(93016302440653,300090876742439,247451540670947).
+\]
+Let $s_i=(P-C)(a\omega^i)\omega^{-ik}$.
+In $\langle H(\omega^i)s_i\rangle$ the three low slots
+$k-1,k-2,k-3$ vanish. The surviving low slot is
+$a^k([w^k]P-c_k)$. For each summand the remaining
+indices $k-j+lN$, $0\le j\le3$, $l\ge1$, are distinct.
+The squared Taylor sum at $g_m$ is at most $B_m^2$ by
+Parseval on smaller circles. With $\lambda_0=1$,
+Cauchy--Schwarz gives the upper price in units of $\bar E$
+before division by $a^k$ as follows.
+\[
+ \frac{1}{\bar E}\left\{
+ \langle E_i|H(\omega^i)|\rangle+
+ \sum_{m=1}^3 B_m
+ \sqrt{\frac{\sum_{j=0}^3\lambda_j^2(a/g_m)^{2(k+N-j)}}
+ {1-(a/g_m)^{2N}}}\right\}<.99959754 .
+\]
+
+\clearpage
+\sct{916\quad A polynomial attaining the lower price}
+
+\head{Proof continued.}
+The sum of absolute nonconstant coefficients of $H$ is
+less than one. Take
+\[
+ x_i=E_i\overline{H(\omega^i)}/|H(\omega^i)|,\qquad
+ d_j=\langle x_i\omega^{-ij}\rangle,\qquad
+ D(w)=\sum_{j=0}^{428}d_j(w/a)^{k+j}.
+\]
+Conjugacy gives real $d_j$. The perturbations $\pm D$
+leave the required prefix fixed and attain the individual
+noise bounds, since $D(a\omega^i)=\omega^{ik}x_i$.
+The constant mode gives $d_0/\bar E>.99959747$.
+
+Assign $C$ to the first disk. Its absolute Taylor sum
+at $1.62$ is below $2.215\cdot10^{-80}$.
+Assign $\pm D$ to the second and zero to the third.
+Write $b_j=d_j(g_2/a)^{k+j}/B_2$ and
+$R=\sum_{j<424}|b_j|$. On the unit circle, divide
+$D(g_2 z)/B_2$ by $z^{734}$. The central term is $b_{426}$.
+Pair the two adjacent frequencies on each side of it.
+The real and imaginary parts are bounded respectively by
+\[
+ \begin{split}
+ R+|b_{426}|+\sum_{j=1}^2|b_{426-j}+b_{426+j}|&<.99959,\\
+ R+\sum_{j=1}^2|b_{426-j}-b_{426+j}|&<.022 .
+ \end{split}
+\]
+The sum of the squared bounds is below one. The maximum
+principle and convexity give the lower inclusion.
+All numerical comparisons are checked in
+\texttt{price133.py}.\hfill$\square$
+
+The two bounds apply also to the optimal worst absolute
+error at these fixed data, by the separation of the two
+witnesses. In $X_{309}$ units the realized displacement
+exceeds 1908.29 and the upper price is below 1908.31.
+These statements concern the information class alone.
+The constructed perturbations need not solve the stationary
+equations or respect additional measurements.

@@ -1,0 +1,5 @@
+alias, spatial, held [0.005556020888 +/- 3.23e-13] [0.007243404321 +/- 4.83e-13] [7.4247198e-2653 +/- 4.71e-2661]
+sign budget [6.729217465 +/- 2.10e-10] mean in 1e-1615 [1.217528866 +/- 4.46e-10] max retain 80 min upgraded 165 last two costs [6.661471166 +/- 2.22e-10] [6.758208069 +/- 9.42e-11]
+reserve budget [5.729216465 +/- 2.10e-10] mean in 1e-1615 [1.036596969 +/- 3.78e-11] max retain 70 min upgraded 175 last two costs [5.703142963 +/- 2.22e-10] [5.797686683 +/- 2.61e-10]
+fixed factor budget [0.2768048776 +/- 4.58e-11] mean in 1e-1615 [0.05008278162 +/- 4.85e-12] max retain 4 min upgraded 241 last two costs [0.2377726866 +/- 2.86e-13] [0.3047659000 +/- 2.94e-11]
+PASS conditional work model only

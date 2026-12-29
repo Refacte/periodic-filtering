@@ -1,0 +1,165 @@
+\clearpage
+\sct{896\quad A finite signed response at every cut}
+
+Use $\Delta_k,C_k,S_{m,k}$ and $B_{m,k}$ of Section 872.
+Let $272\le k\le543$. At the prescribed position $Y^0$
+fix the exact jets of $\widehat x_j$ below order $k$.
+For $j\ge N\ge M$ insert only the order-$k$ slot of the
+degree-$L$ chart at that same position. At the sites
+$j_0\le j<N$ initially allow arbitrary trial slots.
+Write
+\[
+ D_m=\frac1{c_k}\sum_{j\ge m}L_j q_{j,k},\qquad
+ C_{m,k}^{\rm fin}=
+ \frac1{c_k}\left(C_k-\sum_{j_0\le j<m}L_jq_{j,k}\right).
+\]
+
+\begin{theorem}[Error of a finite signed sum]\label{tails133}
+For every $m\ge N$ one has
+\[
+ |C_{m,k}^{\rm fin}-\Delta_k|=|D_m|\le
+ V_{m,k}^{[L]}:=9m^{3/2}W_k a_m^{-k} R_m^{[L]}.
+\]
+At $M$ the bound is below $4\cdot10^{-33}$ for $L=6751$
+through $k=543$, and below $6.13\cdot10^{-7}$ for
+$L=2001$ through $k=322$. It decreases with $m$.
+
+If below $N$ the order-$k$ trial is continued by the exact
+regular maps, the same bounds with $m$ replaced by $N$
+hold at every earlier cut. For this trial, uniformly in
+$m\ge j_0$,
+\[
+ |B_{m,k}-\Delta_k|\le 2V_{N,k}^{[L]}/\lambda_N .
+\]
+The factor improves to $2(1/\lambda_N-1)$ for $m\le N$.
+\end{theorem}
+
+\head{Proof.}
+First justify the position input independently of the signs.
+The selected solution has norm below two in position by
+Section 894. Write $V=Y/a$ so that $\|V\|_r<1.001$ since
+$\|1/a\|_r\le1/(2(1-r))$.
+
+\clearpage
+\sct{897\quad The projection must follow the frame change}
+
+\head{Proof continued.}
+The predicted slot uses
+$W_k[Z^k]U^0=(1-r_k)c_k+r_kG_{k-2}$. Dropping the
+unwanted top slot of $V$ cannot increase its norm.
+The transferred slot costs at most
+\[
+ r_k r^2\frac{(k-1)(k-2)}{A^2}
+ \big(\|V\|_r+r^{k-2}|[Z^{k-1}]\mathcal G|\big).
+\]
+The multiplier is below $.000045$. The reserve and
+gauge additions cost less than $10^{-660}$ by Section 569
+and $r^i/W_i<10^{-675}$ for $230\le i\le543$.
+Hence $\|Y^0\|_r<2.01$, using $\|a\|_r\le2/(1-1/4095)$.
+
+At the late sites the projected error of Section 872 is
+\[
+ h_j=W_k[Z^k]\left(
+ P(s_j(0))^{-1}P(s_j(Z))\,
+ P(s_j(Z))^{-1}(F_L-\widehat x_j)\right).
+\]
+The unprojected difference on the right can have lower
+coefficients. One cannot extract the slot in the moving
+frame and then ignore the frame change. By Section 420
+and \texttt{jet102.py}, the first pair costs at most
+$(1+.49\cdot.008)/(1-.49\cdot.008)<1.01$.
+The remaining factor costs $R_j^{[L]}$ by Section 893.
+The critical row costs at most $.7(1+.016)j^{3/2}$.
+Thus the stated factor nine is ample.
+
+The projected slots now have the decay required in Section
+872. Telescoping gives $D_m=L_mh_m/c_k$ and
+$C_{m,k}^{\rm fin}=\Delta_k+D_m$. In particular an arbitrary
+choice at the early sites cancels from the finite expression
+once it reaches $N$. The exponents of $m$ in the two bounds
+are $k-998.5$ and $k-3373.5$. See \texttt{finite133.py}.
+Continuing the trial by the regular maps gives $q_{j,k}=0$
+for $j<N$, hence $D_m=D_N$ for $m\le N$.
+
+\clearpage
+\sct{898\quad From projected remainders to scalar tails}
+
+\head{Proof continued.}
+For the continued trial set $p_j=1/\lambda_j$ and
+$H_m=S_{m,k}/(\ell c_k)$. One more summation by parts
+is necessary, now with decreasing weights. For $m\ge N$
+\[
+ H_m=\sum_{j\ge m}p_j(D_j-D_{j+1})
+ =p_mD_m-\sum_{j>m}(p_{j-1}-p_j)D_j .
+\]
+The final boundary term vanishes, and the last sum has
+modulus at most $(p_m-1)V_{m,k}^{[L]}$. Thus
+$|H_m|\le(2p_m-1)V_{m,k}^{[L]}$. Since
+$B_{m,k}-\Delta_k=D_N-H_m$, this proves the uniform
+bound. Before $N$, $H_m=H_N$, so the leading term
+combines with $D_N$ and gives the better estimate.
+\hfill$\square$
+
+\head{What this proves about the finite response.}
+For the long terminal the error in $B_{m,k}$ is below
+$8.1\cdot10^{-33}$, simultaneously on the entire first
+block. For the short terminal it is below $1.23\cdot10^{-6}$
+through 322. Both estimates allow every starting site.
+With the continued trial the remaining finite quantity
+is $C_k/c_k$. This is a genuine calculation involving
+the low physical jets. Making the signed input tails small
+moves the unresolved part into the fold. In particular,
+one may not drop $C_k$ or replace it by the value for
+a chart inserted at \emph{all} orders with no error term.
+
+Theorem~\ref{finite133} supplies an alternative which needs
+no prescribed lower physical jets. In that approach even
+a very small bound on the terminal discrepancy must be
+multiplied by the full coefficient scale before drawing
+a sign conclusion. The next test permits computation with
+inexact state jets. Its tolerances refer to residuals, not
+to the digits of a floating point format.
+
+\clearpage
+\sct{899\quad A residual test through mesh degree 543}
+
+Use the precise proposal and branch guards of
+\texttt{ResidualAudit133.md}. In particular at $r$ take
+the lower displacement jet of norm at most $10^{-34}$.
+Let $o,f$ bound the ordinary preconditioned and raw fold
+residuals, $u_j$ the upper normalized residuals at $a_j$
+and $u_M$ the terminal error against the long chart at the
+proposed position. Test both upper states at the current
+radius in the critical boxes of that note.
+Set $p_j=(j/J)^{571}$ and, for $d=28$ or $5$,
+\[
+ t=9\left(4p_Mu_M+2\sum_{j=J}^{M-1}p_ju_j\right)
+   +9(M/J)^{543+d}R_M^{[6751]},\qquad E=\max(o,f,t).
+\]
+
+\begin{theorem}[A posteriori first-block estimate]\label{post133}
+With the same exact gauge, for $270\le k\le543$,
+\[
+ |G_k-\widehat G_k|\le W_k4096^k
+ (77000000o+88000t+4.008f+221E).
+\]
+With $d=28$ and $o,f,p_j u_j\le10^{-1427}$ the error
+in either square-root debit is below $1.101\cdot10^{-6}$.
+\end{theorem}
+
+\head{Proof.}
+The averaged current inverse costs two, terminal conversion
+four and unsigned transfer at most $(1+1/j)^{571}$
+including the norm change. Telescoping gives the first
+part of $t$. Add the exact comparison at the proposed
+position. For the lower scalar reference the inverse defect
+on the larger ball is below $3\cdot10^{-8}$. The projected
+extra cost is below 220. Apply Cauchy to the analytic
+averaged inverse acting on polynomial representatives.
+The whole-jet cost is $544(1.5\cdot10^{10})$ and the
+single slot incurs no 544. The feedback of the position
+in the terminal equation costs less than $8\cdot10^{-671}$
+in the first norm. Absorb it, increasing 220 to 221.
+The detailed bounds and rounding are in
+\texttt{ResidualAudit133.md} and \texttt{residual133.py}.
+\hfill$\square$

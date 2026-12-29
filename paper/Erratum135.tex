@@ -1,0 +1,40 @@
+\clearpage
+\sct{963\quad Correction at the first unmeasured coefficient}
+
+\head{Correction to Section 940.}
+The last diagnostic in \texttt{read134.py} uses $A/370$
+to advance $W_{369}$. Section 839 gives instead
+\[
+ W_{370}=\frac{A^{370}}{b\,369!}=W_{369}\frac A{369}.
+\]
+Both printed diagnostics are low by a factor $369/370$.
+The corrected nominal position term at $k=370$ is in
+$(6.74201689,6.74201690)$ and the measurement charge is
+in $(27.99524683,27.99524684)$.
+See \texttt{read135.py}. The preceding loop computes
+each weight directly, so all 100 intervals, the gaps
+and Theorem~\ref{observed134} are unchanged.
+Neither number above accounts for every error.
+
+\head{A question about the available observations.}
+Can the sign follow from the recorded disks even with
+extra interpolation conditions? Put $\rho=59/10^7$,
+$x=\epsilon/\rho$, $a=4096\rho$, $w=ax$ and
+$\omega_N=\exp(2\pi\mathrm i/N)$. With the held polynomial
+$y$ of Section 638, prescribe the centers
+\[
+ t_{N,i}=-\frac{\log(1-z)}{2z}(Y_{N,i}-y(z)),
+ \qquad z=\rho\omega_N^i .
+\]
+Use exact proposed positions from \texttt{circle133},
+\texttt{circle134} and \texttt{block134} for $N=429,489,744$
+respectively, completing by conjugacy. On the two full
+grids let $E_{N,i}$ be the individual rational upper
+prices $23900000000R_i+11500000T_i+4F_i$.
+Let $C(x)$ be the polynomial of degree below 489
+interpolating $t_{489,i}$ at $\omega_{489}^i$.
+
+We impose constraints on one polynomial in a comparison
+problem. The three spatial terminals differ. We make no
+identification of their exact solutions and use no
+mixed transform to infer a physical coefficient.

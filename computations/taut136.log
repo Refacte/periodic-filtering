@@ -1,0 +1,6 @@
+PASS all contacts, further certified ends, lower and upper commits 168 1103 658 96
+PASS comparisons with affine envelope 850
+PASS oscillating inflow pushes, back pops, commits 8192 5117 3073
+PASS conditional one-spike test, start and terminal lower bound times 1e6 370 -924995
+PASS conditional one-spike test, start and terminal lower bound times 1e6 371 -923612
+PASS no stationary values inferred from hypothetical budgets

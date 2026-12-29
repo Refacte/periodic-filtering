@@ -1,0 +1,133 @@
+\clearpage
+\sct{924\quad The signs on a smaller sampling circle}
+
+Keep the assumptions in Section 887. The new data consist
+of all 215 representatives for 429 roots at
+$\rho=.0000059$. Each uses spatial degree 2001 at
+$M=21000$. The earlier radius supplies no ordinates.
+As in Section 886, correct outward evaluation of the
+trajectory and analytic inputs is required.
+
+\begin{theorem}[Signs and finite signed sums]\label{grid133}
+Under these hypotheses
+\[
+ X_{229}< -4.30,\qquad X_n>0\quad(230\le n\le323).
+\]
+If the permanent onset exists, it equals 230 or is at
+least 325. The optimized debit on both parities through
+$k=322$ is zero.
+
+Use the continued trial of Theorem~\ref{tails133} with
+$N=M$ and $L=2001$. For $272\le k\le321$ both
+$C_{m,k}^{\rm fin}$ and $B_{m,k}$ exceed $.48272$ at
+every $m\ge j_0$. At $k=322$ the same conclusion holds
+with the prediction factor changed to $1/2$ in that slot.
+Keeping the original factors instead, the grouped sum
+of either set of responses on $318,320,322$ with the
+weights of Section 921 exceeds $.19725$.
+\end{theorem}
+
+\head{Proof.}
+The ledger in \texttt{circle133} is checked by
+\texttt{evidence133.py}. At each sample bill the regular,
+terminal and raw fold residuals by
+\[
+ E_i=23900000000R_i+11500000T_i+4F_i .
+\]
+The bounds of Sections 705--706 and 762 apply on the
+smaller radius. The maximum bill is below
+$8.172\cdot10^{-1425}$. With the real node counted once
+and the other representatives twice, their mean is below
+$4.5920\cdot10^{-1425}$. Multiply the mean by
+\[
+ \frac{(A/\rho)^k}{(k-3)!\,226\cdot227\,b},
+ \qquad k=n-1 .
+\]
+
+\clearpage
+\sct{925\quad What happens at the last measured slot}
+
+\head{Proof continued.}
+Add the terminal and alias charges of
+Theorems~\ref{finite133} and~\ref{alias133}. Include
+the held polynomial and gauge of Sections 788--793.
+The direct, cyclic and held-polynomial transforms agree.
+The Gaussian-integer reconstruction independently fits
+the 95 rounded input intervals from 229 through 323.
+For example the outward bounds are
+\[
+ \begin{array}{r|rr}
+ n&\text{lower}&\text{upper}\\ \hline
+ 309&20.18364&20.18365\\
+ 321&19.44485&19.44487\\
+ 322&19.39108&19.39192\\
+ 323&17.01314&21.66558
+ \end{array}
+\]
+At 323 the center lies in $(19.33935,19.33937)$.
+The three costs are below $.004050$, $.032377$ and
+$2.289794$. The sign before 230 excludes an earlier onset.
+If a positive tail starts by 324 these intervals already
+supply every sign back to 230.
+
+Compute $z$ using the same parity constant at distance
+two. For $252\le k\le321$ the original differences
+are above $.482725$. At 322 the lower bound from this
+test is negative. We make no sign claim for that
+individual difference. However $z_{322}>6$ and
+$z_{320}<10$, so $z_{322}-z_{320}/2>1$.
+The trial proof of Sections 896--898 works with this
+smaller factor since only the prescribed slot changes
+and its position bound remains valid.
+The grouped original difference from 316 to 322 is above
+$.1972549$. Subtract at most three times the uniform
+$1.23\cdot10^{-6}$ error, also sufficient for the finite
+sums. This proves the response claims.
+Finally $G_k/c_k>7$ throughout $270\le k\le322$ even
+on the separate interval box. Sections 920--923 therefore
+give zero optimized cost.\hfill$\square$
+
+\clearpage
+\sct{926\quad A concrete limit of the current observations}
+
+At $k=323$ the center for $X_{324}$ is between $19.13$
+and $19.14$. The new terminal and alias formulas, evaluated
+one step further in \texttt{read133.py}, charge less than
+$8.770$ and $5.379$ respectively. The measured contribution
+alone exceeds 23939. The fixed-center test for positivity
+would require a mean below about $9.56\cdot10^{-1429}$,
+a reduction by a factor greater than 4800. Moving the
+centers would change this target.
+
+\head{A pair with identical interpolated prefix.}
+Use the comparison class of Section 915 with the new radii
+and caps of Section 917. Let $P$ interpolate the stripped
+observations in $w=\epsilon/r$, of degree at most 428.
+Let $a=4096\rho$ and $e=\min_i E_i$. The two polynomials
+\[
+                   P(w)\pm e(w/a)^{323}
+\]
+respect every observation disk and agree through 322.
+In fact on radius 1.67 the sum of absolute coefficients
+of $P$ weighted at that radius is below
+$2.215\cdot10^{-80}$. Even after adding the perturbation
+it remains below $1.4\cdot10^{-45}$, so assign the whole
+polynomial to the first disk. After restoring the same
+held term and gauge the two nominal readings move by
+more than 13548 in opposite directions from a value
+between 19 and 20. See \texttt{floor133.py}.
+This proves ambiguity of the recorded comparison class.
+The prefix fixed here belongs to the interpolant. Neither
+polynomial is asserted to be a physical solution.
+
+\head{Remaining test.}
+The first unchecked normalized slot is $G_{323}$.
+An enclosure $X_{324}>2.01478$ would suffice for zero
+optimized cost there. The original fixed-factor test
+would require the stronger sufficient bound $18.33823$
+using the present predecessor interval. There remain 221
+transitions from 323 to 543. A first-block calculation
+could use the finite equations of Sections 890--899
+and the interval recurrence of Section 922. The permanent
+claim would still require control of the subsequent blocks
+up to the eventual cutoff.

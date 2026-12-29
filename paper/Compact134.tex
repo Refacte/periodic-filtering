@@ -1,0 +1,197 @@
+\clearpage
+\sct{928\quad Shorter terminal charts for the same stationary problem}
+
+Retain Sections 887 and 890--899, with $M=21000$, $J=2450$,
+$r=1/4096$ and $a_j=rJ/j$. The spatial degree at $M$
+can be reduced from 6751 to 4401 without losing a single
+order of the first block. For a partial calculation a
+second terminal is substantially shorter again.
+
+\begin{theorem}[Two shorter stationary terminals]\label{compact134}
+Write $G^{[L]},X^{[L]}$ for the finite stationary
+coefficients of Section 890. The following are strict upper
+bounds on their absolute errors for $250\le k\le K$.
+The $X$ column also holds from $k=228$. The last column
+bounds the error in the square root of either parity debit
+on $272\le k\le K$.
+\[
+\begin{array}{rr|ccc}
+ L&K&G_k&X_{k+1}&\text{debit root}\\ \hline
+2351&361&3.70\cdot10^{-7}&9.32\cdot10^{-7}&1.40\cdot10^{-5}\\
+4401&543&7.58\cdot10^{-31}&4.33\cdot10^{-30}&6.03\cdot10^{-29}
+\end{array}
+\]
+For the second line the unsigned transfer gives
+$2.19\cdot10^{-9}$, $1.25\cdot10^{-8}$ and
+$1.74\cdot10^{-7}$ respectively.
+\end{theorem}
+
+\head{Proof.}
+Apply the grouped calculation of Section 891 to both
+charts. Use the following mesh and spatial radii $D,R$,
+circle bound $C$, mesh norm bound $t$ for $j\ge M$,
+independent residual radius $d$ and ratio $\rho$.
+\[
+\begin{array}{r|rrrrrr}
+ L&D&R&C&t&d&\rho\\ \hline
+ 2351&.002640&.03004&.21&.213&.03001&.27\\
+ 4401&.001410&.02223&.152&.156&.02220&.36
+\end{array}
+\]
+The code in \texttt{compact134.py} uses the first 45
+inputs of Section 891, eight groups of twelve arcs and
+upward rounding in units of $2^{-256}$. Both determinant
+tests require strict positivity. If an arc enclosure
+fails to separate the boundary denominator from zero
+use the positive full-circle bounds for the entire row
+of that group. No interior pole test is relaxed.
+
+\clearpage
+\sct{929\quad Error before and after the finite solve}
+
+\head{Proof continued.}
+The mesh sum costs at most $C/(1-a_M/D)<t$. For both
+charts the shift radius $.0012$ and gain $.0024$ of
+Section 892 work, with $H=26$. The tail beyond 641
+at either actual argument costs below $10^{-200}/j$.
+Thus use the same derivative boxes and the walls
+\[
+ R_j^{[L]}=.2j\left(\frac{1.155}{d\sqrt j}\right)^{L+1}.
+\]
+Even at order 543 the spare powers
+$b=(L-1)/2-543-33$ are 599 and 1624. With $g=500$ and
+1500 respectively we have
+\[
+ b(M-g)>gM,\qquad .2g>52/(1-\rho).
+\]
+Both walls at $M$ are smaller than the degree-2001 wall.
+Sections 893--895 give the same limit, stationary forcing
+and coefficient proof. With $\delta=5$ or 28 put
+\[
+ D_k=9(M/J)^{k+\delta}R_M^{[L]},\qquad
+ H_k=W_k4096^k .
+\]
+Bound the exact $G$ error by
+$H_k(2\cdot88008/.81)1.001D_k$.
+The $X$ conversion multiplies by $(k-1)(k-2)/(226\cdot227)$.
+For the debit root multiply the maximum $G$ error by
+$2\sqrt{(K-271)/2}/\sqrt{1-r_K^2}$, using both predecessor
+slots from the same solve. All upper bounds increase up to
+the indicated last slot.\hfill$\square$
+
+\head{Numerical errors included.}
+Use the guards of Section 899 through $K$ with the
+specified terminal. If $o,f,(j/J)^{K+28}u_j\le10^{-p}$,
+the proof there gives total $G$ error at most
+\[
+ H_K\left((77000000+4.008)10^{-p}+
+ 88221(333936\cdot10^{-p}+D_K)\right).
+\]
+Indeed all lifting costs are weakly smaller on truncating
+to $K$ and the physical feedback uses the original
+degree-2001 reference. The next page gives the resulting
+numerical tolerances.
+
+\clearpage
+\sct{930\quad Changing the chart on the sampling disk}
+
+The resulting a posteriori bounds are
+\[
+\begin{array}{rrrr|cc}
+ L&K&\delta&p&G&\text{debit root}\\ \hline
+2351&361&5&1018&1.501\cdot10^{-7}&5.64\cdot10^{-6}\\
+4401&543&5&1448&6.14\cdot10^{-31}&4.89\cdot10^{-29}\\
+4401&543&28&1427&1.193\cdot10^{-9}&9.49\cdot10^{-8}
+\end{array}
+\]
+The smaller prefactor here reflects direct application of
+the averaged inverse to a terminal defect at the proposed
+position. It avoids the two-column bound on substituted
+forcing derivatives. The tests still require actual residuals.
+
+\begin{theorem}[The same three scalar disks]\label{switch134}
+For the finite problem with either terminal of
+Theorem~\ref{compact134}, the holomorphic splitting and
+the three caps in Theorem~\ref{alias133} still hold.
+On $|\epsilon|\le .977r$ the change in the stripped
+displacement from degree 2001 is below $10^{-556}$
+or $10^{-295}$, respectively.
+\end{theorem}
+
+\head{Proof.}
+Keep the first two terms unchanged. At a common position
+of modulus below three the clock gives $|s_M|\le .015554$
+on this disk. The two charts agree through 2001.
+By Section 918 the discrepancy at $J$ in the constant
+frame costs at most
+\[
+ B=9(2\cdot10^9)4\,
+ \frac{C}{1-.977r/D}(.015554/R)^{2002}<10^{-300}.
+\]
+The entire homotopy is within the existing derivative
+reserve since this estimate bounds each partial transport
+with its frame changes as well. Write the difference as
+a terminal forcing in Section 660. The scalar fixed point
+on the $10^{-56}$ ball has gain at most
+$2B(1.5\cdot10^{10})$ by Cauchy on position lines.
+This gives the holomorphic stationary branch. Its Taylor
+jets agree by triangular uniqueness at zero. Section 641
+gives the stripped bounds by multiplying $B$ by 88008.
+The old small term cost below $1.936\cdot10^{-240}$,
+so the rounded cap still applies.\hfill$\square$
+
+Only the disk estimates transfer. New observations or
+separate bounds for their change are needed to read the
+new finite coefficients.
+
+
+\clearpage
+\sct{931\quad A smaller weight on the measured residuals}
+
+\begin{theorem}[Signed gain for inexact upper proposals]\label{gain134}
+Under the full proposal guards of Section 899, replace
+$p_j=(j/J)^{K+28}$ by $(j/J)^{K+5}$ in the preceding
+a posteriori tests. This substitution uses the signed
+critical derivative estimates even when the separate
+exact-terminal comparison is bounded by unsigned
+transfer. For a fallback independent of those derivative
+estimates, retain both exponents $K+28$.
+\end{theorem}
+
+\head{Proof.}
+The current guard on the proposal is wider than the
+one used for the exact trajectory in Section 626.
+An unchanged surcharge $1.75a_j+.05/j$ does not follow
+from those estimates. For the averaged derivative on the
+segment to the exact finite trajectory, put
+\[
+ \begin{split}
+ x&=a_j,\qquad d=1.24x,\qquad e=.052x+.0015/j,\\
+ L_\alpha&=(4.4+41.4\cdot1.002)d^2/(2(.05-d)),\\
+ L_s&=(22.5\cdot1.002+4.6)e+1.4(.013x+.0001/j).
+ \end{split}
+\]
+At fixed current argument the linear rate term remains
+common, and $1.1(28x+.04/j)<.01$ bounds the perturbation
+before inversion. Thus the same factored difference
+in Section 626 gives the excess of the transfer over
+one, multiplied by $j$, at most
+\[
+  2.4(1.187)^2+
+    \frac{j}{.99}\{.48d+1.1(L_\alpha+L_s)\}<4.852 .
+\]
+Indeed $jx$ is constant and $jL_\alpha$ decreases.
+The rational tests at $J$ are in \texttt{tubeaudit134.py}.
+Reembedding still costs $(1+1/j)^K$. Bernoulli's
+inequality and multiplication give the new weights.
+All following lower-state estimates are unchanged.
+\hfill$\square$
+
+At $K=543$ the new terminal weight is below
+$2.057\cdot10^{511}$, an improvement by a factor above
+$2\cdot10^{21}$. Thus for the signed line with $p=1448$,
+$u_j\le10^{-1960}$ suffices at every upper site,
+including the terminal. The same improvement applies
+to the original degree-6751 chart. These tolerances
+measure errors in the equations and the terminal value.
+They do not specify a working precision.

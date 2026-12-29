@@ -1,0 +1,9 @@
+site, chart, ratio, allowance 2450 [0.370000 +/- 3e-11] [0.74000 +/- 3e-10] 100
+site, chart, ratio, allowance 21000 [0.337000 +/- 3e-11] 0.25000 26
+site, chart, ratio, allowance 21000 [0.0900000 +/- 3e-11] [0.51400 +/- 1e-10] 100
+PASS 543 contraction gaps, substitution and reciprocal correction
+322 short eta, G error, V [1.6749209e-913 +/- 1.51e-921] [0.0020222451 +/- 1.77e-11] [6.1211012e-7 +/- 3.35e-15]
+322 long eta, G error, V [3.5522567e-1649 +/- 4.65e-1657] [4.2931683e-739 +/- 2.40e-747] [1.2981940e-742 +/- 5.19e-751]
+543 short eta, G error, V [2.6838225e-707 +/- 1.87e-717] [5.4437228e+706 +/- 2.12e+698] [1.6477517e+703 +/- 9.59e+694]
+543 long eta, G error, V [5.6919861e-1443 +/- 3.73e-1451] [1.1556867e-29 +/- 1.26e-37] [3.4946349e-33 +/- 4.39e-41]
+PASS all 316 upper-jet tests, finite and signed errors and first-block allowance

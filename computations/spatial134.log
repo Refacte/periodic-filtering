@@ -1,0 +1,19 @@
+PASS certified parameter inputs and critical bracket
+PASS normalized raw coefficient bounds below 1e91 on .027 through degree 91
+chart sector 4001 0 12 [0.198155479 +/- 1.75e-10]
+chart sector 4001 12 24 [0.198155680 +/- 2.53e-10]
+chart sector 4001 24 36 [0.198155322 +/- 1.70e-10]
+chart sector 4001 36 48 [0.198154633 +/- 2.92e-10]
+chart sector 4001 48 60 [0.198154127 +/- 6.04e-11]
+chart sector 4001 60 72 [0.198153930 +/- 1.87e-10]
+chart sector 4001 72 84 [0.198153721 +/- 1.40e-10]
+chart sector 4001 84 96 [0.198153558 +/- 1.66e-10]
+PASS clocks, tubes and small-disk projection 4001 [1.50164279e-385 +/- 1.95e-394]
+L K transfer 4001 543 5
+exact G X debit [1.00347488e-32 +/- 6.58e-42] [5.73546667e-32 +/- 6.57e-42] [7.98191963e-31 +/- 4.21e-40]
+post G X debit [3.10408231e-31 +/- 2.25e-41] [1.77417103e-30 +/- 2.40e-39] [2.46907382e-29 +/- 2.76e-38]
+L K transfer 4001 543 28
+exact G X debit [2.89554516e-11 +/- 4.88e-20] [1.65497942e-10 +/- 4.46e-19] [2.30319754e-9 +/- 4.32e-18]
+post G X debit [3.18081988e-10 +/- 1.45e-19] [1.81803120e-9 +/- 3.99e-19] [2.53011302e-8 +/- 4.00e-17]
+PASS exact and post for all orders to 543
+PASS use the same three caps and the 744-node transform as for 4401

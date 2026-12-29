@@ -1,0 +1,5 @@
+PASS independently reduced physical normalization and clock brackets
+PASS direct raw Jacobian check, compensator in (1.00855450,1.00855453)
+PASS new omitted mass below 2e-45 and secondary energy allowance 1e42
+PASS critical transfer, cone entrance and ratio margins
+PASS tests for losing the offset or the alternating compensator

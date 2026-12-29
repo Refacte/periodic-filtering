@@ -1,0 +1,5 @@
+max absolute coefficient sum 240888741592 / 1000000
+489 min slack in 1e-1625 [0.00198417055 +/- 7.75e-13] 429 raw cap and twelve exact zeros PASS
+raw gain [1.5626115716e+10 +/- 0.238] G lower [8.2909936449 +/- 3.61e-11] X lower [21.945550057 +/- 1.65e-11]
+additional G alias upper [6.76811063e-360 +/- 4.87e-369]
+PASS independent residual model about the unforced solution, no physical sign inference

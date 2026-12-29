@@ -1,0 +1,84 @@
+\clearpage
+\sct{966\quad The exact finite test at one end}
+
+Keep the notation of Section 957. Fix $m\ge1$ and arbitrary
+nonnegative budgets $B_l$ for $1\le l\le m$.
+For a list $s$ put $P_i(s)=\prod_{i<j\le m}s_j$ and
+$w_i(s)=\sqrt{1-s_i^2}\,P_i(s)$. Take $p_1=0$,
+$p_i=r_i$ for $i>1$. Put $q_i=w_i(p)^2>0$ and
+$C_l=\sum_{i=l}^m q_i$. Thus $C_1=1$ even if the
+original cap product is positive.
+
+\begin{theorem}[Exact terminal envelope]\label{hull135}
+Over nonnegative sequences with $x_0=0$ and
+$\sum_{i=l}^m d_i\le B_l$ for all $l$, the largest $x_m$
+is
+\[
+ \sum_{i=1}^m q_i\sqrt{\lambda_i}.
+\]
+Take the lower convex hull of the origin and
+$(C_l,B_l)$ in order $l=m,\ldots,1$, retaining both
+extreme points. Here $\lambda_i$ is its slope on
+$(C_{i+1},C_i)$, with $C_{m+1}=0$.
+\end{theorem}
+
+\head{Proof.}
+The slopes are nonnegative since the first is, and
+$\lambda_1\ge\cdots\ge\lambda_m$. Set $b_i=q_i\lambda_i$.
+Its suffix sums are the hull heights, so they are at most
+$B_l$, with equality at $l=1$ and at $l>1$ with
+$\lambda_{l-1}>\lambda_l$.
+
+Choose minimizing factors $0\le s_i\le r_i$ as in
+Section 920, taking $s_1=0$ since $x_0=0$. Iterating
+$x_i\le s_i x_{i-1}+\sqrt{(1-s_i^2)d_i}$ gives
+\[
+ x_m\le\sum_i w_i(s)\sqrt{d_i}.
+\]
+Telescoping from the left gives
+$\sum_{j=1}^i w_j(s)^2=P_i(s)^2\le P_i(p)^2=\sum_{j=1}^i q_j$.
+This step controls even resets at arbitrary sites.
+
+\clearpage
+\sct{967\quad Opposite weights for the two sums}
+
+\head{Proof continued.}
+For $\varepsilon>0$ set $t_i=\sqrt{\lambda_i+\varepsilon}$.
+Then
+\[
+ 2x_m\le\sum_i t_i w_i(s)^2+\sum_i d_i/t_i
+ \le\sum_i t_i q_i+\sum_i b_i/t_i.
+\]
+Indeed $t_i$ is nonincreasing, so the first comparison
+uses nonnegative combinations of the prefix inequalities.
+The reciprocal is nondecreasing. Its sum against the
+debits uses the full sum with coefficient $1/t_1$ and
+the suffixes beginning at $l>1$ with coefficients
+$1/t_l-1/t_{l-1}$. Positive coefficients occur only at
+the contact points just proved. Let $\varepsilon$ decrease
+to zero. Terms with $\lambda_i=0$ have $b_i=0$.
+
+For equality take
+\[
+ x_i=p_i x_{i-1}+\sqrt{(1-p_i^2)b_i}.
+\]
+The optimized costs are at most $b_i$ since $p_i$ is
+admissible. The final value is exactly the stated sum.
+\hfill$\square$
+
+Only constraints ending at $m$ enter the sharpness
+statement. Using extra constraints at earlier ends can
+shrink the feasible set. In particular one may use
+$B_l=B(a)+a^2\sum_{i=l}^m\alpha_i$ from Section 957,
+or a family adapted to known error estimates. An upper
+bound strictly below one certifies the sign.
+
+For rational data the hull is rational. Append points in
+the given order, deleting the middle of the last three
+while the slopes fail to increase. A deletion leaves
+the omitted point on or above the new chord. The final
+convex chain is greatest since every convex minorant is
+bounded by the chords joining its retained data.
+Each point is inserted once and deleted at most once.
+This gives linear arithmetic work for one end before
+enclosing square roots. See \texttt{hull135.py}.

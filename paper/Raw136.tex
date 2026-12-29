@@ -1,0 +1,163 @@
+\clearpage
+\sct{988\quad Retaining cancellation in the Cramer numerators}
+
+\begin{theorem}[Enlarged spatial chart]\label{raw136}
+Theorem~\ref{raw135} holds with $d=4/L$, spatial radius
+$1.24/\sqrt L$ and upper sum $.199$, for all $L\ge4002$.
+\end{theorem}
+
+\head{Proof.}
+Use $D=.001548$ and the raw weights of Section 970.
+The low rows through 4001 are unchanged.
+At a higher row $i$ on $|\epsilon|=d$ write
+$u=(i-1)\log(1-\epsilon)/2$.
+Freeze $\mu=\sqrt{1-\epsilon}$ and the rate $\alpha$.
+Regard $u$ as independent, with $x=(-1)^i\mu e^u$.
+The equilibrium pencil, using $P,Q$ now for entries
+before inversion, is
+\[
+ \begin{pmatrix}P&Q\\ U&V\end{pmatrix},\quad
+ P=2+\chi+(2-\chi)x,\quad Q=x-1,
+ \qquad \Delta=\Delta_0(1+x/\mu)(1+r\mu x).
+\]
+Here $\chi=\tanh\alpha$, $r=e^{-4\alpha}$.
+For $f=\sinh\alpha$, $g=\cosh\alpha$, $s=\alpha g-f$,
+the second row is
+\[
+ \begin{aligned}
+ U&=\alpha f-(2-\chi)s-rx(\alpha f+(2+\chi)s),\\
+ V&=s-(2-\chi)\alpha f-rx(s+(2+\chi)\alpha f).
+ \end{aligned}
+\]
+This is the factorization of \texttt{ChartReview118.md}
+with $\Delta_0=2\chi s+(\chi^2-3)\alpha f$.
+On $|u|\le2.01$, $|r\mu x|<1$. The only possible
+pole is simple at zero in odd rows. Also
+\[
+ .999(i-1)d/2\le |u|\le2/(1-d)<2.01
+\]
+at the actual mesh. For odd $i$, pay the factor $d/D$
+of Section 971 by multiplying each inverse response
+by $2u/(.999\cdot4001D)$ before majorizing. This
+removes the pole. Use the maximum principle in $u$
+for the resulting responses, and directly for even rows.
+
+\clearpage
+\sct{989\quad A uniform nonlinear majorant on the auxiliary circle}
+
+\head{Proof continued.}
+For each quadratic and cubic monomial in width $A$ and
+center $T$ take its coefficients $b_\pm$ in
+\[
+ e^{\alpha T}\left(\cosh(\alpha(1+A))+
+   (\chi\pm2-T)\frac{\sinh(\alpha(1+A))}{1+A}\right).
+\]
+Write $H=b_--rx b_+$ and $E=Q$ for the monomial $AT$,
+$E=0$ otherwise. The two response entries are
+$(QH-VE)/\Delta$ and $(UE-PH)/\Delta$.
+On $|u|=2.01$ sum their moduli after the odd multiplier
+when needed, and divide by the binomial coefficient in
+$(A+T)^j$, $j=2,3$. For degree four and above use
+Section 972 with the actual $|rx|$ in place of $.102$,
+$1.28,2.77$ in place of $1.27,2.76$, and
+$(|P|+|Q|)/|\Delta|$ times the multiplier modulus
+in place of $2.94$. This last expression is bounded by
+applying the maximum principle to the two inverse entries
+and their products by $rx$ together, using fixed phases.
+
+Use independent complex squares about $.957504$ and $1$
+of half widths $10^{-7}+1.2443(4/4002)$ and $4/4002$
+for the rate and $\mu$. The entries use the factored
+denominator, which agrees with the determinant at the
+actual parameters. On 2048 equal closed arcs of the upper
+semicircle, \texttt{raw136.py} gives respective bounds
+$2.05,1,.70$. Conjugation covers the rest.
+
+Thus replace the majorant by
+$J(y)=2.05y^2+y^3+.70y^4/(1-y/4)$.
+At $t=1.24$ the low sum is below $.198$. Products
+using only low rows contribute less than
+$J(.199)(124/125)^{4002}<10^{-14}$ above 4001.
+Since $J'(.199)<.96$, the previous induction closes
+with high budget $.001$. Composition costs less than
+$t\sqrt d$ by
+$(1.565/2)(1-1.24^2/(4\cdot.999))^{-.501}<1$.
+Apply Section 973.\hfill$\square$
+
+\clearpage
+\sct{990\quad Three smaller uniform finite problems}
+
+\begin{theorem}[Choice of site and degree]\label{short136}
+For every integer $K\ge270$ take any one row
+\[
+\begin{array}{c|rr|rr}
+ &a&b&g&C\\ \hline
+ 1&60&18&.511&23400\\
+ 2&80&12&.362&24010\\
+ 3&100&10&.295&30010
+\end{array}
+\]
+and use $M=\max(21000,aK)$, $L=\max(4003,bK+1)$.
+Theorems~\ref{chain135}, \ref{cuts135} and \ref{sample135}
+hold with those parameters, changing $11K-35$ in the
+additional signed decay to $4K-35$.
+\end{theorem}
+
+\head{Proof.}
+Use independent spatial radius $1.239/\sqrt L$ for
+the one-step residual. The shift tests of Section 892
+hold with $h_*=.55/(21000-.55)$, $u=.0012$, $L\ge4003$,
+since $1.239/\sqrt{1-u}<1.24$ and the two other
+inequalities are checked by \texttt{raw136.py}.
+Here $.55/M<4/L$ by $L/M<.31$. Use $t=.199$,
+$H=26$. Set
+\[
+ f(l)=\frac{1.155}{1.239}\sqrt{l/M}.
+\]
+Then $f(bK+1)\le g$, $f(4003)<.511$ and
+$f(L)\le.511$. This is sufficient for every tube
+estimate of Sections 973--975. In particular the
+first discarded high term still takes out 100 powers
+and the remaining ratio is below $.60$. All moving
+frame charges on the common part, including the
+stationary feedback, are unchanged.
+
+\clearpage
+\sct{991\quad Handling the floor in the degree}
+
+\head{Proof continued.}
+When the floor is active one cannot bound $f(L)$ by
+the smaller $g$ without proof. Instead $f(l)^l$ is
+decreasing for $bK+1\le l\le L$ since
+$\mathrm e f(l)^2<1$. Thus the new price satisfies
+\[
+ q_n=f(L)^{L+1}(M/n)^{(L+1)/2}
+ \le g^{bK}(M/n)^{5K+1}.
+\]
+Section 976 applies with $C$ replacing 57700 since
+$300(M+1)/K<C$. The sum of the powers costs
+$1+M/(4K-34)<27$. The prefactor is bounded by
+$27\cdot10^{15}(K+1)(100K/2450)^{33}<2^K$,
+first at 270 and then by the same ratio estimate.
+In each row $Cg^b<.15$. This gives a replacement
+error below $(.30)^K$. For fixed $K$ even the
+shortest degree exceeds $2K+40$, so the limiting
+identification is unchanged.
+
+For the prescribed position, without $C^K$ the
+increment sum is below $(2g^b)^K<10^{-1100}$.
+The radius $r=.18/M$ is at most $.18/21000$ and
+$rK\le .18/60$. The Section 977 transfer costs
+less than $(.18/60)^2(2.38)/19^2<10^{-7}$.
+The reserve costs at most
+$5\cdot10^9(.18/(60\cdot19))^k<10^{-1000}$.
+Thus $\|Y^0\|_r<2.8$ as before. In Section 978,
+$m^2\le(m/2450)^{33}$ already at 21000 and
+$1+m/(4K-34)<27m/M$. This gives the stated
+decay. Finally $C<57700$ and the sampling ratio
+is unchanged, so Section 979 applies.\hfill$\square$
+
+At $K=543$ the three pairs $(M,L)$ are
+$(32580,9775)$, $(43440,6517)$ and $(54300,5431)$.
+These are uniform constructions. The specialized
+first-block certificate remains smaller.

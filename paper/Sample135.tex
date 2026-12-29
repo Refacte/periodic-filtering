@@ -1,0 +1,92 @@
+\clearpage
+\sct{979\quad Linear sample count for a uniform signed tolerance}
+
+Here is one way to use Theorem~\ref{chain135}
+without any high-order jet as data. Keep $M,L,K$ there,
+write $D=.55/M$, $\rho=.18/M$, and use $12K$ equally
+spaced nodes on $|Z|=\rho$. At each node observe the
+finite stationary position divided by $a(Z)$, in the
+$Z$ convention of Section 839.
+
+\begin{theorem}[Scalar data sufficient at all orders]\label{sample135}
+Suppose each of these complex observations has absolute
+error at most $10^{-6K}$. Recover the coefficients by the
+negative-phase average divided by $\rho^k$, take the real
+part, add the exact gauge and multiply by $W_k$.
+For $270\le k\le K$ the resulting $\widehat G_k$ satisfies
+\[
+ |G_k-\widehat G_k|<3^{-K}.
+\]
+Hence each signed prediction differs by less than
+$2\cdot3^{-K}$ when both slots are covered, and on
+every parity interval from 272 through $K$ the debit
+root changes by less than $K3^{-K}$.
+\end{theorem}
+
+\head{Proof.}
+The observed analytic function is bounded by
+$1.84/(2(1-D))<1$ on the outer disk.
+As $k<12K$, the only aliases come from $k+12Kl$ for
+positive $l$. Section 976 bounds the price from sampling by
+\[
+ (K+1)57700^K\left(\frac{.33^{12K}}{1-.33^{12K}}
+                   +10^{-6K}\right)
+ < 3(K+1)(.10)^K .
+\]
+The replacement error there is even below $(.30)^K$,
+since $57700(.585)^{24}<.15$.
+The sum is below $3^{-K}$ at 270 and the ratio
+to that budget decreases. Use $c_k\ge1$, $0<r_k<1$
+and Theorem~\ref{root135} to finish.\hfill$\square$
+
+This counts samples. It does not include the work of
+constructing or certifying each position. All arithmetic
+after observation here is exact.
+
+\clearpage
+\sct{980\quad What would close the sign question?}
+
+\head{A complete finite target.}
+Retain the physical hypotheses and the eventual cutoff of
+Sections 855--856. After the restart, at each required end
+$K$ one may compute just that shortest window, including
+its predecessor, by Theorem~\ref{sample135}. It suffices
+that all these estimates satisfy
+\[
+ \sqrt{\widehat F_K}+K3^{-K}\le\sqrt{4095/4097}.
+\]
+It is permissible to share data from a longer run.
+Alternatively one can check
+$\widehat G_K\ge3^{-K}$ at each end directly.
+The first target can still be used with much less precise
+approximations by Theorem~\ref{root135}. These are
+sufficient tests. Neither has been verified on all the
+remaining windows.
+
+\head{A nearer target for the first block.}
+Start each parity with $z_0>5.7809$.
+Use Theorem~\ref{signedHull135} with zero prediction,
+so the errors are the actual signed differences.
+Through 543 it would suffice to prove either
+\[
+ \sum_{\text{one parity}}\frac{(\Delta_i)_-^2}{1-r_i^2}
+ \le 1.1044
+ \quad\text{or}\quad
+ (\Delta_i)_-\le1.0602(1-r_i)\ \text{at every step}.
+\]
+Take the sum or the pointwise bound over the 87 remaining
+steps in that parity. The choices may differ between
+parities. In fact, with cumulative product $P$ through
+an end the respective lower bounds are
+\[
+ 5.7809P-\sqrt{1.1044(1-P^2)},\qquad
+ 5.7809P-1.0602(1-P).
+\]
+These exceed $-1$ by \texttt{signedhull135.py}.
+They do not assume that the differences are positive.
+
+The tighter first-block charts remain preferable to
+$M=192K$ for this computation. Seven of the required 373
+representatives are on record. Neither a first-block
+success nor the remote error bounds alone would control
+later finite responses.

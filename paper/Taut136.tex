@@ -1,0 +1,174 @@
+\clearpage
+\sct{984\quad A taut string for arbitrary signed error budgets}
+
+Retain the assumptions and notation of Section 981
+except for the monotonicity of $h_i$. The following is
+a reduction to a taut string between two polygonal walls.
+Fix an end $m$. Write $t_i=T_i-T_{i-1}>0$,
+$e_i=(\eta_i)_-^2/(1-r_i^2)$ and let $\bar z_m$ be the
+forecast from $z_0$ with all errors zero.
+
+\begin{theorem}[Two walls and all intervals]\label{taut136}
+For arbitrary $b_i\ge0$, $B\ge0$, the minimum of $z_m$
+under \emph{all} interval constraints of Section 981 is
+\[
+  \bar z_m-p_m\sum_{i=1}^m\sqrt{t_i(Y_i-Y_{i-1})}.
+\]
+Use the polygon with vertices $(T_i,Y_i)$, $Y_0=0$,
+$Y_m=S_m+B$, $S_i\le Y_i\le S_i+B$ in between.
+Require its slopes to be nonnegative, increasing strictly
+only at an upper contact, decreasing strictly only at a
+lower contact. This polygon exists and is unique.
+\end{theorem}
+
+\head{Proof.}
+Unroll the recurrence as in Section 968. The loss is
+bounded by $p_m\sum_i\sqrt{t_ie_i}$ since
+$p_m^2 t_i=(1-r_i^2)(p_m/p_i)^2$. Equality holds with
+$\eta_i=-\sqrt{(1-r_i^2)e_i}$. Extend any feasible
+prefix by zero errors.
+
+Put $E_i=\sum_{j\le i}e_j$, $E_0=0$.
+Add $\max_{0\le j\le i}(S_j-E_j)$ to each $E_i$.
+The result lies between the walls by the interval
+inequalities. The correction starts at zero and is
+nondecreasing. Raise the last value to $S_m+B$.
+This has only increased increments. Conversely all
+nonnegative increments of any such polygon are feasible,
+by subtracting the lower wall from the upper.
+Thus it suffices to maximize the displayed loss in this
+corridor.
+
+\clearpage
+\sct{985\quad The variational test and an online algorithm}
+
+\head{Proof continued.}
+The admissible set is compact and nonempty, for example
+by taking the upper wall after the start. The objective
+is strictly concave in the increments. At a rise in
+slopes, moving the intervening ordinate slightly up
+improves the objective unless at the upper wall.
+Indeed this brings both slopes toward their weighted
+mean while preserving the sum of increments. Use strict
+concavity of the square root. At a fall use the reverse
+move. This proves necessity, including zero slopes.
+
+Conversely let $v_i$ be the slopes of a candidate
+satisfying the contact rules, and $D_i$ the ordinates
+of any competitor minus those of the candidate.
+For $\varepsilon>0$ replace $\sqrt v$ by
+$\sqrt{v+\varepsilon}$ in $\sum t_i\sqrt{v_i}$.
+Concavity bounds the competitor's excess above by
+\[
+ \sum_{i=1}^m u_i(D_i-D_{i-1})
+ =\sum_{i=1}^{m-1}(u_i-u_{i+1})D_i\le0,
+ \qquad u_i=\frac1{2\sqrt{v_i+\varepsilon}}.
+\]
+At a rise $D_i\le0$ and $u_i>u_{i+1}$, with both
+inequalities reversed at a fall. Let $\varepsilon$
+decrease to zero. This proves sufficiency and uniqueness.
+\hfill$\square$
+
+\begin{theorem}[All ends with arbitrary increments]\label{fan136}
+One forward scan computes the exact minima for all
+$1\le m\le n$ in $O(n)$ arithmetic operations, comparisons
+and square roots, with $O(n)$ storage. It therefore
+gives the worst signed state over all admissible paths
+and ends. The count excludes bit complexity.
+\end{theorem}
+
+\head{Proof.}
+Keep a committed polygon from the start to an anchor,
+initially just the starting point. From that anchor keep
+the lower convex hull $U$ of the later upper points
+and the upper concave hull $L$ of the later lower points,
+each including the anchor.
+
+\clearpage
+\sct{986\quad Maintaining the two hulls}
+
+\head{Proof continued.}
+Call the first slopes $f$ on $U$ and $g$ on $L$.
+These are the minimum upper and maximum lower slopes
+from the anchor. Maintain $g\le f$. The committed
+polygon obeys the contact rules. At a lower anchor
+both slopes are at most the incoming slope, at an
+upper anchor both are at least the incoming slope.
+If both walls coincide use the side from which the
+anchor was committed. There is no initial slope condition.
+
+Append each new upper and lower point to its own list.
+Remove middle points of the last triple until slopes
+increase strictly on $U$ and decrease strictly on $L$.
+This gives the two hulls for the old anchor.
+If $g\le f$, the anchor conditions persist as $f$ can
+only decrease and $g$ can only increase.
+
+If $g>f$, one first edge joins the anchor directly
+to a new point and the other goes to an old point.
+Indeed both old edges would still be compatible,
+as would two direct edges at the same abscissa.
+Commit the first edge going to the old point and
+move the anchor to its end. For example, if $U$ is
+direct then $L$ contributes slope $g$. This is in
+the previous compatible interval and is positive
+since $g>f\ge0$. All intervening upper points lie
+on or above that line by the previous minimum, and
+all lower points on or below. Keep the rest of $L$.
+The new $U$ is direct again since the slope from the
+new anchor to the new upper point is below $g$ and
+all remaining older upper points lie above or on the
+extension of the committed edge. Its slope remains
+nonnegative because the upper wall is nondecreasing.
+
+Repeat until compatible. Every further commitment
+on this update uses the same side, since both direct
+edges would be compatible. The slopes of consecutive
+committed lower edges decrease. The final two first
+slopes are at most the last such slope. If $L$ was
+direct instead, interchange sides and reverse slope
+inequalities. The committed upper edges are nonnegative
+by monotonicity of the upper wall.
+
+\clearpage
+\sct{987\quad Reading every minimum in linear total work}
+
+\head{Proof continued.}
+The committed path followed by $U$ gives exactly
+the polygon of Theorem~\ref{taut136}. Indeed $U$
+lies above every lower point because it lies above
+the line of slope $g$ from the anchor. Convexity and
+the anchor conditions give the required contacts.
+The intermediate hull $L$ can have negative slopes.
+Only committed segments and $U$ enter the objective.
+
+Each point is appended once and can be deleted from
+the back or passed by an anchor at most once on its
+list. Moving the anchor on the direct side only
+changes a first edge. Thus the total number of
+list operations is linear with double-ended queues.
+A segment with changes $t,y$ in the two coordinates
+contributes exactly $\sqrt{ty}$ by equal slopes on
+that segment. Maintain this sum for the committed
+path and $U$ under insertion and deletion. Each answer
+uses the current sum, $p_m$ and the forecast, with
+no traceback needed. Minimization over the finite set
+of ends commutes with minimization over paths.
+\hfill$\square$
+
+\head{Why the extra wall matters.}
+Here is a sufficient test on the 87 remaining steps
+of either parity through 543. Start at $5.7809$ with
+zero predictions. Suppose $B=1/400$, with all $b_i=0$
+except $b_{87}=10$. Every end before 87 loses at most
+$.05$ by Section 838. At 87 the additional loss is
+at most $\sqrt{.0862(10.0025)}<.93$ since
+$1-r_{87}^2<.0862$. Thus every state exceeds $-1$.
+But the suffix constraints at 87 alone permit a loss
+$\sqrt{(1-p_{87}^2)10.0025}>3$ and $p_{87}<.009$.
+So omitting the lower wall can fail on this same
+comparison. No such physical error bounds are assumed
+proved.
+
+The independent contact enumeration, oscillatory
+examples and numerical tests are in \texttt{taut136.py}.

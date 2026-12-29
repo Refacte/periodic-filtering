@@ -1,0 +1,13 @@
+429 relative discrepancy [0.01946025028 +/- 6.19e-13] min price [2.598816927e-1425 +/- 2.84e-1436]
+744 index 0 scaled discrepancy [0.00782862601 +/- 3.44e-12]
+744 index 1 scaled discrepancy [0.0664763226 +/- 4.85e-11]
+744 index 93 scaled discrepancy [0.0510679373 +/- 4.62e-12]
+744 index 186 scaled discrepancy [0.0557193159 +/- 4.39e-11]
+744 index 279 scaled discrepancy [0.0521794387 +/- 2.27e-11]
+744 index 371 scaled discrepancy [0.0527440585 +/- 5.96e-12]
+744 index 372 scaled discrepancy [0.0536983095 +/- 7.10e-12]
+center after held restoration [6.7420168987912 +/- 1.85e-14] mean charge [27.995246830179 +/- 1.94e-13] gauge bound [1.989437e-67 +/- 4.87e-74]
+correction l1 [0.8717029184 +/- 3.43e-11] 489 min slack [2.900908910 +/- 1.44e-10]
+unit circle motion bound [2.84312247 +/- 3.22e-9] first disk bound [2.21422567e-80 +/- 4.91e-89]
+gain [5.5269469581 +/- 7.87e-12] G370 endpoints with gauge [-5.9699611048 +/- 2.08e-11] [19.453994902 +/- 4.04e-10]
+PASS disk model only, fixed prefix through 369, both complete grids and 12 exact comparison values

@@ -1,0 +1,26 @@
+CONDITIONAL ON analytic inputs, slot 323 spatial 203/6250 mesh 59/10000000
+PASS unique Fourier root, power residual, log series tail and Machin bounds
+PASS 215 exact nodes and mean <= 459195 units 1e-1430
+n 307 interval x1e8 2032640424 2032640425 charges x1e10 1 1 1
+n 308 interval x1e8 2025425734 2025425735 charges x1e10 1 1 1
+n 309 interval x1e8 2018364503 2018364504 charges x1e10 1 1 1
+n 310 interval x1e8 2011453513 2011453514 charges x1e10 1 1 1
+n 311 interval x1e8 2004689455 2004689456 charges x1e10 1 1 1
+n 312 interval x1e8 1998069293 1998069294 charges x1e10 1 1 1
+n 313 interval x1e8 1991589896 1991589897 charges x1e10 1 1 1
+n 314 interval x1e8 1985248400 1985248401 charges x1e10 1 1 1
+n 315 interval x1e8 1979041838 1979041839 charges x1e10 1 1 1
+n 316 interval x1e8 1972967507 1972967508 charges x1e10 1 1 1
+n 317 interval x1e8 1967022592 1967022593 charges x1e10 1 1 1
+n 318 interval x1e8 1961204544 1961204545 charges x1e10 1 1 1
+n 319 interval x1e8 1955510689 1955510690 charges x1e10 1 1 1
+n 320 interval x1e8 1949938618 1949938621 charges x1e10 1 77 1
+n 321 interval x1e8 1944485671 1944485922 charges x1e10 9 12276 208
+n 322 interval x1e8 1939108120 1939191768 charges x1e10 18639 1980463 2183279
+n 323 interval x1e8 1701314040 2166557615 charges x1e10 40490628 323761076 22897927022
+n 324 interval x1e8 -2393500215581 2397326771758 charges x1e10 87689467112 53785636963 239399874262822
+PASS signed prefix to n 323 positive differences through k 321
+minimum centered lower margin at k 321 at least 12068131/25000000
+PASS positive optimized head up to and including 322
+PASS inclusion in all 95 recorded Lean input intervals
+PASS rational verification using the supplied radius and alias assumptions

@@ -1,0 +1,8 @@
+PASS cone, ratio contraction, transfer perturbation and moving window
+site 2482 window 32
+site 2500 window 32
+site 4200 window 35
+site 10000 window 40
+site 50000 window 48
+PASS signed row approximation, sum below 6.1e-41 and energy with 1e38 allowance
+PASS first-tail energy with 2e40 allowance on individual normalized sites

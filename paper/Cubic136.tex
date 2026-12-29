@@ -1,0 +1,163 @@
+\clearpage
+\sct{1003\quad Three samples per order by varying the auxiliary degree}
+
+\begin{theorem}[A shorter transform]\label{cubic136}
+For all three rows of Theorem~\ref{short136}, the conclusions
+of Theorem~\ref{sample135} hold with $3K$ in place of $12K$
+at the same radius and observation tolerance.
+\end{theorem}
+
+\head{Proof.}
+Write $V_{n,l}$ for the scalar stationary position at
+cutoff $n$ with terminal degree $l$, divided by $a(Z)$.
+In site formulas $a$ without argument is the table entry.
+Use $\rho=.18/M$, $M_0=21000$, $J=2450$.
+Only $V_{M,L}$ is sampled. The following differences
+are used to bound its aliases.
+
+Take $l_M=L$. If $M>M_0$ put
+\[
+ l_n=\max(4003,1+\lceil bn/a\rceil),\qquad M_0\le n\le M.
+\]
+This agrees at $M$ since then $M=aK$. If $M=M_0$
+use just $l_{M_0}=L$. Begin with $V_{M_0,4401}$,
+of modulus below one on $|Z|\le.977/4096$ by
+Sections 660 and 930, since the forcing lies inside
+$10^{-56}$, $|Y|<1.84$ and $|1/a(Z)|\le 1/(2(1-|Z|))$.
+
+On $|Z|\le.55/M_0$ the change to $l_{M_0}$ costs
+less than $10^{-1235}$. Indeed in row one the degree
+is between 4861 and 6301. In rows two and three
+it is 4003. Subtract the two charts at a common
+position. Theorem~\ref{raw136} for the higher degree
+bounds the difference by $.199$ times
+$.511^{4402}$ or $.427^{4004}$, respectively, using
+$|s_{M_0}|\le1.155/\sqrt{M_0}$. Multiply by
+\[
+ 4\cdot9(M_0/J)^{33}\cdot1.001(3\cdot10^{10})
+\]
+as in Sections 974--975. Both solutions are in that
+tube by the same chart estimates. Local uniqueness
+identifies the reference branch on the smaller disk.
+
+\clearpage
+\sct{1004\quad A split at every intermediate site}
+
+\head{Proof continued.}
+Suppose $M>M_0$. For $M_0\le n<M$ put $\theta=(n+1)/M$.
+On $|Z|\le.55/(n+1)$ we claim
+\[
+ |V_{n+1,l_{n+1}}-V_{n,l_n}|
+ \le 10^{15}((n+1)/J)^{33}e^{-12\theta K}.
+\]
+First keep $l_n$ fixed while advancing the cutoff.
+Use $f_n(l)=(1.155/1.239)\sqrt{l/n}$. In the notation
+of the table, $f_n(bn/a+2)\le g$, $f_n(4003)<.511$,
+$l_n/n<.31$. Thus the chart and shift estimates of
+Sections 990--991 apply at each site, also to the
+shorter terminal at $n+1$. In particular the
+$100$-power split in Section 973 remains valid.
+Every return uses the same scalar reference forcing.
+By monotonicity of $f_n(l)^l$ through this range,
+\[
+ f_n(l_n)^{l_n+1}\le g^{bn/a}\le e^{-12n/a}
+                     \le e^{.2}e^{-12\theta K}.
+\]
+The second inequality uses $g^b<e^{-12}$ in all
+three rows. Apply the consecutive position estimate
+of Section 975, with prefactor $4\cdot10^{13}(n/J)^{33}$.
+
+Now at $n+1$ either the degree is unchanged or it
+increases by one. In the latter case the extra spatial
+term costs at most
+\[
+ .199 f_{n+1}(l_{n+1})^{l_{n+1}}\le .199 e^{-12\theta K}
+\]
+by the same monotonicity. Multiply by the preceding
+page's conversion and transfer with $n+1$ replacing
+$M_0$. Adding these estimates proves the claim.
+All comparisons use a common free position before
+the scalar contraction. No lower physical jets enter.
+
+\clearpage
+\sct{1005\quad Keeping the observed frequency in the alias exponent}
+
+\head{Proof continued.}
+For a part bounded by $H$ on radius $D$ set $x=\rho/D$.
+For $270\le k\le K$, Section 976 gives
+\[
+ W_kD^{-k}\le(K+1)(CxK/k)^k
+ \le(K+1)\max(\mathrm e,Cx)^K .
+\]
+Indeed maximize $u\log(Cx/u)$ on $0<u\le1$.
+As $x\le.33$, the aliases cost at most
+\[
+ 2(K+1)H\max(\mathrm e x^3,Cx^4)^K.
+\]
+This keeps the power $x^k$ from the observed frequency.
+
+The first part has $x<.036$. For the second use
+$x\le .33M_0/M$. Each costs less than $.32^K$.
+Indeed $2(K+1)<1.03^K$, $\mathrm e(.33)^3<.10$
+and in the second part
+\[
+ 10^{-1235}(1.03 C/.32)^K(.33M_0/(aK))^{4K}
+ \le 10^{-1235}(1914/K)^{4K}<1
+\]
+by maximizing at $1914/\mathrm e$.
+For each increment $x\le.33\theta$. Now
+$C(.33\theta)^4e^{-12\theta}\le30010(.11)^4e^{-4}<.10$
+by maximizing at $1/3$. The sum costs below $.20^K$
+since
+\[
+ 2(K+1)10^{15}(100K)(100K/J)^{33}<2^K
+\]
+at 270 and the step ratio on the left is at most
+$1.004^{35}<2$. The observation charge is below
+$(K+1)(30010\cdot10^{-6})^K<.04^K$.
+The replacement charge is below $.30^K$.
+Together the five charges cost less than
+$5(.32)^K<3^{-K}$. See \texttt{cubic136.py}.
+The signed claims follow as before.\hfill$\square$
+
+\clearpage
+\sct{1006\quad Fewer samples on smaller circles}
+
+\head{Corollary to Theorem~\ref{cubic136}.}
+For each of the three site and degree choices the
+same conclusions hold for either row below. Replace
+the radius in both the data and the Fourier division.
+\[
+\begin{array}{c|c|c|c}
+ \text{nodes}&\text{radius}&\text{absolute tolerance}&p\\\hline
+ \lceil3K/2\rceil&.018/M&10^{-6K}&5/2\\
+ K+1&.0018/M&10^{-7K}&2
+\end{array}
+\]
+
+\head{Proof.}
+Keep $x=(.18/M)/D$ for each part and write $u=.1,.01$
+respectively for the shrinkage. Both node counts
+exceed $K$ and are at least $(p-1)K$. Thus the alias
+bound is now $2(K+1)H$ times the $K$th power of
+\[
+ u^{p-1}\max(\mathrm e x^{p-1},Cx^p).
+\]
+The first entry including $u^{p-1}$ is below $.10$
+for $x\le.33$. On the reference disk $x$ is below
+$.036,.035,.028$ in table order in Section 990.
+Using each with its own $C$ gives
+$1.03u^{p-1}Cx^p<.32$.
+For the correction let $B=(1.03 C u^{p-1}/.32)^{1/p}
+(.33M_0/a)$. Then $B<2600,3170$ for the two new
+grids respectively, so
+\[
+ 10^{-1235}(B/K)^{pK}\le10^{-1235}e^{pB/\mathrm e}<1 .
+\]
+For the increments, maximize at $\theta=p/12$ to get
+$30010u^{p-1}(.33p/12)^p e^{-p}<.15$.
+Their sum costs less than $.30^K$. The observation
+charge is below $(1.03\cdot30010\cdot10^{-5})^K<.32^K$
+on either grid. Apply the same five-part bound.
+These prices require absolute enclosures on the new
+circles.\hfill$\square$

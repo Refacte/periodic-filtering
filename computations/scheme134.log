@@ -1,0 +1,11 @@
+L K N 2351 361 489 alias terms [4.46701017e-29 +/- 3.69e-38] [5.10579417e-16 +/- 3.92e-25] [5.05289432e-26 +/- 1.97e-35]
+measurement [2.89288076e-10 +/- 2.32e-20] held [1.87608e-2641 +/- 4.20e-2647]
+PASS all orders 270 361
+L K N 4401 543 744 alias terms [4.32076051e-128 +/- 1.24e-137] [1.91187037e-55 +/- 4.72e-64] [2.70555904e-23 +/- 3.57e-32]
+measurement [2.04336208e-25 +/- 1.36e-34] held [9.65149e-4222 +/- 2.21e-4228]
+PASS all orders 270 543
+fourth disk cap [9.84391140e-877 +/- 2.88e-886]
+L K N 6751 543 744 alias terms [4.32076051e-128 +/- 1.24e-137] [1.91187037e-55 +/- 4.72e-64] [2.70555904e-23 +/- 3.57e-32] [5.53389050e-16 +/- 3.30e-25]
+measurement [2.04336208e-25 +/- 1.36e-34] held [9.65149e-4222 +/- 2.21e-4228]
+PASS all orders 270 543
+PASS scalar budgets assuming the stationary estimates and individual residual limits

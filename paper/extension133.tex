@@ -1,0 +1,278 @@
+\clearpage
+\sct{900\quad A larger chart by changing the degree weights}
+
+The critical family admits an improvement even when the charts
+$F_m$ themselves are left unchanged. The circle in Section 875
+brings the two parities to within $\pi$ of a resonance. We can
+separate them further in the variable used to invert the rows.
+We retain all physical, regularity and selection hypotheses of
+Sections 863 and 874--879. Write
+\[
+ D=\{v:|\Re v|\le3.82,\ |\Im v|\le\pi\},\quad
+ f(v)=v^2/600-.000046v^4,\quad E_j(h)=e^{j f(jh)}.
+\]
+Use the definitions of $a_j,b_j$ in Section 874, with two
+changes. Take the supremum over $jh\in D$, $|h|\le\delta$,
+and multiply each normalized coefficient inside that supremum
+by $E_j(h)$. Denote the results by $a'_j,b'_j$.
+
+\begin{theorem}[A weighted spatial estimate]\label{domain133}
+For sufficiently small fixed $\delta>0$,
+$\sum_{j\ge1}(a'_j+b'_j)t^j$ converges for $0<t<\sqrt{3.62}$.
+On $|h|\le.9/m$ the defect bound of Section 421 therefore
+holds with $a_*=3.13$ for all large $m$.
+\end{theorem}
+
+\head{Proof.}
+The parameter sets are nested. The slow denominator
+$1+(-1)^j e^{-(j-1)h/2}$ at $j\ge2$ has only the possible
+zero $h=0$, removable in the solution by Section 420.
+For the fast one use
+$8\Re\alpha(h)>(1+1/j)3.82$ for small $\delta$ and $j\ge2$.
+The inverse diagonal matrices on the boundary are bounded
+uniformly, since on $\partial D$ the limiting denominators
+of either parity are nonzero and only finitely many initial
+sets require the cap $\delta$. Thus Section 421 gives a small
+starting radius. In its induction the bound $|jh|\le5$
+suffices for the spatial Cauchy step, and the extra weights
+are at most exponential in $j$.
+
+\clearpage
+\sct{901\quad The modified inverse and its zeros}
+
+\head{Proof continued.}
+Replace $g_j$ by $E_j g_j$ in Section 874. Each delayed
+matrix coefficient $D_{j,i}$ acquires the factor $E_j/E_i$.
+For fixed $p$ and $i=j-2p$, Taylor expansion at $v=jh$
+gives
+\[
+ E_j/E_i=\exp(pQ(v)+O_p(j^{-1})),\qquad
+ Q(v)=2(f(v)+vf'(v))=.01v^2-.00046v^4 .
+\]
+This holds uniformly on $D$. For $v\in\partial D$ use
+the Taylor coefficients in $w$ of the inverse of
+\[
+ I+\Lambda z^j\exp(-e^{Q(v)}w/2).
+\]
+At a singularity, $we^{Q(v)}$ is either $-(j-1)h$ or
+$-8\alpha(h)-(j+1)h$, up to an integer multiple of $2\pi
+\mathrm i$. In the limit the distance of either set from
+zero is at least $|v|$ since $|\Im v|\le\pi$ and
+$8\alpha(0)>2(3.82)$.
+
+On the boundary, $|v|e^{-\Re Q(v)}>3.62$. In fact, writing
+$x=(\Re v)^2,\ y=(\Im v)^2$, the logarithm is
+\[
+ \tfrac12\log(x+y)-.01(x-y)+.00046(x^2-6xy+y^2).
+\]
+Fix $x=3.82^2$ or $y=\pi^2$ and vary the other coordinate.
+The derivative in that coordinate is convex, since the
+third derivative is $(x+y)^{-3}$. The first derivative is
+positive at zero and negative at the far end in both cases.
+The minimum is therefore at an endpoint. Before taking the
+logarithm the three endpoint values exceed $3.641,3.626$
+and $3.656$, respectively at the real axis, imaginary axis
+and corner. Compactness now gives a bound $C(3.62)^{-l}$
+on the inverse coefficients of order $l$ for all large
+$j$, uniformly on the boundary.
+
+\clearpage
+\sct{902\quad Paying for the change of weights}
+
+\head{Proof continued.}
+On the boundary multiply the actual lower rows at this
+same $h$, as in Section 875, now using the modified inverse.
+For each fixed $l$, replacing $(j-2l)h$ by $v$ costs $o(1)$.
+The new limiting coefficient at gap $2p$ in the shifted
+part is $z^j(-e^{Q(v)}/2)^p/p!$, up to $o(1)$.
+The same convolution gives identity on the diagonal and
+$o(1)$ at each fixed positive gap. Only the solution is
+continued through the boundary.
+
+For $j=\sum i_r$ and $M=\max i_r$, put $D_2=3.82^2+\pi^2$.
+Since $j^s-\sum i_r^s\le s j^{s-1}(j-M)$ for $s=3,5$,
+\[
+ \left|E_j\big/\prod E_{i_r}\right|
+ \le e^{\rho(j-M)},\qquad
+ \rho=.005D_2+.00023D_2^2<.26 .
+\]
+The same bound holds for $|E_j/E_M|$ even for a single
+column $M\le j$. Use the spatial Cauchy radius $5/\sqrt j$
+in large rows. This replaces $\mathrm e/16$ in Section 876
+by $e^{1+.52}/25$, whose product with $3.62$ is less than
+one. The dominated column estimate and the bound for the
+shifted series follow with the new weights.
+
+In the nonlinear sum designate a largest input $M$.
+The cost of the new factors is at most $e^{.26 i}$ per
+remaining input of degree $i$. Put $u_i=(a'_i+b'_i)t^i$.
+Assume convergence at $t e^{.26}/\sqrt2<t$. If $M\ge m_0$
+the sum paid for another input is bounded by
+\[
+ \sum_{i\ge1} u_i e^{.26i}\max(2,1+m_0/i)^{-i/2}=o(1)
+ \qquad(m_0\to\infty)
+\]
+by dominated convergence.
+
+\clearpage
+\sct{903\quad Recovering the unweighted chart}
+
+\head{Proof continued.}
+For $s$ inputs, the possible $s$ choices of the largest
+one only multiply the bound by $s$. The extra cost of
+the row inverse is at most $\sum_l C(t^2/3.62)^l$.
+Thus with $A_n=\sum_{i\le n}a'_it^i$ the nonlinear charge
+with $M\ge m_0$ is $o(1)A_n$ uniformly in $n$ by summing
+the exponential analytic bounds over $s\ge2$. With
+$M<m_0$ the extra factor is only exponential in total
+degree, dominated by the retained inverse square root of
+the factorial as in Section 876. Absorption and iteration
+from the starting radius prove the first claim.
+
+For $j\le m$ and $|h|\le.9/m$ one has
+$|E_j|^{-1}\le e^{\eta j}$ with
+$\eta=.9^2/600+.000046(.9)^4$. Take $t=\sqrt{3.619}$.
+Then $t\sqrt{\mathrm e} e^{-\eta}>3.132$. On the spatial
+circle of radius $3.13/\sqrt m$ both arguments have modulus
+at most $3.131/\sqrt m$ eventually. Each degree $j\le m$
+of the original chart at either argument costs at most
+\[
+ C j^{1/4}(3.131/3.132)^j(j/m)^{j/2}
+\]
+by Stirling. Removing a fixed prefix through degree $L$
+leaves $O_L(m^{-(L+1)/2})$ by retaining $L+1$ powers
+of $\sqrt{j/m}$ in the tail. The whole sum is
+$O(m^{-1/2})$. Schwarz applied to the residual and to
+nested differences gives the stated defect estimate and
+the corresponding bounds on all smaller circles.
+\hfill$\square$
+
+This improvement uses a narrower mesh disk in the defect
+bound. It suffices for both terminal degrees in the
+consecutive-cutoff argument below.
+
+\clearpage
+\sct{904\quad Shorter chains for the stationary response}
+
+Use the trials of Section 877, retaining the degree $3j$
+at site $j$. For $d\ge4.3$ fixed let
+\[
+ n_k=\max(j_0,\lceil dk\rceil),\qquad
+ \nu(d)=1.568d-\log(d\mathrm e A/.28),\qquad A=2\pi^2.
+\]
+Keep the definitions of Sections 871--872, with exact
+lower coefficients.
+
+\begin{theorem}[Shorter remote cutoff]\label{short133}
+For every $0<\tau<\nu(d)$, as $k\to\infty$,
+\[
+ \sum_{j\ge n_k}(|t_{j,k}|+|L_j q_{j,k}|)
+   =O(e^{-\tau k}).
+\]
+The same error bound holds for $G_k$ from the independent
+stationary solve of Section 879 with terminal site $n_k$
+and degree $3n_k$. One may take $\tau=.02,.70,.97$ at
+$d=4.3,4.8,5$ respectively. Thus $d=4.8$ already suffices
+for the $O(2^{-K})$ error in the square root of the
+adverse energy of Theorem~\ref{remote132}.
+\end{theorem}
+
+\head{Proof.}
+On $|Z|\le.28/(n+1)$ for $n\ge n_k$ the prescribed
+degree-$k$ position is still $Y_c+O(1/n)$ by the
+factorial ratio test of Section 877. The same clock
+estimates apply for free positions in a fixed disk.
+For $i\le n+1$ distant, $|h(i+Y)|\le.2805$ eventually.
+For $|v|\le u=.2805$,
+\[
+ \Re\frac{e^v-1}{v}\ge (1-e^{-u})/u>1/1.147.
+\]
+Indeed on a circle of radius $a\le u$ the real part
+of the exponential is minimized at $-a$. The angular
+derivative on the upper semicircle has sign given by
+$-\sin(\theta+a\sin\theta)\le0$. Integrate along the
+segment to get the inequality.
+
+\clearpage
+\sct{905\quad A uniform terminal exponent}
+
+\head{Proof continued.}
+The same inequality at $-v$ keeps $p_0$ in the clock
+proof away from zero and the cut. Thus the logarithmic
+fixed point and the $O((1+\log i)/i)$ correction in
+Section 878 hold uniformly, giving $|\xi_i|^2\le1.147/i$
+at all sufficiently distant sites.
+
+At site $n$ compare terminals of degrees $3n$ and
+$3(n+1)$. Both obey $m|h|\le.9$ for $n$ large. By
+Theorem~\ref{domain133} the limiting upper bound on the
+spatial ratio is $\sqrt{3(1.147)}/3.13$. The negative
+of three times its logarithm exceeds $1.569$.
+The one-step defect and nested difference therefore
+cost $O(e^{-1.569 n})$. The fixed-degree tube argument
+of Section 878 and \texttt{Uniform132.md} uses only
+$|h|=O(1/i)$, $|\xi_i|=O(i^{-1/2})$, the common low
+terms in the moving frame and the fixed-prefix tail
+estimate proved above. Thus the product costs at most
+a fixed power of $n$, giving $O(e^{-1.568 n})$ after
+transport. Comparison with a sufficiently large fixed
+degree for each prescribed jet identifies the limit
+as in Section 878. The constants for the consecutive
+differences are uniform in the jet order.
+
+Cauchy extraction now costs $((n+1)/.28)^k$. With
+$n\ge dk$ the ratio between consecutive bounds is
+at most $\exp(-1.568+1/d)<.27$. As in Section 879,
+the additional $j^{3/2}$ allows the same summation
+up to a constant factor. The resulting bound is
+\[
+ O\big(W_k n_k^{3/2}e^{-1.568 n_k}
+              ((n_k+1)/.28)^k\big)=O(k^2e^{-\nu(d) k}).
+\]
+The function $\nu$ increases on the stated range.
+At $d=4.8$ the norm loss is $O(\sqrt K e^{-.70K})$,
+which is $O(2^{-K})$.
+
+\clearpage
+\sct{906\quad Independent solve and sampling cost}
+
+\head{Proof continued.}
+At free position transport each difference to the
+regular seed uniformly on a fixed position disk about
+$Y_c$. On a smaller disk the estimates also hold for
+the position derivatives by Cauchy. The finite remaining
+steps are regular and cost a constant. At zero mesh
+the limiting stationary pair has invertible Jacobian.
+Fix a sufficiently late initial cutoff, then restrict
+to sufficiently small mesh for that cutoff. The sum of
+the later differences on each common shrinking disk
+keeps the stationary equations and their first derivatives
+in the same implicit neighborhood. In particular the
+solutions there are holomorphic and cost at most a fixed
+multiple of the equation perturbation. The same holds
+after transforming the position by Section 839 since
+$a(0)=2$. At each fixed order the limiting jet solves
+the stationary equations by coefficientwise convergence
+and the common Jacobian. The Cauchy calculation above,
+now without the spatial row factor, proves the assertion
+for $G_k$.\hfill$\square$
+
+\head{A shorter version of Theorem~\ref{samplingblock132}.}
+For $K-2\le k<2K$ use a single chain of length $10K$,
+degree $30K$. On radius $R=.28/(10K)$ its transformed
+position is uniformly bounded by the preceding argument.
+Use $L=\lceil2.6K\rceil$ equally spaced readings at
+$R e^{-5.88}$, with absolute errors at most $e^{-27K}$.
+Then the weighted coefficient error is $O(e^{-1.5K})$
+and the error in each parity energy norm is $O(4^{-K})$.
+
+Indeed the terminal cost through $2K$ is $O(e^{-1.94K})$
+by monotonicity of the coefficient majorant at fixed
+cutoff. The weight $W_k/R^k$ increases through $2K$ and
+is $O(\sqrt K\exp(2K\log(5\mathrm e A/.28)))$. Twice
+this logarithm is less than $13.731$. The alias and noise
+terms before weighting are $O(e^{-15.288K})$ and
+$O(e^{-15.24K})$, respectively. Section 882 now applies.
+These are asymptotic estimates with the specified reading
+accuracy. Neither a finite threshold nor a bound on the
+remaining signed response is inferred.

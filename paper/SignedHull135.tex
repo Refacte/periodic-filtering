@@ -1,0 +1,82 @@
+\clearpage
+\sct{968\quad Keeping the measured reserve and the prediction}
+
+Consider the physical prediction $\Delta_i=z_i-r_i z_{i-1}$
+of Section 855 in consecutive numbering on a parity.
+Let $z_0$ be given, and split
+$\Delta_i=\widehat\Delta_i+\eta_i$ with arbitrary fixed
+predictions. Put $P_i=P_i(r)$ as in Section 966,
+including $P_0=\prod_{j=1}^m r_j$.
+
+\begin{theorem}[Signed terminal envelope]\label{signedHull135}
+For $\sum_{i=l}^m (\eta_i)_-^2/(1-r_i^2)\le B_l$
+on each suffix, the smallest possible $z_m$ over the
+errors is
+\[
+ P_0z_0+\sum_{i=1}^m P_i\widehat\Delta_i
+       -\sum_{i=1}^m q_i\sqrt{\lambda_i}.
+\]
+Use the same hull as in Theorem~\ref{hull135}, now with
+$q_i=(1-r_i^2)P_i^2$ for \emph{every} $i$.
+In particular $C_1=1-P_0^2$. For affine budgets
+$B_l=B+a^2\sum_{i=l}^m\alpha_i$, $B,a\ge0$, the envelopes
+for all ends through $n$ take $O(n)$ arithmetic operations,
+comparisons and square roots.
+\end{theorem}
+
+\head{Proof.}
+Unroll the recursion. The loss is at most
+$\sum_i\sqrt{q_i}(\eta_i)_-/\sqrt{1-r_i^2}$.
+Apply Section 967 with equality in the first weight
+comparison. Equality in the final bound follows by taking
+$\eta_i=-(1-r_i^2)P_i\sqrt{\lambda_i}$ since the costs
+are the hull increments. This concerns the specified
+error constraints at one end. Physical errors may obey
+additional relations.
+
+With the restart of Section 955, $z_0>5.7809$ on both
+parities. Lower bounds above $-1$ through the last
+step below the cutoff would suffice on the hypotheses
+of Sections 855--856 and 939. The remaining error
+budgets are still required.
+
+\clearpage
+\sct{969\quad One moving index for all affine budgets}
+
+\head{Proof continued.}
+Use positive prefix products $p_j=\prod_{i=1}^j r_i$.
+Write $T_j=p_j^{-2}$, $S_j=a^2\sum_{i=1}^j\alpha_i$.
+Starting with $p_0=1$, the slopes
+\[
+ h_j=\frac{S_j-S_{j-1}}{T_j-T_{j-1}}
+     =a^2\left(\frac{p_j}{1+r_j}\right)^2
+\]
+are nonincreasing since $r_{j+1}(1+r_j)<1+r_{j+1}$.
+For the end $m$ let $j$ be the largest minimizer of
+\[
+ g_m(i)=\frac{B+S_m-S_i}{T_m-T_i},\qquad 0\le i<m.
+\]
+Indeed the hull points other than the origin are
+$(p_m^2(T_m-T_i),B+S_m-S_i)$. Its first segment reaches
+the point for $j$. All subsequent data lie on the hull
+since their successive slopes are
+$h_j/p_m^2,h_{j-1}/p_m^2,\ldots$ and the first is at
+least the initial slope by minimality, when $j>0$.
+Thus the subtracted sum is
+\[
+ \sqrt{(1-P_j^2)(B+S_m-S_j)}+a(P_j-P_0)
+\]
+by telescoping the earlier terms $a(1-r_i)P_i$.
+
+Starting at zero, advance the index while the next is
+available and has no greater value. Indeed $g_m(i)$ is
+a weighted average of $h_{i+1}$ and $g_m(i+1)$.
+Once the latter exceeds the average, it also exceeds
+$h_{i+2}$ if available, so all following comparisons
+increase strictly. An advance stays valid at later ends
+since $g_{m+1}(i+1)$ averages $g_m(i+1)$ with
+$h_{m+1}\le h_{i+1}$. Retain the index across ends.
+At most $n-1$ advances and $n$ failed tests suffice.
+Keep the predicted state by its recursion. This proves
+the count using linear storage, excluding bit costs.
+See \texttt{signedhull135.py}.\hfill$\square$

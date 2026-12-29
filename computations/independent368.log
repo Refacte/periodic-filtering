@@ -1,0 +1,2 @@
+PASS direct phase 370, direct sum kernels, midpoint residual <1e-45
+max defect [0.9834831946 +/- 3.14e-11] coefficient cost [0.8717029184 +/- 3.43e-11] min slack [2.900908910 +/- 1.44e-10]

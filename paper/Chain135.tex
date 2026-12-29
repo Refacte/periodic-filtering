@@ -1,0 +1,205 @@
+\clearpage
+\sct{974\quad One effective finite chain at arbitrary order}
+
+Use $J,M_0,M,L$ as on the preceding page. At position $Y$
+take the terminal $F_L$ at $M$ and solve downwards.
+Use the two stationary conditions of Section 839
+and the branch below. Denote the resulting weighted
+output including the same gauge by $G_k^{M,L}$.
+
+\begin{theorem}[Uniform finite replacement]\label{chain135}
+For every integer $K\ge270$ this construction exists on
+$|Z|\le.55/M$ and
+\[
+ |G_k-G_k^{M,L}|<3^{-K}\qquad(270\le k\le K).
+\]
+Only the finite stationary problem is needed as input,
+with no lower physical coefficients supplied.
+\end{theorem}
+
+\head{Proof.}
+First take any cutoff $n\ge M$, keeping $L$ fixed,
+on $|Z|\le.55/n$, $|Y|<3$. This disk lies inside every
+$a_j$ through $n$ in Section 890. Compare the upper chain
+starting instead with $F_{2001}$ at $n$. On the scalar
+disk the construction of Section 893 applies with
+no change-of-radius cost. Its discrepancy from
+$F_{2001}$ at $M_0$ is at most $.2 M_0(.25)^{2002}$
+in moving coordinates, and propagation to $J$ costs
+at most $(M_0/J)^{33}$. Use these same bounds on all
+intermediate segments, with the Section 893 walls.
+
+For the change of terminal at $n$, the price in Section
+973 propagates to any $j$ down to $J$ with factor
+$(n/j)^{33}$. It stays below $10^{-850}$ for $j\le M_0$
+and below $10^{-899}(M_0/j)^{50}$ above $M_0$.
+These bounds fit the derivative reserve of Section 893
+even with the conversions there. Indeed the reference
+wall and chart tail there use less than half of $.001/j$
+by the displayed radii and powers. Continue along the
+terminal segment by first exit. All estimates also hold
+for averaged derivatives on the comparison segments.
+
+\clearpage
+\sct{975\quad The moving boundary and the stationary equations}
+
+\head{Proof continued.}
+In the constant frame at $J$ the change $E_n(Y)$ from
+the fixed $M_0,2001$ return is below $10^{-800}$ including
+the factor nine. The scalar map $Y(T)$ from Section 660
+has $|Y(T)|<1.84$ and gain at most $3\cdot10^{10}$
+in the maximum norm on $\|T\|\le10^{-56}$.
+Use the trial position bound $1.83$ and the scalar
+displacement $10^{-36}$ there. Cauchy on position
+circles of radius $1/2$ gives a gain below $10^{-780}$
+for $T\mapsto E_n(Y(T))$. This constructs the stationary
+solution holomorphically. Differences of fixed points
+cost at most $1.001$ times the difference of forcings
+at a common position.
+
+Compare cutoffs $n,n+1$ on $|Z|\le.55/(n+1)$.
+At site $n$ the chart residual uses the exact delayed
+argument. Take independent spatial radius $.699/\sqrt L$
+in Section 892 with $u=.0012$ and
+$h_*=.55/(M-.55)$. Both chart inputs fit $.70/\sqrt L$,
+and $.55/M<3/L$. Thus $t=.113$, $H=26$ suffice there.
+All spatial orders through $L$ vanish. With
+\[
+ q_n=\left(\frac{1.155\sqrt L}{.699\sqrt n}\right)^{L+1}
+ \le (.585)^{24K}(M/n)^{12K+1},
+\]
+the discrepancy at $n$ costs at most
+$2H q_n/(1-.585)<126q_n$ in the moving frame.
+Indeed both the exact backward step and the proposed
+chart are already in the derivative box, so use the
+averaged current inverse of norm two. Transport to $j$
+costs at most $(n/j)^{33}$.
+At $J$ convert at cost nine, close the fixed point,
+then use $2(88008)$ for the stripped output or
+$3\cdot10^{10}$ for position. Their consecutive changes
+are at most $3\cdot10^8 q_n(n/J)^{33}$ and
+$4\cdot10^{13}q_n(n/J)^{33}$ respectively.
+
+\clearpage
+\sct{976\quad Summing the increments without a common disk}
+
+\head{Proof continued.}
+For fixed $K$ the limits of the jets through $K$ are
+the selected ones. Indeed Section 873 allows a fixed
+chart with $(L+1)/2>K+8$ and here even the power 33
+leaves ample room. More explicitly, with position free,
+compare on the smaller disks of that identification
+proof to the chart of degree $2K+40$ at $n$.
+The discrepancy starts at spatial degree $2K+41$.
+At fixed $K$ it is $O_K(n^{-K-20.5})$, and the
+$O_K(n^7)$ transport there followed by extraction still
+sends it to zero. Use a smaller position disk for derivatives
+and the same comparison at every fixed site. Substitution
+and stationary elimination commute with these limits by
+finite triangular operations and the invertible leading
+Jacobian of Section 661. No common mesh disk for all
+cutoffs has been assumed.
+
+Cauchy for a coefficient of order $k\le K$ costs at
+most $((n+1)/.18)^k$. For $270\le k\le K$,
+\[
+ W_k((n+1)/.18)^k
+ \le (K+1)57700^K(n/M)^K .
+\]
+Indeed $k!\ge(k/\mathrm e)^k$, $\mathrm e A<54$, and
+$(C/k)^k$ increases up to $K$ for $C=54(M+1)/.18$.
+Use
+\[
+ \sum_{n\ge M}(M/n)^{11K-33}
+ \le1+M/(11K-34)<19 .
+\]
+In particular even with the larger prefactor
+$10^{15}$ the total is bounded by
+\[
+ 19\cdot10^{15}(K+1)(M/J)^{33}
+       \big(57700(.585)^{24}\big)^K<3^{-K}.
+\]
+The parenthesis is less than $1/6$. The prefactor
+is below $2^K$ at 270 and its step ratio is at most
+$1.004^{34}<2$. See \texttt{Uniform135.lean}.
+This proves the result.\hfill$\square$
+
+\clearpage
+\sct{977\quad Effective signed error at every cut}
+
+Use the trial of Section 896 at the predicted position
+$Y^0$ through degree $k$, with the exact lower jets,
+inserting the $k$th coefficient from $F_L$ for all
+$j\ge M$. Continue that slot downwards by the exact regular
+maps. Keep $M=192K$, $L=24K+1$.
+
+\begin{theorem}[Uniform signed replacement]\label{cuts135}
+For every $272\le k\le K$ and every $m\ge j_0$,
+\[
+ |C^{\rm fin}_{m,k}-\Delta_k|<3^{-K},\qquad
+ |B_{m,k}-\Delta_k|<3^{-K}.
+\]
+For the first bound at $m\ge M$ an additional factor
+$(M/m)^{11K-35}$ may be included.
+\end{theorem}
+
+\head{Proof.}
+First put $r=.18/M$ and bound the physical position jet
+through $K$ in coefficient sum norm at $r$. The first
+cutoff costs $1.84/(1-.18/.55)<2.74$ by Cauchy.
+For each increment the sum of the first $K+1$ extraction
+factors including $r^i$ is at most $(K+1)(n/M)^K$.
+Thus the remaining cost is below $10^{-1100}$ by the
+preceding sum without $57700^K$. This yields
+$\|Y\|_r<2.75$ and $\|Y/a\|_r<1.38$.
+
+In Section 897 change the top predicted slot only.
+The transferred term costs less than
+$ r^2 K^2(1.38+1)/19^2<10^{-7}$
+since Section 569 bounds $r^{k-2}|q_{k-1}|$ by one.
+The reserve uses $r^k/W_k\le
+5\cdot10^9(.18/(192\cdot19))^k<10^{-1000}$.
+Also $r^k |q_{k+1}|<10^{-1000}$ by the same gauge bound.
+Thus $\|Y^0\|_r<2.8$, including multiplication by $a$.
+This proof of the position input uses no physical signs.
+
+\clearpage
+\sct{978\quad Projection at the moving cut}
+
+\head{Proof continued.}
+For $m\ge M$ compare the chart at $m$ with the selected
+solution at the \emph{same} $Y^0$. Telescope the upper
+increments for $n\ge m$, now on $|Z|\le.18/(n+1)$.
+Each costs $126 q_n(n/m)^{33}$ in the moving frame
+at $m$. For the order-$k$ projection first multiply by
+$P(s_m(0))^{-1}P(s_m(Z))$ as in Section 897.
+The factor costs below $1.01$, and the critical row
+costs less than $m^{3/2}$. Therefore the absolute
+projected and normalized tail costs at most
+\[
+  130m^{3/2} W_k \sum_{n\ge m}
+          ((n+1)/.18)^k q_n(n/m)^{33}.
+\]
+Here the bound is for the projected slot, not a
+coefficient in the varying frame. For $m\ge M$,
+$m^2\le (m/J)^{33}$. In particular the preceding
+estimate with $m^{3/2}$ replaced by $m^2$ costs at
+most the sum in Section 976 with prefactor 130 and
+the extra factor $(M/m)^{11K-35}$. Indeed sum the
+decreasing power starting at $m$, using
+$1+m/(11K-34)\le19m/M$. This decay justifies the
+boundary limit in Section 873, also for the unprojected
+slot by the earlier estimate. Hence the projected sum
+equals $D_m=L_m h_m/c_k$ by Section 896.
+
+For $m<M$, $D_m=D_M$. The scalar tail uses the
+additional summation by parts of Section 898.
+The bound for $B_{m,k}-\Delta_k$ costs at most
+$2/\lambda_M<2.006$ times the uniform bound for $D_m$.
+Even this factor fits inside $10^{15}/130$.
+\hfill$\square$
+
+This controls a trial requiring exact lower jets.
+Theorem~\ref{chain135} independently gives a finite
+alternative without those inputs. Neither error estimate
+controls the size of the finite signed response itself.

@@ -1,0 +1,26 @@
+Toolchain leanprover/lean4:v4.30.0-rc2
+PASS SharpLower.lean 705e97e41e5346ad0dd9bd2af5eea0450277f88557fa5a90ae9871a3d67e43b5
+'Periodic.Sharpness.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.noKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.raise_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.raise_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.add_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.scale_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.periodic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.mu_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.three_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.future_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.sum_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.Sharpness.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay, one local module with trusted imports
+PASS 22 statements, including one adapted predecessor

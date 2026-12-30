@@ -1,0 +1,232 @@
+\section{Overlapping windows on periodic patterns}\label{sec:periodic}
+
+Let $k=\lfloor B/8\rfloor$ and suppose $k\ge100$. Write
+$F(v)=10v^3-15v^4+6v^5$ on $[0,1]$, continued by zero and one
+on the left and right. Put
+\[
+ \chi(x)=F((x-4k)/k),\quad \psi(x)=\chi(x)-\chi(x-1),\quad
+ p_0=(1-\chi)\rho,\qquad p_i(x)=\psi(x)\lambda_i e^{-\lambda_i x}.
+\]
+Optimize $p_0$ on $[0,5k]$ and $p_i$ on $[4k,5k+1]$ by
+Lemma~\ref{lem:clip}. Apply these finite rules $L_i$ at the indicated
+lags. At query $l$ set
+\[
+ Z_i[l]=L_i[l]+e^{-\lambda_i}Z_i[l-1],\qquad
+ \widehat Y[l]=L_0[l]+\sum_{i=1}^n c_i Z_i[l].
+\]
+Summing translates with their discounts replaces $\psi$ by $\chi$
+by telescoping. Thus the densities sum to $\rho$. Beyond the windows
+each section has a geometric tail with one-step ratio $e^{-\lambda_i}$,
+so the rule belongs to $\mathcal F_{B,n}$ with
+$P(X)=\prod_i(X-e^{-B\lambda_i})$ for the stride in \eqref{eq:class}.
+By subadditivity,
+\begin{equation}\label{eq:ov}
+ H\le C_D(p_0)+\sum_i\frac{c_i C_D(p_i)}{1-e^{-\lambda_i}}=:T .
+\end{equation}
+We prove $T\le(1+C/k^2)R$. All comparison constants here and in the
+next section are absolute. The challenge is to pay for a smooth join
+uniformly even when several samples in a period almost coincide.
+
+\subsection{Controlling slope by the cost defect}
+For an optimal finite or periodic kernel let $I$ be an interior unit
+period with one neighboring period available on each side. Let $P$ be
+the maximum density and $V$ the integral of $|K|$ over these three
+periods. Then
+\begin{equation}\label{eq:local}
+ \sup_I|K|\lesssim P+V.
+\end{equation}
+Indeed on a gap of length $h$ the kernel differs from its linear
+interpolant by at most $Ph^2/8$. The absolute integral of the interpolant
+is at least $h/4$ times the larger absolute endpoint value. In each
+neighboring period one can therefore find a knot of size at most
+$4V+P$. Between the two knots suppose the largest absolute knot
+value $M$ exceeds $40P+8V$. At an interior knot of modulus at least
+$.9M$, the sign agrees with that knot on the first $2/5$ of each
+incident gap, since $.9(3/5)-2/5>1/16$. These pieces carry more
+than half the hat integral. By the chord-slope identity for the
+witness a positive such knot cannot have a positive tap, and a
+negative such knot cannot have a negative tap. A positive maximum
+requires a positive tap by strict convexity on the incident gaps.
+Around a negative minimum take the nearest knots with heights at
+least $-.9M$ on either side. Between them $K''\le P$ distributionally.
+Chord comparison gives $M\le .9M+16P/8$, a contradiction.
+In particular $\|K_*\|_\infty\lesssim1$.
+
+For a clipped feasible $g$ put $y=g-g_*$ and define a positive measure
+on its record by
+\[
+ \mu(J)=\int_J|K_*||y''|+\sum_{x\in\Lambda\cap J}|\beta_x^* y(x)|.
+\]
+Use periodized taps. Each term is precisely the corresponding loss
+against the unit-density optimal pair, by complementarity.
+
+\begin{lemma}[Velocity estimate]\label{lem:velocity}
+Let $I$ be one period and $G$ its enlargement by ten periods on both
+sides. Assume all 21 periods lie in the record.
+For any bounded nonnegative measurable $W$ on $I$,
+\[
+ |\{x\in I:|y'(x)|>2u\}|\le \mu(G)/(\delta u^2)\quad(u>0),
+ \qquad \int_I W|y'|\le4\sqrt{\|W\|_\infty\|W\|_1\mu(G)/\delta},
+\]
+where $\delta=10^{-5}$.
+\end{lemma}
+\begin{proof}
+Since $|y'|,|y''|\le2$, take $0<u<1$. Analyze one component
+$J=(a,b)$ of $y'>u$ in the interior of $G$ reaching $y'>2u$ on $I$.
+For the negative case replace $y$ by $-y$. At a minimizer $z$ of
+$|y|$ on $\overline J$, we have $|y(t)|\ge u|t-z|$ throughout $J$.
+On the left and right of $z$ extrapolate the curvature-one quadratics
+from $a+$ and $b-$ respectively. On its own side each quadratic $q$
+satisfies
+\[
+ |K_*-q|\le\mu(J)/u,\qquad
+ |K_*'-q'|\le\mu(J)/(u|t-z|).
+\]
+The first holds at $z$ by continuity from the indicated side.
+The second estimate is for nonknots distinct from $z$. Each jump
+crossed in extrapolation is charged at a lever arm no greater than
+its distance to $z$. No jump at $z$ or the endpoints is needed.
+
+If $J$ touches the guard boundary and $\mu(J)<\delta u^2$, one
+quadratic approximates the kernel within $\delta$ on length at least
+five. The set $|q|\le\delta$ has length at most $4\sqrt\delta$.
+Its complement there has a component longer than one. On it $g_*''$
+would have constant sign and modulus one, contradicting $|g_*'|\le1/2$.
+
+Otherwise, for an interior component let $\alpha,\gamma$ be the
+infimum and supremum of $\{y'>2u\}\cap J$ and set $L=\gamma-\alpha+u$.
+Suppose $\mu(J)<\delta u^2 L$. On each of $[a,\alpha]$ and $[\gamma,b]$
+the integral of $|y''|$ is at least $u$. The part with $|K_*|>2\delta uL$
+contributes less than $u/2$. This leaves at least length $u/4$ in the
+small-kernel set on each end. Discard the nearest $u/8$ to $\alpha$
+or $\gamma$, respectively. Splitting at $z$ and the two vertices leaves
+on some monotone quadratic branch a subset of length at least $u/32$.
+Choose there two nonknots distinct from $z$ separated by at least
+$u/64$. At both, $|q|\le3\delta uL$. At the point nearer the vertex,
+$|q'|\le384\delta L$ by the secant slope.
+
+Call the two selected near-vertex points $x_1<x_2$ and put
+$d=x_2-x_1\ge L/4$. The points must be on opposite sides of $z$
+since a single quadratic's derivative increases at unit speed.
+At $x_i$ we have $|q|\le48\delta d^2$ and $|q'|\le1536\delta d$.
+The extrapolations at $z$ differ by at most $32\delta d^2$, so
+\[
+ |(z-x_1)^2-(x_2-z)^2|\le4000\delta d^2 .
+\]
+Both distances are in $[.48d,.52d]$. Completing squares gives,
+on the corresponding side,
+\[
+ K_*(t)\ge(t-x_i)^2/4-(64\delta+1536^2\delta^2)d^2 .
+\]
+Here $64\delta+1536^2\delta^2<.06^2/4$. At nonknots on the left
+and right at distances between $.01d$ and
+$.02d$ from $z$, the derivative bounds give $K_*'>d/3$ and
+$K_*'<-d/3$, respectively. A positive tap between them is necessary.
+Indeed the derivative error from jumps is at most $1600\delta d$,
+and $.48-.02-(1536+1600)\delta>1/3$. At the positive tap $g_*=0$.
+Travel in a direction with nonnegative initial derivative until the
+next sample. The starting tap is within $.02d$ of $z$, so even
+upon crossing $z$ at most one of the two strips $|t-x_i|\le .06d$
+can be met. Negative curvature is possible only inside that strip,
+of length $.12d$, starting at distance at least $.4d$. If the next
+sample lies strictly beyond the corresponding endpoint of $J$,
+that endpoint is a nonknot and its
+quadratic continues exactly until that sample, with the same strip
+bound. The height after distance $s>0$ is at least
+\[
+ s^2/2-.24d(s-.4d)_+>0 ,
+\]
+since the right side increases for $s\ge .4d$. This contradicts the
+sample constraint.
+
+Thus an interior component costs at least $\delta u^2 L$, and a
+boundary component at least $\delta u^2$. Sum over the disjoint open
+components for both signs. Integrating the smaller of $\|W\|_1$ and
+$4\|W\|_\infty\mu(G)/(\delta t^2)$ over $t>0$ gives the second bound.
+\end{proof}
+
+\subsection{Two weighted comparisons}
+Let $w$ be nonnegative, $C^{1,1}$ on the line and supported in
+the record. Write $L=\|w''\|_\infty$ and let $N$ count the periods
+in its supporting interval. Testing $wy$ against the periodic kernel gives
+\begin{equation}\label{eq:weighted}
+ \int wy=-\int w\dd\mu+2\int w' K_* y'+\int w''K_*y
+       \le-\tfrac12\int w\dd\mu+C N E L .
+\end{equation}
+Indeed on $I_j=[j,j+1]$ with full guard $G_j=[j-10,j+11]$ let
+$m_j=\min_{G_j} w$, $P_j=\mu(G_j)$. Nonnegativity gives
+$|w'|^2\le2Lw$ by taking a Taylor step $-w'/L$ when $L>0$.
+Starting at a guard minimum gives $|w'|\lesssim\sqrt{Lm_j}+L$.
+Without a full guard use $|w'|\lesssim L$ from the record end.
+Lemma~\ref{lem:velocity} with $W=|K_*|$, \eqref{eq:local} and
+$\int_{I_j}|K_*|\le E$ bound the middle charge by
+$C(\sqrt{Lm_j E P_j}+LE)\le m_jP_j/100+C'LE$ on a guarded cell.
+Use the velocity estimate for the square-root term only. For
+the additive $L$ term use $|y'|\le2$ and the integral bound $E$.
+Each point belongs to at most 22 guards, counting endpoints.
+The last integral costs $O(NLE)$.
+
+Since $F''$ is Lipschitz, $\|\psi^{(r)}\|_\infty\lesssim k^{-1-r}$
+for $0\le r\le2$. For $w=p_i$,
+$L\lesssim\lambda_i e^{-4k\lambda_i} k^{-3}(1+k\lambda_i)^2$.
+Apply \eqref{eq:weighted} to the clipped maximizer on this window.
+After discounting, the price above $\int p_i g_*$ is at most
+$C E S_i e^{-(4k-1)\lambda_i}(1+k\lambda_i)^2/k^2$.
+Thus for a clipped prefix optimizer $g_0$,
+\begin{equation}\label{eq:mainjoin}
+ T\le \int p_0g_0+\int\rho\chi g_*+O(ES/k^2).
+\end{equation}
+Here we used periodicity to sum translates. We also use, for $x\ge k$,
+$|\rho^{(r)}(x)|\lesssim S/k^{r+1}$, $0\le r\le2$. After division
+by $c_i S_i$ each term is bounded by
+$\lambda_i^{r+1}e^{-(k-1)\lambda_i}$.
+
+\paragraph{Local price at the join.}
+Take an optimal kernel $K_{T_0}$ and clipped witness $g_T$ on a long
+integer record $[0,T_0]$ with $T_0\ge8k$ and $C_{T_0}\le2R$.
+For $2k\le j<3k$ define
+$d_j=\rho(j+11)$, $\sigma=(S+R)/k^2$ and
+$V_j=\int_{j-1}^{j+2}|K_{T_0}|$. Then
+\begin{equation}\label{eq:localprice}
+ V_j\lesssim E d_j+R/k^2,\qquad
+ \sup_{I_j}|K_{T_0}|\lesssim d_j+\sigma .
+\end{equation}
+To see this put $\theta=e^{-a\sqrt{1+(x-j)^2}}$, $a=1/16$, and
+$\zeta=\theta F(x-1)$. Test $\zeta g_T$ in the finite identity to get
+\[
+ \int\zeta|K_{T_0}|\le\int\zeta\rho g_T+
+ \int |K_{T_0}|(2|\zeta'g_T'|+|\zeta''g_T|).
+\]
+The omitted tap term is nonnegative. Terms differentiating $\theta$
+alone cost at most $(5a/4+(a+a^2)/4)\int\zeta|K_{T_0}|$. Derivatives
+of the fixed cutoff cost $O(e^{-a(j-2)}R)$. The first integral
+is at most $CE\sum_{l\ge1} e^{-a|l-j|}\rho(l)$ by the positive
+envelope. Terms $l<k$ cost $O(ES e^{-ak})$. For the rest use
+$\rho(l)\le d_j+CS(|l-j|+11)/k^2$ by the density derivative bound.
+Absorption and \eqref{eq:scale} give the first inequality, since
+$\zeta$ is bounded below on the three periods. Use \eqref{eq:local}
+for the second.
+
+\paragraph{Closing the comparison.}
+Set $\eta(x)=F((x-2k)/k)$, $w=\rho(\eta-\chi)$ and $y=g_0-g_*$.
+The two integrals in \eqref{eq:mainjoin} sum to $\int\rho f+\int wy$
+for $f=(1-\eta)g_0+\eta g_*$, continued by $g_*$.
+We have $\|w''\|_\infty\lesssim S/k^3$. Equation~\eqref{eq:weighted}
+therefore retains a credit $\tfrac12\int w\dd\mu$ at cost $O(R/k^2)$.
+The heights of $f$ satisfy the sample box. Its excess curvature costs
+at most $\int_{2k}^{3k}|K_{T_0}|(2|\eta'y'|+|\eta''y|)$ in the finite
+dual test. The second term costs $O(R/k^2)$.
+
+On the relevant guards $\chi=0$. Put $a_j=\min_{G_j}\eta$, so
+$m_j\ge d_j a_j$ and $|\eta'|\lesssim\sqrt{a_j}/k+k^{-2}$ on $I_j$.
+For $d_j<\sigma$, the crude velocity bound and \eqref{eq:localprice}
+give a total $O(R/k^2)$, since $E(S+R)\lesssim R$. Otherwise the
+first term on a cell costs, by Lemma~\ref{lem:velocity},
+\[
+ C\sqrt{a_j d_j P_j V_j}/k+C V_j/k^2
+ \le m_j P_j/100+C' V_j/k^2 .
+\]
+Use $\sum V_j\le3\int |K_{T_0}|$ and the guard multiplicity.
+This uses less than the retained credit. Let $T_0\to\infty$.
+The bounded tail of $f$ vanishes and $C_{T_0}\to R$, proving
+the periodic upper bound.

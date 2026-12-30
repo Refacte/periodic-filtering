@@ -1,3 +1,19 @@
+# Minimax recursive filters and binary location estimates
+
+**Henry Shin · Research preprint and supplements · 30 December 2026**
+
+[Article](article/Article.pdf) · [Complete guide](article/README.md) · [Lean proofs and scope](article/Lean-guide.md) · [Numerical examples](article/benchmark/README.md)
+
+The [main article](article/Article.pdf) studies the relative cost of implementing minimax filters on periodic and uniform grids. For the boundary problem start with [balance costs and acceleration](article/Notes/Acceleration.pdf), Theorems 13–14. The exact correction of a finite chain of moment constraints leads to a weighted piecewise linear norm problem.
+
+[Binary location estimates and sharp finite corrections](article/Notes/Binary.pdf) develops this connection for an unknown bounded integer observed with one binary error. Theorems 20–23 give the minimax rule and unique prior, an expansion to any fixed order at fixed bias, and a strictly positive fifth-order term in the fair case. The coefficient is enclosed by [integer arithmetic](article/Notes/fifth.py). The expansions have written proofs. The Lean supplement covers the finite minimax rule and the row thresholds, along with earlier results detailed in its guide.
+
+[Proof audit](Review151.md) · [Extra checks](Stress.py) · [Literature comparison](Literature.md)
+
+[Supplementary calculations](additional/) preserve earlier variants and exploratory checks by edition. Use the article directory for the current results. The older preprint and all its original directories remain below.
+
+---
+
 # Sharp relative bounds for recursive low-pass filtering on periodic grids
 
 **Henry Shin · Research preprint · Version 4.0.0 · 29 December 2026**

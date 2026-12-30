@@ -1,0 +1,524 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,bottom=0.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{12364A}
+\definecolor{sea}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={The price of ordering selected lags on the half-line},pdfauthor={Henry Shin}]{hyperref}
+\pdfinfoomitdate=1 \pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}RECOVERY FROM THE FULL HISTORY}
+\fancyhead[R]{\small\sffamily\color{ink}H. SHIN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\textbf{NUMERICAL ANALYSIS}\hfill SUPPLEMENT TO LEMMA 2 AND THEOREM 4}\par
+\vspace{9pt}
+\noindent{\LARGE\bfseries\color{ink}The price of ordering selected lags\\[3pt] on the half-line}\par
+\vspace{8pt}
+\noindent Henry Shin\hfill 29 December 2026\par
+\vspace{13pt}
+\noindent\textbf{Summary.} One comparison of ordered observations can cost the full
+minimax price of global monotonicity. Which samples must differ?
+We characterize them exactly and prove the sharp bound $2(N-1)$ for
+$N$ exponential rates. With any number of rates the largest necessary
+count is $\log_4\log_2(1/D)+O(1)$ as the noise width $D$ tends to zero.
+Even two rates can move the obstruction to any prescribed even lag.
+\section{Which comparisons cost the full price of monotonicity?}
+
+Consider the half-line experiment in the article. A signal \(f\) has derivative of Lipschitz constant at most one. The data are \(y_j=f(j)+e_j\), \(j\ge0\), with \(|e_j|\le A\), and \(D=2A\). The target is \(I(f)=\int_0^\infty f(t)p(t)\,dt\) for a positive exponential mixture \(p\) of total mass one. Merge equal rates and discard zero amplitudes before counting poles. Risk means worst absolute error over all signals and allowed errors. Recovery rules may be nonlinear.
+
+\par\medskip\noindent\textbf{Main theorem.} Let \(g_*\) be the unique maximizing signal with samples in \([-1/16,0]\), put \(d_j=-g_*(j)\), and set
+\[
+ S_D=\{j:d_j>D\},\qquad h_j=(d_j-D)_+ .
+\]
+The price of global order preservation is already incurred by imposing the single comparison \(R(-h)\le R(h)\). A comparison differing only on a set \(S\) can cost that much if and only if \(S_D\subseteq S\). This identifies the smallest possible set of differing coordinates, including at equality in any depth test. With \(N\) distinct poles,
+\[
+                         \boxed{|S_D|\le 2(N-1).}
+\]
+The bound is sharp even at strictly positive noise for each \(N\). Every positive integer \(k\) is realized as the minimum number of required coordinates using exactly \(1+\lceil k/2\rceil\) poles. In particular the restriction to a single differing coordinate cannot be retained for all two-pole banks. The distinction between a single pair and a single differing coordinate matters.
+
+We first prove the price statement. Sections 2 and 3 give the upper count and an explicit construction. Section 4 gives the optimal order in the noise width with absolute error at most eleven. These results use the contact and linear-attainment facts in the earlier supplements on negative weights and local stability. None of the counting proof needs the numerical value of the sharp universal width.
+
+\subsection{An arbitrary set of ordered coordinates}
+
+For any subset \(S\) of the nonnegative integers, require \(R(y)\le R(z)\) when \(y\le z\) and the sequences agree off \(S\). Define
+\[
+ V_S(D)=\sup\{ I(g):\operatorname{Lip}(g')\le1,\quad
+     g(j)\le0\ \text{for all }j,\quad g(j)\ge-D\ \text{for } j\notin S\}.
+\]
+Write \(V(D)=V_{\varnothing}(D)\), \(V_\infty=V(1/16)\). All these suprema are attained. The exact minimax price of the restricted order requirement is
+\[
+                         \boxed{W_S=A+V_S(D).}
+\]
+Even just one pair differing only on \(S\) attains this price.
+
+\par\medskip\noindent\textbf{Compactness.} The zero signal is feasible. Write \(\mu=\int t p(t)\,dt>0\), \(m=\int t^2p(t)\,dt\), and choose an integer \(K>\mu+1\). With \(u=g'(0)\), Taylor's bound gives \(I(g)\le g(0)+u\mu+m\) and \(g(0)+uK\le K^2\). For \(I(g)\ge-1\), the first inequality and \(g(0)\le0\) bound negative slopes. For positive slopes combine both inequalities to get \(u(K-\mu)\le1+m+K^2\). These bounds in turn bound \(g(0)\) below. Take a locally convergent subsequence in \(C^1\) and use quadratic domination in the integral. All the sample constraints pass to the limit.
+
+\par\medskip\noindent\textbf{Lower bound.} Given a maximizing \(g\), let \(h^g_j=(-g(j)-D)_+\). These entries vanish off \(S\). The signals \(\pm(A+g)\) produce observations \(\mp h^g\), since \(|A+g(j)+h^g_j|\le A\). Every rule of risk at most \(W'\) satisfies
+\[
+ R(-h^g)-R(h^g)\ge 2(A+V_S(D)-W').
+\]
+This one pair therefore costs at least \(W_S\). When the pair coincides, the inequality gives the ordinary unrestricted lower bound.
+
+\par\medskip\noindent\textbf{Upper bound.} For data \(y\), consider all signals \(f\) satisfying
+\[
+ f(j)\le y_j+A\quad\text{everywhere},\qquad f(j)\ge y_j-A\quad(j\notin S).
+\]
+Use the supremum of \(I(f)-W_S\) over these candidates, including one additional candidate value
+\(\min(y_0,y_K)-A-K^2-m+W_S\).
+This defines a real number even for impossible data. In fact any signal with \(f(0),f(K)\le B\) has \(I(f)\le B+K^2+m\) by the slope argument above. The additional candidate is at most \(I(F)+W_S\) for a signal \(F\) producing \(y\), by the same bound on \(-F\). Increasing the data only on \(S\) enlarges the candidate set and cannot lower the extra value. The rule is therefore ordered as required.
+
+For possible data \(F\) itself is a candidate. For any candidate signal \(f\), the function \((f-F)/2-A\) is feasible for \(V_S(D)\). Hence \(I(f)-I(F)\le2W_S\), proving the risk guarantee. The rule works on all sequences, without a bounded-difference restriction on the ordered pairs.
+
+\subsection{Why the support is exact}
+
+On the whole grid the problem with only the upper constraints \(g(j)\le0\) has value \(V_\infty\) and unique maximizing signal \(g_*\). Here is the needed equality argument. Use the physical tap array and kernel at \(1/16\). All taps are nonnegative by the earlier clipping theorem and repricing. They decay exponentially. The first two taps are strictly positive. At zero this follows from strict convexity and a negative point in the first cell. At one, zero tap would give convexity across the positive height between two negative points. For every candidate, including those unbounded below at the integers,
+\[
+ I(g)=\sum_j\beta_jg(j)+\int_0^\infty K g''\le\int_0^\infty |K|=V_\infty.
+\]
+Exponential decay and at most quadratic growth justify the integration by parts. Equality forces \(g(0)=g(1)=0\) and \(g''=\operatorname{sgn}K\) almost everywhere, determining \(g\) uniquely.
+
+Consequently \(V_S(D)=V_\infty\) exactly when \(g_*\) satisfies the lower constraints off \(S\). By attainment this is precisely \(S_D\subseteq S\). If a required lag is missing, the preceding envelope has strictly smaller risk while respecting every comparison allowed on \(S\). Conversely, the lower bound with \(g_*\) gives the advertised pair. Thus even choosing a different pair, allowing unbounded histories or adapting the common entries cannot eliminate a required lag.
+
+In particular the smallest number of differing coordinates at width \(D\) is the number of plateau depths strictly greater than \(D\). Below the individual cutoff every unrestricted minimax rule reverses the pair. The statement persists for excess risk less than \(V_\infty-V(D)\). For the optimal linear coefficients it gives
+\[
+          \sum_{j\in S_D} h_j(-\beta_j(D))\ge V_\infty-V(D).
+\]
+This is a weighted signed sum. The number of necessary coordinates in the comparison and the number of negative coefficients in an unrestricted optimal filter are different questions.
+
+\subsection{The exact constraint on a specified pair}
+
+For completeness, let \(y\le z\) both be possible. Write \(Q(y)\) for the largest compatible target. The exact price of \(R(y)\le R(z)\) alone is
+\[
+ \max\{A+V(D),\ (Q(y)+Q(-z))/2\}.
+\]
+Indeed at error \(W'\ge A+V(D)\) the allowed interval at data \(v\) is \([Q(v)-W',W'-Q(-v)]\). Its endpoints come from attainable extrema by local compactness and quadratic domination. For distinct observations choose the lower endpoint at \(y\) and the upper endpoint at \(z\), keeping an unrestricted minimax rule elsewhere. If the observations coincide, the extra condition is automatic.
+
+Suppose \(V(D)<V_\infty\). A pair incurs full price precisely when there is an affine function \(a\) for which both
+\[
+ |y_j-a(j)-(A+g_*(j))|\le A,\qquad
+ |z_j-a(j)+(A+g_*(j))|\le A
+\]
+hold at every knot. Indeed for the upper compatible extremizer at \(y\) and the lower one at \(z\), their half-difference minus \(A\) has nonpositive samples. Full price requires equality in the preceding kernel argument. Since \(|g_*''|=1\) almost everywhere, their midpoint is affine. The converse follows by inserting the displayed pair of signals. In particular \(z_j-y_j\ge 2h_j\) whenever \(h_j>0\). The pair \(-h,h\) simultaneously minimizes every coordinate gap.
+
+\clearpage
+\section{The number of necessary lags}
+
+\subsection{A local drop of moment ratios}
+
+Use the minimizing kernel at width \(1/16\). Its heights are \(x_j\) and its taps are nonnegative. On cell \(j\) write \(t_j,e_j\) for the lengths of the initial and terminal positive arcs, using length zero if missing, and \(A_j,B_j\) for the sign integrals against \(1-v,v\). The letters here refer to the original cells. Recall the contact facts from the preceding supplements. Every cell takes both signs. A depressed sample \(d_i>0\) is isolated, has strictly negative height, and has neighbors of positive height. The first two samples vanish. Set
+\[
+ m_j=\int_0^1 v p(j+v)\,dv,\qquad R_j=m_{j-1}/m_j\quad(j\ge1).
+\]
+At a cell root \(v\), the Green formula gives
+\[
+ 0\le(1-v)x_j+v x_{j+1}
+       =\int_0^1 G(v,w)p(j+w)\,dw\le(1-v)m_j,
+ \qquad G(v,w)=\min(v,w)(1-\max(v,w)).
+\]
+In particular \(x_j\le2m_j\) for all \(j\). If \(x_{j+1}\ge0\), the root bound gives \(x_j\le m_j\). Otherwise \(x_{j+2}>0\) since cell \(j+1\) takes both signs. The nonnegative tap at \(j+1\) gives
+\[
+ x_j\le m_j+p(j+1)/2+2x_{j+1}-x_{j+2}\le 2m_j .
+\]
+Here the right half hat has mass at most \(p(j+1)/2\le m_j\). No size assumption on a previous ratio is needed.
+
+\par\medskip\noindent\textbf{Local lemma.} At every \(i\) with \(d_i>0\),
+\[
+ \boxed{\ R_{\max(1,i-2)}>30 R_{i+1}\ } .
+\]
+In fact if \(i=3\), the stronger left index 2 works as well. A further consequence is that the sufficient test \(R_2\le600\) in the stability supplement can be relaxed to \(R_2\le700\).
+
+To prove this put \(r=i-1,\ s=i+1\). Write \(a,b\) for the inward positive lengths at \(r,s\) and \(H=(1-a)^2\). The moment proof in the finite exhaustion supplement gives, with weak limits allowed,
+\[
+ \begin{gathered}
+ 0<b\le .30,\quad H\le .0025,\quad H\le b^4/1.95^2,\quad
+ x_r\ge .91m_r,\\
+ B_{r-1}+1/2\le H,\qquad
+ x_s\ge b(1-b)^2m_{s-1}.
+ \end{gathered}
+\]
+For the last inequality, integrate the curvature between the two central roots with the increasing linear weight zero at the left root and one at the right root. On cell \(i\) that weight dominates the local coordinate up to \(1-b\), since \(a+b\ge1\). Scaling and monotonicity give the factor \((1-b)^2\), followed by a tangent bound over length \(b\). Combining with the height estimate yields
+\[
+ b(1-b)^2R_s\le2,\qquad H R_s\le
+          \frac{2(.30)^3}{(.70)^2(1.95)^2}<.03 .
+\]
+
+For the left inequality let \(\delta=e_{r-1}\). Then \(2\delta-\delta^2\le H\) and \(\delta/(1-\delta)\le.51H\), so
+\[
+ x_r\le .51 H(m_{r-1}+(-x_{r-1})_+).
+\]
+If \(x_{r-1}<0\), balance forces \(x_{r-2}>0\), hence \(r\ge3\). Indeed a nonpositive left neighbor would make the intervening cell nonpositive. If \(t\) is its initial positive length, balance gives \(t^2\ge1-\delta^2\). The lower root bound gives
+\[
+ -x_{r-1}\le(1-t)x_{r-2}/t\le2H^2 x_{r-2}\le4H^2m_{r-2}.
+\]
+The ratios are nonincreasing by log convexity of \(m_j\). Take \(T=R_{r-1}\) if \(r\ge3\), and \(T=R_r\) otherwise. In all cases
+\[
+ .91\le x_r/m_r\le .51(HR_r)(1+4H(HT)),\qquad R_r\le T.
+\]
+If \(T\le30R_s\), the right side is at most \(.51(.90)(1+4(.0025)(.90))<.91\). This proves the lemma, including its left-end cases. If \(i\ge3\) and \(R_2\le700\), then \(T\le700\) and the upper bound is at most \(.51(1.75)(1+4(.0025)(1.75))<.91\). Thus only lag two can be depressed at the plateau in that regime.
+
+\subsection{Counting drops by rank}
+
+Write \(m_j=\sum_{\nu=1}^N c_\nu q_\nu^j\), where \(q_\nu\in(0,1)\) and the \(c_\nu\) are positive. This follows by separating the exponentials in the cell integral. Take any finite increasing list of \(m\) depressed knots. Select the first, third, fifth and so on, denoting them by \(i_1,\ldots,i_l\) with \(l=\lceil m/2\rceil\). Isolation separates the selected indices by at least four. Set \(a_0=0\) and \(a_j=i_j+1\). Since \(a_{j-1}+1\le\max(1,i_j-2)\), the local lemma gives
+\[
+ R_{a_{j-1}+1}>16R_{a_j}.
+\]
+Chaining these inequalities uses \(R_{a_j}\ge R_{a_j+1}\). Now form unit vectors in \(\mathbb R^N\),
+\[
+ v_a=\left(\sqrt{c_\nu q_\nu^a/m_a}\right)_{\nu=1}^N.
+\]
+For \(a=a_j<b=a_k\), shift one exponent up and the other down inside the scalar product. Cauchy--Schwarz gives
+\[
+ 0\le \langle v_a,v_b\rangle
+ \le\sqrt{\frac{m_{a+1}m_{b-1}}{m_am_b}}
+ =\sqrt{\frac{R_b}{R_{a+1}}}\le 4^{-(k-j)} .
+\]
+The off-diagonal absolute row sums of the Gram matrix are bounded by \(2\sum_{j\ge1}4^{-j}=2/3\). The diagonal is one, so the vectors are independent. Indeed a nonzero relation is impossible on taking the inner product with a vector whose coefficient has largest absolute value. Thus \(l+1\le N\) and \(m\le2(N-1)\). Since this bounds every finite list, it also excludes infinitely many depressions. This proof needs no prior finite-prefix estimate.
+
+The rank bound counts the entire plateau depression set. At a specified noise level the required lags form its subset \(S_D\). The next section constructs equality with all the required lags active at once.
+
+\subsection{How width limits the count independently of the bank}
+
+Index the parameters of the local lemma by the depression they describe. Its proof gives \(H_kT_k>1.75\) at every depression, since the same substitution of 1.75 gives a contradiction. For any two depressed indices \(i<k\) we have
+\[
+                   d_i\le H_i< H_k^4/2 .
+\]
+Indeed if \(k=i+2\), the inward arc at the right of cell \(i\) gives \(b_i\le2b_i-b_i^2=B_i+1/2\le H_k\). Otherwise \(R_{i+1}\ge T_k\), giving
+\[
+ b_i(1-b_i)^2\le 2/R_{i+1}< (8/7)H_k.
+\]
+Using first \(b_i\le .30\) and \(H_k\le .0025\) gives \(b_i<.006\), then \(b_i\le1.16H_k\). In either case \(H_i\le b_i^4/1.95^2<H_k^4/2\). This bound relates auxiliary heights of the arcs. It does not replace \(H_k\) by the possibly smaller depth \(d_k\).
+
+Define
+\[
+ u_1=1/400,\qquad u_{m+1}=u_m^4/2,\qquad
+ u_m^3/2=(u_1^3/2)^{4^{m-1}}.
+\]
+If \(|S_D|\ge m\), applying the estimate backwards from the last of any \(m\) required coordinates gives \(D<u_m\). In particular for every bank, irrespective of the rates or their number, a single coordinate suffices at
+\(D\ge 1/51200000000\). For three required lags one needs \(D<7.276\cdot10^{-44}\).
+These are sufficient exclusions, without a claim of sharp numerical constants. The growth order and its leading coefficient will be sharp.
+
+\subsection{A stronger exclusion from the sharp half-line proof}
+
+For convex nonincreasing raw densities, the comparison in the stability supplement gives the stronger bound
+\[
+                \boxed{\ 1-a<.027,\qquad H<.000729\ }
+\]
+at every depression. We spell out why the comparison extends to small \(d\). The first balance gives \((1-t_0)^2=h(b)+d+e_0^2\) with \(h(b)=2b-b^2\), as soon as the next height is positive. We verify that sign below. As in the stability supplement, put \(u_*=(1+U)b_*\), where \(d_c=U^2\) and \(b_*^2=2U+U^2\).
+
+Suppose \(1-a\ge.027\). Since \(a^2+b^2=1+2d\), we have \(b^2\ge1-.973^2\), so \(b>.2308\). In particular
+\[
+ \begin{aligned}
+ h(b)+d&>.40833>h(b_*)+d_c>.40808,\\
+ (2-a)b&>.237>u_*>.23621,\qquad 2-a+b>1.256 .
+ \end{aligned}
+\]
+For the numerical comparisons use \(.0261537<U<.0261538\) and \(.2301987<b_*<.2301988\) from the reference enclosure.
+
+At \(s=i+1\) the sample is zero, so even before determining the next height, \((1-t_0)^2=h(b)+d+e_0^2-z_{s+1}\). Thus \(t_0<.37\). If \(x_{s+1}\le0\), its neighbors have zero samples, hence \(1\le t_0^2+e_1^2\) by balance, impossible since \(e_1\le.312\). This also shortens the original proof. The height is positive, giving the asserted balance.
+
+The upward jump condition and convexity still give (S) of that supplement. Its entire entry test uses only the displayed bounds, the two secant inequalities, the first balances and the terminal rules. It yields \(e_0>.234\). The strict comparisons with \(u_*\) and \(h(b_*)+d_c\) now yield \(e_0<E_0,\ -.43(E_0-e_0)\le t_0-T_0\le.37(E_0-e_0)\) and \(E_0-e_0>.30\ell\) exactly as there. No later step uses \(d\ge d_c\). The local window starts at \(s\) and extends to \(s+n+3\). Alternating growth is impossible, proving the exclusion.
+
+Consequently \(T_k>1.75/.000729>2400\). For \(k\ge3\), \(T_k\le R_2\), so the original lag-two theorem holds whenever \(R_2\le2400\). In the hierarchy one may start with \(u_1=.000729\), giving
+\[
+ |S_D|\ge2\ \Longrightarrow\ D<1.413\cdot10^{-13},
+ \qquad
+ |S_D|\ge3\ \Longrightarrow\ D<1.989\cdot10^{-52}.
+\]
+These sharpen the earlier elementary exclusions. Neither proof identifies the largest possible ratio cutoff.
+
+
+\clearpage
+\section{Explicit sharpness with separated rates}
+
+\subsection{A counterexample with only two poles}
+
+For a concrete instance, normalize to mass one the function
+\[
+             p(t)=2^{-t/8}+2^{8192(17/8-t)} .
+\]
+At width \(1/16\) its maximizing signal has exactly two nonzero samples, at lags 2 and 4. Their depths exceed \(2^{-6241}\) and \(2^{-385}\), respectively. In fact the estimates below give at least \(2^{-6240}\) and \(2^{-384}\). At \(D=2^{-6241}\), or at zero and every intermediate width, the full price requires both coordinates. Every comparison differing at just one coordinate has strictly smaller price. This disproves the unconditional single-coordinate assertion even with freedom to choose the coordinate.
+
+The exponents make this a proof example. No floating-point evaluation of the density is needed. The slow and fast masses in the example are very different. The earlier result allowing an arbitrary prescribed mass split concerns the universal clipping threshold, a separate assertion.
+
+\subsection{Two local estimates with no smallness assumptions}
+
+Keep the notation of Section 2. At every cell write
+\[
+ \alpha_j=A_j+1/2=2t_j-t_j^2+e_j^2,\qquad
+ \gamma_j=B_j+1/2=t_j^2+2e_j-e_j^2.
+\]
+The integral against the two linear hats gives
+\[
+ \gamma_{j-1}+\alpha_j
+       =1-d_{j-1}-d_{j+1}+2d_j\qquad(j\ge1).
+\]
+We use \(d_j\le .0017\) and \(e_j\le .312\), both already available independently of the sharp half-line result. We also use
+\(\gamma_j\le2\sqrt{\alpha_j}\) and \(1-\gamma_j\le2\sqrt{1-\alpha_j}\).
+Indeed the two moments of the positive set are each twice a weighted length. For any set of length \(u\) in the unit interval its left weighted length after doubling is at least \(u^2\), by packing it at the right edge. Its right weighted length after doubling is at most \(2u\). Apply the same argument to the negative set.
+
+Put \(X_j=\gamma_j+d_j\) and \(Z_j=X_{j-2}+d_j\) for \(j\ge2\). Here \(X\) is a local moment quantity, distinct from the constant-curvature profile in the preceding supplement. Our two estimates are
+\[
+ \boxed{\quad X_j^4\le625 Z_j,\qquad
+ Z_j\ge \left(\frac{p(j+2)}{256p(j-1/16)}\right)^4 .\quad} \tag{1}
+\]
+For the first, assume \(Z_j\le1\), since otherwise \(X_j\le1.0017\) suffices. Then
+\[
+ 1-\alpha_{j-1}\le Z_j,\qquad
+ 1-\gamma_{j-1}\le2\sqrt{Z_j},\qquad
+ \alpha_j\le2\sqrt{Z_j}+2d_j\le4\sqrt{Z_j}.
+\]
+It follows that \(\gamma_j\le4Z_j^{1/4}\) and \(X_j\le5Z_j^{1/4}\).
+
+For the second inequality assume \(Z_j<2^{-32}\), as otherwise it follows from monotonicity. Put \(P=p(j-1/16)\) and \(q=p(j+2)\). Then \(e_j\le2Z_j^{1/4}\) and
+\[
+ 1-\alpha_{j+1}\le X_j+.0017\le 5/256+.0017.
+\]
+Since \(e_{j+1}\le.312\), this forces \(t_{j+1}>1/2\). The curvature comparison at that root gives
+\[
+                 x_{j+1}\ge q t_{j+1}(1-e_{j+1})/2\ge q/8.
+\]
+If both endpoints are nonnegative, compare with the quadratic of curvature \(q\) through the two roots. If the far endpoint is negative, use the chord identity at the first crossing.
+
+It is important to control a large negative \(x_j\) without paying the entire preceding moment. In that case \(e_{j-1}=0\), so \(1-t_{j-1}\le\sqrt{Z_j}<1/16\). The root identity at \(t=t_{j-1}\) yields
+\[
+ x_{j-1}\ge\int_0^t v p(j-1+v)\,dv\ge m_{j-1}-P .
+\]
+The nonnegative tap at \(j\) gives
+\(x_{j-1}\le m_{j-1}+P/2+2x_j-x_{j+1}\). Hence \((-x_j)_+\le P\) in all cases. As \(x_{j+1}>0\), the terminal crossing in cell \(j\) now gives
+\[
+ \frac{q}{8}\le x_{j+1}
+ \le\frac{e_j}{1-e_j}\left(m_j+(-x_j)_+\right)
+ \le6Z_j^{1/4}P .
+\]
+This proves (1), including the case of a vanishing trial deficit by contradiction.
+
+We need two starting estimates,
+\[
+ X_0\le10m_1/m_0,\qquad d_j\le(6m_{j+1}/m_j)^4 . \tag{2}
+\]
+Indeed \(x_0=0,\ t_0=0\), and the root at \(1-e_0\) gives
+\(x_1\ge e_0(1-e_0)^2m_0\) by retaining only the part of the Green integral to the left and scaling. Use \(x_1\le2m_1\), \(e_0\le.312\) and \(X_0\le2e_0\). For any depression, Section 2 gives \(d_j\le H\le b^4\) and
+\(b(.70)^2m_j\le x_{j+1}\le2m_{j+1}\). Otherwise the second estimate is automatic.
+
+\subsection{Realizing any prescribed count}
+
+Fix \(k\ge1\) and \(n=\lceil k/2\rceil\). For \(i=1,\ldots,n\) let
+\[
+ r_i=4(i-1)+
+ \begin{cases}2& k\ \text{even},\\0& k\ \text{odd},\end{cases}
+ \qquad L_i=8192\cdot256^{n-i}.
+\]
+Before normalization take the \(n+1\) poles
+\[
+             p(t)=2^{-t/(4n+4)}+
+                    \sum_{i=1}^n2^{\,L_i(r_i+1/8-t)} . \tag{3}
+\]
+Positive scaling changes no maximizing signal. We prove that the nonzero samples are exactly at \(2,4,\ldots,2k\).
+
+For one block write \(r=r_i,\ L=L_i,\ w=2^{-L/256}\le2^{-32}\). The following bounds hold at every block, with entries at negative arguments omitted:
+\[
+ \begin{aligned}
+ p(r-1)&\le2^{1.125L+2},&
+ p(r-1/16)&\le2^{(3/16)L+2},\\
+ p(r+1)&\le2^{.013L+2},&
+ p(r+2-1/16)&\le2^{.009L+2}.
+ \end{aligned} \tag{4}
+\]
+To check them, all earlier spikes at these arguments are bounded in total by one, since their exponents are at most minus twice their rates in base two, which grow geometrically going backwards. At the two right arguments include the current spike among the small terms, for a combined sum at most one. The slow term is at most one. Among the remaining positive exponents, the first is at most the indicated multiple of \(L\). At the right arguments this uses \(3.125/256<.013\) and \(2.1875/256<.009\). Consecutive positive exponents decrease by a factor of at least ten, since their distance factors increase by four and the first distance is at least \(3/16\). For the smallest distance the direct ratio is \((4+3/16)/(256\cdot3/16)<1/10\), which is the worst case. All positive exponents exceed two. Thus the corresponding powers of two sum to at most twice the first. This proves (4) uniformly in the number of poles.
+
+The slow term gives \(p(r+2),p(r+4)\ge1/2\). Integrating the current term over just \(0\le v\le1/L\) gives
+\(m_j\ge 2^{L(r+1/8-j)}/(4L^2)\).
+Combining this with \(m_{j+1}\le p(j+1)/2\) yields
+\[
+ m_{r+1}/m_r\le8L^2 2^{-.112L},\qquad
+ m_{r-1}/m_{r-2}\le8L^2 2^{-L}\quad(r\ge2).
+\]
+For these \(L\), \(80L^2\le 2^{3L/512}\), since it holds at 8192 and a multiplication of \(L\) by 256 multiplies the left side by \(2^{16}\) and the right by at least \(2^{48\cdot255}\). Hence (2) gives
+\[
+ d_r\le w^{108},\qquad d_{r-2}\le w^{1000}\ (r\ge2).
+\]
+At \(r=0\) we also have \(X_0\le w^{26}\), and at \(r=2\) we have \(X_0\le w^{240}\).
+By (1) and (4),
+\[
+ Z_r\ge w^{194}\ (r\ge2),\qquad Z_{r+2}\ge w^{11}.
+\]
+Indeed the powers lost in the bounds are at most \(.75L+44\) and \(.036L+44\), respectively.
+
+We now induct in block order. Each block ends with \(X_r\le w^{26}\). For \(r=0\) this was just proved. Otherwise the entering bound is \(X_{r-2}\le w^{240}\). It is available directly at \(r=2\). For \(r\ge4\), the previous block gives \(X_{r-4}\le(w^{256})^{26}\), and
+\[
+ X_{r-2}^4\le625\big((w^{256})^{26}+w^{1000}\big)\le w^{960}.
+\]
+At positive \(r\) it follows that
+\[
+ d_r\ge w^{194}-w^{240}\ge w^{195},\qquad
+ X_r^4\le625(w^{240}+w^{108})\le w^{104}.
+\]
+In every block \(d_{r+2}\ge w^{11}-w^{26}\ge w^{12}\). Thus all desired even lags have strictly positive depth. All remain necessary for any \(0\le D<2^{-195L_1/256}\).
+
+By isolation there is no intervening depression. With \(r=r_n\), a further depression would have index \(j\ge r+4\). But \(R_{j-2}\le R_{r+2}\le p(r+1)/p(r+3)\le 4\), since after the last block only the slow component and decaying tails remain, and \(R_{j+1}\ge1\). This contradicts the local drop lemma. The count is exact. For \(k=0\) a single exponential suffices by the upper bound. The pole counts claimed in Section 1 follow.
+
+\subsection{Moving the sharp obstruction to any even lag}
+
+Fix a fast mass \(0<\theta<1\) and an even integer \(r\ge2\). Take a sequence of arbitrarily large positive \(L\) and use, before normalization,
+\[
+ p_L(t)=e^{-\varepsilon t}+2^{L(r+1/8-t)},\qquad
+ \varepsilon=\frac{\theta L\log 2}{(1-\theta)2^{L(r+1/8)}} .
+\]
+The fast and slow integrals are \(2^{L(r+1/8)}/(L\log 2)\) and \(1/\varepsilon\), giving the stated split. We claim
+\[
+                d_{r+2}\longrightarrow d_c,\qquad
+                \sup_{j\ne r+2}d_j\longrightarrow0 .
+\]
+For fixed \(0\le j\le r\) we have \(m_{j+1}/m_j\to0\), by the same short integration as above. Thus \(d_j\to0\) through \(r\) and \(X_0\to0\) by (2). Iterating (1) at even knots gives \(X_r\to0\). In particular \(B_r\to-1/2\). The lower bound in (1) at \(r+2\) has a strictly positive limit, so \(d_{r+2}\) is bounded away from zero. By isolation \(d_{r+1}=d_{r+3}=0\) eventually. A later depression is excluded by \(R_{r+2}\to1\) and the local drop.
+
+Here the whole prefix may have very large heights. Only the suffix from \(r+1\) is needed. Its first height is positive and at most \(2m_{r+1}\), and the tail maximum gives uniform bounds thereafter. Pass to a coordinate subsequence. On compact subintervals of this suffix the curvature tends uniformly to one. Sign moments pass to the limit by domination since the limiting quadratics have finite zero sets. Write \(d>0\) for the limiting depth at \(r+2\). Balance gives \(A_{r+1}=1/2-d\) and \(B_{r+1}+A_{r+2}=2d\). The tap at \(r+2\) vanishes for every sufficiently large \(L\), hence the limiting quadratic continues through that knot. Its middle height is nonpositive. Each neighbor is positive, since a nonpositive neighbor would contribute \(-1/2\) to the sum \(2d\).
+
+Cell \(r+2\) cannot be nonnegative, since then \(B_{r+2}=1/2\) and the positive next height implies \(A_{r+3}>-1/2\), contradicting balance. Cell \(r+1\) has a negative point by its left moment. The common quadratic therefore has strictly negative middle height. Its two positive lengths satisfy
+\[
+ a=1-\sqrt d,\qquad b^2=2\sqrt d+d,\qquad
+ 2x_{r+3}=(1+\sqrt d)b .
+\]
+All later samples vanish. The doubled heights starting at \(r+3\) solve the bounded reference problem of the stability supplement with \(U=\sqrt d\). Its uniqueness forces \(d=d_c\). This identifies every subsequential limit and proves the claim.
+
+For every fixed \(0<D<d_c\), two poles with these prescribed masses can thus have \(S_D=\{r+2\}\). Lag two itself follows from the original sharp family. There is no finite list of candidate lags depending only on this width and the masses that captures the full price. For \(r=2\) and \(L=8192\cdot256^v\) with sufficiently large integer \(v\), the one-block proof of (3) also still applies because the slow term lies between \(1/2\) and one through knot six. Thus even at a prescribed split the same family needs two coordinates at sufficiently small positive widths depending on \(L\). The quantifiers differ in these two conclusions.
+
+
+\clearpage
+\section{The sharp growth law at small noise}
+
+Let \(C_N(D)\) be the largest size of \(S_D\) among banks with at most \(N\) poles. For \(D>0\), let \(C(D)\) allow any finite number of poles. Then, as \(D\downarrow0\),
+\[
+ \boxed{\ C(D)=\log_4\log_2(1/D)+O(1).\ }
+\]
+In fact, uniformly for all \(N\ge1\),
+\[
+ C_N(D)=\min\{2(N-1),\log_4\log_2(1/D)\}+O(1).
+\]
+The upper estimates follow from the rank bound and the fourth-power hierarchy. The latter gives \(D<(1/400)^{4^{k-1}}\) for \(k\ge1\) required coordinates. It also guarantees that the unrestricted maximum is finite at positive width.
+
+The explicit example with rate ratio 256 gives the correct order. To recover the coefficient we bring the ratio down to 16 with a small correction at each stage. We also use a sharper form of the lower estimate on \(Z_j\) involving just one step of the density instead of two.
+
+\subsection{Rates and moment scales}
+
+Take \(n\ge1\) and use the even case \(r_i=4i-2\), \(1\le i\le n\). Set \(L_n=M\), where \(M\ge1024\) is a sufficiently large absolute constant fixed below. Work backwards with
+\[
+ L_i=16L_{i+1}+32\sqrt{L_{i+1}},\qquad
+ E_i=4L_{i+1}+4\sqrt{L_{i+1}}\quad(i<n),\qquad E_n=L_n/8.
+\]
+Set \(\theta_n=1/8\) and \(\theta_i=(E_i+(3+\theta_{i+1})L_{i+1})/L_i\). Then \(16L_{i+1}\le L_i\le17L_{i+1}\) and \(1/8\le\theta_i\le1/2\) by induction. Before normalizing, take
+\[
+ p(t)=2^{-t/(4n+4)}+\sum_{i=1}^n2^{L_i(r_i+\theta_i-t)}.
+\]
+
+All logarithms in the following estimates are base two. All constants in estimates are independent of \(n,i,M\) once \(M\) exceeds a fixed absolute minimum. Indeed, fix a block \(i\), write \(r=r_i,\ L=L_i,\ E=E_i,\ L'=L_{i+1}\) with \(L'=0\) at the last block, and set \(f_j=\log_2 p(j)\). At \(j=r-2,r-1,r\),
+\[
+ f_j=L(r+\theta_i-j)+O(1).
+\]
+At \(j=r+1,\ldots,r+4\) use the next spike in the same formula with its own parameters, or \(f_j=O(1)\) for the last block. To verify the first estimate, the current exponent at \(r\) exceeds the next by \(E-L'\) when there is a next spike. Its advantage increases to the left. Starting with the next spike, the successive positive exponents decrease at least by a factor of six, since the distance factors start above four, increase by four up to a change in the offset of at most one half, and each rate ratio is at least sixteen. Their powers of two sum to at most twice the first. Earlier spikes have exponents at most \(-L_h\) at these three knots and contribute a bounded sum. The same argument applies at \(r+1\), three steps before the next center, since there the current spike has exponent at most \(-L/2\). Beyond the final spike the slow term stays between \(1/2\) and one on the knots in use.
+
+Moreover
+\[
+ \log_2 m_j=f_j+O(\log L),\qquad
+ p(j-\delta)\le C p(j)\quad
+ (j=r,r+2,\ 0\le\delta\le1/L)
+\]
+for an absolute \(C\), with the moment estimate valid on all the knots just listed. For the lower moment bound integrate the dominant component up to \(1/L\), losing at most a factor \(4L^2\), and use \(m_j\le p(j)/2\) for the upper bound. For the small displacement every component of rate at most \(L\) grows by a factor at most two. The faster components still have a bounded sum.
+
+Consequently, for \(j=r-2,r,r+2\),
+\[
+ \log_2(m_j/m_{j+1})=f_j-f_{j+1}+O(\log L)
+ =
+ \begin{cases}
+ L+O(\log L)&j=r-2,\\
+ E+O(\log L)&j=r,\\
+ L'+O(\log L)&j=r+2.
+ \end{cases}
+\]
+The middle equality of scales uses the definition of \(\theta_i\), and at the last block follows from \(\theta_n=1/8\).
+
+\subsection{The local lower estimate}
+
+We claim, for \(j=r,r+2\),
+\[
+ Z_j\ge 2^{-4(f_j-f_{j+1})-O(\log L)} .
+\]
+If \(Z_j\ge L^{-2}\), this follows by monotonicity. Otherwise use the lower-bound argument for (1) in the separated-rate proof. Enlarge \(M\) so that \(L^{-2}<2^{-32}\). We have \(e_j\le2 Z_j^{1/4}\) and \(t_{j+1}>1/2\). When \(x_j<0\), the preceding crossing is within \(\sqrt{Z_j}\le1/L\) of knot \(j\). We may thus replace \(P\) in that argument by \(p(j-1/L)\), which bounds the density on the entire remaining interval. It follows that
+\[
+ x_{j+1}\le 6 Z_j^{1/4}p(j-1/L)\le 6 C Z_j^{1/4}p(j).
+\]
+To bound the same height below, evaluate the kernel in cell \(j+1\) at its midpoint. It is positive there, so the Green formula and monotonicity give
+\[
+ x_{j+1}+x_{j+2}\ge\int_0^{1/2}v p(j+1+v)\,dv\ge m_{j+1}/4 .
+\]
+For \(i<n\), \(f_{j+1}-f_{j+2}=L'+O(1)\) for both choices of \(j\). Thus \(x_{j+2}\le 2m_{j+2}\le m_{j+1}/8\) for sufficiently large \(M\), since \(L\le17 L'\). For \(i=n\), the original curvature comparison gives \(x_{j+1}\ge p(j+2)/8\ge1/16\), while \(p(j+1)\) is bounded above. In both cases
+\(x_{j+1}\ge 2^{f_{j+1}-O(\log L)}\), proving the claim.
+
+\subsection{Passing through all blocks}
+
+The starting bounds (2) of the separated-rate proof give
+\[
+ d_{r-2}\le 2^{-4L+O(\log L)},\qquad d_r\le 2^{-4E+O(\log L)}.
+\]
+We prove in order of increasing block index
+\[
+ X_{r-2}\le 2^{-L+O(\log L)},\qquad
+ X_r\le 2^{-E+O(\log L)} .
+\]
+For the first block use \(X_0\le10m_1/m_0\). At each new block the preceding bound on \(X_{r-4}\) has exponent
+\(-E_{i-1}+O(\log L_{i-1})=-4L-4\sqrt L+O(\log L)\).
+Use \(X_{r-2}^4\le625(X_{r-4}+d_{r-2})\). The second estimate follows in turn from \(X_r^4\le625(X_{r-2}+d_r)\), since \(4E\le L\).
+
+For clarity, a common error allowance \(B\log L\) in these two inductive bounds suffices. Choose \(B\ge10\) larger than the absolute constants in the starting estimates. The preceding allowance is at most \(2B\log L\) since \(L_{i-1}\le17 L\). Each fourth-root step divides the larger allowance by four and adds at most \((\log 1250)/4\), so errors cannot accumulate across the blocks.
+
+Subtract the estimates for \(X\) from the respective lower estimates for \(Z\). For \(i<n\) the margins in the exponents are
+\[
+ L-4E=16\sqrt{L'},\qquad E-4L'=4\sqrt{L'}.
+\]
+For the last block they are \(L/2\) and \(L/8\). They exceed all the combined logarithmic allowances by at least one for a single sufficiently large choice of \(M\), independent of \(n\). Thus
+\[
+ d_r\ge 2^{-4E-O(\log L)},\qquad
+ d_{r+2}\ge 2^{-4L'-O(\log L)} .
+\]
+In particular all \(2n\) indicated lags have depth at least \(2^{-C_1 L_1}\) for an absolute \(C_1\).
+
+Finally,
+\[
+ L_1=16^{n-1}M\prod_{i=1}^{n-1}(1+2/\sqrt{L_{i+1}})\le C_2\,16^n ,
+\]
+since \(L_{i+1}\ge16^{n-i-1}M\) and the logarithms of the factors have a summable geometric bound. Hence some absolute \(C_3>0\) guarantees \(2n\) required coordinates with \(n+1\) poles whenever \(0\le D\le2^{-C_3 16^n}\), increasing the constant to make the depth inequalities strict. Taking the largest such \(n\le N-1\), with zero as the fallback, gives the asserted lower bound. Without a pole budget the same choice gives the unrestricted result.
+
+\subsection{Explicit error bounds in the growth law}
+
+Here are constants to remove the unspecified starting scale from this result. Put \(M=2^{20}\) and let \(F_j\) be the designated exponent at the integer \(j\), taking zero when only the final background remains. With \(\delta_j=F_j-F_{j+1}\), the three drops at \(r-2,r,r+2\) are exactly \(L,E,L'\). The geometric estimates above give
+\[
+ 2^{F_j-1}\le p(j)\le 2^{F_j+2},\qquad
+ 2^{F_j-3}/L^2\le m_j\le2^{F_j+1}.
+\]
+Indeed the dominant spike and all its successors together contribute at most twice the largest power. Their exponents decrease by at least one even across the first gap \(E-L'\). The slow term and all decaying spikes each contribute at most one in total. In the last background cells use the slow term for the lower bound. The same split gives \(p(j-1/L)\le2^{F_j+3}\) at \(r,r+2\). Thus
+\[
+ d_j\le(96L^2)^4\,2^{-4\delta_j},\quad
+ X_0\le160L_1^2\,2^{-L_1},\quad
+ Z_j\ge2^{-4\delta_j-48}/L^8
+\]
+with the last inequality required only at \(r,r+2\). In fact for nonfinal blocks \(m_{j+2}/m_{j+1}\le16L^2 2^{-L'}\le1/16\) by \(L\le17L'\) and \(L'\ge M\). The midpoint and final-cell estimates give \(x_{j+1}\ge2^{F_{j+1}-6}/L^2\) in the small-\(Z_j\) case. Dividing by \(6\cdot 2^{F_j+3}\) and raising to the fourth power suffices. For larger \(Z_j\) use \(Z_j\ge L^{-2}\).
+
+The common logarithmic allowance \(12\log_2 L\) covers these losses and is preserved by both fourth roots as above. The smaller nonfinal exponent margin satisfies \(4\sqrt{L'}>24\log_2(17L')+1\) at \(M\) and thereafter, by differentiation. Also \(M/8>24\log_2 M+1\). Thus every indicated depth is at least
+\(2^{-L_1-12\log_2 L_1-1}>2^{-2L_1}\).
+The product in \(L_1\) is at most \(\exp(8/(3\sqrt M))<2\), giving \(2L_1\le 2^{18}16^n\). Hence the construction works for
+\[
+                      0\le D\le 2^{-2^{18}16^n}.
+\]
+For \(0<D\le1/2\), set \(P=\log_4\log_2(1/D)\). Taking \(n\) to be the nonnegative part of the smaller of \(N-1\) and \(\lfloor(P-9)/2\rfloor\) gives
+\[
+ \boxed{\ \min\{2(N-1),P\}-11\le C_N(D)\le\min\{2(N-1),P\}.\ }
+\]
+When \(n=0\) the lower estimate uses only nonnegativity. For the upper estimate at positive count \(k\) use \(P>k-1+\log_4\log_2 400>k\). These are absolute bounds even as the pole budget varies.
+
+
+\end{document}

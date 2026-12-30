@@ -1,0 +1,161 @@
+\section{From recovery to kernel heights}\label{sec:risk}
+Put $D=2A$. Call $g$ feasible if $\Lip(g')\le1$ and
+$-D\le g(x)\le0$ on the available samples. Then
+\begin{equation}\label{eq:primal}
+ R=\sup_{g\ {\rm feasible}}\int_0^\infty \rho g .
+\end{equation}
+Indeed $\pm(A+g)$ are indistinguishable at zero data. Conversely half
+the difference of any two consistent inputs, less $A$, is feasible.
+The midpoint of the interval of possible outputs gives the upper bound.
+The interval is bounded on consistent data by the gap estimate
+below. Inconsistent data can be assigned any output.
+The same proof works for a positive density $p$ on a finite record
+with sampled endpoints, with baseline $A\int p$. Denote the finite
+shifted optimum by $C_D(p)$.
+
+\paragraph{A common scale.}
+On a gap of length $h$ the departure from the endpoint interpolant
+is bounded by $t(h-t)/2$ at distance $t$ from the left. Thus $R\le1/8$
+and every feasible function lies between $-D-1/8$ and $1/8$. Set
+\[
+ E=\sum_{h\ {\rm in\ one\ period}}h^3/12,\qquad
+ S=\sum_{j\ge1}\rho(j)=\sum_i c_i S_i,\qquad S_i=\lambda_i/(e^{\lambda_i}-1).
+\]
+In each period the integral of $g_+$ is at most $E$. The nonnegative
+profile $t^2/2-(t-1/4)_+^2+(t-3/4)_+^2$ on $[0,1]$
+vanishes together with its derivative at the endpoints and integrates
+to $1/32$. On each gap insert this profile at scale $h^2$ in height and
+$h$ in time. The resulting function is feasible, so monotonicity gives
+\begin{equation}\label{eq:scale}
+ 3 ES/8\le R\le1/8.
+\end{equation}
+
+\paragraph{Assembly before taking absolute values.}
+For any affine-exact taps with the stated summability set
+\begin{equation}\label{eq:kernel}
+ K(t)=\int_t^\infty(x-t)\rho(x)\dd x-\sum_{x>t}(x-t)\beta_x,\qquad
+ H=J_D(K)=\int_0^\infty |K|+D\sum_x(-\beta_x)_+ .
+\end{equation}
+Taylor's formula with integral remainder and absolute convergence
+give the curvature error $\int K f''$. Its supremum is achieved by
+integrating $\sgn K$ twice. The sample errors can independently
+contribute $A\sum|\beta_x|=A+D\sum(-\beta_x)_+$. Hence
+\eqref{eq:kernel} gives the exact shifted risk. The kernel vanishes
+at zero, has second derivative $\rho$ between knots and slope jumps
+$-\beta_x$ at positive knots. All contributions to the same tap
+must be added before computing the penalty.
+
+On a finite record the kernel for $p$ is specified by its nodal
+heights $Q_x$, zero at the two endpoints, with $K''=p$ on each open
+gap. Extend it by zero. Negative slope jumps give all taps, including
+the two outer ones. Twice integrating by parts gives
+$\int pf=\sum\beta_x f(x)+\int K f''$. On the integer grid, for example,
+\begin{equation}\label{eq:hat}
+ \beta_j=\int(1-|x-j|)_+p(x)\dd x+2Q_j-Q_{j-1}-Q_{j+1},
+\end{equation}
+with zero heights off the record.
+
+\begin{lemma}[Finite duality and clipping]\label{lem:clip}
+For continuous $p$ positive in the interior, the minimum of $J_D$
+over finite heights is $C_D(p)$. On a record with integer endpoints
+and the full periodic pattern there is a maximizing witness at width
+$D_0=\min(D,1/8)$ that attains the optimum for $D$. It satisfies
+$|g|\le1/4$ and $|g'|\le5/8$. In particular the two widths have
+the same optimum, since the feasible sets are nested.
+\end{lemma}
+\begin{proof}
+The integral norm is coercive, since changes of heights give piecewise
+linear interpolants in a finite-dimensional space. At a minimizer
+choose a subgradient of the tap penalty with entries $z_x=0$ for positive
+taps, $z_x=-D$ for negative taps and $z_x\in[-D,0]$ otherwise, giving
+stationarity at every free height. The integral term is differentiable
+by dominated convergence, since the strictly convex kernel on each gap
+has at most two zeros. Interpolate $g(x)=z_x$ with $g''=\sgn K$ on
+each gap. Varying one height by its unit hat integrates $g''$ against
+the hat and adds the left chord slope minus the right chord slope.
+The result is the incoming derivative minus the outgoing derivative.
+Thus $g$ is $C^1$ and realizes equality in the dual bound.
+
+Suppose $D>1/8$. At any interior upper contact $g=0$, Taylor's
+inequality towards the neighboring samples implies $|g'|\le1/2$.
+Between consecutive upper contacts the taps are nonpositive, so
+$K$ is strictly convex even across intermediate knots. Its signs follow
+the order $+,-,+$, with empty pieces allowed. A positive-curvature
+end arc from an interior contact stays above $-1/8$ by completing
+the square. A concave middle lies above its chord. At an upper
+outer endpoint $K=0$ excludes a positive end arc followed inward
+by negative curvature. If the entire intervening kernel is positive,
+one can work from the interior contact, and two zero outer kernel
+values exclude this case when both ends are outer.
+
+At a depressed left endpoint $K'(0+)=-\beta_0\ge0$ in translated
+coordinates, so the kernel is positive up to the first upper contact.
+This contact must be interior because the other outer height is zero.
+The right endpoint is symmetric. At least one positive tap exists
+by the mass constraint. These observations give the clipped sample
+bounds. Interpolation gives the amplitude bound. Averaging the
+Lipschitz derivative over a unit period gives the derivative bound.
+\end{proof}
+
+\paragraph{Integer grid.}
+The supplement on sharp clipping improves $1/8$ to $1/16$ for
+integer samples alone. With nonincreasing density the sharp universal
+finite-record width falls to $d_*\simeq0.00162029214927$.
+Four cells suffice for sharpness, even for restrictions of two-pole
+banks in the latter case with any prescribed positive mass split.
+For the septic prefix in Theorem~\ref{th:cap}, $1/625$ suffices
+and the exhaustion supplement improves this to $3/2000$.
+The least such width is open. A single exponential needs zero
+width, even with this taper. The rate proof uses the original bound.
+
+For integer samples alone, $|C_D(\rho|_{[0,T]})-R|\le
+\int_T^\infty\rho/8$ at every integer $T\ge1$. Restriction uses
+$g\le1/8$. Conversely, the last two samples of a finite maximizer
+vanish by the contact result. Repeated odd reflection of its last
+cell gives matching derivatives, zero further samples and an
+extension bounded below by $-1/8$ on the tail.
+
+Two poles can force a negative tap even with the entire history.
+Write $V(d)$ for $R$ at width $d$ on the integer grid. The supplement
+on nonnegative weights proves that limiting total negative tap mass
+to $L\ge0$ gives optimal error
+$A+\sup_{d\ge D}\{V(d)-(d-D)L\}$. For the normalized density
+proportional to $e^{-t/1000}+10^{12}e^{-40t}$, if $D<3\cdot10^{-7}$
+every minimax linear filter has $\beta_2<0$. Even an optimal nonlinear
+rule must reverse order on two observations differing only at lag two.
+For positive exponential banks the least universal half-line clipping
+width lies in $(27/40000,28/40000]$. The stability supplement identifies
+it as $d_c=0.00068401685723187683385\ldots$ by a unique bounded
+constant-curvature profile. The upper bound holds for positive convex
+decreasing densities. Two poles with any prescribed positive mass split
+approach it. Below it, a suitable such bank forces every optimal rule
+to reverse one pair differing only at lag two. Every minimax rule has the same
+Fr\'echet derivative at zero on bounded histories, given by the unique
+optimal taps, with a uniform quadratic remainder of sharp order.
+For each bank all possible negative taps lie in a
+computable finite prefix, uniformly in $A$.
+The supplement on selected lags shows that one ordered pair always
+costs the full price of monotonicity. For $N$ poles it may require
+as many as $2(N-1)$ differing coordinates, and this is sharp.
+Only positive even lags can be required. For a prescribed finite set
+with runs of consecutive even lags of lengths $l_j$, the least pole
+budget is $1+\sum_j\lceil l_j/2\rceil$ at sufficiently small width.
+The companion algorithm screens at most $2(N-1)$ positions by bisection.
+Its local certificates can skip long gaps between them.
+
+For general phases write $C_T=C_D(\rho|_{[0,T]})$. As integer $T\to\infty$,
+$C_T\to R$. Restriction gives the lower limit. For the upper limit use
+a locally $C^1$ convergent subsequence of clipped maximizers and the
+uniform tail bound. In particular $R$ is unchanged at $D_0$, and
+$C_T\le2R$ for all sufficiently large $T$ at each fixed instance.
+We need no uniform value of this last threshold. Prices of proposed filters
+must use the actual width $D$.
+
+We also use the unit density problem on the period circle. Minimize
+$\int_0^1|K_*|+D\sum(-\beta_x^*)_+$ over periodic knot heights with
+$K_*''=1$ on gaps and slope jumps $-\beta_x^*$. The same hat argument,
+now with every knot free, gives a periodic $g_*$ with
+$g_*''=\sgn K_*$ and complementary nodal values. Its derivative has
+modulus at most $1/2$ by averaging. The contact argument applies
+around the circle, so the witness is clipped. Zero heights give
+nonnegative taps and cost $E$, whence $\int_0^1|K_*|\le E$.

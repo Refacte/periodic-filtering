@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.97in,bottom=.95in,headheight=15pt]{geometry}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype,fancyhdr,booktabs,titlesec}
+\definecolor{teal}{HTML}{006760}
+\definecolor{ink}{HTML}{12344B}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={All endpoint minima of a signed recurrence under interval budgets},pdfauthor={Henry Shin}}
+\newcommand{\head}[1]{\par\medskip\noindent{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\sct}[1]{\section*{#1}}
+\newcommand{\clip}{\operatorname{clip}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}PERIODIC FILTERS\quad / \quad FORMAL SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}H. SHIN}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Independent proof of Theorem 378\quad / \quad 29 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\thepage}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\sct{All endpoint minima of a signed recurrence\\under interval budgets}
+\noindent Henry Shin \quad {\sffamily\color{teal}Lean supplement to the periodic filtering preprint}
+\medskip
+
+\noindent Consider a scalar recurrence with fixed predictions $q_i$ and errors $\eta_i$,
+\[
+ z_i=r_i z_{i-1}+q_i+\eta_i,\qquad 0<r_i<1,\qquad 1\le i\le n .
+\]
+The initial state $z_0$ is fixed. Let $b_i\ge0$, $S_i=\sum_{j=1}^i b_j$ and $B\ge0$.
+An admissible path obeys all the inequalities
+\[
+ \sum_{j=l+1}^{u}\frac{\max(-\eta_j,0)^2}{1-r_j^2}
+ \le B+S_u-S_l\qquad (0\le l<u\le n).
+\]
+We seek the minimum $M_m$ of $z_m$ for every $m=1,\ldots,n$. Different ends may require different paths.
+
+\head{Result.} A single forward pass returns every $M_m$ in linear total work and linear storage. The model counts exact real arithmetic, square roots, comparisons and operations at either end of a deque. The input may arrive one row at a time. The algorithm also finds $\min_{1\le m\le n}M_m$. It computes values without tracing back the minimizing paths.
+
+\head{The finite reduction.} Put $p_i=\prod_{j=1}^i r_j$, $X_i=p_i^{-2}$, $t_i=X_i-X_{i-1}>0$, and let $\bar z$ be the trajectory with all errors zero. Thus $X_0=1$. Consider a polygon with vertices $(X_i,Y_i)$, starting at $Y_0=0$, ending at $Y_m=S_m+B$ and staying in $[S_i,S_i+B]$ at every vertex. Its slopes $v_i=(Y_i-Y_{i-1})/t_i$ are nonnegative. At each interior vertex a strict rise of slope requires $Y_i=S_i+B$ and a strict fall requires $Y_i=S_i$.
+
+Theorem 377 of \href{https://github.com/Refacte/periodic-filtering/releases/tag/v4.0.0}{the preprint} gives a unique such polygon and
+\[
+ \boxed{\quad M_m=\bar z_m-p_m C_m,\qquad
+ C_m=\sum_{i=1}^m\sqrt{t_i(Y_i-Y_{i-1})}.\quad}
+\]
+A minimizing path uses $\eta_i=-\sqrt{(1-r_i^2)(Y_i-Y_{i-1})}$ up to $m$, then zero. The included proof \texttt{two\_walls} verifies this reduction. The problem here is to update the reward $C_m$ without summing a fresh polygon for each $m$.
+
+\head{Why the reward has this form.} In the error-free trajectory minus the signed trajectory, a negative error at row $i$ contributes $p_m(-\eta_i)/p_i$. With debit $e_i=\max(-\eta_i,0)^2/(1-r_i^2)$ this contribution equals $p_m\sqrt{t_i e_i}$, since $t_i=(1-r_i^2)/p_i^2$. Positive errors do not help a minimizer. The polygon realizes its debit sequence by $e_i=Y_i-Y_{i-1}$. Feasibility follows by subtracting the lower bound at one end of an interval from the upper bound at the other.
+
+\head{Suffixes.} If $b_i/t_i$ is nonincreasing, the output at $m$ is also the minimum with only the suffix constraints $u=m$ through that end (Theorem 375). A strict rise would require an upper contact, where the incoming slope is at least $b_i/t_i$ and the outgoing slope is at most $b_{i+1}/t_{i+1}$. Thus no rise occurs. The included \texttt{suffix\_le} uses this fact to compare the same polygon with all suffix competitors. The theorem \texttt{feed\_suffix} connects that comparison to the actual output.
+
+\clearpage
+\sct{1\quad Continue with a prescribed slope}
+
+For a query slope $d\ge0$, maintain a polygon satisfying the conditions on page 1 through vertex $i$, except that its last ordinate $y_i(d)$ may lie anywhere between the walls. Require that a next edge of slope $d$ would respect the contact rule at that vertex. Denote its accumulated reward by $c_i(d)$. We need only the ordinate and reward of a witness. Initially $y_0=c_0=0$ for every $d$.
+
+\head{One update.} Suppose row $i$ has arrived. First allow an unrestricted extension by slope $d$. The provisional functions are
+\[
+ h(d)=y_{i-1}(d)+t_i d,\qquad e(d)=c_{i-1}(d)+t_i\sqrt d.
+\]
+The function $h$ is continuous, strictly increasing, starts at $S_{i-1}$ and tends to infinity. Indeed $y_{i-1}$ starts at $S_{i-1}$, is continuous and nondecreasing, and $t_i>0$. Define $\alpha$ and $\beta$ by
+\[
+ h(\alpha)=S_i,\qquad h(\beta)=S_i+B.
+\]
+For closed intervals put $\clip_{[a,b]}(d)=\min(b,\max(a,d))$. Use
+\[
+ s=\clip_{[\alpha,\beta]}(d),\qquad
+  (y_i(d),c_i(d))=(h(s),e(s)).
+\]
+In particular $y_i(d)=\clip_{[S_i,S_i+B]}(h(d))$, so the induction on ordinates continues.
+
+\head{Why the reward follows.} Take the earlier witness for $s$ and append an edge of slope $s$. Its reward increases by $\sqrt{t_i^2s}=t_i\sqrt{s}$. The earlier terminal condition certifies the new interior contact. The new terminal rule holds automatically for $d=s$. If $d<s$, then $s=\alpha$ and the terminal point lies on the lower wall. If $d>s$, then $s=\beta$ and the point lies on the upper wall. Thus both possible changes of direction are legal. This also covers $\alpha=\beta$ and $\alpha=0$.
+
+Every query $d\ge\beta$ now gives the upper endpoint. By the finite reduction the output is $\bar z_i-p_i e(\beta)$. The next step may have a different clipping interval. No previous polygon needs to be recovered.
+
+\head{The affine budget family.} Set $b_i=a^2(1-r_i)/(1+r_i)$. Then
+\[
+ b_i/t_i=a^2\bigl(p_i/(1+r_i)\bigr)^2
+\]
+is nonincreasing since $r_{i+1}(1+r_i)<1+r_{i+1}$. The same scan therefore gives all suffix minima for this family. Computing each $b_i$ adds only a constant number of field operations.
+
+\head{What is classical.} Center the ordinate by $m_i=y_i-S_i-B/2$. Then
+\[
+ m_i(d)=\clip_{[-B/2,B/2]}\bigl(m_{i-1}(d)+t_i d-b_i\bigr),\qquad m_0=-B/2 .
+\]
+This is the forward derivative update for a quadratic total-variation chain, restricted to $d\ge0$ and with the initial shift absorbed into the first datum. This application carries the additional square-root reward across both cuts.
+
+\head{Prior work.} Johnson's linear-time fused-lasso algorithm and the quadratic chain update in Kolmogorov, Pock and Rolinek already supply the clipping mechanism. We claim no novelty for that update or its linear cost. Condat gives a related direct method for the one-dimensional problem.
+
+
+\clearpage
+\sct{2\quad A deque of slope intervals}
+
+On each bounded slope interval $[a,b]$, store the five numbers $(a,b,x,y,c)$ so that at time $X$ the ordinate and reward are
+\[
+ y+(X-x)d,\qquad c+(X-x)\sqrt d .
+\]
+Here $x$ is the abscissa of the last contact represented by the cell. Store the final constant part separately as $(R,H,C)$, valid for all $d\ge R$. The initial deque is empty and $(R,H,C)=(0,0,0)$. Write $x_0=X_{i-1}$, $T=X_i$, $l=S_i$ and $u=S_i+B$.
+
+\head{1. Extend.} Append the cell
+\[
+ \bigl(R,\ R+(u-H)/(T-x_0),\ x_0,\ H,\ C\bigr).
+\]
+The new right edge reaches height $u+(T-x_0)R\ge u$. In row 1 we have $H=0$, and subsequently $H=S_{i-1}+B$, so the interval is ordered. Advancing the evaluation time to $T$ performs the unrestricted extension on all cells simultaneously.
+
+\head{2. Locate the lower cut.} Pop from the left while $y+(T-x)b<l$. In the first retained cell set $\alpha=(l-y)/(T-x)$, compute $A=c+(T-x)\sqrt\alpha$, and replace $a$ by $\alpha$. The leftmost retained point has height $l$.
+
+\head{3. Locate the upper cut.} Pop from the right while $y+(T-x)a>u$. Compute $\beta=(u-y)/(T-x)$ and $C'=c+(T-x)\sqrt\beta$ in the first retained cell. Replace $b$ by $\beta$. Both divisions are safe since every old cell has $x\le x_0<T$. The strict removal tests retain cells at equality. If both cuts lie in one cell, restrict that cell at both ends.
+
+\head{4. Freeze and read.} Prepend $(0,\alpha,T,l,A)$ and set the right constant part to $(\beta,u,C')$. Return $\bar z_i-p_iC'$. These changes implement the witness update on page 2, including cells of zero length. Adjacent cells share endpoints. Either witness at a tie gives the required contact.
+
+\head{Accounting.} If $k_i$ is the cumulative number of complete removals and $N_i$ the number of live deque cells, then $N_i+k_i=2i$. Each of the two sweeps retains exactly one boundary cell, so at most $4i$ tests have occurred. The temporary append adds at most one cell to $N_{i-1}$. A loop over a deque with constant-time end operations uses linear space, even if every tie is kept. This is a total bound. An individual row may remove many cells.
+
+\head{Example.} Take $t_i=1$ by choosing $r_i=\sqrt{i/(i+1)}$, and put $B=1$ and $(S_1,S_2,S_3)=(0,4,4)$. The first cut pair is $(0,1)$. At the second update, $h(d)=\min(1,d)+d$, so the cuts are $(3,4)$ and the upper reward is $1+\sqrt4=3$. The next pair is $(0,1)$. The third upper reward is $2+\sqrt3$ from slopes $(1,3,1)$. The optimal second ordinate has changed from $5$ to $4$ when the end moves from row 2 to row 3. Retaining only the previous upper reward would lose this alternative.
+
+\clearpage
+\sct{3\quad Verification and computational scope}
+
+\head{Lean.} The code indexes edges from zero. Edge $j$ in Lean is row $j+1$ on paper. The files \texttt{Strip}, \texttt{Pin}, \texttt{Deque} and \texttt{Scan} prove the cutting rules, the witness invariant and termination. \texttt{Ends} gives a single trace valid for every prefix. \texttt{Machine} and \texttt{Realtime} implement the exact real recurrence with abstract deque operations. The theorem \texttt{feed\_minima} proves that every output is attained and bounds all admissible competitors. Theorem \texttt{feed\_global} gives attainment over all ends.
+
+\head{Cost model.} The file \texttt{Charges} proves the following bounds for specified tariffs. Each row pays one fixed charge, one charge per dropped cell, and two charges for the retained cells. The final column bounds the total for $n$ rows.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Operation & Fixed & Dropped & Retained & Total\\\midrule
+Real field operation & 15 & 3 & 9 & $39n$\\
+Real comparison & 1 & 1 & 1 & $5n$\\
+Square root & 0 & 0 & 1 & $2n$\\
+Deque access & 2 & 1 & 2 & $8n$\\\bottomrule
+\end{tabular}
+\end{center}
+Count a square as one multiplication. The fixed 15 allow nine operations for $p_i,S_i,X_{i-1},X_i,u,\bar z_i$, four for the extension and two for the answer. Each test takes three field operations. A retained cell takes another three for its slope and three for its reward. Count the running minimum comparison once per row. A tested cell is popped and a retained cell is pushed back. The two new cells account for the fixed pushes. Lean checks the aggregation for these tariffs. The assignments to primitive operations are the explicit manual counts here.
+
+\head{Limits.} The queue interface assumes the usual end operations. The list model witnesses consistency of the interface and has a slow right end. The bound concerns a double-ended queue implementation. The Lean proof assumes real arithmetic and trusted imports. The independent rational implementation rounds each radical outward. Its arithmetic, hardware performance, and the physical hypotheses needed to apply this finite result are outside the proof.
+
+\head{Reproduction.} Run \texttt{verify\_scan.py} in the pinned Lean environment.
+The companion \texttt{dual\_scan.py} uses standard Python and includes independent contact enumeration on 816 endpoints. See \texttt{Scope.md} for the protocol, guard assumptions and readout error.
+OpenAI Codex assisted with the proof, formalization, numerical checks and drafting.
+
+\par\smallskip
+{\small\raggedright
+\noindent N. A. Johnson (2013). \href{https://doi.org/10.1080/10618600.2012.681238}{A dynamic programming algorithm for the fused lasso and $L_0$-segmentation}. \emph{J. Comput. Graph. Statist.} 22, 246--260.\par
+\noindent V. Kolmogorov, T. Pock and M. Rolinek (2016). \href{https://doi.org/10.1137/15M1010257}{Total variation on a tree}. \emph{SIAM J. Imaging Sci.} 9, 605--636. See \href{https://arxiv.org/abs/1502.07770}{Figure 3 and \S4.1 of the preprint}.\par
+\noindent L. Condat (2013). \href{https://lcondat.github.io/publis/Condat-fast_TV-SPL-2013.pdf}{A direct algorithm for 1-D total variation denoising}. \emph{IEEE Signal Process. Lett.} 20, 1054--1057.\par}
+\end{document}

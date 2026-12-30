@@ -1,0 +1,499 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,bottom=0.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{12364A}
+\definecolor{sea}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={Sharp clipping widths for finite recovery on the integer grid},pdfauthor={Henry Shin}]{hyperref}
+\pdfinfoomitdate=1 \pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}FINITE RECOVERY ON THE INTEGER GRID}
+\fancyhead[R]{\small\sffamily\color{ink}H. SHIN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\textbf{NUMERICAL ANALYSIS}\hfill SUPPLEMENT TO LEMMA 2}\par
+\vspace{9pt}
+\noindent{\LARGE\bfseries\color{ink}Sharp clipping widths for finite recovery\\[3pt] on the integer grid}\par
+\vspace{8pt}
+\noindent Henry Shin\hfill 29 December 2026\par
+\vspace{13pt}
+\noindent
+How far below zero can a maximizing signal have to fall at a sample?
+For a unit grid and a bound of one on the Lipschitz constant of its derivative,
+the exact worst-case depth depends on the density class.
+Four cells suffice for sharpness in both classes.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Density on a finite integer record & Least universal width\\
+\midrule
+Continuous and positive in the interior & $1/16=0.0625$\\
+Also nonincreasing & $d_*\simeq0.00162029214927$\\
+Restrictions of normalized two-pole banks & $d_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants concern clipping of the sample box.
+The cost estimate and the pointwise cap on tail heights in Theorem 4
+of the accompanying article are separate questions.
+
+\section{Finite duality}
+Let $N\ge1$ be integral and $p$ continuous on $[0,N]$, positive in the interior.
+For $D\ge0$ let $C_D(p)$ be the supremum of $\int_0^N p g$ over
+continuously differentiable signals with $\operatorname{Lip}(g')\le1$
+and $-D\le g(i)\le0$ for $i=0,\ldots,N$. One can extend such a signal
+affinely outside the interval. The single-sided bounds apply at samples only.
+
+Choose heights $x_0=x_N=0$ and arbitrary real interior heights.
+Write $K$ for the continuous interpolant with these knot values and
+$K''=p$ on every open cell. Define the taps by
+\[
+ \beta_0=-K'(0+),\quad\beta_i=K'(i-)-K'(i+),\quad
+ \beta_N=K'(N-).
+\]
+For each admissible signal, integration by parts gives
+\[
+ \int_0^N p g
+ =\sum_{i=0}^N\beta_i g(i)+\int_0^N K g''
+ \le D\sum_{i=0}^N(-\beta_i)_+ +\int_0^N|K|=:J_D(x).
+\]
+Here $g'$ is absolutely continuous. Each endpoint tap includes just its
+incoming or outgoing half-hat. When $N=1$ the two endpoints are the only taps.
+
+The functional $J_D$ attains its minimum. Its integral term is bounded below
+by the integral norm of the piecewise affine interpolant of $x$ minus
+the norm of the fixed kernel of zero heights. The interpolant norm dominates
+a quarter of the sum of the two absolute heights on each cell.
+This proves coercivity on the finite-dimensional free coordinates.
+
+The integral term is differentiable. Each cell has at most two zeros by
+strict convexity, and a height perturbation changes the kernel by an
+affine interpolant, providing an integrable bound on the difference quotients.
+For a unit height change at $i$ its derivative is the integral of
+$\operatorname{sgn}K$ against $h_i=(1-|\cdot-i|)_+$.
+The corresponding tap changes are $-1,2,-1$ at $i-1,i,i+1$.
+
+At a minimizer there is a simultaneous choice of numbers
+$z_i\in[-D,0]$ with $\beta_i z_i=D(-\beta_i)_+$ and
+\[
+ \int h_i\operatorname{sgn}K+2z_i-z_{i-1}-z_{i+1}=0
+ \quad (0<i<N).
+\]
+Indeed the allowable $z$ form a compact convex box, including singleton
+coordinates. Its affine image under the left sides is compact and convex.
+If it excluded zero, strict separation would give a direction in which
+the maximum of the resulting scalar products was negative.
+That maximum is the right directional derivative of $J_D$,
+since each tap penalty is the maximum of two affine forms.
+This contradicts minimality, even when several taps vanish.
+
+On each cell choose $g''=\operatorname{sgn}K$ almost everywhere,
+with the two prescribed values $z_i,z_{i+1}$. The end slopes are
+$z_{i+1}-z_i-\int_0^1(1-t)\operatorname{sgn}K(i+t)\,dt$
+and $z_{i+1}-z_i+\int_0^1 t\operatorname{sgn}K(i+t)\,dt$.
+Stationarity makes adjacent slopes agree. Summing the Lipschitz inequalities
+across intervening knots gives the global bound of one.
+Both upper estimates in the integration formula are attained. Thus
+$C_D(p)=\min J_D$ and a maximizing signal exists.
+
+\section{A sharp bound for positive densities}
+\paragraph{Theorem.} Sample at every integer of $[0,N]$, $N\ge 1$, with no extra phases. Let $p$ be continuous and positive throughout the open interval. In the finite problem with $-D\le g(i)\le 0$ and $\operatorname{Lip}(g')\le 1$, one has
+\[
+ C_D(p)=C_{\min(D,1/16)}(p).
+\]
+Every depressed sample of the optimizing witness from Section 1 is isolated, lies at distance at least two from either endpoint, and has depth strictly less than $1/16$. The uniform threshold $1/16$ is sharp for this class of finite densities, already on $[0,4]$. The lower examples are positive piecewise linear densities. They fall outside the decreasing exponential bank class. The argument here makes no sharpness claim for the narrower family or for extra sampling phases.
+
+\subsection{Contact geometry}
+
+Write $z_i=g(i)$ and $\beta_i$ for the tap at $i$. Use the minimizer kernel $K$ and maximizing witness $g$ from finite duality before clipping. Thus $K(0)=K(N)=0$, $K''=p$ in each open cell and
+\[
+ K'(i-)-K'(i+)=\beta_i,\quad -K'(0+)=\beta_0,\quad K'(N-)=\beta_N .
+\]
+We have $z_i\le0$, $\beta_i>0\Rightarrow z_i=0$, $g''=\operatorname{sgn}K$ a.e., and $g$ is continuously differentiable. Put $h_i=(1-|x-i|)_+$. Twice integrating the unit hat yields
+\[
+ z_{i-1}-2z_i+z_{i+1}=\int h_i\,\operatorname{sgn}K,\qquad 0<i<N. \tag{G}
+\]
+Every interior upper contact $z_i=0$ satisfies $|g'(i)|\le1/2$ by the Taylor inequalities at $i\pm1$. No such derivative bound at an outer endpoint is assumed.
+
+\paragraph{Endpoints.} At least one contact exists because $\sum\beta_i=\int p>0$. If $z_0<0$, let $j$ be the first upper contact. The intervening negative samples force nonpositive taps. Thus $K$ is strictly convex on $[0,j]$ with initial right derivative $-\beta_0\ge0$, so $K>0$ on $(0,j]$. In particular $j<N$. Then $g''=1$ on the last unit cell and $g(j-1)=1/2-g'(j)\ge0$, impossible. Reflection gives $z_N=0$.
+
+\paragraph{Blocks.} Let $r,s$ be consecutive upper contacts with $s-r\ge2$. Strict convexity of $K$ on $[r,s]$ follows from $p>0$ and $\beta_i\le0$ at every intervening knot, including a possible zero tap. If $r$ is interior, then $K$ is negative somewhere on $(r,r+1)$. Otherwise the sign is positive a.e. by strict convexity and $g(r+1)=g'(r)+1/2\ge0$. The same argument works at an interior right contact $s$. If $r=0$, a negative point anywhere in the block forces negative values arbitrarily close to $r$ by convexity and $K(0)=0$. Similarly at $s=N$. If both contacts are outer, strict convexity gives negativity everywhere between. Thus both boundary cells contain negative points.
+
+If $s-r\ge3$, strict convexity implies $K<0$ on $[r+1,s-1]$. Every intermediate knot therefore has an adjacent cell with wholly negative sign, whose half-hat integral is $-1/2$. The other half-hat contributes at most $1/2$. By (G) the second differences are nonpositive throughout the block. A discretely concave sequence with zero endpoints is nonnegative, contradicting depression. Thus $s-r=2$. In this case the two negative points imply $K(r+1)<0$. If either $K(r)$ or $K(s)$ is nonpositive, one whole cell is again negative and (G) contradicts $z_{r+1}<0$. Thus both outer kernel values are positive and both contacts are interior.
+
+\paragraph{One depressed sample.} Put $d=-z_{r+1}>0$. Convexity gives positive pieces of lengths $a,b\in(0,1)$ measured inward from $r,s$, with negative sign between. Since the hat of the middle knot increases from zero on either outer piece, (G) reads
+\[
+ 2d=a^2+b^2-1.
+\]
+The first step has
+\[
+ -d=g'(r)+\int_0^1(1-t)\operatorname{sgn}K(r+t)\,dt
+    =g'(r)+1/2-(1-a)^2\ge -(1-a)^2.
+\]
+Reflection gives $d\le(1-b)^2$. Hence $a,b\le1-\sqrt d$ and $2d\le2(1-\sqrt d)^2-1$, giving $d\le1/16$. In fact $g'(r)>-1/2$. Equality of the derivative would require $g''=-1$ a.e. on the preceding cell, since $g(r-1)\le0$. This is impossible by continuity and $K(r)>0$. Thus $d<1/16$. The witness already belongs to the smaller feasible set, proving the claimed equality by nesting.
+
+\subsection{Sharp example and a strict quantitative gap}
+
+Let $0<\delta<1/32$ and
+\[
+ a=3/4-\delta+\delta^2/2,\quad h=1-a,\quad d=a^2-1/2,
+\]
+\[
+ r=1-\delta,\quad C=(1-h^2)/2,\quad A=C/\delta,\quad B=(A-1/2)/(2-r).
+\]
+Then $a>23/32>1/\sqrt2$, $d>0$, $B>0$, and $d\uparrow1/16$ as $\delta\downarrow0$. Define
+\[
+ K(t)=
+ \begin{cases}
+ t(t-r)(A+B(1-t)), &0\le t\le1,\\
+ ((t-2)^2-h^2)/2, &1\le t\le3,\\
+ K(4-t),&3\le t\le4 .
+ \end{cases}
+\]
+The values match since $\delta A=C$. On the open outer left cell $K''=2A+2B(1+r-3t)=1+6B(1-t)$, and centrally $K''=1$. Reflect the left expression on the right. This defines continuous strictly positive $p$ on $[0,4]$. The initial derivative is $-r(A+B)<0$, and $K'(1-)>0$ because the cubic is strictly convex and increases on $[r,1]$. Thus $\beta_0>0$, $\beta_1=K'(1-)+1>0$, $\beta_2=0$ and the other two taps are the reflected positive ones. No signed penalty is incurred.
+
+Let $g$ have second derivative $\operatorname{sgn}K$ a.e., with $g(0)=g(4)=0$. This uniquely fixes its affine freedom. The sign is positive on the lengths $\delta$ and $a$ immediately to the left and right of $1$, respectively, and on their reflections at $3$, negative elsewhere a.e. At knot $1$ the right side of (G) is
+\[
+ (-1/2+2\delta-\delta^2)+(1/2-(1-a)^2)
+ =2\delta-\delta^2-(1-a)^2=-d
+\]
+by the definition of $a$. At knot $2$ it is $2a^2-1=2d$ and at $3$ it is $-d$. The nodal values are therefore exactly $(0,0,-d,0,0)$ by uniqueness of second differences with fixed endpoints. This is feasible for $D\ge d$, and integration by parts gives
+\[
+ \int p g=\sum \beta_i g(i)+\int K g''=\int|K|.
+\]
+The last expression is also an upper bound for every feasible function at any width.
+
+For $D<d$ write $\Delta=d-D>0$. Any feasible $f$ obeys
+\[
+ \int h_2(\operatorname{sgn}K-f'')
+ =2d-f(1)+2f(2)-f(3)\ge2\Delta.
+\]
+Thus the unweighted integral of $|\operatorname{sgn}K-f''|$ on $[1,3]$ is at least $2\Delta$. On deleting the two switch neighborhoods of radius $\eta=\Delta/8$ around $2\pm h$, we lose at most $8\eta=\Delta$ because the integrand is bounded by $2$. On the remainder one has $|K|\ge \eta h/2$ by the factored quadratic. Using nonnegative taps gives
+\[
+ \int|K|-\int p f
+ \ \ge\ \int_1^3 |K|\,|\operatorname{sgn}K-f''|
+ \ \ge\ h\Delta^2/16>0 .
+\]
+This excludes even a sequence of smaller-width witnesses approaching the same value. No compactness or converse KKT argument is needed for sharpness. Normalizing the density by a positive scalar multiplies the values and gap by that scalar and leaves all widths unchanged.
+
+\subsection{A second endpoint argument}
+
+Here is the discrete argument used for the Lean proof. Suppose $z_i<0$, yet $K(i)\ge0$. The tap is nonpositive. In the interior the jump identity implies that at least one outward kernel derivative is nonnegative. At an endpoint the single outward derivative equals $-\beta_i\ge0$. Follow that direction. Strictly positive curvature makes the kernel positive on the next open cell and gives a strictly larger positive value at the next knot. This knot cannot be an endpoint. If it is an upper contact, its second difference is strictly negative because the preceding sample in the walk was negative. Yet the adjacent full positive half-hat contributes $1/2$ and the other contributes at least $-1/2$. Thus the new knot is depressed. Its nonpositive tap preserves the positive outgoing derivative. Iteration contradicts finiteness and zero endpoint heights. In particular every depressed knot has negative kernel height. This proof works with zero taps throughout the walk.
+
+\subsection{A stronger strict gap}
+
+The following perturbation is the one certified in Lean. Decrease just $K(2)$ by $\epsilon=h s$, where $s=(d-D)/3$ and $0\le D<d$. This introduces exactly $2\epsilon$ in total negative tap mass. On the left central cell in local coordinates $t$, the kernel changes by $-\epsilon t$. Up to $a-s$ the old parabola is at least $h s$ since $1-t\ge h+s$. Here the cost changes by $-\epsilon t$. On the rest its increase is at most $\epsilon t$. By reflection the combined change in the two cell norms is at most
+\[
+ -2\epsilon\big((a-s)^2-1/2\big)\le -2\epsilon(d-3s/2).
+\]
+Adding $2D\epsilon$ bounds the change in the full cost by $-h(d-D)^2/3$. Thus choosing $\delta=(1/16-D)/4$ makes $d-D>(1/16-D)/2$ and gives
+\[
+ C_{1/16}(p)-C_D(p)>(1/16-D)^2/48 .
+\]
+This quantitative gap uses the displayed unnormalized density. The clipping threshold is unchanged under positive scaling.
+
+For a mass-one example put $L=1/16-D$ and keep $\delta=L/4$. The integral of $p$ over the record is $M=4+6B$. Since $C<1/2$,
+\[
+ M\delta<4\delta+3(1-\delta)/(1+\delta)\le3
+\]
+by $\delta<1/32$. The feasible set is independent of $p$. Dividing the gap by $M\le12/L$ gives the normalized separation
+\[
+ C_{1/16}(p/M)-C_D(p/M)>L^3/576 .
+\]
+This bound need not be the best dependence on $L$.
+
+
+\paragraph{Uniqueness on the sampled interval.} For any maximizing signal and any fixed minimizing kernel, the two inequalities in the integration bound must be equalities. Each nodal slack and the integrated slack are nonnegative. Hence complementarity holds and the second derivative equals the sign of the kernel almost everywhere, since each cell has at most two zeros. The endpoint proof therefore applies to every maximizer. Two maximizers differ by an affine function vanishing at both endpoints and agree on the whole record. This also handles $N=1$. Extensions past the record can differ.
+
+At $D\ge1/16$, every minimizing kernel has nonnegative taps. A negative tap would require $z_i=-D$, which the strict bound excludes even at equality. Its cost is then independent of the width, so it minimizes for every width at least $1/16$. The same conclusion holds at any improved threshold proved by a strict depth bound. In particular the comparisons below concern the value. We do not assume uniqueness of minimizing heights.
+
+\section{A sharp bound for nonincreasing densities}
+
+
+For $0\le d\le 1/16$ put
+\[
+ u=\sqrt d,\qquad b_0=\sqrt{2u+u^2},\qquad q_0=(1+u)b_0,\qquad
+ F(d)=2q_0-q_0^2-(1-b_0)^2+d.
+\]
+Let $d_*$ be the unique zero of $F$. Then
+\[
+ C_D(p)=C_{\min(D,d_*)}(p),\qquad
+ 0.001620292149266512762<d_*<0.001620292149266512763.
+\]
+Every depressed sample of the maximizing witness has depth strictly less than $d_*$. No smaller universal clipping width works. This is already sharp on $[0,4]$, even for restrictions of normalized mixtures of just \emph{two positive exponential poles} with freely chosen rates. A specific terminal taper or a prescribed record length may allow further improvement. The sharpness statement does not address those subclasses.
+
+Here $d$ is a sample depth. The corresponding zero in the variable $u$ is about $0.04025285268483$. The function $F$ increases strictly on the displayed interval since $0\le b_0\le3/4$ and $0\le q_0\le15/16$. It changes sign there. Squaring comparisons entails no ambiguity because
+\[
+ F(d)=2(2+u)\sqrt{2u+u^2} - ((1+u)^4-u^2)
+\]
+has two nonnegative terms being compared. In particular its sign is that of
+\[
+ 4(2+u)^2(2u+u^2)-((1+u)^4-u^2)^2.
+\]
+See \texttt{monotone.py} for exact rational tests of the endpoints, including $0.0016<d_*<0.0017$.
+
+\subsection{Upper bound}
+
+Use a minimizing kernel $K$, $x_j=K(j)$, and a maximizing witness with $z_j=f(j)$ as in the finite duality lemma. The jump is $K'(j-)-K'(j+)=\beta_j$. Write
+\[
+ A_j=\int_0^1(1-t)\operatorname{sgn}K(j+t)\,dt,\qquad
+ B_j=\int_0^1 t\operatorname{sgn}K(j+t)\,dt .
+\]
+At interior knots $B_{j-1}+A_j=z_{j-1}+z_{j+1}-2z_j$. In particular this sum is at least $-1/8$, and at most zero if $x_j\ge0$. Indeed Section 2 gives $-1/16\le z_j\le0$ and $z_j<0\Rightarrow x_j<0$. The latter follows from strict negativity at the center of each isolated depressed block. Also $x_0=x_N=z_0=z_N=0$.
+
+\paragraph{Tail maximum.} At every interior $s$,
+\[
+ \max_{s\le j\le N}|x_j|\le\max\{|x_s|,p(s)/4\}.
+\]
+Otherwise the maximum $M$ occurs at an interior $m>s$. Use outward coordinates $t$ from $m$ on either adjacent cell. If $x_m=-M$, convexity gives $K(m\pm t)\le M(2t-1)$, so the sign is negative for $0<t<1/2$. Each adjacent half-hat contributes at most $-1/4$, contradicting the lower bound $-1/8$ on their sum.
+
+If $x_m=M$, both neighboring cells have curvature at most $p(s)$, including the cell beginning at $s$ when $m=s+1$. The chord bound gives
+\[
+ K(m\pm t)\ge M(1-2t)-p(s)t(1-t)/2.
+\]
+For $0<t\le\tau=1-1/\sqrt2$ this is strictly positive, since $M>p(s)/4$ and $1-4t+2t^2\ge0$ there. It stays positive a little beyond $\tau$ by continuity. Each half-hat then contributes strictly more than
+$2\tau-\tau^2-1/2=0$, contradicting $z_m=0$. This proves the maximum assertion.
+
+A consequence used twice below is
+\[
+      B_{s-1}>0,\quad x_s>p(s)/4
+      \quad\Longrightarrow\quad\text{contradiction}. \tag{1}
+\]
+Indeed the same right-cell lower bound with $M=x_s$ applies because $x_{s+1}\ge-x_s$ by the tail maximum. Therefore $A_s>0$ and $z_s=0$.
+
+\paragraph{The central block.} Let $i$ be a depressed knot of depth $d$. Write $r=i-1$, $s=i+1$ and $a,b$ for the lengths of the positive sign arcs measured inward from $r,s$. Both $r,s$ are interior upper contacts with positive kernel values. The general lemma gives
+\[
+ a^2+b^2=1+2d,\qquad a<1-\sqrt d,\qquad
+ B_{s-1}=1/2-(1-b)^2 .
+\]
+The strict inequality follows from the strictly greater than $-1/2$ derivative at $r$ in Section 2. Consequently $b>b_0$. Since $K''\ge p(s)$ on the two cells and its derivative jumps upwards or stays continuous at $i$, the function
+\[
+ K(x)-\tfrac12 p(s)(x-r-a)(x-s+b)
+\]
+is convex on $[r,s]$ and vanishes at the two indicated roots. It is nonnegative beyond the larger root. Thus
+\[
+      x_s\ge p(s)b(2-a)/2. \tag{2}
+\]
+If $b\ge1/2$, (2) and $a<1$ give $x_s>p(s)/4$ and $B_{s-1}>0$, contrary to (1). Hence $b<1/2$.
+
+\paragraph{Excluding a negative next height.} We may assume $d\ge0.0016$, since smaller depths already satisfy the claim. Then $b>b_0\ge\sqrt{0.0816}>0.28$. Suppose $x_{s+1}<0$. This requires $s+1<N$. Let $w$ be the length of the initial positive interval on $[s,s+1]$. There is just one crossing by strict convexity and the opposite endpoint signs. Then
+\[
+ A_s=-1/2+2w-w^2,\qquad B_s=-1/2+w^2.
+\]
+Stationarity at $s$ gives $2w-w^2-(1-b)^2=-d+z_{s+1}<0$. Hence $w<1/2$ since $(1-b)^2<0.72^2<3/4$.
+
+If $x_{s+2}\le0$ then $A_{s+1}=-1/2$, so $B_s+A_{s+1}<-3/4$, impossible. Otherwise $x_{s+2}>0$, forcing $s+2<N$ and $z_{s+2}=0$. On $[s+1,s+2]$ let $c$ be the length of the final positive arc. Thus
+\[
+ w^2+c^2-1=B_s+A_{s+1}=-2z_{s+1}\ge0.
+\]
+In particular $c^2>3/4$, $B_{s+1}=1/2-(1-c)^2>0$. At the crossing the derivative towards $s+2$ is nonnegative. Integrating $K''\ge p(s+2)$ from there yields $x_{s+2}\ge p(s+2)c^2/2>p(s+2)/4$. This contradicts (1) with $s+2$ in place of $s$, exhausting the possibilities. Therefore $x_{s+1}\ge0$.
+
+\paragraph{Final comparison.} Put $q=b(2-a)$. Here $0<q<1$ since $b<1/2$. On $[s,s+1]$ the chord estimate and (2) give
+\[
+ K(s+t)\ge(1-t)x_s+t x_{s+1}-p(s)t(1-t)/2
+          \ge p(s)(1-t)(q-t)/2 .
+\]
+The cell has positive sign at least up to $q$. This remains true for $s=N-1$, when $x_{s+1}=0$. Stationarity at $s$ now yields
+\[
+ 2q-q^2-(1-b)^2\le B_{s-1}+A_s=-d .
+\]
+Since $b>b_0$ and $q>q_0$, strict monotonicity gives $F(d)<0$, as required. Restricting the witness to the smaller sample box proves the value identity by nesting.
+
+\subsection{Sharpness on four cells}
+
+Fix a candidate width $0\le D<d_*$. Choose $\max(D,0.0016)<d<d_*$. For $b\in[b_0,3/10]$ let
+\[
+  a=\sqrt{1+2d-b^2},\qquad q=b(2-a).
+\]
+Here $b_0<3/10$ since $d<0.0017$. The function $2q-q^2-(1-b)^2+d$ is negative at $b_0$, and positive at $3/10$ since $3/10<q<1$ there. It is strictly increasing since $a$ decreases and $q$ increases. Choose its unique zero. Then $0.95<a<1-\sqrt d$, and
+\[
+ a^2+b^2-1=2d,\qquad
+ 2q-q^2-(1-b)^2=-d.
+\]
+Take $\delta\in(0,1/32)$ satisfying
+\[
+ 2\delta-\delta^2=(1-a)^2-d\in(0,0.05^2).
+\]
+Write $C=a(2-b)/2$, $r=1-\delta$, $A=C/\delta$ and $B=(A-1/2)/(1+\delta)>0$. Define
+\[
+ K(x)=\begin{cases}
+ x(x-r)(A+B(1-x)),&0\le x\le1,\\
+ (x-1-a)(x-3+b)/2,&1\le x\le3,\\
+ (1-t)(q-t)/2,\quad t=x-3,&3\le x\le4.
+ \end{cases}
+\]
+At $1,3$ the pieces agree, with heights $C,q/2$. Thus $p=K''$ on the cells is the continuous nonincreasing function equal to $1+6B(1-x)$ on $[0,1]$ and 1 thereafter. The taps are positive at 0, 1, 3, 4 and zero at 2. Indeed the first derivative starts negative, is positive at $1-$, negative at $1+$, positive at $3-$, negative at $3+$, and ends at $(1-q)/2>0$.
+
+Let $g''=\operatorname{sgn}K$ a.e. and choose $g(0)=g(4)=0$. The three interior second differences of this signal are
+\[
+ 2\delta-\delta^2-(1-a)^2=-d,\quad
+ a^2+b^2-1=2d,\quad
+ 2q-q^2-(1-b)^2=-d .
+\]
+Hence the sample vector is $(0,0,-d,0,0)$ and integration by parts gives $\int pg=\int|K|=C_d(p)$. For any width-$D$ competitor $f$ the middle hat enforces
+\[
+ \int_1^3 |\operatorname{sgn}K-f''|\ge 2(d-D).
+\]
+On deleting the two neighborhoods of radius $\eta=(d-D)/8$ around $1+a,3-b$, at least $d-D$ of this integral remains. The larger distance to these two roots is at least $(2-a-b)/2$. Thus $|K|\ge \eta(2-a-b)/4$ on the remainder. All taps are nonnegative, so
+\[
+ C_d(p)-C_D(p)\ge (2-a-b)(d-D)^2/32=:\gamma>0. \tag{3}
+\]
+The gap is independent of the details of the first cell provided its endpoint values, sign change at $r$, positive curvature, and tap signs are maintained.
+
+A stronger estimate follows from the central perturbation. Set $s=(d-D)/3$ and lower the central height by $\epsilon=(2-a-b)s/2$. Measured from the left contact, the central quadratic is $(t-a)(t-2+b)/2$. Up to $a-s$ it is at least $\epsilon$, and the perturbation subtracts $\epsilon t$. Measured from the right contact, interchange $a,b$. Hence the total cost change is at most
+\[
+ \epsilon[2D+1-(a-s)^2-(b-s)^2]\le-\epsilon(d-D),
+\]
+where $a+b\le 3/2$ by $a^2+b^2=1+2d$ and $d\le1/16$. Thus (3) holds even with denominator $6$ in place of $32$. The original smaller gap suffices for the approximation below.
+
+\subsection{Passing to two positive exponential poles}
+
+Keep the central and right pieces unchanged. For a large rate $\lambda>0$ define
+\[
+ T=\frac{Cr-r\delta/2}{(\delta e^\lambda+r-e^{\lambda\delta})/\lambda^2-r\delta/2}.
+\]
+The numerator is positive and fixed. As $\lambda\to\infty$ the denominator tends to positive infinity because $0<\delta<1$. Thus $0<T<1$ eventually and $T\to0$. Replace the first cell by
+\[
+ K_\lambda(x)=Cx+(1-T)(x^2-x)/2+
+ \frac T{\lambda^2}\big(e^{\lambda(1-x)}-(1-x)e^\lambda-x\big).
+\]
+The endpoint values are $0,C$ and $K_\lambda(r)=0$ by the choice of $T$. The density on $[0,1]$ is $p_\lambda(x)=1+T(e^{\lambda(1-x)}-1)$ and equals 1 on $[1,4]$. It is continuous and nonincreasing. Strict convexity gives exactly the original signs and a negative initial derivative and positive final derivative on that cell. Therefore (3) still holds with the same $\gamma$ for $p_\lambda$.
+
+Now use the global two-exponential density
+\[
+ \widetilde p(x)=(1-T)e^{-\varepsilon x}+T e^\lambda e^{-\lambda x}.
+\]
+For $\lambda>\varepsilon>0$ sufficiently separated, $\|\widetilde p-p_\lambda\|_{\infty,[0,4]}\le4\varepsilon+T$. The possibly huge first-cell exponential cancels in this difference. The interpolation bound $|f|\le W+1/8$ at any width $W$ gives
+\[
+ |C_W(\widetilde p)-C_W(p_\lambda)|\le4(W+1/8)(4\varepsilon+T).
+\]
+Taking $\lambda$ large and $\varepsilon$ small makes the sum of the errors at $W=d,D$ less than $\gamma$. Hence $C_d(\widetilde p)>C_D(\widetilde p)$. Dividing by $(1-T)/\varepsilon + T e^\lambda/\lambda$ normalizes the bank on the whole half-line and preserves this strict inequality. Since this works for every $D<d_*$, the universal constant is sharp even on the two-pole restrictions.
+
+The normalization can shrink the absolute gap arbitrarily. The argument concerns the exact smallest clipping width and gives no lower bound on a practically resolvable numerical gap across all normalized banks.
+
+
+\section{A smaller width for the tapered prefix}
+Let $k\ge1$ be an integer, $N=5k$, and
+\[
+ p(x)=w(x)\rho(x),\qquad
+ w(x)=1-F((x-4k)/k),
+\]
+on $[0,N]$, where $F(v)=35v^4-84v^5+70v^6-20v^7$ on $[0,1]$ with constant extensions. This $F$ denotes the article taper throughout this section. A continuous nonincreasing convex $\rho$ positive on $[0,N)$ suffices. Every positive exponential mixture satisfies this condition. With unit samples,
+\[
+ C_D(p)=C_{\min(D,1/625)}(p).
+\]
+Every depression of the optimal witness has depth strictly less than $1/625$. This is \emph{only a sufficient bound} for the tapered prefix class. The unrestricted nonincreasing class has a strictly larger sharp constant.
+
+\subsection{Proof}
+
+Use $A_j,B_j,x_j,z_j$ as in the nonincreasing case. The letters $q,u$ below have local meanings. Suppose a depressed sample $i$ has depth $d\ge1/625$. Let $s=i+1$, let $a,b$ be the central positive arc lengths and put $q=p(s)>0$, $u=b(2-a)$ and $y=x_{s+1}$. The proof of the monotone bound, through its exclusion of a negative next height, gives
+\[
+ x_s\ge qu/2,\quad y\ge0,\qquad
+ a<1-\sqrt d,\quad b>\sqrt{2\sqrt d+d},\qquad
+ B_{s-1}=\tfrac12-(1-b)^2 .
+\]
+In particular $b>0.28565$ and $u>0.297075$. Since $y\ge0$, $z_{s+1}=0$. The identity $A_s+B_{s-1}=-d$ excludes an entirely nonnegative next cell. On this cell write $t$ for the length of the initial positive arc and $e\ge0$ for the terminal positive length, with negative sign in between. The case $y=0$ has $e=0$. Then
+\[
+ 2t-t^2+e^2=(1-b)^2-d,\qquad
+ B_s=-1/2+t^2+2e-e^2.
+\]
+Since $2t-t^2$ increases on $[0,1]$, $t<0.2991$.
+
+At the first crossing the Green formula with $G(t,v)=\min(t,v)(1-\max(t,v))$ gives
+\[
+ (1-t)x_s+t y=\int_0^1G(t,v)p(s+v)\,dv.
+\]
+Define $E(v)=1-p(s+v)/q$. Subtract the last display from $qt(1-t)/2$ and use $E\ge0$. It follows that $t\ge u$ and
+\[
+ \frac{y}{q}+\int_t^1(1-v)E(v)\,dv
+ \le \frac{(t-u)(1-t)}{2t}<0.0024. \tag{4}
+\]
+
+\paragraph{Persistence of the density.} For $s\ge4k$, the quotient $E(v)/v^4$ is nonincreasing on $0<v\le N-s$. In fact the loss of the untapered density relative to its value at $s$ is concave and nonnegative, vanishing at zero, hence its ratio to $v$ decreases. For the relative taper loss $(w(s)-w(s+v))/w(s)$, integrate the derivative of the septic and set the integration variable equal to $v r$. Dividing by $v^4$ leaves, up to a positive constant independent of $v$, the integral over $0\le r\le1$ of
+\[
+ ((s-4k)/v+r)^3 (N-s-vr)^3 .
+\]
+Both factors are nonnegative and nonincreasing. To combine the losses, if $v\le V$ and $\gamma=(v/V)^4$, each of the two losses at $v$ is at least $\gamma$ times its value at $V$. On $[0,1]^2$ the product loss $H(l,m)=l+m-lm$ is nondecreasing in both arguments, and $H(\gamma l,\gamma m)\ge\gamma H(l,m)$.
+
+By (4),
+\[
+ E(V)\int_{0.3}^1(1-v)v^4\,dv < 0.0024 V^4\qquad(1\le V\le N-s).
+\]
+Thus $E(V)<0.073 V^4$. In particular $s+1<N$, since $E(1)<1$ and $p(N)=0$. The case $s<4k$ already has $s+1<N$. Define
+\[
+ \mathcal L=\int_0^1(1-v)E(1+v)\,dv .
+\]
+For $s\ge4k$ we have $\mathcal L<0.073\cdot19/10<0.153$ by the preceding estimate.
+
+For $s<4k$ the first cell has no taper. Its loss agrees with $E_0(v)=1-\rho(s+v)/\rho(s)$ up to $v=1$. By concavity, $E_0(v)\ge v E_0(V)/V$ for $0\le v\le1\le V\le2$. Equation (4) gives $E_0(V)<0.02V$ since $\int_{0.3}^1 (1-v)v\,dv>0.12$. In the next cell the taper loss is at most $F(v)$ because $s+1\le4k$ and $k\ge1$. Thus in this case
+\[
+ \mathcal L\le\int_0^1(1-v)(F(v)+0.02(1+v))\,dv
+ =5/36+0.02\cdot2/3<0.153.
+\]
+In both cases $p(s+1)\ge0.927 q$.
+
+\paragraph{Contradiction at the next contact.} The two roots in cell $s$ are $t$ and $1-e$, including the possible root at its right endpoint. The lower curvature bound there gives
+\[
+ y\ge p(s+1)(1-t)e/2,
+\]
+by convexity after subtracting the quadratic through those roots. Hence (4) gives $e<0.008$. Since $z_{s+1}=z_s=0$ and $z_{s+2}\ge-1/16$,
+\[
+ A_{s+1}=z_{s+2}-B_s > 1/2-1/16-0.3^2-2(0.008)>0.33 . \tag{5}
+\]
+
+On the other hand, the tail maximum starting at $s+1$ gives $x_{s+2}\le\max(y,p(s+1)/4)\le q/4$. The Green formula on cell $s+1$, using $G(r,v)\le r(1-v)$, now gives
+\[
+ \frac{K(s+1+r)}q
+ \le 0.0024 + \frac{r}{4}-\frac{r(1-r)}2+r\mathcal L
+ \le 0.0024 + \frac r4-\frac{r(1-r)}2 +0.153r .
+\]
+The convex quadratic on the right is negative at $0.04$ and $0.16$, hence throughout that interval. Consequently
+\[
+ A_{s+1}\le 1/2-2\int_{0.04}^{0.16}(1-r)\,dr=0.284,
+\]
+contrary to (5). This proves the required depth bound. The witness clips by nesting, including $D=0$.
+
+\subsection{Scope and limiting case}
+
+For an untapered nonincreasing convex positive density the same proof applies to any depression with $s+1<N$. Use only the untapered loss estimate, with no $F$ term. Thus in a finite untapered record only the last eligible depressed knot $i=N-2$ can obstruct the improved clipping threshold. For an integrable density on the half-line, assume the same finite exhaustion and local compactness as in the article. On every fixed finite set of knots the last exception eventually disappears. A limiting optimal witness then obeys the $1/625$ bound at every knot. This conclusion concerns the integer-grid signal comparison. It makes no claim for general nonuniform sampling.
+
+The half-line argument does not follow by directly taking a limit of widths of finite minimizers. It uses the location of the possible exception, local subsequential convergence of witnesses and integrability for passage of their objective values to the limit.
+
+\section{Exact threshold for an individual record}
+Solve once at width $W=1/16$. For any minimizing heights $x$ use the associated witness with samples $z$. Equivalently, solve the second-difference equations with these kernel signs and zero endpoints. Put $\tau=\max_{0\le i\le N}(-z_i)$. Then $0\le\tau<W$ and for every $D\ge0$,
+\[
+ C_D=C_W
+ \quad\Longleftrightarrow\quad D\ge\tau
+ \quad\Longleftrightarrow\quad
+ \text{some minimizing filter at width $D$ has all taps nonnegative}.
+\]
+Indeed the chosen heights have nonnegative taps, so they cost $C_W$ at every width. The witness is feasible if $D\ge\tau$, proving optimality there. Conversely if the values agree, these same heights minimize at $D$. Their stationary samples are determined by the kernel signs and zero endpoint values. Subtracting the two systems gives a sequence with zero second differences and zero endpoints. Thus the samples are the original $z$, which forces $D\ge\tau$. Finally any nonnegative minimizing filter at $D$ has unchanged cost at $W$, proving $C_D\ge C_W$. This proves the equivalences.
+
+Below $\tau$ every minimizer has a negative tap. Above $\tau$ all minimizers have nonnegative taps, since a negative tap would strictly reduce the cost on lowering the width to $\tau$. At equality only existence is asserted. The value increases strictly up to $\tau$. For $D_1<D_2<\tau$ use a minimizer at $D_2$ as a cheaper trial at $D_1$. The case $D_2=\tau$ follows from the first equivalence. In particular $\tau=0$ on every record of at most three cells. This test concerns an exact solution. Near a zero tap, evaluating signs in floating point needs separate error control.
+
+\section{Scope and verification}
+\small
+Extra phases change the half-hat argument. The sharp constants concern integer
+samples. The two-pole examples leave sharpness on the half-line and with the
+prescribed taper open.
+
+Lean uses globally differentiable signals with Lipschitz derivative.
+See \texttt{FiniteDual.strong}, \texttt{FiniteDual.clipping},
+\texttt{SharpGlobal.sharp}, \texttt{UnitSharp.sharp} and \texttt{Plateau.threshold}.
+For the nonincreasing class \texttt{MonoClip.strong} proves the upper bound.
+\texttt{MonoParam.sharp} and \texttt{MonoGap.gap} cover parameter identities
+and the conditional gap. The asymmetric realization, two-pole transfer,
+uniqueness and taper refinement are written proofs.
+The scripts \texttt{cliptest.py}, \texttt{monotone.py} and \texttt{taperdepth.py}
+check the examples, enclose the root and verify the rational estimates of Section 4.
+
+\medskip\noindent\small
+OpenAI Codex assisted with mathematical development, review, verification
+software and drafting. This supplement is a working research document.
+\end{document}

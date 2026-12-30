@@ -1,0 +1,18 @@
+{
+  "index": 2,
+  "start": 0,
+  "cells": 13,
+  "kept": [
+    2,
+    4
+  ],
+  "bits": 3,
+  "precision": 128,
+  "method": "cuts",
+  "error_lt": "0.125",
+  "depth": "4197/268435456",
+  "iterations": 24768,
+  "scale_exponent": -15000,
+  "utc": "2026-12-30T08:34:44.066200+00:00",
+  "seconds": 223.84300000000076
+}

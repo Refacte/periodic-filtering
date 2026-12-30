@@ -1,0 +1,564 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,bottom=0.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{12364A}
+\definecolor{sea}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={The possible lag sets and their verification on the half-line},pdfauthor={Henry Shin}]{hyperref}
+\pdfinfoomitdate=1 \pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}RECOVERY FROM THE FULL HISTORY}
+\fancyhead[R]{\small\sffamily\color{ink}H. SHIN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\textbf{NUMERICAL ANALYSIS}\hfill SUPPLEMENT TO LEMMA 2 AND THEOREM 4}\par
+\vspace{9pt}
+\noindent{\LARGE\bfseries\color{ink}The possible lag sets and their verification\\[3pt] on the half-line}\par
+\vspace{8pt}
+\noindent Henry Shin\hfill 29 December 2026\par
+\vspace{13pt}
+\noindent\textbf{Summary.} Every necessary lag is even. Every finite
+set of positive even lags occurs, with an explicit least pole count
+and a positive width guarantee independent of the positions.
+A bounded incoming sign moment allows certification near a remote
+transition. We verify one such example at lag $999444760$ with
+54 cells and a three-rate example with no solved cells.
+\section{Only even lags can be necessary}
+
+Write \(q_j=m_{j+1}/m_j\) and retain the notation \(X_j=\gamma_j+d_j\) of the locator supplement. Here \(m_j=\int_0^1 v p(j+v)\,dv\) for a positive exponential mixture \(p\). On the half-line plateau at width \(1/16\), let \(x_j\) denote the kernel heights and \(d_j\) the nonnegative sample depths. Write \(t_j,e_j\) for the lengths of the two positive end arcs on the cell starting at \(j\). Thus
+\[
+ \alpha_j=2t_j-t_j^2+e_j^2,\quad\gamma_j=t_j^2+2e_j-e_j^2,
+ \quad\gamma_{j-1}+\alpha_j=1+2d_j-d_{j-1}-d_{j+1}.
+\]
+We use the contact bounds of the selected-lags supplement, in particular \(x_j\le2m_j,\ e_j\le.312,\ d_j\le(6q_j)^4\), and the local ratio and inward arc inequalities there. We prove that
+\[
+ \boxed{\quad j\ \text{even},\quad q_j\le1/2400
+               \quad\Longrightarrow\quad X_j\le16q_j.\quad}
+\]
+There is no cap on the fastest rate. The estimate applies even if there are earlier depressed samples.
+
+\par\medskip\noindent\textbf{Parity consequence.} If \(k\) is an odd depressed site then \(k\ge3\). Its local ratio test gives \(q_{k-3}<1/2400\), including \(k=3\) by monotonicity and the stronger left endpoint test. The incoming arc estimate gives \(\gamma_{k-2}\le H_k<.000729\), hence \(\alpha_{k-2}\le2\sqrt{\gamma_{k-2}}<.054\) by the weighted-length bound. The sample at \(k-1\) vanishes. Balance now gives
+\[
+ X_{k-3}=1+2d_{k-2}-\alpha_{k-2}>.946 ,
+\]
+contradicting the boxed estimate. Thus every depression occurs at an even index, and so does every necessary lag at every width.
+
+\subsection{The two-step estimate}
+
+At zero \(X_0\le10q_0\). Take \(i=j+2\), with \(q_i\le1/2400\) and \(X_j\le16q_j\). Set \(L=\log(1/q_j)\), using the natural logarithm, and \(s=4\sqrt{q_j}\). Then
+\[
+ L\ge7.78,\qquad s<.082,\qquad Ls<.636,\qquad L^2s<5 .
+\]
+For the last two inequalities the functions \(L^\nu e^{-L/2}\), \(\nu=1,2\), are decreasing in this range. Log convexity gives \(q_j\le p(i)/p(i-1)\), since \(q_j\) is a weighted average of the one-step density ratios starting in \([i-2,i-1]\). Bounding secants of \(\log p\) gives
+\[
+ p(i-a)\le e^{La}p(i),\qquad
+ p(i+v)\ge e^{-Lv}p(i)
+ \quad(0\le a,v\le1).
+\]
+Consequently
+\[
+ p(i)\le L^2m_i/(1-(1+L)e^{-L})<1.01L^2m_i .
+\]
+
+We first show \(t=t_i\le.625s\). If \(x_i\le0\) this is automatic. Otherwise \(d_i=0\). With \(a=1-t_{i-1}\), \(b=e_{i-1}\), balance gives \(a^2\le b^2+X_j\le.312^2+s^2<1\). Thus \(x_{i-1}>0\), \(d_{i-1}=0\), and
+\[
+ a^2-b^2=X_j,\qquad
+ (1-t)^2\ge (1-a)^2+2b-b^2\ge(1-a+b)^2 .
+\]
+This implies \(t\le a-b\le s\). For \(b\ge.51s\) we get \(t\le(\sqrt{1+.51^2}-.51)s<.625s\). For \(b<.51s\) we have \(a<1.123s\). Comparing the preceding cell with the quadratic through its roots on \([i-a,i]\), of curvature \(p(i-a)\) gives
+\[
+ x_i\le p(i-a)ab/2
+ < .59s^2p(i)< .59\cdot1.01L^2s^2m_i<3s\,m_i .
+\]
+The first numerical constant uses \(e^{La}\le e^{1.123\cdot.636}\).
+
+At the first crossing the Green identity gives
+\[
+ (1-t)(m_i-x_i)=t x_{i+1}+
+               \int_t^1(w-t)p(i+w)\,dw.
+\]
+Extending the shifted integral to one full cell bounds it above by
+\(m_i q_i^t\), by Jensen applied to the concave power \(z^t\) under the moment weights at \(i\). Since \(x_{i+1}\le2m_{i+1}\),
+\[
+ x_i/m_i\ge1-\frac{2400^{-t}+2t/2400}{1-t}\ge5t .
+\]
+For the last inequality, \(1-(6+2/2400)t+5t^2-2400^{-t}\) is concave on \([0,.082]\) and nonnegative at both endpoints. Thus \(t<.6s\) in this second case. This completes the bound on \(t\).
+
+If \(x_{i+1}\le0\), then \(e_i=0\). Otherwise we need an upper bound for \(x_i\) only when \(x_i>0\). In the same Green identity substitute \(w=t+(1-t)v\). On \([i,\infty)\) every secant of \(\log p\) has slope at least \(-L\), so
+\[
+ x_i/m_i\le1-(1-t)e^{-Lt}<.37 .
+\]
+The terminal crossing therefore yields
+\[
+          e_i((1-e_i)^2-.37)\le2q_i .
+\]
+Using \(e_i\le.312\) first gives \(e_i<.009\), and reinserting this gives \(e_i<4q_i\). Finally \(d_i\le(6q_i)^4\le q_i\), hence
+\[
+ X_i\le (.625s)^2+8q_i+q_i\le15.25q_i.
+\]
+This proves the induction by monotonicity of the ratios.
+
+\clearpage
+\section{Exactly which sets can occur?}
+
+The plateau depths \(d_i\) determine \(S_D=\{i:d_i>D\}\), the smallest set of differing samples on which one comparison can charge the full minimax price of order preservation at width \(D\). The preceding section shows that all these indices are even. We now prove the converse, including the exact pole budget. The slopes and intercepts are integers, and the unnormalized component moments at integer knots are powers of two.
+
+\par\medskip\noindent\textbf{Support theorem.} Let \(S\) be a finite subset of \(\{2,4,6,\ldots\}\), with \(k=|S|\). Decompose it into maximal runs of successive even numbers, with lengths \(l_1,\ldots,l_m\), and put
+\[
+        g=\sum_{\nu=1}^m\lceil l_\nu/2\rceil .
+\]
+Every realization of \(S_D=S\) requires at least \(g+1\) distinct poles. Conversely, one bank of exactly \(g+1\) poles has
+\[
+       \boxed{\quad S_D=S\qquad
+             (0\le D\le 2^{-16\cdot4^k}).\quad}
+\]
+The sufficient width depends only on the count. The lag positions may be arbitrarily far apart. In particular this classifies the possible zero-width sets for each pole budget. For example \(\{2,4,1002,1004,1006\}\) requires exactly four poles. The statement does not assign a sharp transition width to a prescribed set.
+
+For necessity take alternating members of each run, starting with the first. The selected \(g\) indices have gaps at least four, even across runs. Apply the Gram argument in Section 2 of the selected-lags supplement directly to these indices, adjoining the initial vector at zero. Each transition gives the required factor 16 in the moment ratios. Thus the \(g+1\) vectors are independent. For an empty set a single exponential suffices.
+
+\subsection{The moment schedule}
+
+For \(k>0\) group each run into consecutive pairs from the left, with a final singleton if needed. Index the groups in increasing order by \(j=1,\ldots,g\). Write \(b_j+1\) for the final site of group \(j\), \(r_j=b_j-1\). A pair requests both \(r_j,r_j+2\), a singleton requests just \(r_j+2\). The positive odd integers \(b_j\) have gaps at least two. A pair has \(r_j\ge2\) and its center \(b_j\) is at least four beyond the preceding center if present.
+
+Work backwards starting with \(L_{g+1}=8\). At group \(j\) set
+\[
+ E_j=4L_{j+1}+23,\qquad
+ L_j=
+ \begin{cases}
+ 4E_j+23 &\text{for a pair},\\
+ E_j+1 &\text{for a singleton}.
+ \end{cases}
+\]
+Use affine functions \(f_j(t)\) of slopes \(-L_j\). Start with \(f_{g+1}(t)=-8t\) and impose
+\[
+ f_j(r_j)=f_{j+1}(b_j)+E_j .
+\]
+For \(w(L)=\int_0^1 v 2^{-Lv}\,dv\) take, before normalizing the mass,
+\[
+           p(t)=\sum_{j=1}^{g+1} 2^{f_j(t)}/w(L_j).
+\]
+Thus \(m_i=\sum_j W_j(i)\) where \(W_j(i)=2^{f_j(i)}\). These are ordinary exponential poles with natural rates \(L_j\log 2\). Positive rescaling changes none of the depths.
+
+At \(r_j\) the log advantage of component \(j\) over \(j+1\) is \(E_j-L_{j+1}\ge47\). At \(b_j\) it is \(E_j-L_j\le-1\). The advantage decreases with the index. Thus on integer positions from \(b_{j-1}\) through \(r_j\), component \(j\) is largest. Use zero as the first left endpoint and allow the final component to extend indefinitely. At each such position
+\[
+             W_j(i)\le m_i\le 4W_j(i).
+\]
+Indeed adjacent terms on either side decrease by at least a factor of two moving away from the largest. For the split between \(j\) and \(j+1\), the share of the slower side at \(r_j\) is at most \(2\cdot 2^{-47}\), and at \(b_j\) is at least \(1/2\) since the faster side sums to at most \(W_{j+1}(b_j)\). We can take the cut to be \(b_j\). The coverage and parity theorems leave only \(r_j,r_j+2\) when positive.
+
+\subsection{A local test for positive depth}
+
+Here is the quantitative step. At an even site \(i\ge2\), suppose \(\delta\ge8,\ 8\le L\le7\delta\) and
+\[
+ q_{i-2}\le4\cdot2^{-4\delta-23},\qquad
+ q_i\ge 2^{-\delta}/4,\qquad
+ m_{i-1}\le 4\cdot 2^L m_i .
+\]
+Then \(d_i>2^{-4\delta-17}\). Put \(z=2^{-\delta}\). The preceding parity estimate gives \(X_{i-2}\le 2^{-17}z^4\). We prove \(Z_i=X_{i-2}+d_i>2^{-16}z^4\).
+
+Suppose the reverse weak inequality. By the local and short-arc estimates from Section 1 of the counting supplement,
+\[
+ X_i\le5Z_i^{1/4}\le5z/16<.0021,\quad
+ t_{i+1}>.827,\qquad e_i\le2Z_i^{1/4}\le z/8 .
+\]
+The first root in cell \(i+1\) gives \(x_{i+1}\ge t_{i+1}^2m_{i+1}\). Indeed in local coordinates with \(t=t_{i+1}\) the height is \(\int_0^t v p(i+1+v)\,dv-tK'(t)\). The derivative at this first crossing is nonpositive. Scale the integral and use monotonicity. Hence \(x_{i+1}>.17 z m_i\).
+
+If \(x_i<0\), the preceding root is within \(v=\sqrt{Z_i}\le z^2/256<1/L\). To control the local density use
+\[
+ p(i-1/2)\le8m_{i-1},\qquad p(i+1/L)\le2L^2m_i.
+\]
+These follow by short integrations. In the log convex interpolation at \(i-v\) the weight of the left endpoint is at most \(4/L\). Thus
+\[
+ p(i-v)\le 2L^2m_i(32\cdot2^L)^{4/L}
+             \le256L^2m_i .
+\]
+The negative-height inequality from the counting supplement gives
+\[
+ (-x_i)_+\le v p(i-v)\le z^2 L^2m_i<.05m_i .
+\]
+Here \(49\delta^2 2^{-2\delta}\) is decreasing from \(\delta=8\) onward. The bound holds also for \(x_i\ge0\). The terminal root in cell \(i\) now gives \(x_{i+1}\le 1.05m_i(z/8)/(1-z/8)<.14 z m_i\), impossible. Subtracting the incoming bound proves the local test.
+
+\subsection{Closing the construction}
+
+For the last site \(i=b_j+1\) of each group take \(\delta=L=L_{j+1}\). The moment bracket gives
+\[
+ q_{r_j}\le4\cdot2^{-E_j},\quad
+ q_i\ge 2^{-L_{j+1}}/4,\quad m_{i-1}/m_i\le4\cdot2^{L_{j+1}} .
+\]
+The lower quotient uses the single component \(j+1\) in the numerator even when the next center is close. For a pair also test \(i=r_j\) with \(\delta=E_j,\ L=L_j\). Here \(r_j-1\) and \(r_j\) are in the dominance region of \(j\), giving
+\[
+ q_{r_j-2}\le4\cdot2^{-L_j},\qquad
+ q_{r_j}\ge 2^{-E_j}/4,\qquad
+ m_{r_j-1}/m_{r_j}\le4\cdot2^{L_j}.
+\]
+In this case \(L_j\le7E_j\). Thus every requested site passes.
+
+If a singleton leaves an extra positive candidate \(r_j\) outside \(S\), the previous center, if any, is at most \(b_j-4\). The left test ratio \(T_{r_j}\) is at most \(4\cdot2^{L_j}\) by dominance at \(r_j-3\) and \(r_j-2\), using knots zero and one for \(r_j=2\). At a depression the inward right length would be less than \(5q_{r_j}\), giving
+\[
+ H T_{r_j}< (20\cdot2^{-E_j})^4\,4\cdot2^{E_j+1}<1.75
+\]
+since \(E_j\ge55\). This contradicts the local ratio lemma. If \(r_j=0\) it cannot be depressed. If it was requested by a previous pair no exclusion is needed.
+
+Each depth just obtained exceeds \(2^{-L_1}\), since \(4\delta+17\le L_j\) in the corresponding tests. A singleton has \(L_j+8=4(L_{j+1}+8)\), and a pair has \(L_j+8\le16(L_{j+1}+8)\). Therefore \(L_1+8\le16\cdot4^k\), proving the stated uniform range. The procedure uses just one affine update per group. The binary lengths of the rate and amplitude exponents grow at most linearly in \(k+\log(2+\max S)\). Literal expansion of the amplitudes can be prohibitive.
+
+\clearpage
+\section{Uniform slack in the lag count}
+
+The previous floor estimate gives a strict inequality at each width. To bound the supremum of the error strictly below two we use a slightly closer spacing of the integer rates. For \(P=\log_4\log_2(1/D)\), \(0<D\le1/2\), and \(\sigma=\log_4(128/127)>0\), the improvement is
+\[
+ \boxed{\quad
+ \min\{2(N-1),\max(0,\lfloor P-1+\sigma\rfloor)\}
+ \le C_N(D)\le\min\{2(N-1),P\}.\quad}
+\]
+Thus the supremum of the additive error is at most \(2-\sigma\). Two remains the best integer constant. The optimal real constant is open.
+
+\par\medskip\noindent\textbf{Construction.} For each positive count \(k\) we claim that \(1+\lceil k/2\rceil\) rates suffice, with necessary lags exactly \(2,4,\ldots,2k\), whenever
+\[
+             0\le D\le 2^{-(127/128)4^{k+1}} .
+\]
+Follow Section 1 of the preceding supplement on counting and locating necessary lags. Keep its centers, slow pole, normalization by the unit first moments, offset formula and terminal values \(E_n=14,\ L_n=62\). For \(i<n\) use
+\[
+ E_i=4L_{i+1}+4,\qquad
+ L_i=4E_i+4=16L_{i+1}+20.
+\]
+The offsets remain between \(1/5\) and \(1/2\), since the numerator in the offset formula is between \(7.2L_{i+1}+4\) and \(7.5L_{i+1}+4\). Each \(L_i\theta_i\) remains integral. The gap \(E_i-L_{i+1}\) is at least 14, and the minimum rate among the spikes is still 62. Therefore both the moment comparison \(.99\,2^{F_j}\le m_j\le1.01\,2^{F_j}\) and the elementary density estimates hold with the same constants. In particular for large drops the next two knots have the same designated spike as each other. The only properties needed there are the offset interval, the distinct integer rates, the exponent gaps, the center spacing four and \(L_i\le17\delta_j\) on the two indicated sites of a block.
+
+The last positive even-index drop is 14. Its predecessor, when present, is 62. For each positive even \(j\) with \(\delta_j\ge62\),
+\[
+                   \delta_{j-2}=4\delta_j+4 .
+\]
+With \(b=2^{-\delta_j}\) the previous estimate in the forward induction thus gives \(X_{j-2}\le(2.2/16)b^4\) at these sites. At the drop 14 the factor remains \(2.2/64\). In either case \(2048+2.2/16<2049\), so all upper estimates of the induction persist, including the constants \(2.2,4.3\) for \(X_j/b\). The starting argument uses only \(\delta_0\ge14\).
+
+\par\medskip\noindent\textbf{Recovering the lower bound.} At the drop 14, when its index is positive, the earlier argument still gives \(d_j>2^{-63}\). At each positive even site with \(\delta_j\ge62\) we strengthen the intermediate estimate to \(Z_j\ge(10/64)b^4\). Otherwise
+\[
+ e_j^2\le2\sqrt{Z_j}+2Z_j<(.90b)^2,\qquad
+ \sqrt{Z_j}<b^2/2<1/L_i.
+\]
+For a negative left height the entering-root and tap estimate of that supplement gives
+\[
+ (-x_j)_+\le (b^2/2)\,9L_i^2m_j<.002m_j .
+\]
+The last numerical bound already holds at \(\delta=14\) using \(L_i\le17\delta\) and decreases thereafter. It also holds for nonnegative heights. The upper estimate at the next crossing gives
+\[
+ x_{j+1}<\frac{.90\cdot1.002}{1-.90b}\,b m_j<.91 b m_j.
+\]
+But \(X_j<.0021\) forces positivity at the following midpoint. Thus
+\[
+ x_{j+1}\ge .98m_{j+1}-2m_{j+2}
+           \ge .97m_{j+1}\ge .97^2 b m_j,
+\]
+a contradiction. Therefore
+\[
+ d_j\ge (10-4\cdot2.2)b^4/64
+      >2^{-4\delta_j-6}=2^{-(\delta_{j-2}+2)}.
+\]
+The final zero-drop argument uses the same upper estimate at the preceding drop 14, so \(d_{2k}\ge .0003-4.3\cdot2^{-14}>2^{-15}\). Isolation and the terminal ratio test still exclude all other sites.
+
+\par\medskip\noindent\textbf{Counting.} For \(k\ge3\) the even drops read backwards start with \(0,14,62,252\). Every earlier step sends \(\delta+2\) to \(4(\delta+2)-2\), so
+\[
+       \delta_0+2\le254\cdot4^{k-3}=(127/128)4^{k+1}.
+\]
+For \(k=2\) the largest needed exponent is 63, below \(63.5\), and for \(k=1\) it is 15, below \(15.875\). This proves the claim including the width endpoint. Solving the sufficient width inequality for integer \(k\), with zero as the fallback and the original pole cap, gives the displayed floor bound.
+
+\clearpage
+\section{A two-step bound across fast gaps}
+
+A long interval dominated by fast rates may have alternating long and short positive arcs. A useful boundary datum is a sign moment, since the unknown heights can span an enormous range. We first give an explicit bound with a rate cap, including an affine refinement at the cut.
+
+Write \(q_j=m_{j+1}/m_j\), \(\alpha_j=A_j+1/2\), \(\gamma_j=B_j+1/2\), and \(X_j=\gamma_j+d_j\) in the notation of the preceding supplements. Let \(L\ge1\) bound all natural exponential rates. On a stretch from \(u\) to \(h=u+2r\), suppose \(q_h\le q\) and choose \(s>0\) with
+\[
+             X_u\le s^2,\qquad 16q\le s^2,\qquad Ls\le .001.
+\]
+Then for \(j=u,u+2,\ldots,h-2\),
+\[
+ \boxed{\quad X_{j+2}\le X_j/4+11q,\qquad
+ t_{j+2}\le \min\{\sqrt{X_j}/2,\,(32L X_j^2)^{1/3}\}.\quad}
+\]
+Consequently \(X_h\le4^{-r}X_u+(44/3)q(1-4^{-r})\). For a prefix starting at zero, one can take \(s=4\sqrt q\) and conclude \(X_h\le16q\) at every even cut satisfying the rate test. These bounds require no assumption about the absence of depressions in the stretch. All sites one step after a controlled site, including \(h+1\), have positive heights and zero depths.
+
+\par\medskip\noindent\textbf{Proof.} The ratios \(q_j\) are nondecreasing by log convexity. For each \(i\) one has
+\[
+ m_i\ge p(i)\int_0^{1/L}v e^{-Lv}\,dv>p(i)/(4L^2),\qquad
+ \int_0^1p(i+v)\,dv\le p(i)/L+Lm_i\le5Lm_i .
+\]
+For the second inequality split at \(1/L\). Use the bounds \(x_i\le2m_i\), \(d_i\le(6q_i)^4\), and \(e_i\le.312\) from the selected-lags supplement. At the origin \(X_0\le10q_0\).
+
+Suppose \(X_j\le s^2\). Balance gives
+\[
+ (1-t_{j+1})^2=e_{j+1}^2+X_j+d_{j+2}-2d_{j+1}
+ \le .312^2+s^2+.0017<1 .
+\]
+Thus \(x_{j+1}>0\), so \(d_{j+1}=0\). This also applies when \(j=h\).
+
+Put \(i=j+2\le h\). If \(x_i\le0\) the claim about \(t_i\) is automatic. Otherwise \(d_i=0\). Set \(a=1-t_{i-1}\), \(b=e_{i-1}>0\), \(g=X_j\). Balance at \(i-1,i\) gives
+\[
+ a^2-b^2=g,\qquad
+ t_i\le\alpha_i\le1-\gamma_{i-1}=(a-b)(2-a-b)
+       \le\min\{2\sqrt g,g/b\}.
+\]
+In particular \(g>0\) and \(t_i\le.002\). The far endpoint \(x_{i+1}\) is positive. Otherwise \(e_i=t_{i+1}=0\) and the neighboring heights of the nonpositive knot are positive, so balance forces \(t_i^2+e_{i+1}^2\ge1\), impossible.
+
+When \(b\le2\sqrt g\), we have \(a\le\sqrt{5g}<3s\). Compare the kernel on the preceding cell with the quadratic through its two roots and curvature \(p(i-a)\). This yields
+\[
+                 x_i\le p(i-a)ab/2\le p(i)ab .
+\]
+Here \(e^{La}<2\). The same comparison holds whenever \(La\le.01\). In the following cell the roots are \(t_i,1-e_i\). The negative derivative at the first root has magnitude
+\[
+ \int_{t_i}^{1-e_i}\frac{1-e_i-v}{1-e_i-t_i}p(i+v)\,dv
+ \ge p(i)/(16L).
+\]
+Indeed, on the first \(1/(2L)\) of this interval the weight exceeds \(1/4\), and the curvature exceeds \(p(i)/2\), since \(Lt_i\le.002\). By convexity \(x_i\ge t_i p(i)/(16L)\). Thus \(t_i\le16Lab\le96Lg<\sqrt g/2\) in this case. For \(b>2\sqrt g\) use \(g/b\) directly.
+
+For the refined estimate split instead at \(b_*=(g/(32L))^{1/3}\ge\sqrt g\). If \(b\le b_*\), then \(a\le2b_*\) and \(La\le2((Ls)^2/32)^{1/3}<.01\). Thus \(t_i\le32Lb_*^2\). If \(b>b_*\), then \(t_i\le g/b_*\). These expressions agree.
+
+Finally, for \(x_i>0\) the first-root upper bound gives
+\[
+                x_i/m_i\le5Lt_i/(1-t_i)<.003 .
+\]
+This upper bound also holds for \(x_i\le0\), in which case \(x_{i+1}>0\) follows from both signs on the cell. The entering-root estimate now gives
+\[
+ 2q_i\ge x_{i+1}/m_i\ge e_i((1-e_i)^2-.003)/(1-e_i),
+ \qquad e_i\le5q_i .
+\]
+Since \((6q_i)^4\le q_i\), we get \(X_i\le X_j/4+11q\le s^2\). This closes the induction.
+
+\subsection{An affine condition at the first retained site}
+
+Let \(h\ge u+2\) be the last controlled site. Put \(T=(32L G^2)^{1/3}\) for any \(0<G\le s^2\) bounding \(X_{h-2}\) from above. Then
+\[
+ \left|X_h-2x_{h+1}/m_h\right|\le
+ T^2+25q^2+(6q)^4+
+ \frac{10q}{1-5q}\left(10q+6LT+200L^2q^2\right).
+\]
+To see this, \(x_h/m_h\le6LT\) by the first root bound. If \(x_h<0\), put \(a=1-t_{h-1}\). Then \(e_{h-1}=t_h=0\), and balance with zero depths on either side gives \(a\le1-t_{h-1}^2\le e_h^2\le25q^2\). The negative-height estimate in the preceding construction gives
+\[
+ -x_h\le a p(h-a)\le2a p(h)\le200L^2q^2m_h .
+\]
+The two entering-root bounds with \(e=e_h\) imply
+\[
+ \left|x_{h+1}/m_h-e\right|
+ \le\frac e{1-e}\left(2e+|x_h|/m_h\right).
+\]
+Substitute in \(X_h=t_h^2+2e-e^2+d_h\) and apply the bounds above.
+
+The first retained equation at \(h+1\) uses the outside contribution \(X_h-1/2\), since the preceding depth enters stationarity with a plus sign on the left. One can use the constant interval directly. Alternatively, the affine enclosure replaces this contribution by \(2y_{h+1}/m_h-1/2\) plus a bounded constant. Freeze the true remainder. The extra term in the reduced objective is a convex quadratic \(y_{h+1}^2/m_h\) plus a linear term, so both monotonicity and the convex optimality argument are preserved. No constraint is needed at \(h+1\), whose true multiplier vanishes. The omitted depths need independent classification if the entire support is requested.
+
+\subsection{A remote decision without a prefix solve}
+
+Use the example from the locator supplement with rates \(.001,43\), amplitudes \(1,2^{62000000000}\), and let
+\[
+                   h=999444758,\qquad i=h+2 .
+\]
+The script fast.py checks by ball arithmetic that \(q_h<1.7\cdot10^{-17}\), \(16q_{h-2}<3.5\cdot10^{-18}\), and the screen leaves just \(h,\ldots,h+3\). With \(L=43\), the prefix bound gives \(X_h<2.72\cdot10^{-16}\) and the affine remainder is below \(7\cdot10^{-22}\). Lag \(h\) cannot be depressed. Indeed at a depression the inward right arc \(b\) would satisfy \(b(1-b)^2\le2q_h\), \(b\le.30\), hence \(b<5q_h\). The local inequalities \(H\le b^4/1.95^2\), \(T_h\le e^{43}\) would contradict \(HT_h>1.75\).
+
+For positivity at \(i\), divide the density and heights by the slow amplitude at \(h+1\). In these units \(p(i-.018)<1.01\) and \(p(i+2)>.99\). Suppose \(Z_i=X_h+d_i<.0003\). The last-lag calculation in the locator supplement gives \(e_i<.188\), \(t_i<.018\), \(X_i<.342\) and \(t_{i+1}>.335\). Curvature from below then gives
+\[
+              x_{i+1}>.99\cdot.335(1-.312)/2>.11 .
+\]
+If \(x_i<0\), the preceding crossing is within \(\sqrt{Z_i}<.018\), so \((-x_i)_+\le .018\cdot1.01\). The entering root with curvature bounded above gives
+\[
+             x_{i+1}\le .188\left(1.01/2+
+                       .018\cdot1.01/(1-.188)\right)<.10 ,
+\]
+a contradiction. By isolation this settles all four candidates. In particular
+\[
+ \boxed{\quad S_0=\{999444760\},\qquad
+         d_{999444760}\ge.0003-2.72\cdot10^{-16}.\quad}
+\]
+The same singleton is necessary for every width strictly below the displayed lower bound. No heights in the long initial gap have been computed.
+
+\clearpage
+\section{Local certificates without an intervening grid solve}
+
+Here we give verification rules and account for the operations needed once a trial box is available. The incoming sign contribution can be bounded without any cap on the fastest pole. A second method gives tighter intervals when the rate condition in the previous section holds.
+
+\subsection{Screening and independent decisions}
+
+Merge equal rates. At each split of the ordered rates the locator search gives a positive cut \(c\) or an empty set. Intersect the window \(\{c-1,c,c+1,c+2\}\) with the positive even integers. Only two candidates remain. Thus at most \(2(N-1)\) sites ever require attention, and the count is sharp because there are examples with this many actual depressions. The original code can still return odd positions as part of its initial superset. Equivalently each split offers at most one adjacent pair on the even grid.
+
+Apply the local exclusions from that search. One more safe exclusion, with \(T_i=R_{\max(1,i-2)}\) for even \(i\), is
+\[
+                T_i(5q_i)^4\le1.75 .
+\]
+Indeed at a depression the local inequalities give \(HT_i>1.75\), \(H\le b^4/1.95^2\) and \(b<5q_i\). Write \(C\) for the remaining superset of all positive depths, without reference to the requested width.
+
+There is a completely local certificate for some of these sites. For \(i\in C\) with \(q_{i-2}\le1/2400\), combine the parity bound with the earlier local inequality for \(Z_i\) to get
+\[
+ \boxed{\quad
+ \left(\frac{p(i+2)}{256p(i-1/16)}\right)^4-16q_{i-2}
+ \ \le d_i\le\min\{.000685,(6q_i)^4\} .\quad}
+\]
+This takes only a constant number of density and moment evaluations at specified locations. It can prove positivity or give a width decision without any height variables. A nonpositive lower endpoint need not give a decision.
+
+\subsection{A window with incoming data}
+
+Consider cells \(b,\ldots,n-1\). First suppose \(b=h+1\), with \(h\ge0\) even and \(q_h\le1/2400\). Then \(d_b=0\) by parity. Choose \(n>b\) with \(d_n=0\), for instance \(n\notin C\). Keep the true right height as an unknown parameter in a proven interval. At the left, allow the height to vary. Write
+\[
+                      X_h=\kappa x_b+\xi .
+\]
+One may use \(\kappa=0\) and \(0\le\xi\le16q_h\). For the affine refinement above, \(\kappa=2/m_h\) and \(\xi\) lies in the indicated error interval. Freeze the true value of \(\xi\). On this window minimize
+\[
+       J(y)=\int_b^n |K_y|+\tfrac12\kappa y_b^2+(\xi-1/2)y_b
+\]
+subject to \(\beta_i(y)\ge0\) only for \(i\in C\cap(b,n)\). This uses \(\kappa\ge0\). There is no constraint involving a height to the left of \(b\).
+
+At the left boundary the derivative is
+\[
+                 F_b(y)=A_b(y)+\kappa y_b+\xi-1/2 .
+\]
+For the true prefix of this window it equals \(-d_{b+1}\) by the contact equation. In particular the incoming datum includes \(d_h\), since \(X_h=\gamma_h+d_h\). Dropping it without first proving that it vanishes can invalidate a window. Interior derivatives are unchanged. The supporting inequality for this convex objective now gives
+\[
+          J(y)-J(x)\ge
+          \sum_{b<i<n}d_i(\beta_i(y)-\beta_i(x))\ge0 .
+\]
+There is no uncanceled term at the right since the right height is fixed. If there were two minima, their kernels could not have strictly opposite signs on an open interval. Start at the common right endpoint. On the last cell any interior crossing of the true kernel must also be a zero of the other kernel by continuity. Their difference is affine and hence zero on the cell. Proceed backwards to obtain uniqueness through the free left height.
+
+Enforce proposed isolated zero taps by \(y_i=(y_{i-1}+y_{i+1}-M_i)/2\) at the proposed positive depths \(i\in I\). Check the same four corners as in the preceding locator proof, now including the left knot as the first free unknown. For its low test take the largest admissible \(\xi\), and for its high test the smallest. The affine correction is nondecreasing in the left height and changes no neighbor coefficients. On a free interval of length two every endpoint coefficient in the interpolated kernel is nonnegative. Each reduced derivative depends only on that knot and its two free neighbors, or just one neighbor at the free end. Thus the alternating tests verify the outward signs on every face simultaneously. The rectangular intermediate value theorem yields a reduced zero for the true parameters. The all-low and all-high tests verify feasibility on \(C\), positivity of the proposed multipliers and their enclosures. Stationarity and the supporting inequality identify the true minimizer as above. The interior multiplier differences have zero second differences and vanish at the endpoints, hence are zero.
+
+If starting at zero with the known height zero, use the original fixed-left test. More generally, with two endpoint heights bracketed and both endpoint depths zero, only interior variables need be tested. Either orientation of the uniqueness induction is then valid. Non-strict outward signs and nonnegative inactive slacks suffice mathematically. The implemented checks use strict margins. The required-lag decision always uses \(d_i>D\).
+
+\subsection{Implementation and costs}
+
+The verifier gap.py uses outward ball arithmetic. It normalizes a window by the slowest component evaluated at its first knot. Heights, moments and hats use this common unit, while the depths and signs are unchanged. The affine check uses \(1+\lambda_{\max}\) as a convenient valid cap. A proposal states the absolute starting knot, the window length, the proposed active offsets and rational brackets keyed by local offsets. The optional script gapfit.py supplies proposals for the example. Its Newton iteration and its initial values are outside the trusted calculation.
+
+Multiple windows can be checked separately. Each must contain all candidates in its open interval in its feasibility tests, and no candidate may be counted twice. The current verifier requires a positive direct lower bound for any remaining candidate outside the windows. On success it reports uncertain width tests separately. Missing coverage, an invalid bracket or a failed sign test is a failed certificate.
+
+With \(B\) the last split crossing as in the locator supplement, \(M\) the sum of the retained window lengths, \(W\) the number of windows and \(s\) the bisection budget per cell, verification takes
+\[
+        O\big(N^2\log(2+B)+NW+N s M\big)
+\]
+real arithmetic operations, counting exponentials at specified indices at unit cost. There is an additional candidate bookkeeping cost \(O(NW+N\log(2+N))\), included above for the direct implementation. Indices have their own bit cost. The estimate assumes fixed precision and a successful pass, and excludes finding the window boxes. A gap contributes no term proportional to its length if the stated boundary or direct tests succeed. No general guarantee of uniformly short successful windows at a prescribed tolerance is asserted.
+
+\subsection{Two widely separated decisions}
+
+With the two rates and amplitudes of the preceding remote example, a 42-cell window starting at \(999444759\) confirms the active set independently of the final positivity argument there. A 54-cell window with the affine boundary gives
+\[
+       .00068311811370103184 < d_{999444760}
+                         < .00068311811370103186.
+\]
+The smaller window leaves \(D=.000683118113701\) unresolved. The affine calculation certifies inclusion at this same width. Both computations use a rigorous bracket for the omitted tail.
+
+Add a third pole \(2^{62000659971}e^{-500t}\). The initial eight positions from two splits reduce to two. Direct estimates at these two sites give
+\[
+ \begin{aligned}
+  2\cdot10^{-164}&< d_{1002}<2.60\cdot10^{-72},\\
+  2.30\cdot10^{-10}&<d_{999444760}\le.000685 .
+ \end{aligned}
+\]
+In particular \(S_0=\{1002,999444760\}\) with no solved cells. The first interval is intentionally coarse. A single 42-cell window for the second position and the direct estimate for the first certify \(S_{.0006}=\{999444760\}\) and \(S_{.0007}=\varnothing\). The four records and all required input numbers are in remote.json.
+
+\clearpage
+\section{Arbitrary accuracy at the remote transition}
+
+Here is an independent estimate for the same two rates as in the remote example. It controls the number of retained fast cells needed for high accuracy. We give the constants for that example. The pair sensitivity estimate uses the displayed local ratio bounds and the rate cap. The full depth estimate also uses the verified single-site support, the tail mass and decay bounds, and the curvature lower bound on the two cells around the target.
+
+Keep \(h=999444758\), \(b=h+1\), \(L=43\), and scale the slow component at \(b\) to one. Put \(Q=1.7\cdot10^{-17}\), \(P=2.2\cdot10^{-19}\). Then
+\[
+ 2\cdot10^{-19}<q_j\le Q\ (0\le j\le h),\qquad
+ q_j\le P\ (j\le h-2),\qquad q_h>1.6\cdot10^{-17}.
+\]
+These follow from the rate cap and the moment comparisons at the two indicated rightmost sites.
+
+Fix an integer \(1\le r\le h/2\), \(u=h-2r\), and an integer \(n\ge b+4\). Use only the cells from \(u+1\) through \(n-1\), with terminal height zero. Minimize
+\[
+              \int_{u+1}^n |K_y|+(2q_u-1/2)y_{u+1}
+\]
+subject only to the tap constraint \(\beta_{b+1}(y)\ge0\). For any exact minimizer put \(\widehat d=(B_b+A_{b+1})_+/2\). Then
+\[
+ \boxed{\quad |d_{b+1}-\widehat d|\le
+ 4(1100\cdot64^{-r}/.99)^{1/3}
+       +4(1.01e^{-.001(n-b)}/.99)^{1/3} .\quad}
+\]
+At \(r=24,\ n-b=100000\) the right side is less than \(2\cdot10^{-13}\). This gives a bound on retained dimension. It makes no assertion about the number of iterations of a particular optimization method. If a desired tolerance would require more fast pairs than exist, start at zero with the true fixed height zero and omit the first error term.
+
+\subsection{Sensitivity of one pair}
+
+Consider cells \(i-1,i\) at an even \(2\le i\le h\). Supply an incoming scalar
+\[
+              q_{i-2}/32\le\theta\le17q_{i-2}
+\]
+and a fixed terminal \(0<y\le2m_{i+1}\). Minimize the two-cell absolute integral plus \((\theta-1/2)x_{i-1}\) in the two earlier heights. A minimizer exists. Indeed the absolute integral of the linear interpolant on a cell is at least half the absolute left height minus half the absolute right height. The change from curvature is at most \(p(j)/12\) on cell \(j\). After summation, a fraction \(1-\theta\) of the absolute integral absorbs the linear term. The remaining positive fraction is coercive in finite dimension, since the absolute integral of the interpolant with terminal zero is a norm. This argument also works on longer records. The stationarity equations are
+\[
+                 \alpha_{i-1}=1-\theta,\qquad
+                 \gamma_{i-1}+\alpha_i=1 .
+\]
+Both cells therefore take both signs. Sign agreement at a midpoint minimum, traced backwards from \(y\), proves uniqueness.
+
+Write \(a=1-t_{i-1}\), \(c=e_{i-1}\), \(t=t_i,\ e=e_i\). The balances give \(a^2-c^2=\theta\) and \(t\le a-c\le\sqrt\theta\). The first-root bound gives \(x_i\le5Lt m_i/(1-t)<.003m_i\) when positive. The kernel in cell \(i\) is negative at .688, since the Green integral there is at least \(.312\cdot.688^2m_i\), exceeding the chord by the bounds on \(x_i,y\). Hence \(e\le.312\) and \(e\le5Q\) by the entering-root estimate. If \(x_i\le0\) then \(c=t=0\), giving \(a\le e^2\) and \(\theta=a^2\le(5Q)^4\), impossible. If \(x_{i-1}\le0\), then \(a=1\), so \(c^2=1-\theta\). Yet the same test at .688 on cell \(i-1\) gives a negative value since \(x_i\le.003m_i\). Thus all three heights are strictly positive.
+
+Comparing at the preceding roots gives \(x_i\ge p(i)ac/2\). Also \(x_i\le t p(i)/(1-t)\), and \(t\le\theta/c\). Therefore
+\[
+                   c^3\le4\theta,\qquad
+ a\le (4\theta)^{1/3}+\sqrt\theta<2.5\cdot10^{-6}.
+\]
+As in the fast-gap proof, \(x_i\le p(i)ac\) and \(x_i\ge t p(i)/(16L)\), so \(t\le16Lac\).
+
+Let \(W(\theta,y)=\gamma_i\) at this minimum. We claim
+\[
+                      0\le W_\theta(\theta,y)<1/64 .
+\]
+All roots are simple. In local coordinates the right height of the first cell is a function \(H(a,c)\) determined by its two zeros and curvature. The two differentiated equations read \(a\,dx_{i-1}+(1-a)dH=K'(1-a)\,da\) and \(c\,dx_{i-1}+(1-c)dH=K'(1-c)\,dc\). Solving gives
+\[
+ H_a=\frac{c|K'(1-a)|}{a-c},\qquad
+ H_c=\frac{a K'(1-c)}{a-c}.
+\]
+Curvature between the roots lies between \(p(i)\) and \(2p(i)\), so \(0<H_a/H_c\le2c/a\). At fixed \(y\), write \(A'=d\alpha_i/dx_i>0\). Implicit differentiation of \(\alpha_i=(a-c)(2-a-c)\) gives
+\[
+ \frac{dc}{da}=\frac{2(1-a)-A'H_a}{2(1-c)+A'H_c}
+                 \in[-2c/a,(1-a)/(1-c)] .
+\]
+This gives a nonsingular local parametrization since \(d\theta/da=2(a-c\,dc/da)>0\). Further \(0<d\alpha_i/d\theta\le3/a\). Indeed for \(v=dc/da\) the derivative is \(((1-a)-(1-c)v)/(a-cv)\). For the upper bound use \(dc/da\ge-2\) when the derivative is negative, and \(a(1-c)>c(1-a)\) when it is nonnegative. Positivity follows by substituting the displayed expression for \(dc/da\).
+
+The second cell has roots \(t,1-e\). Differentiation in its left height gives
+\[
+ 0<\frac{d\gamma_i}{d\alpha_i}\le
+ \frac{t}{1-t}+\frac{e|K'(t)|}{(1-t)^2 K'(1-e)}
+ \le 2t+40LQ .
+\]
+Indeed \(|K'(t)|\le5Lm_i\), and \(K'(1-e)\ge((1-e)^2-5Lt)m_i>.9m_i\) by integrating the curvature with the linear weight vanishing at \(t\). Combining the estimates gives
+\[
+ W_\theta\le96La+120LQ/\sqrt\theta<1/64 .
+\]
+Local differentiability throughout the interval suffices since the minimizer is unique. All derivative estimates hold at fixed strictly positive \(y\) in the stated range.
+
+\subsection{Connecting the pairs without a derivative of the suffix}
+
+Temporarily put the true height \(x_n\) at the terminal knot in the reduced problem. Compare a true and an artificial solution with incoming data \(\theta,\theta'\) at a pair. Initially these are \(\gamma_u\) and \(2q_u\). The true restriction is minimizing by the contact equations, since the only nonzero depth is at \(b+1\). At each later pair the incoming data are the previous outgoing moments. Each pair minimizes its own objective with its terminal fixed, since all constraints involving the retained tail begin at the tap \(b+1\) and depend at earliest on height \(b\).
+
+Let the two terminal heights of the pair be \(y,y'\), and its outgoing values \(w,w'\). At the true \(y=x_{i+1}\), which is strictly positive by the fast-gap bound, also consider \(w_* = W(\theta',y)\). Convexity of the pair problem gives
+\[
+                        (w_*-w')(y-y')\ge0.
+\]
+This follows by gradient monotonicity, since the other two derivatives vanish for the same incoming parameter. It requires no bounds on \(y'\). The common right-hand problem gives
+\[
+                        (w-w')(y-y')\le0.
+\]
+Indeed the remaining variables minimize the same convex suffix objective on the same feasible set with just the two different linear terms \((w-1/2)y\) and \((w'-1/2)y'\), by first-order optimality at the join. Adding the inequalities for the two minima proves the sign. Thus \(|w-w'|\le|w-w_*|\), also when \(y=y'\) by uniqueness at the true terminal. This yields the factor \(1/64\).
+
+To justify iteration, the true outgoing values at every even \(i\) through \(h\) satisfy
+\[
+                        q_i/4\le\gamma_i\le16q_i .
+\]
+For the lower bound use induction from \(x_0=0\). The next height is positive with \(t_{i+1}>.68\) by balance and \(e_{i+1}\le.312\), so \(x_{i+1}\ge t_{i+1}^2m_{i+1}\) by integrating up to the crossing. Since \(x_i\ge0\), the entering root gives \(x_{i+1}\le e_i m_i/(1-e_i)\). Thus \(\gamma_i\ge e_i>q_i/4\). The next even height is positive by the pair analysis with the resulting incoming parameter and the next positive odd height. The upper bound uses the fast-gap estimate. The initial difference is at most \(14q_u\). After a step the difference is at most \(14q_{i-2}/64\le14q_i/64\), keeping the artificial parameter in \([q_i/32,17q_i]\). Hence the final difference at \(h\) is at most \(14P\cdot64^{-r}\).
+
+\subsection{From flux to depth}
+
+Write \(z\) for the artificial minimizer with true terminal. On the suffix from \(b\) the coefficient of the linear term is \(w'-1/2\), with \(q_h/32\le w'\le17 q_h\). Comparing with zero interior heights and using the telescoping bound above gives
+\[
+ w'|z_b|\le |x_n|+\frac16\sum_{j=b}^{n-1}p(j).
+\]
+The test is feasible because \(n\ge b+4\). Here \(p(b)<13\), \(\sum_{j\ge b}p(j)<1014\), and \(|x_n|\le p(n)\le1.01 e^{-.001(n-b)}\). The bound on \(|x_n|\) follows from the general height bracket and the ratio of the last two density values. Thus \(|x_b-z_b|<3.5\cdot10^{20}\).
+
+Let the discrepancy energy be the integral of the kernel difference times the sign difference. The first-order inequalities of the two suffix problems imply that this energy is at most
+\[
+             |w-w'||x_b-z_b|\le1100\cdot64^{-r}.
+\]
+Next compare \(z\) with the artificial minimizer at terminal zero on the entire retained record. The starting linear term is now the same, and the feasible set in the variable heights is independent of the terminal. Thus the energy is bounded by the boundary term \(|x_n|\,|\Delta B_{n-1}|\le p(n)\). On either cell incident to \(b+1\) the curvature is at least .99. The cubic sign-disagreement estimate of the locator supplement therefore gives a depth discrepancy at most \(4(E/.99)^{1/3}\) for each energy bound \(E\). Adding proves the assertion.
+
+A certified objective gap \(\epsilon\) for a feasible numerical trial at terminal zero adds at most \(8(\epsilon/.99)^{1/3}\) to the depth error. Indeed the midpoint Jensen gap on sign disagreement is the integral of the smaller kernel magnitude, and is at most \(\epsilon/2\). Split the disagreement set of length \(\mu\) on each incident cell according to which magnitude is smaller. The curvature bound for a measurable subset from the locator supplement gives a lower bound \(.99\mu^3/128\) on the integral. Apply the two incident moment comparisons as before.
+
+\end{document}

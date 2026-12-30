@@ -1,0 +1,22 @@
+regular first coefficients [0.0097545487 +/- 1.55e-11]
+PASS 2449 regular inverse preconditioners at zero [2.8597541 +/- 1.66e-8]
+lower critical quadratic coefficient including remainder [1.4750270 +/- 3.06e-8]
+critical 0 [1.5249730 +/- 3.06e-8]
+critical 1 [0.72104820 +/- 3.03e-9]
+critical 2 [0.0033510547 +/- 1.50e-13]
+critical 3 [0.022467859 +/- 3.81e-10]
+critical raw inverse row sums [1.0851894 +/- 9.66e-9] [0.55010246 +/- 5.99e-10]
+PASS transformed degree 60 input and frame norms
+PASS inverse norm below 5/2 and scaled first row excess below 5
+PASS defect below 4e-25 times (5 abs(xi))^61
+PASS invariance and polynomial decay inequalities
+PASS single-ray second derivative integrals from height 26, t < .00785, a < .01038, J < .01833
+Upper left Taylor majorant [1.50000000 +/- 3e-13] [0.02497303058 +/- 1.92e-12]
+pointwise price coefficients 20481600224 22968735549
+all old positions, improved charge [25.3871840846 +/- 1.51e-11]
+center 6.64 sufficient count 159 remaining charge [6.5553447260782 +/- 6.74e-15] previous [6.6460586829907 +/- 6.08e-15]
+previous without replacement or other charges [6.64605868299 +/- 7.07e-13]
+new order 163 157 141 221 203 192 69 195 106 61 125 243 72 8 32 85 200 110 105 14 188 120 39 161 237 89 234 43 3 132 172 175 193 94 164 66 50 211 88 213 82 34 17 167 9 31 152 135 236 62 215 231 107 150 229 19 98 100 133 117 199 129 126 189 36 4 183 148 158 53 1 35 205 87 144 123 115 20 176 2 97 139 220 226 184 38 111 51 26 108 71 96 212 201 15 54 174 204 177 155 142 145 156 83 197 182 12 240 217 55 239 60 136 25 23 173 202 6 151 209 44 128 196 99 40 47 30 194 178 74 78 76 235 214 222 113 230 216 224 228 68 131 206 169 18 185 28 241 218 103 70 233 244 109 191 122 127 45 166
+center 6.54 sufficient count 160 remaining charge [6.4660426144015 +/- 3.86e-14] previous [6.5553447260782 +/- 6.74e-15]
+center 6.74 sufficient count 158 remaining charge [6.6460586829907 +/- 6.08e-15] previous [6.7371613779779 +/- 8.62e-15]
+PASS conditional estimates. No replacement data or new physical sign.

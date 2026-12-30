@@ -1,0 +1,59 @@
+\section{Discussion}
+The distinction between the rates comes from the first correction
+that a fixed recurrence cannot represent. At an auxiliary phase the
+optimal signed tap can switch activity at first order. With one
+phase the two endpoint prices cancel at first order and a nonlinear
+second-order height correction remains. In both cases the switch
+loss is locally quadratic. The capped formula exploits that same
+quadratic growth without finding the nonlinear correction. Its main
+limitation is that the proof uses simple separated switches on a
+unit cell. A useful next question is which nonuniform phase patterns
+admit the same cancellation uniformly in the noise width.
+
+\paragraph{Provenance and verification.}
+Classical optimal quadrature is surveyed in~\cite{Boyanov}.
+The periodic construction and the sharp orders were developed in
+the longer research preprint~\cite{prior}. The present article gives a
+different one-solve integer construction and a common localization
+argument for the lower bounds. The numerical and formal supplements
+are independent of the high-order asymptotic study in that preprint.
+Lean checks integer-grid finite duality, clipping upper bounds,
+exhaustion, unrestricted recovery, the realized error and the
+lag-two reversal for the displayed bank. It also checks uniqueness of
+minimizing heights, the common derivative at zero, the bounded
+reference profile and the price of ordering selected lags. This
+covers the exact comparison and sharp offsets in Theorem~\ref{th:cap}.
+Both recurrence obstructions are checked. Imports are trusted.
+The periodic rate, analytic lower bounds, further clipping
+refinements, quadratic remainder, lag parity, compressed windows and some enclosures
+retain steps outside Lean.
+OpenAI Codex assisted with mathematical development, proof review,
+numerical work, Lean formalization, literature searches and drafting.
+This working article is for independent review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Boyanov} B. D. Boyanov. Optimal quadrature formulae.
+\emph{Russian Mathematical Surveys} 60 (2005), 1035--1055.
+\href{https://doi.org/10.1070/RM2005v060n06ABEH004280}{doi:10.1070/RM2005v060n06ABEH004280}.
+\bibitem{EF} M. Ettehad and S. Foucart.
+Instances of computational optimal recovery: dealing with observation errors.
+\emph{SIAM/ASA Journal on Uncertainty Quantification}.
+\href{https://doi.org/10.1137/20M1328476}{doi:10.1137/20M1328476}.
+\bibitem{Haimovich} H. Haimovich, R. Seeber, R. Aldana-L\'opez and D. G\'omez-Guti\'errez.
+Differentiator for noisy sampled signals with best worst-case accuracy.
+\href{https://arxiv.org/abs/2106.05320}{arXiv:2106.05320}.
+\bibitem{NY} M. Nagahara and Y. Yamamoto.
+Optimal discretization of analog filters via sampled-data $H^\infty$ control theory.
+\href{https://arxiv.org/abs/1308.0385}{arXiv:1308.0385}.
+\bibitem{NOY} M. Nagahara, M. Ogura and Y. Yamamoto.
+$H^\infty$ design of periodically nonuniform interpolation and decimation for non-band-limited signals.
+\href{https://arxiv.org/abs/1308.2743}{arXiv:1308.2743}.
+\bibitem{SAZ} S. Shin, M. Anitescu and V. M. Zavala.
+Exponential decay of sensitivity in graph-structured nonlinear programs.
+\href{https://arxiv.org/abs/2101.03067}{arXiv:2101.03067}.
+\bibitem{Arb} F. Johansson.
+Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\bibitem{prior} H. Shin. Sharp relative bounds for recursive low-pass filtering on periodic grids.
+Research preprint, \href{https://github.com/Refacte/periodic-filtering/releases/tag/v4.0.0}{version 4.0.0}, 2026.
+\end{thebibliography}

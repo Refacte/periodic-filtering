@@ -1,0 +1,7 @@
+# Sharp sampled and continuous tails
+
+[Area.lean](../../article/lean-risk/Area.lean) imports [Hat.lean](../../article/lean-risk/Hat.lean) and Mathlib's theorem on improper exponential integrals. It works for the same real exponential profile as the hat comparison, with arbitrary finite subbank, positive rates and nonnegative amplitudes. Choose the full bank or the slow bank and put $\alpha=0$. For the fast bank put $\alpha$ equal to the defining lower rate cutoff.
+
+Writing $a_i$ for amplitudes and $S_i=a_i/(\exp(\lambda_i)-1)$, the exact sample total from real $c$ at unit spacing is $\sum_i e^{-\lambda_i(c-1)} S_i$. In the exact area integral from $c$ to infinity each summand has the additional factor $(1-e^{-\lambda_i})/\lambda_i$. The latter is at most one and tends to one at zero. For $c\ge1$ and $\lambda_i\ge\alpha$ both sums are bounded above by $e^{-\alpha(c-1)}\sum_i S_i$. The sample inequality is sharp at a common positive rate $\alpha$.
+
+Periodic.Area.exact_bank proves the exact area and sample identities including integrability and summability. Periodic.Area.tail compares them and proves the exponential bound. Periodic.Area.mass_bound gives the requested area inequality for every real $c\ge1$, covering $k$ and $4k$. For the fast bank and $c=k+1$ the exact exponent at the cutoff is $-\alpha k$. The change by one matters for a grid starting at $k$ instead. These estimates do not by themselves construct a recovery filter.

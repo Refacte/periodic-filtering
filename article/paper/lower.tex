@@ -1,0 +1,335 @@
+\section{Sharpness at fixed recurrence degree}\label{sec:sharpness}
+
+Both examples use the same two poles. Write
+\[
+ h=B^{-1},\qquad \rho(v)=h f(hv),\qquad
+ f(s)=\tfrac12 e^{-s}+e^{-2s},\qquad
+ \mu(s)=-f'(s)/f(s)=1+\frac{2}{e^s+2}.
+\]
+The obstruction is a change of activity at an auxiliary sample in the
+periodic case and a nonlinear second-order correction in the uniform case.
+
+\begin{proposition}\label{prop:sharp-lower}
+Let $d\ge2$ be fixed and set $\nu=\mu(d+7/4)$.
+For all sufficiently large $B$, every rule in $\mathcal F_{B,d}$ satisfies
+\[
+\begin{aligned}
+ H-R&\ge c_d h^2
+ &&\text{if }\ \mathcal A=\{0,1/20,2/5\},\
+ D=1/160+21\nu h/64000,\\
+ H-R&\ge c_d h^4
+ &&\text{if }\ \mathcal A=\{0\},\ D=0,
+\end{aligned}
+\]
+where $c_d>0$. Thus the same orders are necessary for relative excess.
+\end{proposition}
+
+We prove the proposition by looking only at compact intervals of
+slow time $s=hv$ in $(0,\infty)$. Constants may depend on $d$ and on
+these intervals. Write $F=K/h$, $\alpha_y=\beta_y/h$, so that
+$F''(v)=f(hv)$ between knots, its derivative jumps by $-\alpha_y$ at
+interior knots, and $H/h=\int |F|+D\sum_y(-\alpha_y)_+$.
+Any continuous piecewise affine change of $F$, supported between
+two positive integer cuts and linear between successive knots, changes
+the taps by minus its slope jumps in these units. The jumps sum to zero
+and have zero first moment by integration by parts. Integrating the
+change in slope back from the right recovers exactly the prescribed
+change in height. Thus the new rule is
+a competitor for $R$, with no recurrence requirement.
+
+\subsection{A local comparison}
+
+Use $r=1$ in
+the periodic case, $r=2$ on the integer grid, and $\varepsilon=h^{r+1}$.
+For each compact slow-time interval in $(0,\infty)$ we require the
+following on a fixed neighborhood of it for all small $h$. The
+reference, switches and prices may depend on $h$. Let $F^c$ have the same
+curvature as $F$. Use a sign function $\sigma$ taking values $\pm1$,
+and prices $z_y\in[-D,0]$. Assume $D$ stays uniformly bounded
+as $h\to0$, as in both families. Set $\alpha_y^c=-[(F^c)']_y$, using right minus left for jumps.
+All bounds are uniform on compact slow-time intervals as $h\to0$.
+
+\begin{enumerate}
+\item The reference is continuous, with uniformly bounded values and
+one-sided derivatives. In each period $\sigma$ has two switches on
+each of the intervals $[j+t,j+a]$ and $[j+a,j+1]$ for $t=1/20$, $a=2/5$
+in the periodic case, or two on $[j,j+1]$ in the integer case.
+There are no others. They stay uniformly separated from one another
+and from the interval ends. At each switch $F^c=O(\varepsilon)$.
+Off the switches, with $\delta$ the distance to the nearest switch
+of that period,
+\[
+                 \sigma F^c\ge c\delta-C\varepsilon .
+\]
+\item At all anchors (integers, and also $j+a$ in the periodic case)
+$\alpha_y^c\ge c>0$ and $z_y=0$.
+At auxiliary knots $j+t$, $D(-\alpha_y^c)_+=z_y\alpha_y^c$.
+\item For each continuous $W$ affine on every sampling gap,
+supported between integer cuts $p,q$, with
+normalized tap changes $\Delta\alpha_y=-[W']_y$,
+\begin{equation}\label{eq:sharp-resid}
+ \left|\int \sigma W+\sum_{p\le y\le q} z_y\Delta\alpha_y\right|
+ \le C\varepsilon\sum_{p<j<q}|W(j)|,
+ \qquad j\text{ integral}.
+ \end{equation}
+\end{enumerate}
+
+\begin{lemma}\label{lem:sharp-local}
+Under these hypotheses let $e=(H-R)/h$ and suppose $H-R\le h^{2r}$.
+For each fixed compact interval $I\subset(0,\infty)$,
+\[
+ \sum_{hj\in I}\ \sum_{j\le y<j+1}
+ \bigl(|F(y)-F^c(y)|^2+|\alpha_y-\alpha_y^c|^2\bigr)
+ \le C_I(e+h^{2r}).
+\]
+\end{lemma}
+
+\begin{proof}
+Charge period $j$ the nonnegative loss
+\[
+ L_j=\int_j^{j+1}(|F|-\sigma F)
+    +\sum_{j\le y<j+1}\bigl(D(-\alpha_y)_+-z_y\alpha_y\bigr).
+\]
+The reference loss is $O(\varepsilon^2)$ since a sign discrepancy
+requires $\delta=O(\varepsilon)$ and costs $O(\varepsilon)$ per unit
+length. Perturbing the reference by at most $u$ in supremum norm
+changes this integral bound to $O((u+\varepsilon)^2)$.
+
+Write $N_j$ for the largest absolute height difference $|F-F^c|$
+at the ends of the intervals with switches in period $j$. Then
+\begin{equation}\label{eq:sharp-inverse}
+ N_j\le C(\sqrt{L_j}+L_j+\varepsilon).
+\end{equation}
+Indeed $F-F^c$ is affine on each such interval, so $|F'|\le C(1+N_j)$
+there. At any switch $v$ with $F(v)\ne0$, take the side where
+$\sigma$ opposes $F(v)$. For distance $\min(c,|F(v)|/(2C(1+N_j)))$
+the size of $F$ stays above $|F(v)|/2$. The loss there gives
+$|F(v)|\le C(\sqrt{(1+N_j)L_j}+L_j)$. Extrapolate the affine difference
+from the two switches on each interval and absorb $C\sqrt{N_j L_j}$
+by Young's inequality. This proves \eqref{eq:sharp-inverse}.
+In the periodic case $j$ itself is controlled by $N_{j-1}$.
+
+Write $A_I=\sum_{hj\in I} L_j$. Initially $A_I=O(h^{-1})$ because
+$H\le1/8+h^{2r}$, $\sum\beta_y=1$ and
+$D\sum|\beta_y|\le D+2H$. In fact the integral losses are bounded by
+$2H/h$ and the tap losses by $(D+2H)/h$ in total. For nested intervals
+$I\subset\operatorname{int}J$ we claim
+\begin{equation}\label{eq:sharp-shrink}
+ A_I\le C\bigl(e+h A_J+\varepsilon^2/h\bigr).
+\end{equation}
+In each margin choose an integer cut, $p$ on the left and $q$ on
+the right, so the losses within two periods of each cut sum to
+$O(h A_J)$. This follows by averaging over order $1/h$ choices.
+All nearby height discrepancies are $O(u)$ with
+$u=\sqrt{h A_J}+\varepsilon$ by \eqref{eq:sharp-inverse} and $hA_J=O(1)$.
+
+Keep the original heights at $p,q$ and outside, and insert $F^c$
+in between. Correct it by an affine ramp from the left discrepancy
+to zero at the next anchor, and from zero at the penultimate anchor
+to the right discrepancy. The first ramp is linear across $p+t$
+in the periodic case, so all interior auxiliary taps stay at their
+reference values. The affected anchor taps, including the cut taps,
+differ from the reference by $O(u)$ by differencing the slopes of
+the adjacent affine errors. There are only a bounded number. They
+have zero charge for small $u$, and otherwise bounded charge
+$O(u^2)$ since $u=O(1)$. Hence the entire replacement loss, including
+both cut taps, is $O(h A_J+\varepsilon^2/h)$.
+
+Let $L$ be the original loss on this patch, including both cut taps.
+The original normalized cost minus the new one is at most $e$ and
+equals the loss difference up to the residual in
+\eqref{eq:sharp-resid}. For $p<j<q$ the replacement takes its reference
+height at $j$. Using \eqref{eq:sharp-inverse} at $j-1$, the residual is
+bounded by
+\[
+ C\varepsilon\sum_{p\le i<q}
+       (\sqrt{L_i}+L_i+\varepsilon)
+ \le \tfrac12 L+C\varepsilon^2/h .
+\]
+Here $L$ pays for the tap at $q$ even though that tap is
+charged to the next period in the half-open convention. Both cuts
+are strictly in the margins, so $A_I\le L$. This proves \eqref{eq:sharp-shrink}.
+Apply it $2r+1$ times with fixed margins to the original rule,
+retaining a neighborhood of $I$. The initial $O(h^{-1})$ term falls to
+$O(h^{2r})$, while $\varepsilon^2/h=h^{2r+1}$. The loss there is
+$O(e+h^{2r})=o(1)$.
+Squaring \eqref{eq:sharp-inverse} and summing controls all heights.
+Tap differences are jumps of the slopes of the affine errors on
+gaps of fixed positive length, which yields the same bound.
+\end{proof}
+
+\subsection{Three phases and a switching tap}
+
+Use $r=1$, $t,a$ as above and put
+\[
+ b=1-a,\quad u=3/20,\quad Q=63/3200,\quad
+ D_0=ut-t^2/2,\qquad D=D_0+h tQ\nu/3 .
+\]
+We construct a local test function $g$ with zero heights at both
+anchors $j,j+a$. For $s=hj$ prescribe its speeds there as
+$-u+U_j,u+V_j$, where, suppressing the period subscript,
+\[
+ x=-h\mu(s),\qquad Z=\tfrac{7h}{240}(\mu(s)-\nu)_+,\qquad
+ U=Qx/3+9tZ/2,\qquad V=Qx/3-7tZ/2 .
+\]
+Each correction varies by $O(h^2)$ between periods. On an arc of
+length $\ell$ with initial and final speeds $v,w$ take acceleration
+$+1,-1,+1$, with middle interval of length $m$ centered at $c$,
+\[
+ m=(\ell+v-w)/2,\qquad c=\ell/2-\ell(v+w)/(4m).
+\]
+Integration gives the required final speed and zero final height.
+Use the actual speed $-u+U_{j+1}$ at $j+1$.
+In the limit $h\to0$ the switch pairs in local distances are
+$(7,9)/40$ and $(3,21)/40$, so all separations persist for small $h$.
+Set $\sigma=g''$ and $z_y=g(y)$. At the auxiliary sample
+\[
+ g(j+t)=-D_0+tU<0,\qquad
+ D+g(j+t)=htQ(\nu-\mu(s))_+/3 .
+\]
+In particular $Z(D+g(j+t))=0$. Integration by parts gives
+\eqref{eq:sharp-resid} with zero residual, since $g$ is $C^1$ and
+the derivative jumps of $W$ are $-\Delta\alpha_y$.
+
+We now construct the reference kernel with the prescribed signs.
+In units of $f(s)$, the curvature at local distance $y$ from phase
+$\xi=0$ or $a$ is $1+x(\xi+y)+O(h^2)$. With switch locations $l_-,l_+$
+on this arc, use the cubic
+\[
+ (y-l_-)(y-l_+)\left(\frac{1+\xi x}{2}
+                         +\frac{x(y+l_-+l_+)}{6}\right).
+\]
+Its second derivative is $1+x(\xi+y)$. Write $L,M$ for its endpoint
+values on the short arc and $X,Y$ for those on the long arc, to
+first order. Substitution of $l_\pm=c\pm m/2$ gives
+\[
+\begin{aligned}
+ L&=Q+Qax/3-(65U+63V)/160,&
+ M&=Q+2Qax/3+(63U+65V)/160,\\
+ X&=Q+Q(a+b/3)x-(7U+25V)/160,&
+ Y&=Q+Q(a+2b/3)x+(25U+7V)/160 .
+\end{aligned}
+\]
+Indeed the first variation of $l_-l_+/2$ at the left endpoint is
+$-\ell^2(\Delta v+\Delta w)/(8m)-m(\Delta v-\Delta w)/8$.
+At the right endpoint the first term changes sign.
+Replacing $U_{j+1}$ by $U_j$ here costs $O(h^2)$.
+
+Add $Z(t-y)_+$ on the short arc. This preserves the switches.
+The formulas for $U,V$ give $M=X$ and $Y=L+tZ+Qx$.
+The latter matches the next left value to $O(h^2)$ since
+$f(s+h)/f(s)=1+x+O(h^2)$.
+Define $F^c$ by the heights $f(s)(L+tZ),f(s)M$ at the two anchors,
+derivative jump $f(s)Z$ at $j+t$ and the true curvature elsewhere
+inside each arc. Integrating the curvature error with these endpoint
+and jump data gives $O(h^2)$ error in piecewise $C^1$ from the
+scaled, corrected cubics. Thus the switch and sign estimates hold
+with $\varepsilon=h^2$, by the uniform simplicity of the roots.
+Both anchor taps divided by $f(s)$ tend to $(a+b)/2=1/2$.
+The remaining tap is
+\[
+ \alpha^c_{j+t}=h\,b_*(hj),\qquad
+ b_*(s)=-\tfrac7{240} f(s)(\mu(s)-\nu)_+ ,
+\]
+so the required price equality follows from $Z(D+g(j+t))=0$.
+
+Suppose $H-R\le h^2$, as otherwise the claimed lower bound holds.
+For $5/4\le hj\le3/2$ the matrix
+\[
+ \left[\alpha_{j+t+(i+l)B}/h\right]_{i,l=0}^d
+\]
+is singular. Indeed the columns satisfy the recurrence given by
+$P$ even when $\deg P<d$, since all starting indices exceed $B$.
+The reference matrix has entries $b_*(hj+i+l)$, zero for $i+l>d$
+and bounded away from zero on the antidiagonal. These reference
+matrices form a compact family of invertible matrices and have
+positive distance from the singular set. Thus in each such residue
+one tap differs by at least $c_d h$ in normalized units. The squared
+errors over all these selected taps sum to at least $c'_d h$.
+There are order $1/h$ distinct residues. Applying
+Lemma~\ref{lem:sharp-local} on $[1,2d+2]$ gives
+$c_d h\le C_d(e+h^2)$, proving the periodic bound.
+
+\subsection{A nonlinear correction on the integer grid}
+
+Take $r=2$, $D=0$, $z_j=0$ and $q=3/32$. Use the reference
+heights
+\begin{equation}\label{eq:sharp-correct}
+ F^c(j)=q f(s)+h^2 G(s),\qquad s=hj,\qquad
+ G=-\frac{f'^2}{1536 f}-\frac{11 f''}{2048}.
+\end{equation}
+The true curvature determines the reference on each cell.
+Use $\sigma=\operatorname{sign}F^c$ and assign either sign at zeros.
+Write
+\[
+ K_*(t)=q-t(1-t)/2,\quad
+ P_1(t)=qt+(t^3-t)/6,\quad
+ P_2(t)=qt/2+(t^4-t)/24 .
+\]
+Taylor expansion of the curvature and both endpoint heights gives,
+in $C^1[0,1]$,
+\[
+ \frac{F^c(j\pm t)}{f(s)}
+ =K_*(t)\pm h\frac{f'(s)}{f(s)}P_1(t)
+ +h^2\left(\frac{f''(s)}{f(s)}P_2(t)+\frac{G(s)}{f(s)}\right)
+ +O(h^3).
+\]
+The two simple roots of $K_*$ at $1/4,3/4$ ensure the switch
+conditions. The reference taps equal $f(s)+O(h)>0$ by the two outward slopes.
+
+To verify \eqref{eq:sharp-resid} with $\varepsilon=h^3$, define
+\[
+ M(K)=\int_0^1(1-t)\operatorname{sign}K(t)\,dt,\qquad
+ \mathcal L(V)=6V(1/4)+2V(3/4).
+\]
+For $b=O(h)$ and $\|V\|_{C^1}=O(h^2)$,
+\begin{equation}\label{eq:sharp-roots}
+ M(K_*+bP_1+V)=-b/16+b^2/192+\mathcal L(V)+O(h^3).
+\end{equation}
+Indeed $M(K_*)=0$. Each root $w$ moves by
+\[
+ \Delta_w=-b/16-
+ \frac{b^2(1/512-P_1'(w)/16)+V(w)}{w-1/2}+O(h^3),
+\]
+by substitution, since $P_1(w)=(w-1/2)/16$.
+The change in $M$ is twice the difference of
+$(1-w)\Delta_w-\Delta_w^2/2$ at the smaller and larger roots.
+The squared shifts cancel to second order and
+$\mathcal L(P_1')=1/6$, proving \eqref{eq:sharp-roots}.
+Since $\mathcal L(P_2)=11/256$, the sum of $M$ on the two
+outward cells at $j$ is
+\[
+ \frac{h^2}{f(s)}
+ \left(\frac{f'(s)^2}{96 f(s)}+\frac{11 f''(s)}{128}+16G(s)\right)
+ +O(h^3)=O(h^3).
+\]
+This sum is exactly the integral of $\sigma$ against the hat at
+$j$. Expanding $W$ into interior hats proves \eqref{eq:sharp-resid}.
+
+Finally, for $x=e^{-s}$ one has
+\[
+ \frac{f'^2}{f}=\frac{x}{2}+3x^2+\frac{x^3}{1/2+x}.
+\]
+Subtract from $F(j)$ the terms linear and quadratic in $x$ of
+\eqref{eq:sharp-correct} after this division, and divide by $h^2$.
+For $j>B$ the resulting sequence is annihilated by
+$P(S_B)(S_B-e^{-1})(S_B-e^{-2})$. Indeed the future-tap term
+$\sum_{k\ge1}k\alpha_{j+k}$ obeys the original recurrence by
+absolute convergence, and the curvature contribution is a linear
+combination of $x,x^2$. No restriction on repeated roots is needed.
+
+For $B<j\le2B$ the Hankel matrix at shifts $(i+l)B$,
+$0\le i,l\le d+2$, is therefore singular. The reference matrix is
+\[
+ -\frac1{1536}
+ \left[\frac{x^3 e^{-3(i+l)}}{1/2+x e^{-(i+l)}}\right]_{i,l=0}^{d+2}.
+\]
+Scaling rows and columns reduces it to
+$[1/(e^i/(2x)+e^{-l})]$. A vanishing column combination would yield a
+rational function with $d+3$ distinct zeros and numerator of degree
+at most $d+2$, forcing every residue to vanish. Thus the matrix is
+invertible. Compactness for $e^{-2}\le x\le e^{-1}$ implies an error
+$|F-F^c|\ge c_d h^2$ somewhere in each of the $B$ distinct residues.
+If $H-R\le h^4$, Lemma~\ref{lem:sharp-local} on $[1,2d+6]$ yields
+$c_d h^3\le C_d(e+h^4)$. This proves the integer lower bound.
+Both relative bounds follow from $0<R\le1/8$.\hfill$\square$

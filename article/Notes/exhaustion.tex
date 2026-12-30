@@ -1,0 +1,342 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,bottom=0.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{12364A}
+\definecolor{sea}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={Finite exhaustion and negative taps on the integer grid},pdfauthor={Henry Shin}]{hyperref}
+\pdfinfoomitdate=1 \pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}FINITE RECOVERY ON THE INTEGER GRID}
+\fancyhead[R]{\small\sffamily\color{ink}H. SHIN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\textbf{NUMERICAL ANALYSIS}\hfill SUPPLEMENT TO LEMMA 2 AND THEOREM 4}\par
+\vspace{9pt}
+\noindent{\LARGE\bfseries\color{ink}Finite exhaustion and negative taps\\[3pt] on the integer grid}\par
+\vspace{8pt}
+\noindent Henry Shin\hfill 29 December 2026\par
+\vspace{13pt}
+\noindent\textbf{Summary.} A finite record prices the infinite observation
+problem to within one eighth of the omitted mass. On four cells two
+poles can require the full nonincreasing clipping threshold in the limit,
+even with equal masses. A drop test using adjacent moments shows why one
+pole behaves differently. For the actual tapered prefixes the sufficient
+width falls to $3/2000$. The sharp tapered constant is open.
+\section{Effective exhaustion on the integer grid}
+
+Let \(p\) be continuous, integrable and positive on the open positive half-line, with a continuous extension to zero. For \(D\ge0\) take differentiable signals whose derivative has Lipschitz constant at most one and whose integer samples are in \([-D,0]\). Write \(V_D(p)\) for the supremum of \(\int_0^\infty fp\), \(C_D(p;N)\) for the finite maximum on \([0,N]\), and \(T_m=\int_m^\infty p\). All finite records in this supplement include both endpoints.
+
+\par\medskip\noindent\textbf{Uniform error.} For every integer \(N\ge1\),
+\[
+ |C_D(p;N)-V_D(p)|\le T_N/8 .
+\]
+The estimate has no dependence on the width. On each unit cell the signal differs from its linear interpolant by at most \(v(1-v)/2\) at local coordinate \(v\), by convexity after addition or subtraction of a quadratic. Thus \(f\le1/8\), proving one side by restriction.
+
+For the reverse inequality, choose a finite maximizer from integer-grid duality. The last two samples vanish. Indeed the endpoint vanishes and a depressed sample needs two interior neighboring contacts, excluding \(N-1\). At \(N=1\) use the two endpoints. Extend the last cell by odd reflection about \(N\), then repeat at each successive integer. In the rule \(f(c+t)=-f(c-t)\) the two derivatives agree at \(c\), and the new far endpoint has value zero. The derivative keeps Lipschitz constant one across a join by the triangle inequality. Every compact interval meets only finitely many joins. All added samples are zero, so that the added signal stays above \(-1/8\). This proves the claim. Left extension by the tangent at zero identifies the one-sided class with restrictions of global differentiable signals having the same derivative constraint.
+
+\par\medskip\noindent\textbf{Tapered exhaustion.} Suppose \(q=p\) up to an integer \(m\le N\), \(0\le q\le p\) through \(N\), with the finite continuity and strict interior positivity hypotheses. Then
+\[
+ -T_m/8\ \le\ C_D(q;N)-V_D(p)\
+ \le\big(\min(D,1/16)+1/8\big)T_m .
+\]
+For the lower bound restrict any half-line signal and discard the missing density against \(f\le1/8\). For the upper bound reflect a maximizing finite signal clipped to \(1/16\), using the preceding proof. Against the missing density it is bounded below by \(-\min(D,1/16)-1/8\). The same argument works with any smaller proved clipping width. In particular \(m=4k,N=5k\) transfers every common tapered value identity to the half-line by uniqueness of limits. This argument needs no claim about existence of a half-line maximizer. For an exponential mixture \(p=\sum_i c_i\lambda_i e^{-\lambda_i x}\) the tail is \(\sum_i c_i e^{-\lambda_i m}\).
+
+\par\medskip\noindent\textbf{The half-line comparator.} For the normalized bank, take the kernel infimum over summable heights \(x\) with \(x_0=0\). The finite dual gives an independent route to the same limit. Cut after \(n+1=N\) and set the last height to zero. The changed cell norm costs at most \(|x_{n+1}|\), the previous tap at most \(D|x_{n+1}|\) extra, and the endpoint costs at most \(D|x_n|\) because the one-sided hat has nonnegative mass. Dropping the nonnegative remaining costs yields
+\[
+ C_D(p;n+1)\le J_D(x)+(1+D)|x_{n+1}|+D|x_n| .
+\]
+Conversely pad finite minimizing heights with zeros. The last tap gains the outgoing nonnegative half-hat mass, so the negative part cannot increase. The only extra cost is bounded by the zero-height kernel tail, which is at most \(T_N/8\) by integrating the cell Green function. Passing to limits first for each fixed summable trial and then taking its infimum identifies the infimum with \(V_D\). No infinite optimal kernel is assumed.
+
+\par\medskip\noindent\textbf{From values to errors.} Let \(\sum_i c_i=1\), \(c_i\ge0\), \(\lambda_i>0\), and let each observation have independent adversarial error bounded by \(A\). Write \(D=2A\). The least uniform error among all maps on the full sample sequence is \(A+V_D\). For a strip-feasible \(g\), the signals \(\pm(g+A)\) can both give the zero observations. Conversely half the difference of any two compatible signals, shifted down by \(A\), is strip-feasible. The output diameter is at most \(2(A+V_D)\). On a nonempty fiber use the supremum minus \(A+V_D\). Use any output on the empty fibers.
+
+For the assembled coefficients the absolute worst-case error is attained. Summability and the vanishing boundary term follow from the finite prefix, exponential tail and at most quadratic growth of signals. Integration by parts gives the kernel term and the noise charge. A second primitive of the cellwise kernel sign has derivative Lipschitz constant at most one, and the noise signs can be chosen to add to the curvature contribution. Thus the shifted risk is exactly the smooth cost plus \(D\) times the total negative tap mass. The two identifications put the article's quartic estimate in the original observation model.
+
+\par\medskip\noindent\textbf{Formal scope.} The accompanying Lean sources prove the integer-grid exhaustion, the normalized bank comparison in Theorem 4 and the sharp offset statements. The later sections use the sharp clipping supplement for finite contacts and notation. They combine written proofs, selected formal scalar lemmas and rational arithmetic checks. Their complete analytic proofs are outside the present Lean package.
+
+\section{Sharpness with prescribed pole masses}
+
+For each fixed \(0<\theta<1\), the least universal clipping width on four cells for the restrictions of
+\[
+ (1-\theta)\varepsilon e^{-\varepsilon x}+\theta\lambda e^{-\lambda x},
+ \qquad 0<\varepsilon<\lambda,
+\]
+is the same \(d_*\) as for all nonincreasing densities. Here the two masses on the whole half-line are held fixed.
+
+\par\medskip\noindent\textbf{Proof.} The upper bound is immediate from monotone clipping. Fix any \(0\le D<d_*\). In the four-cell construction of the sharp clipping supplement take \(\max(D,0.0016)<d<d_*\). Retain its \(a,b,r=1-\delta,C=a(2-b)/2\), and put
+\[
+ U=Cr-r\delta/2>0,\qquad
+ T=\frac{U}{(\delta e^\lambda+r-e^{\lambda\delta})/\lambda^2-r\delta/2}.
+\]
+The auxiliary density equals \(1-T+Te^{\lambda(1-x)}\) up to 1 and 1 thereafter. Its first-cell kernel has endpoint values \(0,C\) and root \(r\) by substitution. Strict convexity preserves the signs. The two central cells are unchanged. Their two roots are separated by \(2-a-b>0\), so the gap between widths \(d\) and \(D\) is at least \(\gamma=(2-a-b)(d-D)^2/32>0\), uniformly in sufficiently large \(\lambda\).
+
+Dividing the denominator by \(e^\lambda/\lambda^2\) gives
+\[
+ 0<T<1\ \text{eventually},\qquad T\to0,\qquad
+ Te^\lambda/\lambda^2\to U/\delta .
+\]
+Now choose
+\[
+ \varepsilon=\frac{\theta}{1-\theta}\frac{\lambda(1-T)}{Te^\lambda},
+ \qquad
+ \lambda\varepsilon\longrightarrow\frac{\theta\delta}{(1-\theta)U}.
+\]
+This is positive and smaller than \(\lambda\) for large \(\lambda\), and tends to zero. Replace the auxiliary density by \((1-T)e^{-\varepsilon x}+Te^{-\lambda(x-1)}\) on the whole record. On the first cell the fast term cancels exactly. From 1 to 4 the fast term lies in \([0,T]\). Thus the uniform difference is at most \(4\varepsilon+T\). Interpolation gives \(|f|\le W+1/8\) for any width-\(W\) competitor, so the sum of the two value errors is at most
+\[
+ 4(d+D+1/4)(4\varepsilon+T)\longrightarrow0 .
+\]
+For each fixed pair this is eventually below \(\gamma\). Dividing both objectives by the same positive full mass \((1-T)/\varepsilon+Te^\lambda/\lambda\) preserves the strict gap and gives precisely the stated density. The normalized gap can tend to zero. This proof fixes the desired widths before sending the fast rate to infinity. It gives neither a uniform numerical tolerance nor a half-line lower bound.
+
+\section{Four explicit normalized banks}
+
+These examples use only four unit cells, with no terminal taper. Normalize
+\[
+p(x)=e^{-\lambda x}+A e^{-\mu x},\qquad M=1/\lambda+A/\mu,\qquad \rho=p/M.
+\]
+The normalization integrates over the entire positive half-line. The value uses the restriction to \([0,4]\). The exact arithmetic in \texttt{two\_poles.py} gives the following strict inequalities.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrr@{}}\toprule
+ \(\lambda\)  &  \(\mu\)  &  \(A\)  &  \(d\)  &  \(D\)  &  \(C_d(\rho)-C_D(\rho)\) exceeds \\\midrule
+ 0.001  &  16  &  52184237  &  0.00161  &  0.0016  &  \(3\cdot10^{-18}\) \\
+ 0.01  &  10  &  290669.5654  &  0.001  &  0  &  \(3\cdot10^{-12}\) \\
+ 0.0000004  &  16  &  40000000  &  0.0016104160210852296  &  0.0016  &  \(2\cdot10^{-18}\) \\
+ 0.00005  &  10  &  200000  &  0.00078337919276199968  &  0  &  \(10^{-12}\) \\\bottomrule\end{tabular}\end{center}
+
+The last two rows have equal half-line masses. Thus \(1/625\) fails for a literal restriction of two positive exponentials. This is consistent with the bound for tapered records. Even here the first gap is tiny. The following argument compares one feasible signal with an arbitrary test kernel, requiring no numerical optimality check.
+
+\par\medskip\noindent\textbf{Signal.} For the indicated \(d\), use the rational number \(b\) specified in the script and set
+\[
+ a=\sqrt{1+2d-b^2},\quad r=\sqrt{1-(1-a)^2+d},\qquad q=1-\sqrt{1-(1-b)^2+d}.
+\]
+Use successive signs \(-,+,-,+,-\) on \([0,4]\) switching at \(r,1+a,3-b,3+q\), defining a function \(\sigma\). Let \(g''=\sigma\) a.e. and \(g(0)=g(4)=0\), taking two iterated primitives with these boundary values. The second differences are \(1-r^2-(1-a)^2=-d,\ a^2+b^2-1=2d,\ 2q-q^2-(1-b)^2=-d\). Thus \(g\) has samples \((0,0,-d,0,0)\) and \(\operatorname{Lip}(g')\le1\). In particular it is feasible at width \(d\).
+
+\par\medskip\noindent\textbf{Trial kernel.} Use the five rational heights \(x\) given in the script, including the deliberate downward shift at knot 2. With
+\[
+ G(t)=\frac{e^{-\lambda t}}{\lambda^2}+A\frac{e^{-\mu t}}{\mu^2},
+\]
+define \(K\) as \(G\) plus the piecewise linear interpolant of \(x_j-G(j)\). It has \(K''=p>0\) on each open cell. Its jumps \(\beta_i=K'(i-)-K'(i+)\) include the usual one-sided boundary taps. The central jump is negative with
+\[
+ -\beta_2=2(G(2)-x_2)-(G(1)-x_1)-(G(3)-x_3)\ge m>0.
+\]
+Each cell contains a point with \(K<0\), certified at \(1/2,2,2,7/2\), respectively, with the middle two interpreted as endpoint values. Since \(x_0=x_4=0\), \(x_1,x_3>0\), strict convexity forces the taps at 0,1,3,4 to be positive. Each cell has exactly one interior crossing, going from negative to positive on cells 0,2 and from positive to negative on cells 1,3.
+
+\par\medskip\noindent\textbf{Comparison.} Integrating by parts gives
+\[
+ M(C_d(\rho)-C_D(\rho))\ \ge\
+ m(d-D)-\int_0^4 (|K|-K\sigma).
+\]
+Indeed the signal contributes \(-d\beta_2+\int K\sigma\) at width \(d\), whereas any competitor contributes at most \(-D\beta_2+\int|K|\) at width \(D\).
+
+\par\medskip\noindent\textbf{Enclosure.} On each cell a rational interval \([l,h]\) contains the prescribed switch. Opposite endpoint signs on \([L,H]=[l-w,h+w]\) bracket the true crossing. The previously indicated more negative value lies strictly to the left of \(L\) in increasing cells, and to the right of \(H\) in decreasing cells. Convexity makes \(K\) monotone throughout this bracket. The disagreement length is at most \(w+h-l\). Throughout the disagreement, \(|K|\le\max(|K(l)|,|K(h)|)\), since it varies monotonically between zero and the value in absolute magnitude at the prescribed switch. Summing \(2(w+h-l)\) times this maximum bounds the integral loss above. The script encloses square roots by integer squaring and exponentials by Taylor polynomials of degrees 259 and 260. The Lagrange remainder has the required sign for every nonnegative argument, including arguments beyond the region of decreasing initial series terms. Only the printed diagnostics use floating point. All inputs to the assertions are rational.
+
+\section{When no negative taps are needed}
+
+\par\medskip\noindent\textbf{A necessary drop in adjacent moment ratios.} On a finite integer record of length \(N\ge1\), let \(p\) be continuous, nonincreasing and positive in the open interval. Use the normalization and notation of the sharp clipping supplement. In particular \(x_j=K(j)\) are minimizing kernel heights and \(z_j\) are maximizing signal samples. Define
+\[
+ M_j=\int_0^1 v p(j+v)\,dv\quad (0\le j<N),\qquad
+ R_j=M_{j-1}/M_j\quad(1\le j<N).
+\]
+If \(z_i=-d<0\), then \(r=i-1\) and \(s=i+1\) are interior with strictly positive heights. Put
+\[
+ E=\max_{1\le j\le r}R_j,\qquad F=\min_{s\le j<N}R_j.
+\]
+Then \(E>800\) and \(E/F>100\). These are necessary tests, with no assertion of sharp constants or a converse.
+
+\par\medskip\noindent\textbf{Consequences.} If no eligible knot passes both tests, \(C_D=C_0\) at every width. Indeed the stationary witness then has all samples zero. A minimizer taken at any positive width also minimizes at zero and its negative tap penalty must vanish, by comparison of the two equal minima. Conversely a nonnegative minimizer at width zero would give equality at all widths.
+
+In particular, any nonincreasing log-concave density satisfies the zero-width identity. The ratio \(p(t+1)/p(t)\) is nonincreasing by concavity of the log on the positive interval. Its average on \([j-1,j]\) with weight \((t-j+1)p(t)\) equals \(1/R_j\). Ordered intervals give nondecreasing \(R_j\), also when \(p(N)=0\).
+
+For an exponential mixture with positive weights the untapered test requires both \(\lambda_{\max}>\log 800\) and \(\lambda_{\max}-\lambda_{\min}>\log 100\), since each \(R_j\) lies between the extreme exponential factors. The spread test persists after multiplication by a common positive nonincreasing log-concave factor \(w\), possibly zero at \(N\). In fact for \(j\le r\) the ratio of successive density values on the earlier interval is bounded below by \(e^{-\lambda_{\max}} w(j+1)/w(j)\). On the later interval for \(h\ge s\) it is bounded above by \(e^{-\lambda_{\min}} w(j+1)/w(j)\). Averaging gives \(R_j/R_h\le e^{\lambda_{\max}-\lambda_{\min}}\).
+
+This applies to the septic taper. In the transition coordinate \(0<u<1\), the taper is \(w(u)=140\int_u^1 v^3(1-v)^3\,dv\), and
+\[
+ \frac{w(u)}{-w'(u)}
+ =\int_0^{1-u}(1+t/u)^3(1-t/(1-u))^3\,dt .
+\]
+Both factors decrease with \(u\) on their common domain and the interval shrinks, so the logarithmic derivative decreases. It starts at zero as on the preceding constant piece. Thus a single exponential never requires positive width, with or without this taper. Untapered zero-width value identities also pass to the integrable half-line problem by exhaustion.
+
+\par\medskip\noindent\textbf{Two local estimates.} At any interior cell root \(t\) in local coordinates,
+\[
+ 0\le (1-t)x_j+t x_{j+1}
+ =\int_0^1 G(t,v)p(j+v)\,dv\le (1-t)M_j,
+ \quad G(t,v)=\min(t,v)(1-\max(t,v)).
+\]
+The hat integrals satisfy \(B_{j-1}+A_j=z_{j-1}+z_{j+1}-2z_j\). The sum is nonpositive for \(x_j\ge0\), since then \(z_j=0\). Both neighbors of a strictly negative height have zero samples, since any depressed sample would force both neighboring heights to be strictly positive.
+
+Let \(a,b\) be the inward positive lengths from \(r,s\). We have \(b<0.30\). Otherwise the nonincreasing proof first gives \(b<1/2\), then excludes \(x_{s+1}<0\) using just \(b>0.28\). With \(b<q=b(2-a)<1\) it gives \(2q-q^2-(1-b)^2\le-d\), impossible at \(b\ge0.30\). Hence
+\[
+ a^2=1+2d-b^2>0.91,\quad a>0.95,\quad
+ H=(1-a)^2<0.0025,\qquad H<b^4/1.95^2 .
+\]
+
+\par\medskip\noindent\textbf{Propagation from the right.} Suppose \(Fb\ge2.3\), so \(F>7\). For \(s\le j<N\) with \(x_j>0\) and \(B_{j-1}=1/2-(1-c)^2,\ 0<c<1\), we claim
+\[
+ x_j\le M_j(1+2/(F^2c))\le 2M_j/c.
+\]
+Proceed by backward induction. Since \(z_j=0\), stationarity gives \(A_j\le-B_{j-1}<1/2\), so the cell contains a negative point. If \(x_{j+1}\ge0\), apply the root estimate at the first crossing. This covers \(j=N-1\). Otherwise denote the initial positive length by \(1-u\). Then \(A_j=1/2-u^2\) implies \(u^2\ge2c-c^2\ge c\). At \(j+1\), stationarity gives \(B_j+A_{j+1}=-2z_{j+1}\ge0\), forcing \(x_{j+2}>0\), as otherwise \(A_{j+1}=-1/2\) but \(B_j=-1/2+(1-u)^2<1/2\). Thus \(j+2<N\). Write \(v\) for the terminal positive length in cell \(j+1\). Then \(v^2\ge1-(1-u)^2\ge u\), and induction applies at \(j+2\) with parameter \(v\). At the two crossings the root estimate gives
+\[
+ x_j\le M_j+|x_{j+1}|/u
+ \le M_j+x_{j+2}/(uv)
+ \le M_j+2M_{j+2}/(uv^2).
+\]
+Now \(uv^2\ge c\) and \(M_{j+2}\le M_j/F^2\), proving the claim.
+
+Apply it at \(s\) with \(c=b\). Between the two central roots the slope jump at \(i\) is nonnegative. Subtracting the zero secant slope from the derivative at \(s-b\) gives the integral of the curvature measure weighted by distance from the first root divided by the separation. Keep only the part on \([i,s-b]\). At \(i+v\) this weight is \((1-a+v)/(2-a-b)\ge v\) since \(a+b>1\). Hence
+\[
+ K'(s-b)\ge \int_0^{1-b}v p(i+v)\,dv\ge(1-b)^2 M_i
+\]
+by scaling and monotonicity. Convexity gives \(x_s\ge bK'(s-b)\), so
+\[
+ 0.49Fb\le1+2/(F^2 b)\le1+0.60/2.3^2<0.49(2.3),
+\]
+a contradiction. Thus \(Fb<2.3\).
+
+\par\medskip\noindent\textbf{Propagation from the left.} Suppose \(HE\le7/4\). For \(1\le j\le r\) with \(x_j>0\) and \(B_{j-1}+1/2\le H\), we claim
+\[
+ x_j\le0.52 H M_{j-1}.
+\]
+If \(\delta\) is the terminal positive length on the preceding cell, then \(2\delta-\delta^2\le H\), so \(\delta\le H\) and \(\delta/(1-\delta)\le0.51H\). The root estimate gives
+\[
+ x_j\le\frac{\delta}{1-\delta}\big(M_{j-1}+\max(0,-x_{j-1})\big).
+\]
+This suffices for \(x_{j-1}\ge0\), including \(j=1\). Otherwise \(z_{j-2}=0\), and \(A_{j-1}=-1/2+\delta^2\) forces \(B_{j-2}\ge1/2-\delta^2\). Thus \(x_{j-2}>0\), so \(j-2>0\). The initial positive length \(t\) there satisfies \(t^2\ge1-\delta^2\). As \(A_{j-2}=1/2-(1-t)^2\), stationarity gives \(B_{j-3}+1/2\le(1-t)^2\le H\). By the root estimate and induction from the left,
+\[
+ |x_{j-1}|\le(1-t)x_{j-2}/t
+ \le 2\delta^2(0.52H) M_{j-3}
+ \le 1.04H(HE)^2 M_{j-1}<0.008 M_{j-1}.
+\]
+Here \(1-t\le\delta^2\), \(t>1/2\) and \(M_{j-3}/M_{j-1}\le E^2\). Since \(0.51(1.008)<0.52\), this proves the claim.
+
+At \(r\), stationarity and \(A_r=1/2-H\) give its hypothesis. But the derivative at \(r+a\) is nonpositive, so
+\[
+ x_r\ge\int_0^a v p(r+v)\,dv\ge a^2 M_r>0.91 M_r.
+\]
+This contradicts \(0.52HE\le0.91\). Finally \(HE>7/4\), \(H<b^4/1.95^2\), \(b<0.30\) and \(Fb<2.3\) imply both stated tests.
+
+\newpage
+\section{Clipping at 3/2000 for the septic taper}
+
+This argument strengthens \(1/625\) using the same hypotheses. Its scalar inequalities are checked with rational arithmetic in \texttt{taper1500.py}.
+
+\par\medskip\noindent\textbf{Theorem.} Let \(k\ge1\) be an integer, \(N=5k\), and
+\[
+ p(x)=\rho(x)\left[1-F((x-4k)/k)\right],\qquad
+ F(v)=35v^4-84v^5+70v^6-20v^7
+\]
+with the constant extensions of \(F\) outside \([0,1]\). Assume that \(\rho\) is continuous, convex, nonincreasing and positive on \([0,N)\), with a continuous extension to \(N\). Then
+\[
+ C_D(p)=C_{\min(D,3/2000)}(p)\quad(D\ge0).
+\]
+Every depressed sample of the maximizing witness has depth strictly less than \(3/2000\). This is a sufficient bound. Sharpness for this class remains open.
+
+Use the minimizing kernel \(K\), its heights \(x_j\), the witness samples \(z_j\), and the left and right sign integrals \(A_j,B_j\) as in the nonincreasing proof. Recall that \(B_{j-1}+A_j=z_{j-1}+z_{j+1}-2z_j\), that \(x_j\ge0\) implies \(z_j=0\), and that the monotone theorem gives \(z_j>-0.0017\).
+
+\par\medskip\noindent\textbf{The first cell after a depression.} Suppose knot \(i\) has depth \(d\ge3/2000\). Put \(s=i+1\), \(q=p(s)>0\), \(u=b(2-a)\), where \(a,b\) are the positive arc lengths on the two cells incident on \(i\). The monotone proof gives \(x_s\ge qu/2\), \(a<1-\sqrt d\) and \(b>\sqrt{2\sqrt d+d}\). In particular
+\[
+ \sqrt d>0.03872,\qquad b>0.28095,\qquad u>0.29182 .
+\]
+The argument in the nonincreasing proof excluding \(x_{s+1}<0\) uses only \(b>0.28\) at that step. Thus \(Y=x_{s+1}/q\ge0\) and \(z_{s+1}=0\), also at the endpoint. Because \(B_{s-1}=1/2-(1-b)^2\), the identity \(A_s+B_{s-1}=-d\) excludes a wholly nonnegative cell. Strict convexity therefore gives an initial positive arc of length \(t\) and a terminal one of length \(e\), with \(e=0\) when \(Y=0\). Integrating the sign,
+\[
+ 2t-t^2+e^2=(1-b)^2-d,\qquad B_s=-1/2+t^2+2e-e^2.
+\]
+Consequently \(t<0.304\).
+
+Write \(E(v)=1-p(s+v)/q\) wherever defined for \(v\ge0\). At the first crossing the unit-cell Green formula gives
+\[
+ (1-t)x_s/q+tY=\int_0^1G(t,v)(1-E(v))\,dv,\quad
+ G(t,v)=\min(t,v)(1-\max(t,v)).
+\]
+Since \(\int G(t,v)\,dv=t(1-t)/2\), using just \(v\ge0.31\) for the loss term gives \(u\le t\) and
+\[
+ Y+I<0.015,\qquad
+ I=\int_{0.31}^1(1-v)E(v)\,dv.
+\]
+Indeed the upper bound \((t-u)(1-t)/(2t)\) is \(<0.015\). Retaining this joint bound will matter below.
+
+\par\medskip\noindent\textbf{Persistence over the second cell.} For a function \(h\) write
+\[
+ I(h)=\int_{0.31}^1(1-v)h(v)\,dv,\qquad
+ L(h)=\int_0^1(1-v)h(1+v)\,dv,
+\]
+so \(I=I(E)\). Write \(E=T+(1-T)R\) for the relative taper and raw density losses
+\[
+ T(v)=1-w(s+v)/w(s),\qquad R(v)=1-\rho(s+v)/\rho(s),
+ \quad w(x)=1-F((x-4k)/k).
+\]
+They are nonnegative and nondecreasing. By concavity \(R(v)/v\) is nonincreasing. More generally if \(h/H\) is nonincreasing on \(0<v\le2\) with \(H>0\) there, comparison to \(h(1)/H(1)\) gives
+\[
+ h(1)\le H(1)I(h)/I(H),\qquad L(h)\le L(H)I(h)/I(H).
+\]
+Use the first inequality alone until the next full cell is available.
+
+First \(s+1<N\). For \(s<4k\) this follows by integrality. Otherwise write \(j=s-4k\). On \(0<v<1\) the ratio \(T'(v)/(4v^3)\) is a positive constant times \((j/v+1)^3(N-s-v)^3\), which decreases. Averaging with weight \(4v^3\) shows \(T(v)/v^4\) is nonincreasing. The same holds for \(E(v)/v^4\) since \(E/H=T/H+(1-T)(R/H)\) for \(H(v)=v^4\) and both summands are nonincreasing. Consequently \(E(1)\le I/I(v^4)<1\), whereas \(p(N)=0\). In particular both integrals in the comparison above are now available. In particular \(L(R)\le 5.5 I(R)\), using \(H(v)=v\).
+
+In all cases \(p(s+1)>0.69q\). The table lists bounds \(Y+J\le h,\ L(E)\le P+cJ\), with \(J\ge0\).
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+ Position of \(s\)  &  \(J\)  &  \(h\)  &  \(P\)  &  \(c\) \\\midrule
+ \(s<4k\), or \(s=4k,\ k\ge4\)  &  \(I\)  &  0.015  &  0.139  &  5.5 \\
+ \(s>4k\)  &  \(I\)  &  0.015  &  0  &  13 \\
+ \(s=4k,\ k=3\)  &  \(I-I(T)\)  &  0.0074  &  0.194  &  6.7 \\\bottomrule\end{tabular}\end{center}
+
+We verify the table and the lower bound at \(s+1\) in three steps.
+
+\begin{itemize}
+\item Before the taper starts, \(T(1)=0\) and \(T(1+v)\le F(v)\) for \(0\le v\le1\), so \(L(T)\le5/36<0.139\).
+\item At \(s=4k\), the possibility \(k\le2\) is excluded by \(I\ge I(F(v/2))>0.015\). For \(k\ge3\), \(T(1)\le F(1/3)<0.174\). Here and before the taper, \(E(1)\le T(1)+R(1)<0.174+0.015/I(v)<0.31\). If \(k\ge4\), \(L(T)\le L(F(v/4))<0.139\). Thus the first row follows from \(L(E)\le L(T)+L(R)\) and \(I(R)\le I\). For \(k=3\), use \(I(T)>0.0076,\ L(T)<0.194\). Since \(J=I((1-T)R)\ge(1-0.174)I(R)\), we have \(L(R)\le 5.5J/(1-0.174)\le6.7J\), proving the last row.
+\item For \(s>4k\), integrality gives \(j\ge1\). Put \(H(v)=(1+v)^4-1\). Now \(T'(v)/H'(v)\) is a positive constant times \(((j+v)/(1+v))^3(N-s-v)^3\), nonincreasing on \([0,2]\). Hence \(T/H\) is nonincreasing by averaging with weight \(H'\). The same holds for \(R/H=(R/v)(v/H)\) and therefore for \(E/H\). The comparisons above give \(E(1)\le15I/I(H)<0.31\) and \(L(E)\le13I\).
+\end{itemize}
+
+\par\medskip\noindent\textbf{Bounding the next height by stationarity.} On cell \(s\), subtract the quadratic of curvature \(p(s+1)\) with roots \(t,1-e\) in local coordinates. The remainder is convex and vanishes at both roots, so \(Y\ge0.69(1-t)e/2\). Thus \(e<0.0631\). Stationarity yields
+\[
+ A_{s+1}=z_{s+2}-B_s>1/2-0.0017-0.31^2-2(0.0631)>0.275.
+\]
+We claim \(x_{s+2}<0.15q\). Otherwise \(s+2<N\) and \(z_{s+2}=0\). The chord bound gives
+\[
+ K(s+1+r)/q\ge0.15 r-r(1-r)/2.
+\]
+Thus the negative set in this cell lies in \([0,0.70]\) in local coordinates. For fixed length \(\ell\), moving this interval to the far right of \([0,0.70]\) minimizes the deficit of \(A\) and maximizes that of \(B\). Hence
+\[
+ \ell^2+0.60\ell\le1/2-A_{s+1}<0.225,\qquad
+ B_{s+1}\ge1/2-1.40\ell+\ell^2.
+\]
+It follows that \(\ell<0.262\) and \(B_{s+1}>0.20\). The tail maximum from \(s+1\) gives \(x_{s+3}\ge-q/4\). Consequently
+\[
+ K(s+2+r)/q\ge0.15(1-r)-r/4-r(1-r)/2>0
+ \quad(0\le r\le0.18),
+\]
+since this quadratic decreases there. Therefore \(B_{s+1}+A_{s+2}>0.20+2(0.18)-0.18^2-1/2>0\), contrary to stationarity at \(s+2\). This proves the claim. If \(s+2=N\), the claim already follows from \(x_N=0\) without using a further cell.
+
+\par\medskip\noindent\textbf{Contradiction.} On cell \(s+1\) use \(G(r,v)\le r(1-v)\) and the joint bounds in the table to get
+\[
+ K(s+1+r)/q\le Y+0.15r-r(1-r)/2+rL(E)
+ \le h+(P-0.35)r+r^2/2+h\max(cr-1,0).
+\]
+For the first two rows, the right side is negative at 0.10 and 0.24. For the last row it is negative at 0.07 and 0.205. Convexity gives strict negativity between each pair of test points \(l,r\), forcing
+\[
+ A_{s+1}\le1/2-2(r-l)+r^2-l^2<0.275
+\]
+in every case. This contradiction proves the strict bound. The same signal remains feasible after clipping, so nesting proves the width identity, including \(D=0\).
+
+With no taper the first row applies directly whenever \(s+1<N\). Thus only \(i=N-2\) can be exceptional on an untapered finite record under the same convexity assumption. The half-line passage in the clipping supplement then gives the non-strict \(3/2000\) bound at every fixed knot of a limiting witness.
+
+\section{Which width should the filter use?}
+
+The clipping equality compares optimal values. The noise cost of a proposed set of taps must still be evaluated at the true width \(D=2A\). On a finite record write \(J_D(x)=J_0(x)+D P(x)\) where \(P(x)\) is total negative tap mass. A strict gap at larger width \(d>D\) implies for every minimizing array at \(D\) that
+\[
+ C_d-C_D\le J_d(x)-J_D(x)=(d-D)P(x).
+\]
+In particular both equal-mass examples in Section 3 force negative taps at the indicated smaller width. For the first of these, \(P(x)>1.9\cdot10^{-13}\), since \(d-D<0.0000105\). No finite-precision design conclusion is inferred from that small lower bound.
+
+In the opposite direction, if \(C_c=C_D\) with \(0\le c<D\), a minimizer at \(D\) has \(P=0\) and also minimizes at \(c\). This follows by pricing it at \(c\). If the value stays constant above \(c\), the equality at \(c\) alone does not justify using every minimizer at \(c\) for a larger width.
+
+\par\medskip\noindent\textbf{Strict bounds and the endpoint.} For the nonincreasing class at \(c=d_*\) and the tapered class at \(c=3/2000\), the proofs supply a maximizing signal with all samples strictly above \(-c\) at width \(c\). Against any minimizing kernel at \(c\), equality in the weak dual bound forces every negative tap to see a sample exactly equal to \(-c\), which is impossible. Thus all minimizers at these sufficient positive cutoffs have nonnegative taps. They remain optimal at larger widths. This argument also covers the old \(1/625\) tapered cutoff. At zero width the strictness test is unavailable. When \(C_D=C_0\) for all widths, taking a minimizer at a positive width nonetheless gives a nonnegative minimizer at zero.
+
+\par\medskip\noindent\textbf{What the examples distinguish.} The family in Section 2 is on four cells. The gap can come from the last eligible knot, where the taper proof has no second full cell available for an untapered restriction. The necessary moment drop in Section 4 can be tested directly from density moments without finding minimizing heights. It does not suffice to infer that a negative tap occurs. The optimal universal tapered width and the optimal half-line width for mixtures remain open.
+
+\end{document}

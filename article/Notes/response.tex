@@ -1,0 +1,531 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,bottom=0.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\definecolor{ink}{HTML}{12364A}
+\definecolor{sea}{HTML}{00625E}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,
+pdftitle={Local stability and the sharp clipping width on the half-line},pdfauthor={Henry Shin}]{hyperref}
+\pdfinfoomitdate=1 \pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}RECOVERY FROM THE FULL HISTORY}
+\fancyhead[R]{\small\sffamily\color{ink}H. SHIN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}\textbf{NUMERICAL ANALYSIS}\hfill SUPPLEMENT TO LEMMA 2 AND THEOREM 4}\par
+\vspace{9pt}
+\noindent{\LARGE\bfseries\color{ink}Local stability and the sharp clipping width\\[3pt] on the half-line}\par
+\vspace{8pt}
+\noindent Henry Shin\hfill 29 December 2026\par
+\vspace{13pt}
+\noindent\textbf{Summary.} We identify every history at which minimax
+recovery forces a common response. The local error relative to the optimal
+linear filter is quadratic, with sharp order. A boundary problem for a
+constant density gives the exact universal noise threshold for nonnegative
+optimal weights. Any fixed positive two-pole mass split suffices for sharpness.
+The preceding supplement is \emph{The price of nonnegative weights on the half-line}.
+\section{Quadratic stability and the exact domain of forced differentiation}
+
+Fix a normalized finite positive exponential bank \(p\) on the half-line. Let \(A\ge0,\ D=2A\). Signals have \(\operatorname{Lip}(f')\le1\). Histories are \(y_j=f(j)+e_j\) for integers \(j\ge0\), with \(|e_j|\le A\), and the target is \(I(f)=\int_0^\infty fp\). Write \(V(D)\) for the maximum with samples constrained to \([-D,0]\) and \(W=A+V(D)\) for unrestricted minimax error. Let \(g\) be the maximizing signal at width \(D\), \(z_j=g(j)\), \(w=A+g\), and \(\beta_*\) the optimal tap sequence. The existence and uniqueness assertions used here follow from the contact and sign arguments in the supplement on negative weights. Below we also obtain an independent quantitative uniqueness bound for the minimizing heights.
+
+\par\medskip\noindent\textbf{Theorem.} The histories with compatible target diameter \(2W\) are exactly
+\[
+ y^0_j=a(j)+s_j,\qquad a\ \text{affine},\qquad
+ |s_j|\le A-|A+z_j|.
+\]
+At every such history all minimax rules \(R\) agree with the tap rule. Uniformly in the rules, these histories and the noise level,
+\[
+ \left|R(y^0+h)-\langle\beta_*,y^0+h\rangle\right|
+ \le C\|h\|_\infty^2 \qquad(\|h\|_\infty\le r).
+\]
+Explicit \(C,r>0\) depending only on the largest rate are given below. Every history in this ball is possible. Thus all minimax rules have the same Fréchet derivative there at the center, taken in bounded directions. One minimax rule is discontinuous at every other possible history and has no second-order expansion even at the indicated centers. The uniform quadratic order is best possible, even with just a perturbation at coordinate zero. These claims concern arbitrary minimax rules, without regularity assumptions.
+
+\par\medskip\noindent\textbf{Scope.} In the preceding supplement the assertion that finite risk forces affine reproduction is for linear estimators. A bounded additive bias preserves finite risk for a general rule. Uniqueness of linear action concerns possible observations. Below \(\mu_N\) denotes total mass up to knot \(N\), distinct from the cell moment \(m_N\).
+
+\subsection{The contact identities}
+
+We recall the precise input from integer-grid duality. For \(x\in\ell^1\) with \(x_0=0\) let \(K_x\) have curvature \(p\) on each cell and endpoint values \(x_j,x_{j+1}\). Put \(x_{-1}=0\) and
+\[
+ M_j=\int_0^\infty (1-|t-j|)_+p(t)\,dt,\qquad
+ \beta_j(x)=M_j+2x_j-x_{j-1}-x_{j+1}.
+\]
+Then
+\[
+ J_D(x)=\int_0^\infty |K_x|+D\sum_j(-\beta_j(x))_+,\qquad
+ V(D)=\min_x J_D(x)=J_D(x_*),\qquad \beta_*=\beta(x_*).
+\]
+The inequality \(\int_0^1|(1-v)b+vc|\,dv\ge(|b|+|c|)/4\) gives
+\(\|x\|_1\le4(\int |K_x|+Z)\) where \(Z=\int|K_0|\le1/8\). The last bound follows by integrating the cell Green function \(G(t,v)=\min(t,v)(1-\max(t,v))\) first in \(t\), giving \(v(1-v)/2\). The zero-height trial thus gives \(\|x_*\|_1\le8Z\le1\).
+
+For this subsection and the next two, write \(x_j\) for the optimal heights and \(K=K_{x_*}\). Each cell has both signs, \(g''=\operatorname{sgn}K\) almost everywhere, and \(\beta_{*,j}z_j=D(-\beta_{*,j})_+\). The samples lie in \([-1/16,0]\). A positive height implies zero sample. A nonpositive height has zero samples at both neighboring knots when present, by isolation and the strict positive-neighbor property at every depression. On cell \(j\), let \(t_j,e_j\) denote the initial and terminal positive lengths, zero for an absent arc. Put \(H(b)=2b-b^2\). The sign integrals against \(1-v,v\) in local coordinates satisfy
+\[
+ A_j=-1/2+H(t_j)+e_j^2,\qquad B_j=-1/2+t_j^2+H(e_j),
+\]
+\[
+ B_{j-1}+A_j=z_{j-1}+z_{j+1}-2z_j\ge-1/8\qquad(j\ge1).
+\]
+The sum is nonpositive at a positive height and nonnegative at a nonpositive height.
+
+\subsection{A uniform supply of crossings}
+
+Let \(\Lambda\) be the largest positive-amplitude rate and \(q=e^{-\Lambda}\). Then \(p(u+1)\ge q p(u)\) for \(u\ge0\). For \(m_j=\int_0^1 v p(j+v)\,dv\) we have \(m_{j-1}/m_j\le1/q\). At an interior cell root \(v\), the Green identity gives
+\[
+ 0\le (1-v)x_j+v x_{j+1}\le(1-v)m_j.
+\]
+For \(t=t_j,e=e_j\) the endpoint comparisons are
+\[
+ 2x_j\ge p(j+1)t(1-e)\quad(t>0),\qquad
+ 2x_{j+1}\ge p(j+1)e(1-t)\quad(e>0).
+\]
+The reverse estimates with \(p(j)\) hold when both endpoint heights are nonnegative. Indeed, subtract the quadratic through the two roots with curvature \(p(j+1)\) or \(p(j)\) and use convexity or concavity beyond the roots. A zero endpoint is a root. With a strictly negative opposite endpoint the lower comparison follows directly at the single crossing using \(\int_0^1 G(v,u)\,du=v(1-v)/2\).
+
+We first verify \(e_j<1/3\) everywhere. We use the elementary exclusion
+\[
+ B_{j-1}>0,\quad x_j>p(j)/4 \quad\Longrightarrow\quad\text{contradiction}.
+\]
+Indeed \(\sup_{l\ge j}|x_l|\le\max(|x_j|,p(j)/4)\). Otherwise the excess maximum \(M\) is attained at \(l>j\) since \(x_l\to0\). At height \(-M\), the chord bound makes the kernel negative for the first half of both adjacent cells in outward coordinates, contrary to the lower bound on the sign sum. At height \(M\) the outward lower bound \(M(1-2v)-p(j)v(1-v)/2\) is positive up to and slightly beyond \(1-1/\sqrt2\), forcing a positive sign sum. This proves the maximum estimate. The same lower bound on the right cell alone at \(j\), with \(M=x_j>p(j)/4\), gives \(A_j>0\), proving the exclusion.
+
+Suppose \(e=e_j\ge1/3\), put \(t=t_j,u=t_{j+1},f=e_{j+1}\). The balance at the positive shared height gives
+\(t^2+H(e)+H(u)+f^2\le1\).
+If \(x_{j+2}<0\), then \(f=0\) and \(u<1/3\). Balance there forces \(e_{j+2}^2\ge1-u^2>8/9\). Thus \(B_{j+2}>0\) and the lower endpoint comparison gives \(x_{j+3}>p(j+3)/4\), impossible. Otherwise comparison at the shared height gives \(e(1-t)\le u(1-f)\le u\). Hence
+\[
+ H(e)\le (1-u)^2-t^2\le(1-e+et)^2-t^2\le(1-e)/(1+e).
+\]
+The last inequality follows by maximizing the quadratic in \(t\). At \(e\ge1/3\) the left side is at least \(5/9\) and the right side at most \(1/2\).
+
+Set \(\eta=q^2/1000\). We claim \(B_{j-1}+1/2>2\eta\) at every \(j\ge1\). Here is the required leftward estimate, including its constants. Put \(b=2\eta\). By induction on \(j\), whenever \(x_j>0\) and \(B_{j-1}+1/2\le b\), one has \(x_j\le .52 b m_{j-1}\). Indeed the preceding terminal length \(v\) has \(H(v)\le b\), hence \(v\le b\) and \(v/(1-v)\le .51 b\). The root inequality gives
+\[
+ x_j\le .51 b\big(m_{j-1}+(-x_{j-1})_+\big).
+\]
+This suffices at \(j=1\) or with a nonnegative preceding height. Otherwise \(A_{j-1}=-1/2+v^2\), forcing \(B_{j-2}\ge1/2-v^2\). Hence \(x_{j-2}>0,\ j-2\ge1\), and \(T=t_{j-2}\) satisfies \(T^2\ge1-v^2\). Balance gives \(B_{j-3}+1/2\le(1-T)^2\le b\). The root at \(T\) and induction give
+\[
+ |x_{j-1}|\le (1-T)x_{j-2}/T
+ \le 2b^2(.52 b)m_{j-3}\le1.04 b^3 q^{-2}m_{j-1}<.008 m_{j-1}.
+\]
+Since \(.51(1.008)<.52\), this proves the estimate.
+
+If \(B_{j-1}+1/2\le b\), balance gives \(A_j\ge3/8-b\). Thus \(t_j>1/2\), since \(e_j<1/3\). The lower endpoint comparison gives \(x_j>q p(j)/6\), whereas the estimate just proved gives \(x_j\le.52\eta p(j)/q\), impossible. This proves the claim.
+
+Consequently \(t_j+e_j>\eta\), since \(B_j+1/2\le2(t_j+e_j)\). Also the negative length \(\ell_j=1-t_j-e_j\) is at least \(\eta\). If \(t_j>0\), then \(j\ge1\) and \(2\ell_j\ge1/2-A_j\ge1/2+B_{j-1}>2\eta\). If \(t_j=0\), then \(\ell_j>2/3\).
+
+\subsection{Two crossings at bounded intervals}
+
+Set \(\delta=\eta/2,\ c=q^2\delta^2/10\). Call a cell good if \(t_j,e_j\ge c\). Each other cell has either \(t_j\ge\delta,\ e_j<c\) (type L) or \(e_j\ge\delta,\ t_j<c\) (type R). Every cell has at least one crossing with sign intervals of length at least \(c\) on its two sides. A good cell has two such crossings, separated by at least \(\eta\).
+
+Two consecutive cells of type L are impossible. At their common height the first cell has two positive endpoint heights and gives \(2x_{j+1}\le p(j)c\). The second gives \(2x_{j+1}\ge p(j+2)\delta(1-c)>p(j)c\). For two consecutive cells of type R, the first gives \(2x_{j+1}\ge p(j+1)\delta(1-c)\), and the second, with both heights positive, gives \(2x_{j+1}\le p(j+1)c\).
+
+Consider three successive types R, L, R, using indices \(1,2,3\) for the three lengths in this paragraph. The first shared height is positive, hence \((1-t_2)^2\ge H(e_1)\ge e_1\). The second shared height has positive neighboring heights, so its neighboring samples are zero. Thus
+\[
+ e_3^2\ge 1-t_2^2-H(e_2)-H(t_3)\ge\sqrt{e_1}-4c\ge e_1.
+\]
+Indeed \(\sqrt b-b>b/2\) for \(0<b<1/3\) and \(4c<\delta/2\). Choose any integer \(m\ge1\) with \(\delta^{2^{-m}}>1/3\) and put \(B=2m+2\). Every block of \(B\) consecutive cells contains a good one. Otherwise the types alternate and \(m\) successive square-root increases contradict \(e<1/3\).
+
+\subsection{Quadratic growth of the kernel objective}
+
+Return to variable heights \(x\) and write \(K_*=K_{x_*},\ u=x-x_*,\ U=\|u\|_1\). Define the curvature defect
+\[
+ \mathcal D(x)=\int_0^\infty\left(|K_x|-\operatorname{sgn}(K_*)K_x\right).
+\]
+Let \(a_j\) denote the largest absolute value of \(K_x-K_*\) at the selected crossing or crossings of cell \(j\). Set
+\[
+ S=\Lambda+3,\qquad
+ L_j=p(j)+|x_{*,j}|+|x_{*,j+1}|+|u_j|+|u_{j+1}|.
+\]
+Then \(\sum L_j\le S+2U\), since \(\sum p(j)\le p(0)+1\), \(p(0)\le\Lambda\) and \(\|x_*\|_1\le1\). The derivative of \(K_x\) on cell \(j\) has magnitude at most \(L_j\), by the chord slope and the total variation of the derivative there. At the selected crossing attaining \(a_j\), one has \(|K_x|=a_j\le L_j\). If \(a_j>0\), take the side where \(K_*\) has the sign opposite to \(K_x\) at the crossing. On a length \(ca_j/(2L_j)\), \(K_x\) retains its sign and magnitude at least \(a_j/2\). The defect on that cell is at least \(ca_j^2/(2L_j)\). By Cauchy-Schwarz,
+\[
+ \left(\sum_j a_j\right)^2\le 2(S+2U)\mathcal D(x)/c .
+\]
+
+On a good cell the affine function \(K_x-K_*\) is known at two points separated by at least \(c\). Its endpoint magnitudes are at most \(2a_j/c\) by linear interpolation and extrapolation. On any cell, using a crossing at distance at least \(c\) from both endpoints gives
+\(|u_{j+1}|\le (a_j+|u_j|)/c\).
+For \(n\ge1\) start from the last good cell among the preceding \(B\) cells or from \(u_0=0\) if there is none. The latter case requires \(n<B\). Iteration yields
+\[
+ |u_n|\le 2c^{-B}\sum_{j=\max(0,n-B)}^{n-1}a_j .
+\]
+Each \(a_j\) occurs at most \(B\) times on summation. Therefore
+\[
+ \boxed{\mathcal D(x)\ge \frac{\kappa U^2}{S+2U}},
+ \qquad \kappa=\frac{c^{2B+1}}{8B^2}.
+\]
+
+The integral identity with \(g\) gives
+\[
+ J_D(x)-V(D)=\mathcal D(x)+D\sum_j(-\beta_j(x))_+-\langle\beta(x),z\rangle
+ \ge\mathcal D(x).
+\]
+For arbitrary summable heights the identity is legitimate since \(g,g'\) are bounded by the sample and interpolation bounds, and \(K_x(n),K_x'(n-)\to0\). More generally, if \(|s_j|\le A-|A+z_j|\), both \(z+s\) and \(z-s\) lie in the width-\(D\) strip. Thus
+\[
+ J_D(x)-V(D)\pm\langle\beta(x),s\rangle\ge\mathcal D(x).
+\]
+In particular \(\langle\beta_*,s\rangle=0\).
+
+This bound implies uniqueness and a global sensitivity estimate. For optimal heights \(x(d),x(D)\) let \(U\) be their distance in \(\ell^1\). Since both norms are at most one, \(U\le2\). Testing at the opposite width and using the norm bound four on second differences gives
+\[
+ \frac{\kappa U^2}{S+4}
+ \le J_D(x(d))-V(D)\le4|d-D|U .
+\]
+Hence the taps are Lipschitz in \(\ell^1\) with constant \(16(S+4)/\kappa\). The two width secants bound the derivative of \(V\) by the corresponding total negative masses, giving \(V'(D)=\sum_j(-\beta_{*,j})_+\), including the right derivative at zero. This derivative is globally Lipschitz with the same constant. These constants are deliberately conservative.
+
+\subsection{Which histories force differentiability}
+
+For a possible history \(y\), let \(Q(y)\) and \(-Q(-y)\) be the largest and smallest compatible targets. They are attained. Bounded samples at zero and one give local compactness of compatible signals in \(C^1\) by the derivative constraint. A common quadratic growth bound and the finite second moment pass the target to the limit. Each possible history has target diameter at most \(2W\) by the minimax bound.
+
+For an extremal pair \(f_+,f_-\) at diameter \(2W\), the signal \((f_+-f_-)/2-A\) has samples in \([-D,0]\) and integral \(V(D)\). Hence the half-difference is \(w=A+g\). Uniqueness here holds at every width. The optimal kernel has both signs on each cell, so its first two taps are strictly positive by the slopes at zero and one. Integrated equality determines \(g''\) almost everywhere and fixes the first two samples at zero. Since \(|w''|=1\) almost everywhere, the two extremizers have opposite second derivatives there, and their midpoint \(a\) is affine. The requirement that both \(a+w\) and \(a-w\) yield observation \(y\) is exactly
+\[
+ y_j=a(j)+s_j,\qquad |s_j|\le A-|A+z_j|.
+\]
+This proves necessity and sufficiency. In particular \(s_j\) can be nonzero only at a zero tap with \(-D<z_j<0\). On the finite banks here this is a finite set by the finite prefix bound in the supplement on negative weights. When \(A=0\) the centers are exactly the affine histories.
+
+At such a history \(y^0\) the output \(I(a)=\langle\beta_*,y^0\rangle\) is forced by the error bound. At any other possible history the allowed output interval
+\([Q(y)-W,W-Q(-y)]\)
+has positive length. Change the tap estimator just there to a different value in that interval. This remains minimax and is discontinuous there, as seen by adding nonzero constant histories tending to zero. Affine reproduction and the validity of the tap formula on unbounded possible histories follow from exponential tail decay in Section 3 of the preceding supplement. The continuity and derivative tests here use bounded changes of the observations, even if the center is unbounded.
+
+\subsection{The uniform quadratic squeeze}
+
+Put \(v=\|h\|_\infty\le1/32\). We give the dual identity needed for \(b=s+h\), where \(\|s\|_\infty\le A\). Restrict the density to the first \(N\) cells without renormalization. With \(\mu_N=\int_0^N p\), finite support maximization gives
+\[
+ Q_N(b)=A\mu_N+\min_x\left(J_D^N(x)+\langle\beta^N(x),b\rangle\right).
+\]
+The finite endpoints are zero and the final tap includes its incoming half hat only. The finite proof works here despite the possibly large center. Indeed \(A\mu_N+D\sum(-\beta^N_j)_+=A\|\beta^N\|_1\), so the full objective is bounded below by
+\((1/4-4v)\|x\|_1-Z-v\).
+Thus a minimizer exists. At the minimizer choose maximizing strip samples \(z'\) in \([-D,0]\) for the tap terms by finite convex separation. The balance is then \(B_{j-1}+A_j=\Delta^2(b+z')_j\), where \(\Delta^2 u_j=u_{j-1}-2u_j+u_{j+1}\), with sign integrals now for that finite kernel. Indeed the set of gradient residuals over maximizing choices is compact convex, and strict separation from zero would give a decreasing direction. Integrating the kernel sign on each cell with prescribed samples \(A+b+z'\) gives matching derivatives, hence a realizing signal. The upper inequality is integration by parts.
+
+Local compactness and the common interpolation bound \(\|b\|_\infty+A+1/8\) show that \(b\) is possible and \(Q_N(b)\to Q(b)\). For the upper limit take a convergent subsequence on compact intervals. For the lower limit restrict a compatible maximizer. Padding the finite minimizing heights with zeros adds at most \(Z_N=\int_N^\infty |K_0|\) to \(J_D^N\), since the extra hat masses are nonnegative. Their total mass is \(1-\mu_N\), including the missing part at \(N\). Thus
+\[
+ Q(b)= A+\inf_{x\in\ell^1,\ x_0=0}
+ \left(J_D(x)+\langle\beta(x),b\rangle\right).
+\]
+Indeed padding bounds the right side by \(Q_N(b)+Z_N+(A+\|b\|_\infty)(1-\mu_N)\), and integration by parts gives the reverse bound for bounded compatible signals.
+
+If \(s\) meets the sharper diameter condition, the defect inequality now yields
+\[
+ 0\ge Q(s+h)-W-\langle\beta_*,h\rangle
+ \ge\inf_{U\ge0}\left(\frac{\kappa U^2}{S+2U}-4vU\right).
+\]
+For \(U\ge S\) the expression is nonnegative if \(v\le\kappa/12\). For \(U\le S\) it is at least \(-12Sv^2/\kappa\) by completing the square. The same estimates hold with \(s,h\) both negated. Adding an affine history translates every compatible target by \(I(a)\). The two-sided bound on all minimax rules now follows from their allowed output interval, with
+\[
+ \boxed{r=\min(1/32,\kappa/12),\qquad C=12S/\kappa.}
+\]
+For a rule of risk at most \(W+\epsilon\), the same proof adds just \(\epsilon\) to the right side of the quadratic bound.
+
+\subsection{Sharpness of the order}
+
+For a fixed bank and noise level we exhibit a finite perturbation of the optimal heights. If \(\beta_{*,2}\ne0\), take the height direction \(d_1=1\) with all other entries zero. Its tap change is \((-1,2,-1,0,\ldots)\). If \(\beta_{*,2}=0\), the kernel is strictly convex across \([1,3]\), with negative points on both sides of 2. Thus \(x_{*,2}<0\), whence \(x_{*,3}>0\) by the sign changes, and the slopes on either side of 3 give \(\beta_{*,3}>0\). Now take \(d_1=2,\ d_2=1\), zero elsewhere, giving tap change \((-2,3,0,-1,0,\ldots)\).
+
+In both cases only nonzero taps vary, and their signs are unchanged for sufficiently small \(|t|\) at heights \(x_*+td\). The penalty is affine there. Each zero of each affected cell kernel is simple, even at an endpoint with its one-sided derivative, because a vanishing derivative at a zero of a convex cell would exclude a negative point. The difference of the absolute-kernel integral from its linearization is supported where \(|K_*|\le 2|t|\) on these finitely many cells. That set has length \(O(|t|)\) by simplicity and the integrand difference is \(O(|t|)\). The linear term of the whole objective vanishes by minimality along this two-sided direction. Thus for some \(C_0>0\) and small \(|t|\),
+\[
+ 0\le J_D(x_*+td)-V(D)\le C_0t^2.
+\]
+The perturbation leaves \(\langle\beta,s\rangle=0\) for every diameter center, since \(s\) is supported at zero taps. For \(h=\tau\mathbf e_0,\ \tau>0\), testing the upper target at \(t=\tau/(2C_0)\) therefore gives
+\[
+ Q(y^0+h)-W-\langle\beta_*,y^0+h\rangle\le-\tau^2/(4C_0)
+\]
+for sufficiently small \(\tau\). The rule assigning \(Q(y)-W\) to every possible observation is minimax, with arbitrary outputs elsewhere. It exhibits this quadratic departure. Thus a uniform little-oh of the squared perturbation is impossible. Even a common second-order Taylor expansion fails, since the optimal tap estimator has identically zero remainder.
+
+A single rule realizes both failures of regularity simultaneously. On possible data take
+\[
+ R(y)=\begin{cases}
+ Q(y)-W & y_0\in\mathbb Q,\\
+ W-Q(-y) & y_0\notin\mathbb Q .
+ \end{cases}
+\]
+Give it arbitrary values on impossible histories. It is minimax since each displayed value is an endpoint of the allowed interval. At a history of smaller diameter these endpoints are distinct. Adding a constant to the observations translates both endpoints by that constant. Arbitrarily small constant shifts can make the first observation rational or irrational, proving discontinuity there. At every diameter center, take positive \(\tau\) tending to zero in the preceding test. The remainder divided by \(\tau^2\) is at most \(-1/(4C_0)\) along rational first observations and nonnegative along irrational ones, since the upper endpoint dominates the tap rule. Thus even on this one ray there is no second-order Taylor expansion. The rationality test is an extremal example in the unrestricted decision class. It requires no claim of implementability.
+
+\subsection{Relation to convex duality and strong uniqueness}
+
+It is useful to separate the first-order implication from the quantitative assertion. On the closed subspace \(X=\{x\in\ell^1:x_0=0\}\) let \(T x=\beta(x)-M\). With the conjugate taken on \(X^*\), the local shifted formula gives
+\[
+ Q(y)=A+\langle M,y\rangle-J_D^*(-T^*y).
+\]
+The chord bound makes the conjugate finite and locally bounded above near zero. Indeed \(J_D(x)\ge\|x\|_1/4-Z\). The strong minimum proved in the preceding supplement now implies differentiability of this conjugate at zero. To see this directly, take an approximate maximizer with error at most \(\|\phi\|^2\) for a small nonzero dual vector \(\phi\). Coercivity bounds these approximate maximizers uniformly. Removing the perturbation therefore gives a minimizing family for \(J_D\), which converges in norm to \(x_*\). Testing at \(x_*\) and then at the approximate maximizer gives
+\[
+ J_D^*(\phi)=J_D^*(0)+\langle\phi,x_*\rangle+o(\|\phi\|).
+\]
+The derivative of \(Q\) at zero is thus pairing with \(M+Tx_*\). This is a standard application of conjugate differentiability. See J. Borwein and J. Vanderwerff, \emph{Differentiability of conjugate functions and perturbed minimization principles}, Journal of Convex Analysis 16 (2009), 707--711, Theorem 1.2, on approximate subgradients in the primal space.
+
+Quadratic growth also has finite-dimensional antecedents. For instance A. Kro\'o and A. Pinkus, \emph{Strong uniqueness}, arXiv:1001.3070, Theorem 9.2, treat best \(L^1\) approximation from finite-dimensional unicity spaces on a compact interval. For Lipschitz data their inverse-modulus estimate gives quadratic growth. The present proof needs control of an infinite sequence of nodal heights under a sign penalty. A separate finite-dimensional constant on each truncation would not justify this passage. The bounded gaps between cells with two separated crossings supply the needed control, uniformly over the noise level.
+
+\clearpage
+\section{A constant-curvature boundary value problem}
+
+Here is a scalar constant defined by a bounded infinite solution. It gives a sharp obstruction even when the two positive pole masses are specified in advance.
+
+\subsection{The reference profile}
+
+For a unit cell of curvature one and doubled endpoint heights \(x,y\), put
+\[
+ k(x,y;v)=(1-v)x+vy-v(1-v),\quad 0\le v\le1 .
+\]
+Write \(A(x,y),B(x,y)\) for the integrals of its sign against \(1-v,v\), respectively. When \(0<x,y<1/4\) there are two interior crossings because \(k(x,y;1/2)<0\). With \(r=1+x-y,\ g=\sqrt{r^2-4x}\), the initial and terminal positive lengths are
+\[
+ T=(r-g)/2,\qquad E=1-(r+g)/2.
+\]
+Thus \(x=T(1-E),\ y=E(1-T)\) and
+\[
+ A=1/2-(2-r)g,\qquad B=1/2-rg.
+\]
+For arbitrary real heights the integral definitions still give continuous functions, nondecreasing in both heights. Continuity follows by dominated convergence since no cell polynomial vanishes identically.
+
+For \(0<U<.05\) set \(b_*=\sqrt{2U+U^2}\), \(X_0=(1+U)b_*\). Seek a bounded sequence \(X_n\), \(n\ge0\), solving
+\[
+ A(X_0,X_1)+2b_*-b_*^2-1/2+U^2=0,\qquad
+ B(X_{n-1},X_n)+A(X_n,X_{n+1})=0\quad(n\ge1).
+\]
+There is exactly one such pair of parameter and sequence. Write \(d_c=U^2\) and let \(T_n,E_n\) be the arc lengths of cell \(n\). Then
+\[
+ 0.000684016857231876833851 < d_c <
+ 0.000684016857231876833852 .
+\]
+The arc enclosures are
+\[
+ .314<T_0<.315,\quad .248<E_0<.249,\qquad
+ .22<T_n<.27,\quad .245<E_n<.255\quad(n\ge1).
+\]
+
+\subsection{Existence and exact enclosure}
+
+The file flat.py contains rational centers for \(U,X_1,\ldots,X_{55}\) and uses \(3/16\) thereafter. Take radius \(10^{-24}\) in every height coordinate after zero and one fifth of that radius in \(U\). The product box is entirely in the stated parameter range and the heights, including \(X_0\), lie in \((0,1/4)\).
+
+Every equation is strictly negative on the lower face of its own coordinate and strictly positive on the upper face. For the first equation its own coordinate is \(U\). By monotonicity it suffices to test each face with its neighbors at the opposite extremes. In the first equation both \(2b_*-b_*^2+U^2\) and \(X_0\) are increasing. The script brackets square roots by integer squaring at denominator \(10^{40}\). To lower-bound a sign moment it uses an upper bound on \(g\), and conversely. All 116 tests for \(n=0,\ldots,57\) have strict margin greater than \(10^{-24}/2\). The remaining tests repeat the last pair. The script also bounds the arc formulas over the entire box, using enclosures of \(r\) and \(g\).
+
+For the first \(m+1\) equations fix \(X_{m+1}\) at its center. A zero exists by the rectangular intermediate value theorem. Equivalently, subtract the continuous vector of residuals from the coordinate vector and project back onto the box. Brouwer's fixed point theorem gives a fixed point, and the strict face signs imply that it is interior. Diagonal extraction as \(m\to\infty\) solves the infinite problem in the box. The seeds themselves need no assumption of accuracy.
+
+\subsection{Uniqueness among all bounded solutions}
+
+Compare this solution with any other bounded solution in the stated parameter range. Denote differences by \(\Delta\), consistently in either direction. At each cell define
+\[
+ L_n=\Delta X_n\,\Delta A_n+\Delta X_{n+1}\,\Delta B_n
+ =\int_0^1\Delta k_n\,\Delta\operatorname{sgn} k_n\ge0 .
+\]
+Summing from \(0\) through \(m-1\) cancels all interior terms, giving
+\[
+ \sum_{n<m}L_n=\Delta X_0\,\Delta A_0+\Delta X_m\,\Delta B_{m-1}.
+\]
+The right side is bounded, hence \(L_n\to0\). This implies \(\Delta B_n\to0\). Otherwise take a subsequence with differences bounded away from zero and extract limits of the four endpoint heights. Continuity passes \(L=0\) to the limiting pair. Its polynomials have the same signs almost everywhere since the integrand is nonnegative, strictly positive at opposite signs and each zero set is finite. This gives equal right moments, a contradiction.
+
+The boundary term at infinity therefore vanishes. The first equation makes \(\Delta X_0\,\Delta A_0\) strictly negative if the parameters differ. They must agree, and all \(L_n=0\). The signs coincide almost everywhere on each cell. Each interior crossing of the reference polynomial is consequently a root of the other polynomial. Their difference is affine, so the two distinct crossings identify both heights. This proves uniqueness without imposing initial bounds on the competing heights beyond boundedness of its sequence.
+
+\subsection{Sharpness from two poles}
+
+Fix the desired fast mass \(0<\theta<1\). Take
+\[
+ p_\lambda(t)=e^{-\varepsilon t}+\lambda^3 e^{-\lambda t},
+ \qquad \varepsilon=(1-\theta)/(\theta\lambda^2).
+\]
+The full masses of the two terms are \(1/\varepsilon\) and \(\lambda^2\). Normalizing therefore gives the stated split. Scaling affects heights and taps but preserves maximizing signals and their sample depths. Work before normalization, at width \(1/16\). For each bank choose its half-line minimizing heights \(x_j\) and the paired limiting samples \(z_j\) from the finite records. At this width all taps are nonnegative by clipping at a strictly smaller width and repricing. We use the contact, balance, tail maximum and isolation results from the earlier supplements. For clarity, the half-line tail bound at each fixed starting knot follows by passing each two-knot comparison to the limit. Also if \(z_i<0\), the finite lower bound of the moment proof passes to
+\[
+ x_{i-1}\ge .91\int_0^1 v p_\lambda(i-1+v)\,dv .
+\]
+
+The heights from knot one onward are bounded uniformly as \(\lambda\to\infty\). Indeed \(p_\lambda(1)\to1\), \(x_0=0\), and \(x_1>0\) since cell zero takes both signs. If \(x_2\ge0\), a negative point in cell one implies \(x_1\le p_\lambda(1)/2\) by the chord lower bound, and the tail maximum applies from one. If \(x_2<0\), let \(M\) be the full hat mass at two, bounded by \(p_\lambda(1)\). The nonnegative tap at two gives
+\[
+ x_1\le M+2x_2-x_3,\qquad -x_3\le\max(-x_2,p_\lambda(2)/4).
+\]
+This bounds both \(x_1\) and \(-x_2\), hence every later height.
+
+Pass along a diagonal subsequence of the arrays as \(\lambda\to\infty\), using the same letters for limits. On every fixed cell from one onwards \(p_\lambda\) tends uniformly to one, so the limiting kernels there are the constant-curvature quadratics. Sign moments converge by dominated convergence. On the first cell the right sign integral tends to \(-1/2\). Indeed for fixed \(0<t<1\) the subtracted Green term is at least
+\[
+ (1-t)\lambda^3\int_0^t v e^{-\lambda v}\,dv
+ =(1-t)\lambda\left(1-(1+\lambda t)e^{-\lambda t}\right)\to\infty .
+\]
+Consequently \(A_1=1/2+z_2\), with indices here referring to the original cells.
+
+We justify strict depression at two even though strict signs can be lost in limits. For every \(i\ge2\) a strictly negative limiting sample has a nonpositive height and zero neighboring samples. Its positive balance sum forces strictly positive neighboring heights, since otherwise the shared quadratic cell is strictly negative inside. Hence at a nonpositive height with index at least two both neighboring samples are zero. No limiting cell \(j\ge2\) can be nonnegative. Such a cell would have a positive endpoint, with zero sample, and its sign contribution \(1/2\) there could not be cancelled by the adjacent cell, which is positive near that knot. Nor can a limiting cell \(j\ge2\) be nonpositive. Balance at its right endpoint would force the next cell to be nonnegative. If \(z_2=0\), cell one would be nonnegative, so \(B_1=1/2\). Balance at two would imply \(A_2\le-1/2\), impossible. Thus \(z_2=-d<0\).
+
+The tap at two vanishes by complementarity, so the limiting kernel is a single quadratic on \([1,3]\). Its endpoint heights are positive, its middle height nonpositive and \(A_1<1/2\). In fact the middle height is strictly negative, since at height zero the second cell must also contain a negative point, impossible on both sides of a zero of a strictly convex quadratic. Let \(a,b\) be the inward positive lengths on these two cells. The balances at one and two give
+\[
+ (1-a)^2=d,\qquad a^2+b^2=1+2d .
+\]
+Hence \(U=\sqrt d,\ b=\sqrt{2U+U^2}\), and the common quadratic gives \(2x_3=(1+U)b\). Here \(d\le .0017\) by the earlier nonincreasing bound, so \(U<.05\) and \(x_3<1/4\). The tail maximum from three gives \(|x_j|\le1/4\) for every \(j\ge3\). There can be no further depression. Knot three has positive height, and a depression at \(i\ge4\) would require \(x_{i-1}\ge .91/2\) by the displayed moment bound.
+
+The balance at three and every subsequent knot is therefore precisely the reference system with \(X_n=2x_{3+n}\). Uniqueness gives \(d=d_c\). Every convergent subsequence has this same depth, so the actual depth at knot two tends to \(d_c\). By the finite prefix bound in the preceding supplement, the supremum of depths of this witness is a maximum. The least clipping width of each bank is at least that depth by uniqueness of its maximizing signal at width \(1/16\). This proves the lower bound \(d_c\) for every prescribed positive mass split.
+
+\clearpage
+\section{The sharp half-line clipping width}
+
+Use the reference parameter \(d_c=U^2\) and arcs \(T_n,E_n\) of the constant-curvature problem. Let \(p\) be continuous, positive, nonincreasing, convex and integrable on the half-line. Then
+\[
+ V(D)=V(\min(D,d_c)),\qquad D\ge0 .
+\]
+The least universal constant is exactly \(d_c\), even for two exponentials with any fixed positive split of their masses. In fact each maximizing witness obtained by finite exhaustion has every depression strictly shallower than \(d_c\). The upper proof uses convexity only on the raw density. It does not assert this upper bound for a finite terminal taper.
+
+\subsection{Contact equations and notation}
+
+As in the supplement on negative weights, take paired optimal samples and kernel heights on successively longer integer records. Extract a coordinate limit and a locally \(C^1\) convergent subsequence of signals. The zero-height trial is bounded by one eighth of the mass, by integrating the Green kernel, so the heights are bounded by the chord estimate. Interpolation gives uniform integrable domination of the objectives, and exhaustion identifies the maximizing limit. The argument of Section 5 of that supplement for both signs on every limiting cell uses only positivity, finite contact and balance. Sign moments converge by dominated convergence on each cell. The initial and terminal lengths converge too, since the limiting kernel is strictly convex and takes both signs. A zero endpoint can only have a missing positive arc there. Thus we may use the finite inequalities of Sections 2 and 4 of that supplement in the limit, weakening strict inequalities if needed.
+
+Suppose the sample at \(i\) is \(-d\) with \(d\ge d_c\). Put \(s=i+1\), \(q=p(s)\) and \(h(v)=2v-v^2\). Write \(a,b\) for the lengths of the two inward positive arcs incident to this depression, from the left and right respectively. Then
+\[
+ a^2+b^2=1+2d,\qquad a<1-\sqrt d,\qquad
+ b>\sqrt{2\sqrt d+d}\ge b_* .
+\]
+For strictness in the second inequality, the balance at \(i-1\) gives
+\((1-a)^2\ge d+B_{i-2}+1/2\), where \(B\) is the right sign moment. The last two terms have positive sum since the height at \(i-1\) is positive. Both neighboring heights are positive by isolation and balance. The depressed height is strictly negative, since otherwise the two positive neighbors and the upward derivative jump at the depression preclude negative points on both cells if the middle height is zero. Here the limiting tap is nonpositive by complementary slackness. In particular the two roots are interior.
+
+For \(n\ge0\), let \(t_n,e_n\) denote the initial and terminal positive lengths on cell \(s+n\), with a missing arc of length zero. Write \(z_j\) for the signal samples, \(x_j\) for the heights. The height at \(s+1\) is nonnegative by the negative-next-height exclusion in the nonincreasing proof in the first supplement. That step only needs \((1-b)^2<3/4\), true since \(b>.23\). If the height is zero its sample is zero as well. Indeed a negative sample would have nonpositive height and positive neighbors, with the zero case just excluded. Thus
+\[
+ (1-t_0)^2=h(b)+d+e_0^2,\qquad
+ (1-t_1)^2=t_0^2+h(e_0)+e_1^2-z_{s+2}.
+\]
+Recall \(z_j\ge-.0017\). For \(e_1\le C\), \(C\ge .27\), we have \(e_1^2-z_{s+2}\le C^2\), since a positive terminal arc implies zero sample.
+
+\subsection{Entering the comparison region}
+
+Let \(\ell=1-p(s+1)/q\), \(u=(2-a)b\), \(u_*=T_0(1-E_0)=(1+U)b_*\). Then \(u>u_*\), \(h(b)+d>h(b_*)+d_c\). The secant comparison of the preceding supplement gives
+\[
+ u(1+\ell(2-a+b)/3)
+ \le t_0(1-e_0)(1-\ell(1+t_0-e_0)/3). \tag{S}
+\]
+For clarity, use the cubic with second derivative \(q(1-\ell v)\) in coordinates from \(s\), through the two kernel roots on each region. The difference is convex between the central roots and up to \(s\), including the upward jump. It is concave on the next cell. Evaluating at \(s\) gives (S). The same comparison at \(s+1\), using convexity on the following cell, gives
+\[
+ t_1(1-e_1)(1-5\ell/3)
+ \le e_0(1-t_0)(1-\ell(2+t_0-e_0)/3).
+\]
+If the far endpoint is negative, use its value below the cubic's zero there and the first crossing, as in Section 4 of the preceding supplement. If \(t_1=0\) the lower bound is automatic.
+
+We claim \(e_0>.234\). The details of a rational subdivision follow. We have \(u>.23621,\ h(b)+d>.40808,\ 2-a+b>1.256\) already at \(d=.000684\) using the central bounds. For each of the 2340 closed intervals \([l,v]\) of step \(10^{-4}\) from zero to .234, set
+\[
+ T=1-\sqrt{.40808+l^2},\quad m=\frac{.23621}{1-l},\quad
+ a_0=m/T,\quad L=\frac{3(1-a_0)}{1+m-v+1.256a_0}.
+\]
+If \(e_0\) lies in this interval, then \(m<t_0<T\) and \(\ell\le L<.55\) by (S). Use \(C=.312\) initially. Improve it to .280 or .270 if \(1-4L>R(1-2L)\) for \(R=.60\) or .82 respectively. These tests imply \(1-2L>0\). Indeed convexity limits the drop in each later step to \(q\ell\), so the density ratio \(p(s+4)/p(s+2)\) exceeds \(R\). The terminal rules in Section 4 of the preceding supplement then give \(e_1\le C\). Using the second balance and the decreasing quotient
+\((1-5\ell/3)/(1-(2+m-v)\ell/3)\), we would need
+\[
+ (1-5L/3)(1-C)(1-\sqrt{T^2+h(v)+C^2})
+ \le v(1-m)(1-(2+m-v)L/3).
+\]
+The left side exceeds the right by more than .00018 on every interval. The script cone.py uses integer square roots with denominator \(10^{12}\), rounding \(T\) up, thus increasing \(L\), and rounding the final radical up. All square-root factors used as lower bounds on \(t_1\) are positive. This proves the claim.
+
+The reference equation gives \((1-T_0)^2=h(b_*)+d_c+E_0^2\). If \(e_0\ge E_0\) we would have \(t_0<T_0\), contradicting (S). Thus
+\[
+ .234< e_0<E_0<.249,\qquad .30<t_0<.325,\qquad 0\le\ell<.05 .
+\]
+The bounds on \(t_0\) use the preceding \(m,T\) at \(l=.234\). For \(\ell\), use \(a_0=m/T\) there with denominator \(1+.30-.249+1.256a_0\) in the bound for \(L\).
+
+Put \(\Delta e_n=e_n-E_n,\ \Delta t_n=t_n-T_n\). The first deficit \(w=-\Delta e_0\) satisfies
+\[
+ |\Delta t_0|\le .43w,\qquad w>.30\ell .
+\]
+Indeed the product lower bound gives \(t_0-T_0\ge-T_0w/(1-e_0)\). The first balance gives \(t_0-T_0\le w(E_0+e_0)/(2-t_0-T_0)<.37w\). Finally (S) shows
+\[
+ (.315+.766\cdot .37)w\ \ge\ t_0(1-e_0)-u_*
+ > .23621(1.256+1+.30-.249)\ell/3 .
+\]
+
+\subsection{Local bounds without any lower bound at infinity}
+
+Consider a step \(n\ge0\) with \(n\ell\le .20\). We need only a few cells beyond that step. Write \(q_j=p(s+j)\) and \(\ell_j=1-q_{j+1}/q_j\). For \(0\le j\le n+2\),
+\[
+ q_j\ge q(1-j\ell),\quad \ell_j\le \ell/(1-j\ell)<.072,\quad
+ q_{j+3}/q_{j+1}\ge1-2\ell/(1-(j+1)\ell)>.82 .
+\]
+The terminal rule gives \(e_j\le .27\) throughout this range.
+
+All heights through \(s+n+3\) are positive. Indeed \(x_s,x_{s+1}>0\). If the first nonpositive height occurs at \(s+j\), \(2\le j\le n+3\), the neighbors have zero samples. Thus \(t_{j-1}^2+e_j^2\ge1\) by balance, giving \(t_{j-1}>.96\) for \(j\le n+2\). At the first root on the entering cell, curvature comparison gives
+\[
+ 2x_{s+j-1}\ge q_j t_{j-1},\qquad
+ 2x_{s+j-1}\le q_{j-2}e_{j-2}(1-t_{j-2}),
+\]
+impossible since \(q_j/q_{j-2}>.82\). For \(j=2\) the ratio follows directly from \(q_2/q_0\ge1-2\ell>.90\). For \(j=n+3\) the universal bound \(e_j\le.312\) gives \(t_{j-1}>.94\), still impossible.
+
+For \(0\le j\le n+1\) there is consequently a factor \(k_j\) such that
+\[
+ (1-t_{j+1})^2=t_j^2+h(e_j)+e_{j+1}^2,\qquad
+ t_{j+1}(1-e_{j+1})=k_j e_j(1-t_j).
+\]
+Comparing the common height with quadratics of curvature \(q_{j+1}\) gives \(k_j\ge1\). The secant cubic comparison gives
+\[
+ k_j-1\le\ell_j\frac{2+t_{j+1}-e_{j+1}-t_j+e_j}
+                           {3-\ell_j(4+t_{j+1}-e_{j+1})}.
+\]
+Indeed the upper comparison at the right of the first cell multiplies \(e_j(1-t_j)\) by \(1-\ell_j(2+t_j-e_j)/3\). The lower comparison to the left of the next cell multiplies \(t_{j+1}(1-e_{j+1})\) by \(1-\ell_j(4+t_{j+1}-e_{j+1})/3\). All factors are positive. In particular \(k_j<1.10\) using \(t_{j+1}\le1\).
+
+Forward induction gives \(.11<t_j<.365\) and \(e_j>.18\) through \(j=n+1\). The initial \(t_0\) meets the test. If \(e_j\le .18\), the balance gives
+\[
+ t_{j+1}\ge1-\sqrt{.365^2+h(.18)+.27^2}
+ >1.10\cdot .18(1-.11)/.73 ,
+\]
+contradicting the product equation. Thus
+\(.18(1-.365)<t_{j+1}<1.10\cdot .27(1-.11)/.73\), proving the induction. For the step \(n\) this improves the bound to \(k_n-1\le .90\ell_n\), and at the first step to \(k_0-1\le .77\ell\).
+
+\subsection{Alternating growth}
+
+Within one step use the undecorated letters for the current arcs and primes for the next arcs, with capitals for the reference. Put
+\[
+ J=2-t'-T',\qquad u_1=(t+T)/J,\quad v_1=(2-e-E)/J,\quad w_1=(e'+E')/J.
+\]
+Subtract the two balances and product identities exactly. This gives
+\[
+ \Delta t'=-u_1\Delta t-v_1\Delta e-w_1\Delta e',
+ \qquad C\Delta e+G\Delta e'=H\Delta t-f,
+\]
+where
+\[
+ \begin{aligned}
+ C&=1-t+(1-e')v_1,&G&=T'+(1-e')w_1,\\
+ H&=E-(1-e')u_1,& f&=e(1-t)(k_n-1).
+ \end{aligned}
+\]
+The arc ranges imply
+\[
+ u_1<.470,\ v_1<1.154,\ w_1<.385,\quad C>1.27,\quad
+ 0<G<.551,\quad |H|<.141 .
+\]
+For \(G\) use that \((1-e')(e'+.255)\) increases through .27. At the first step \(C>1.32,\ f\le .135\ell\). At every considered step \(0\le f\le .271\ell\), since \(\ell_n\le\ell/.80\).
+
+We show the error in \(e\) changes sign and grows by a factor greater than 1.26 at each such step, with \(|\Delta t|\le1.50|\Delta e|\) propagated along the way.
+\begin{itemize}
+\item Initially \(\Delta e<0\), so \(1.32-.141\cdot .43-.135/.30>1.40\cdot .551\) gives positive error at the next cell and growth greater than 1.40.
+\item Whenever \(\Delta e>0\), the forcing has favorable sign. Since \(1.27-.141\cdot1.50>1.90\cdot .551\), the next error is negative with growth greater than 1.90.
+\item From the third step onward \(|\Delta e|>.79\ell\), by the first two multipliers and subsequent growth. For negative error use \(1.27-.141\cdot1.50-.271/.79>1.26\cdot .551\).
+\item In each case the two terms with \(v_1,w_1\) in the first equation have opposite signs. Hence the new ratio of absolute errors is at most \(.470\cdot1.50/1.26+\max(1.154/1.26,.385)=\) \((.470\cdot1.50+1.154)/1.26<1.50\). This closes the induction.
+\end{itemize}
+
+If \(\ell=0\), the nonzero initial error would grow without bound. Otherwise take the largest odd \(m\) with \((m-1)\ell\le .20\). Then \(m\ge3\) and \((m+1)\ell>.20\). The positive error there satisfies
+\[
+ .025>e_m-E_m>.30\cdot .20\,\frac{1.26^m}{m+1}>.025.
+\]
+The final fraction increases from \(m=3\), since \(1.26\cdot4/5>1\). This contradiction rules out the assumed depression. Equivalently, successive positive errors grow by a factor exceeding \(1.90\cdot1.26>2\). At odd index \(2j+1\) they therefore exceed \((j+1)1.40w\). Being below .025 forces \((2j+2)\ell<.05/.42<.20\), allowing another pair of steps. This is the paired version used in the formal scalar argument.
+
+The limiting maximizer therefore fits width \(\min(D,d_c)\) and nesting proves the upper theorem. The family of two exponentials in the constant-curvature proof yields the matching lower bound. For normalized finite exponential banks, Section 5 of the preceding supplement identifies the least width of a fixed bank with a maximum of witness depths over a finite prefix. Consequently each such width is strictly below \(d_c\), although their supremum for any fixed positive two-pole mass split is \(d_c\). The universal noise radius for nonnegative optimal taps is \(d_c/2\), inclusive. At every smaller radius some such bank requires a strictly positive budget of downward response even for nonlinear recovery. This uses the price derivative and plateau criterion from that supplement. The general integrable-density assertion concerns the bounded strip problem. For example, with \(p(t)=(1+t)^{-2}\), even an affine signal can have divergent target outside the strip.
+
+\subsection{The price of a single comparison}
+
+In fact lag two alone realizes the sharp obstruction. Let \(p\) be a normalized finite exponential bank, let \(m_j=\int_0^1 v p(j+v)\,dv\), and suppose \(R_2=m_1/m_2\le600\). No restriction on \(R_1\) is needed here. Set \(V_\infty=V(1/16)\), let \(D_p\) be the individual cutoff, and put \(h=(D_p-D)_+\), \(D=2A\). Then requiring just
+\[
+ R(-h\mathbf e_2)\le R(h\mathbf e_2)
+\]
+raises the minimax error to \(A+V_\infty\), the price of being order preserving everywhere. The statement includes equality of the two prices when \(h=0\). For \(D<D_p\) every minimax rule reverses this particular pair. In particular
+\[
+ \beta_2(D)\le-\frac{V_\infty-V(D)}{D_p-D}<0 .
+\]
+Here and below \(\mathbf e_j\) denotes the unit impulse at lag \(j\). This conclusion allows other taps to be negative as well.
+
+\par\medskip\noindent\textbf{Only one possible depression at the plateau.} Work at width \(1/16\). The taps are nonnegative. We first show \(x_1\le(5/2)m_1\). If \(x_2\ge0\) use the root estimate in cell one to get \(x_1\le m_1\). Otherwise the hat at two has mass at most \(m_1+p(2)/2\le2m_1\). Since \(-x_3\le\max(-x_2,p(2)/4)\) by the tail maximum, the nonnegative tap at two gives
+\[
+ x_1\le 2m_1+2x_2-x_3\le 2m_1+p(2)/4\le (5/2)m_1.
+\]
+
+Suppose knot \(i\ge3\) is depressed. At \(r=i-1\) we have \(x_r\ge .91m_r\), \(B_{r-1}+1/2\le H=(1-a)^2\le.0025\), by the moment comparison in the finite exhaustion supplement. Define \(Y_j=x_j/m_j\) for \(j\ge1\) when \(x_j>0\) and \(B_{j-1}+1/2\le H\), and zero otherwise. For \(j\ge2\), \(R_j\le R_2\) by log convexity of the moments. At each eligible knot the terminal length \(\delta\) of the preceding cell satisfies \(2\delta-\delta^2\le H\), so \(\delta/(1-\delta)\le .51H\). The root estimate yields
+\[
+ x_j\le .51H(m_{j-1}+(-x_{j-1})_+).
+\]
+If \(x_{j-1}<0\), balance there forces \(x_{j-2}>0\), hence \(j\ge3\). The initial arc \(t\) in cell \(j-2\) satisfies \(t^2\ge1-\delta^2\), by the zero samples at the neighboring positive heights. Thus \(B_{j-3}+1/2\le(1-t)^2\le H\) and the root at \(t\) gives \(-x_{j-1}\le2H^2x_{j-2}\). Consequently either
+\[
+ Y_j\le .51H R_j\le .765
+ \quad\text{or}\quad
+ j\ge3,\qquad Y_j\le .765+1.02 H^3 R_jR_{j-1}Y_{j-2}
+ \le .765+.0057375Y_{j-2}.
+\]
+Starting from \(Y_1\le5/2\), induction gives \(Y_j<.91\) for all \(j\ge2\). This contradicts \(Y_r\ge .91\). The initial samples at zero and one vanish, so the plateau witness \(g\) has samples exactly \(-D_p\mathbf e_2\).
+
+\par\medskip\noindent\textbf{One pair suffices.} The signals \(\pm(A+g)\) can produce \(\mp h\mathbf e_2\) with noise bounded by \(A\), since at two the absolute residual is \(|A-D_p+h|\le A\). Their targets are \(\pm(A+V_\infty)\). Any rule of error at most \(W'\) therefore satisfies
+\[
+ R(-h\mathbf e_2)-R(h\mathbf e_2)\ge2(A+V_\infty-W').
+\]
+The order-preserving rule from Section 3 of the preceding supplement attains the matching upper bound. Substitution of the optimal tap filter gives the displayed coefficient estimate. For the family in Section 2 of this supplement, \(R_2\to1\) and \(D_p\to d_c\). Thus for every \(0\le D<d_c\) and every positive two-pole mass split some bank forces this strict lag-two reversal. At \(D\ge d_c\) an order-preserving minimax rule exists for every bank.
+
+\end{document}

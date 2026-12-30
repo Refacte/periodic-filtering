@@ -1,0 +1,5 @@
+PASS independent contact enumeration 168 inputs 816 endpoints
+PASS order 0 rows 4096 cells 8192 drops 0 tests 8192
+PASS order 1 rows 4096 cells 5 drops 8187 tests 16379
+PASS order 2 rows 4096 cells 4097 drops 4095 tests 12287
+PASS order 3 rows 4096 cells 2 drops 8190 tests 16382

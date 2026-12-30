@@ -1,0 +1,111 @@
+\section{A comparison at fixed budgets}\label{sec:experiment}
+We compare three recursive implementations under the same shifted
+loss. Method D uses a mixed length-$B$ window followed by disjoint
+length-$B$ pole windows repeated with ratios $e^{-B\lambda_i}$.
+Method O is the quintic overlap of Section~\ref{sec:periodic}.
+Method C is the capped rule \eqref{eq:cap} on the integer grid.
+We charge each assembled tap once. The free prefix budget $B$ is
+common. Delay storage and operation counts differ.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified enclosures of $H/R-1$, rounded outwards. All gains
+are $1/2$. The column $D$ in the problem specification is the sample
+width. In the last four rows P denotes phases $0,1/20,2/5$.
+U denotes the integer grid. A dash means the integer construction
+does not apply.}\label{tab:rates}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrccc@{}}
+\toprule
+Grid & Rates & $D$ & $B$ & Disjoint & Overlap & Capped \\
+\midrule
+U & $1/8,1/4$ & 0 & 16 & $[1.374,1.375]10^{-2}$ & $[3.282,3.283]10^{-2}$ & $[1.274,1.275]10^{-2}$\\
+U & $1/8,1/4$ & 0 & 32 & $[1.371,1.372]10^{-3}$ & $[1.338,1.339]10^{-4}$ & $[4.029,4.030]10^{-5}$\\
+U & $1/8,1/4$ & 0 & 64 & $[2.382,2.384]10^{-5}$ & $[4.618,4.643]10^{-7}$ & $[2.741,2.767]10^{-7}$\\
+U & $1/16,1/8$ & 0 & 64 & $[7.246,7.247]10^{-4}$ & $[4.943,4.947]10^{-6}$ & $[1.483,1.486]10^{-6}$\\
+U & $1/8,1$ & $1/160$ & 64 & $[1.998,1.999]10^{-5}$ & $[3.828,3.850]10^{-7}$ & $[2.249,2.271]10^{-7}$\\
+P & $1/8,1/4$ & 0 & 64 & $[9.884,9.907]10^{-6}$ & $[6.216,6.439]10^{-7}$ & ---\\
+P & $1/8,1/4$ & $1/160$ & 64 & $[6.068,6.090]10^{-6}$ & $[.983,1.004]10^{-6}$ & ---\\
+P & $1/8,1/4$ & $1/16$ & 64 & $[6.133,6.155]10^{-6}$ & $[8.466,8.683]10^{-7}$ & ---\\
+P & $1/8,1$ & $1/160$ & 64 & $[6.484,6.508]10^{-6}$ & $[1.015,1.039]10^{-6}$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretation.}
+At $B=32,64$ overlap improves on disjoint windows in all seven
+specified problems. C improves on O in the three integer problems
+at those budgets. Neither ordering is uniform. In the first row
+disjoint windows beat overlap, and a simple trial $Q_j=q\rho(j)$
+for $j>0$ gives excess below $.009$, beating all three. At $B=128$
+for that bank O beats C by disjoint enclosures for $H$ even though
+their relative excess intervals overlap. In the first integer
+problem at $B=32$, omitting the caps and instead turning on
+$q\chi(j)\rho_{\lambda\le1/8}(j)$ at $4k+10$ gives excess above
+$.0514$. This illustrates the finite cost of an abrupt cutoff.
+These are specific inexact solves. The experiments neither estimate
+the worst-case exponents nor establish lower bounds on other designs.
+
+\paragraph{Cost.}
+For two poles in the indicated realization, store $n_0$ observations
+and two scalar delay lines of length $s$. A prefix dot product plus
+two updates using the last $ms$ observations require $n_0+2ms+2$
+multiplications and one fewer additions before exploiting sparsity.
+For D take $(n_0,s)=(mB+1,B)$, for O take $((5k+1)m+1,1)$
+and for C take $(5k+3,1)$. Thus on the integer grid at $B=64$
+the three counts of multiplications are $195,46,47$.
+The savings in C relative to O concern the design stage, where C
+eliminates the two tail solves. These counts omit design time.
+
+For a concrete target, consider the first bank in the table at zero
+noise on the integer grid. Among $B=16,32,64,128,256$ the first
+certified excess below $10^{-4}$ occurs at $64,64,32$ for D, O and
+C, respectively. The smaller tested budgets fail by their lower
+endpoints. The corresponding costs are $195,46,27$ multiplications
+and $193,44,25$ stored samples and delayed scalars. These comparisons
+concern the specified designs at the tested budgets. In one
+run on a Core Ultra 9 275HX, generating the LP proposals for these
+three designs took $.280,.102,.038$ seconds respectively with
+SciPy 1.18.1. The timings exclude tail assembly, verification and
+online work. They serve only as a scale for reproducing the experiment.
+
+\paragraph{Independent enclosures.}
+Linear programs with piecewise constant controls propose heights.
+The analytic estimates use sufficiently large $k$ and exact optima
+(or an explicit excess in Theorem~\ref{th:cap}). For these small
+budgets we check the resulting rules directly.
+Interpreting their binary64 values as exact inputs, we evaluate
+the full kernel, its derivative jumps and the exponential moments
+using 180-bit ball arithmetic~\cite{Arb}. Exact affine reproduction
+follows from linear interpolation and telescoping the slope jumps,
+using zero height at lag zero and geometric decay. Enclosing the two
+moment residuals around zero checks consistency. A separate chronological
+test compares all 102 designs at 639 outputs against direct convolution
+with taps reconstructed from cell slopes. Each 224-bit difference
+enclosure contains zero and has absolute upper bound below $10^{-24}$. On a subinterval of length
+$l$, let $P$ bound the positive part by the endpoint chord and $N$
+bound the negative part by endpoint tangents. Then
+$|\int K|\le\int|K|\le|\int K|+2l\min(P,N)$.
+Thus the floating-point choice of subdivision cannot invalidate
+the enclosure. From lag 512 onward we sum absolute heights by
+geometric series. If $L$ bounds their sum and $h_*$ is the minimum
+gap, the remaining charge is at most
+$L+\int_{512}^\infty\rho/8+D(|Q_{\rm prev}|+4L)/h_*$,
+by interpolation and the two consecutive chord slopes.
+
+We lower bound $R$ independently by a compact feasible witness.
+On each gap use accelerations $+1,-1,+1$, solving for the two switch
+locations from the proposed endpoint positions and velocities after
+a common contraction. Verify all edge joins and sample constraints
+as rationals. Both position and velocity vanish at the last node,
+so extension by zero is allowed. Any verified rule gives an upper
+bound on $R$. The supplement includes a separate direct solve
+through 160 or 320 periods, linear interpolation, a trial shape,
+all 102 intervals and the verification programs. The intervals
+concern mathematical rules with exact state arithmetic.
+We also bound the prefix excess $\varepsilon$ separately by the same
+witness argument with density $b\rho$ and free endpoint speeds.
+All 15 capped cases have $\varepsilon<1.001\cdot10^{-10}$.
+For the first bank at $B=64$ the bound is $4.313\cdot10^{-11}$,
+or less than $1.234\cdot10^{-9}R$. Device
+roundoff and startup from a short history remain separate issues.

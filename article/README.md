@@ -6,9 +6,142 @@
 
 Theorem 1 gives matching worst-case powers for two poles and fixed recurrence degree. Theorem 4 builds a uniform-grid filter with one finite design optimization and an explicit tail. For rates up to 1/4 its cap leaves the nominal tail height unchanged from offset three onward, and offset two fails at every such rate once $k\ge8$. For all positive rates [the exact uniform table](Notes/Offsets.md) has two transitions. See [finite windows](Notes/Drift.md) for the rate-dependent classification and the approach to the first transition. The all-budget proof constant is intentionally conservative. [The clipping note](Notes/ClipDepth.md) gives a separate sharp threshold for arbitrary positive finite densities on the integer grid. Proposition 6 constructs two lower-bound examples allowing the recurrence coefficients to depend on the instance. Section 6 compares stated designs in the steady full-history model. No startup or floating-point implementation guarantee follows from that comparison.
 
+## Accelerated inversion and sharp zero counts
+
+[Theorems 57–61](Notes/Swift.pdf) continue [Theorems 51–56](Notes/General.pdf). Use [brisk.py](Notes/brisk.py) for the certified secant method and [ladder.py](Notes/ladder.py) for the exact table. The higher asymptotic speed of [blocked.py](Notes/blocked.py) concerns the theoretical fast arithmetic model. The ordinary recurrence was faster at all measured table sizes. Sections 4 and 5 bound the zeros of polynomials on the periodic curve, including repeated nodes and the departure of the last phase from an exact reflection.
+
+~~~python
+from fractions import Fraction
+from brisk import brisk, order, compressed
+l, u = brisk(Fraction(4,3), 80000, 400)
+assert u/l - 1 <= Fraction(1, 2**400)
+~~~
+
+Run in Notes with Python 3.10 or later and assertions enabled. The last three checks use python-flint. An optional cold timing comparison is in [briskbench.py](Notes/briskbench.py). [sharpzeros.py](Notes/sharpzeros.py) performs the shifted-grid interval solves, including the repeated-node test. See [TeX](Notes/swift.tex), [text](Notes/Swift.md) and [formal scope](Lean-guide.md).
+
+~~~text
+python -B ladder.py
+python -B brisk.py
+python -B blocked.py
+python -B gridstress.py
+python -B sharpzeros.py
+~~~
+
+## Certified inversion at every order
+
+[Theorems 51–56](Notes/General.pdf) follow the [cubic estimate](Notes/Third.pdf). A polynomial for the divided residual controls the central orbit by its total displacement. The resulting program returns a rational interval for the inverse escape rate at any requested accuracy. Section 5 tests all 70 monomials through degree four in the periodic corrections. Section 6 gives formulas at every fixed order. See [TeX](Notes/general.tex), [source text](Notes/General.md) and [Lean coverage](Lean-guide.md).
+
+~~~python
+from fractions import Fraction
+from bridge import bridge, order, compressed
+low, high = bridge(Fraction(4,3), 1000000, 72)
+assert high/low - 1 <= Fraction(1, 2**72)
+lo, hi = order(1, 10000, 4)
+assert hi/lo - 1 <= Fraction(1, 10000**11)
+a, c, exponent = compressed(Fraction(7,5), 10**80, 104)
+~~~
+
+Use Python 3.10 or later in Notes with assertions enabled. The last two commands use python-flint. The optional timing experiment is [bridgebench.py](Notes/bridgebench.py). It includes the earlier direct algorithms and can take several minutes.
+
+~~~text
+python -B bridge.py
+python -B revert.py
+python -B fourth_bounds.py
+python -B modes.py
+python -B signcheck.py
+~~~
+
+The analytic remainder and bit bounds are in the supplement. The exact-arithmetic and ball computations have distinct roles. The finite Fourier determinants and the 70-zero example depend on the latter.
+
+## The third phase coefficient and a ninth-order window
+
+[Theorems 47–50](Notes/Third.pdf) give the cubic coefficient, its sharp absolute bound and a certified inverse enclosure. Equation (3) includes the new term at order six. The six-function determinant shows why it cannot be built as a linear combination of the earlier corrections even after admitting the square of the first. The new supplement also clarifies the quadratic notation in [Theorem 44](Notes/Sharp.pdf). See [TeX](Notes/third.tex), [text](Notes/Third.md) and [Lean coverage](Lean-guide.md).
+
+Run from Notes with Python 3.10 or later, assertions enabled, and python-flint for the first three commands. The fourth command uses only the standard library.
+
+~~~text
+python -B fourth.py
+python -B phase3.py
+python -B thirdwave.py
+python -B ninth.py
+~~~
+
+~~~python
+from fractions import Fraction
+from ninth import ninth
+low, high = ninth(Fraction(4,3), 10000)
+~~~
+
+The enclosure concerns the inverse escape rate. The relative-width bounds do not measure running time or downstream modelling error. The earlier windows remain available.
+
+## The optimal constant in the inverse phase bound
+
+[Theorems 43–46](Notes/Sharp.pdf) replace the allowance 11000 in [Theorem 41](Notes/Jet.pdf) by the exact supremum, strictly below 0.086324. A signed estimate gives a seventh-order enclosure. The new supplement has a computer-assisted proof and includes the analytic errors of every finite truncation used for its uniform constants. See [TeX](Notes/sharp.tex), [proof text](Notes/Sharp.md), [arithmetic](Notes/phaseorder.py) and [formal scope](Lean-guide.md).
+
+Run the following from Notes with Python 3.10 or later and assertions enabled. For the proof checks install python-flint (checked with 0.9.0). The algorithm itself uses the standard library.
+
+~~~text
+python -B phasewave.py
+python -B phaseguard.py
+python -B phaseorder.py
+~~~
+
+~~~python
+from phaseorder import window
+low, high = window(1, 10000)
+low5, high5 = window(1, 10000, order=5)
+~~~
+
+Use solve in phasefast.py for a user-selected bit target. The new windows are optional and have not replaced the existing algorithm. Width comparisons do not establish timing advantages. The earlier supplements and their original constants are retained below.
+
+## Higher corrections to the inverse phase
+
+[Theorems 38–42](Notes/Jet.pdf) identify two more terms, distinguish the new oscillation by a rational determinant, and give a uniform expansion to every fixed order. The explicit finite bound gives an optional fifth-order interval. [Theorems 33–37](Notes/Phase.pdf) keep the original cubic method with clarified endpoints, trial counts and proof details. The separate phase analysis extends the small-target inversion of the binary supplement. It leaves the main article unchanged.
+
+Use Python 3.10 or later in Notes. Run `python -B jet.py` with assertions enabled to reproduce the exact rational tests. See [implementation](Notes/jet.py), [LaTeX](Notes/jet.tex), [text](Notes/Jet.md) and [formal coverage](Lean-guide.md).
+
+~~~python
+from fractions import Fraction
+from jet import coefficient, jetwindow
+lo, hi = coefficient(Fraction(3,2))
+wlo, whi = jetwindow(1,10**6)
+~~~
+
+The optional interval does not request a bit target. Use solve in phasefast.py for user-selected accuracy. The explicit constant 11000 is conservative. No claim of faster wall time in general. The following entries document earlier checkpoints.
+
+## Inverse phase and certified integer jumps
+
+The [seven-page phase supplement](Notes/Phase.pdf) gives a uniform expansion, an exact certificate for a nonconstant periodic term and a narrower inverse window. The [revised inversion proof](Notes/Inverse.pdf) supplies the missing endpoint implication in (10) and the squared growth estimate after escape. The earlier solver and all previous tests are preserved. See [phase source](Notes/phase.tex), [proof text](Notes/Phase.md), [phase solver](Notes/phasefast.py), [checker](Notes/phaseaudit.py) and the [formal guide](Lean-guide.md).
+
+Run the following in Notes with Python 3.10 or later. The solver uses standard-library integer and rational arithmetic. The independent checker also uses python-flint.
+
+~~~python
+from fractions import Fraction
+from phasefast import profile, solve, risk
+a, c = profile(Fraction(3, 2), 64)
+l, u, e = solve(1, 10000, 20)
+l0, u0, e0, h = risk(Fraction(1, 2**64), 10000, 32)
+~~~
+
+Keep the returned binary exponent separate. Run `python -B phaseaudit.py` with assertions enabled for the phase tests. The sufficient cutoff for dispensing with trial orbits is cubic in the normalized exponent. The phase evaluator still performs short auxiliary recursions. The term 160p in the physical log width remains. Earlier descriptions below refer to earlier editions.
+
+## Computing the inverse when the bias is small
+
+The [nine-page supplement](Notes/Inverse.pdf) continues Theorems 24–27. Theorem 28 improves the inverse slope. Theorem 29 allows overlap between adjacent cutoffs and gives an absolute logarithmic error at most 80p. Theorems 30–31 give an algorithm with polynomial bit cost even for an exponent supplied in binary. Theorem 32 identifies the logarithmic shift of the prior and bounds its tail. See [source](Notes/inverse.tex), [proof text](Notes/Inverse.md), [solver](Notes/inverse.py) and [tests](Notes/invcheck.py).
+
+In Notes, use Python 3.10 or later. The solver needs only the standard library. For example, from inverse import inverse, physical and from fractions import Fraction. The call `inverse(Fraction(5,3), 100, 40)` returns l, u, e enclosing the inverse at (5/3) times two to the power minus 100 between l and u times two to the power e. The call `physical(Fraction(1,2**64), 8, 80)` returns the same format plus the cutoff, for the risk gap divided by the square of the smaller probability. Its log width includes the 160p modeling allowance. Keep the returned exponent separate. The phase bound in (10) permits zero orbit steps for sufficiently small targets at a given precision. The default mode tries to limit the cost of interpolation. A polynomial worst-case bound gives no practical speed guarantee.
+
+To reproduce the independent checks run `python -B invcheck.py` in Notes with python-flint and assertions enabled. The [formal supplement](Lean-guide.md) distinguishes the proven orbit and certification results from the arithmetic assumptions. Earlier descriptions below refer to earlier editions.
+
+## Rare binary errors and effective length
+
+The [nine-page supplement](Notes/Rare.pdf) continues the [binary experiment](Notes/Binary.pdf). Theorem 24 gives the expansion at every fixed order with uniform constants as the effective length diverges. Theorem 25 supplies a different approximation for every length when the smaller probability is sufficiently small. Theorem 26 gives the complete crossover and the sharp rates of the two formulas. Theorem 27 describes the least favorable priors. See [source](Notes/rare.tex), [proof text](Notes/Rare.md) and [92 comparisons](Notes/rarecheck.py). Run python -B rarecheck.py in Notes with python-flint and assertions enabled. The printed scaled gap is for orientation. The outer integer endpoints enclose the logarithmic errors in millionths.
+
+The [formal supplement](Lean-guide.md) now includes a uniform finite inequality for the actual risk and a proof of a short decimal enclosure for the infinite series in Theorem 23. The full asymptotic arguments remain written proofs. The original paper and all twelve preceding supplements are preserved.
+
 ## A finite minimax rule and its boundary correction
 
-The [new 8-page supplement](Notes/Binary.pdf) gives an exact estimator for an integer observed with one additive binary error of known probability. Theorems 20–23 include a complete expansion to arbitrary fixed order for fixed bias, and a positive coefficient proving sharpness of the fifth-order error in Theorem 14 of [the preceding supplement](Notes/Acceleration.pdf). Read [the source](Notes/binary.tex) or [the proof text](Notes/Binary.md). The earlier 20-page article and eleven supplements are preserved.
+The [8-page supplement](Notes/Binary.pdf) gives an exact estimator for an integer observed with one additive binary error of known probability. Theorems 20–23 include a complete expansion to arbitrary fixed order for fixed bias, and a positive coefficient proving sharpness of the fifth-order error in Theorem 14 of [the preceding supplement](Notes/Acceleration.pdf). Read [the source](Notes/binary.tex) or [the proof text](Notes/Binary.md). The earlier 20-page article and eleven supplements are preserved.
 
 From Notes run python -B Binary.py, python -B phasecheck.py and python -B fifth.py using the Python standard library. Keep assertions enabled. The rational checks bound finite risks and the fair coefficient. Fitted asymptotic coefficients are diagnostics. The proofs do not assume convergence of the formal series. See the [formal guide](Lean-guide.md) for the scope of the new kernel-checked results. Start with BiasValue.finite_game and RowEssential.sharp.
 

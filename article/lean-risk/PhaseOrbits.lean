@@ -1,0 +1,31 @@
+import PhaseRational
+namespace Periodic.PhaseOrbits
+noncomputable section
+open Periodic.CriticalReverse Periodic.CriticalRational
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 6000
+
+theorem left : CriticalNegative.units 154 1152 = -39344386847400413274426687448733621208808122 := by
+  decide +kernel
+
+theorem seed_one : seed 1 154 = 69029812722210023878570293347535619337563542020205312371133219740926650026332539062268394468121369942063804044060722741477823450096899030098747941521480941570 := by
+  decide +kernel
+
+theorem seed_half : seed (3/2) 154 = 2683677831843685529585288009788391010163173023576718586116444648867633754732077413671221956880974439334963002894693802349123753254729018069641653815231788499747907975566538008633676985329282097496992276289012367362 := by
+  decide +kernel
+
+theorem right_one : right 1 154 1152 = 39811986284685983569139917343157320581314581 := by
+  rw [right,seed_one]
+  decide +kernel
+
+theorem right_half : right (3/2) 154 1152 = 39832279428586951161457756199079937320416379 := by
+  rw [right,seed_half]
+  decide +kernel
+
+#print axioms left
+#print axioms seed_one
+#print axioms seed_half
+#print axioms right_one
+#print axioms right_half
+end
+end Periodic.PhaseOrbits

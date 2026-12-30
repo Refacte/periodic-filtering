@@ -1,3 +1,17 @@
+# Periodic filters, accelerated inversion and sharp zero counts
+
+**Henry Shin · Research edition · 30 December 2026**
+
+[Article](article/Article.pdf) · [Research guide](article/README.md) · [Lean proofs and scope](article/Lean-guide.md) · [Numerical experiments](article/benchmark/README.md)
+
+The [main article](article/Article.pdf) studies sharp relative minimax rates for recursive filters on periodic and uniform grids. The [binary location problem](article/Notes/Binary.pdf) leads to a quadratic escape rate in the [small-bias analysis](article/Notes/Rare.pdf).
+
+For arbitrary-accuracy inversion, begin with [Theorems 51–56](article/Notes/General.pdf), followed by [Theorems 57–61](article/Notes/Swift.pdf). The latter gives an exact integer recurrence and certified secant algorithm. Sections 4 and 5 prove sharp zero counts for the periodic coefficients and a rule for completing a list of 69 real zeros. Use [brisk.py](article/Notes/brisk.py) for inversion and [sharpzeros.py](article/Notes/sharpzeros.py) for the interval calculation. The research guide gives reproduction instructions. The Lean guide distinguishes formal results from analytic and interval proofs.
+
+Earlier research materials remain below.
+
+---
+
 # Minimax recursive filters and binary location estimates
 
 **Henry Shin · Research preprint and supplements · 30 December 2026**

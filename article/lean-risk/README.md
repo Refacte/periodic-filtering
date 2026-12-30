@@ -2,15 +2,84 @@
 
 Henry Shin · Recursive filtering, §§2 and 4 · 30 December 2026
 
-Start with [TheoremFour](TheoremFour.lean), [AllWidths](AllWidths.lean) and [FiniteDual](FiniteDual.lean). The original [Certified](Certified.lean) and [Objective](Objective.lean) remain available. [Checks.log](Checks.log) gives the source hashes and axiom reports for 2014 statements in 371 modules. The scripts require trusted imports. All statements use exact real arithmetic.
+Start with [TheoremFour](TheoremFour.lean), [AllWidths](AllWidths.lean) and [FiniteDual](FiniteDual.lean). The original [Certified](Certified.lean) and [Objective](Objective.lean) remain available. [Checks.log](Checks.log) gives the source hashes and axiom reports for 2975 statements in 570 modules. The scripts require trusted imports. All statements use exact real arithmetic.
+
+## Divided differences and the secant enclosure
+
+The new 39 modules supply 129 reports. All 546 previous sources are unchanged.
+
+* [DividedFiftyTwo](DividedFiftyTwo.lean) treats the full coefficient construction and norm estimates given the analytic series data. The travel theorem bounds the absolute residual sum over the actual recurrence including a zero site. See [DividedUnique](DividedUnique.lean) for uniqueness of the supported derivative table and [DividedSlope](DividedSlope.lean) for the derivative. [DividedRoot.consistency](DividedRoot.lean) uses the physical escape equation and endpoint bounds. The analytic norm and evaluations, cancellation of the source at negative squared position, endpoint estimates, global phase identity and normalization bound still require the paper arguments.
+* [GridLeft](GridLeft.lean) and [GridSite](GridSite.lean) prove the integer site bounds under orbit and starting assumptions. [GridSchedule](GridSchedule.lean) checks scalar precision estimates and [GridJoined](GridJoined.lean) gives the final interval from a per-update error assumption. [GridSecant](GridSecant.lean) proves the secant step given differentiability, curvature, slope and scalar rounding assumptions. [GridWidth](GridWidth.lean) treats the rate and count.
+* The analytic identification of the map, terminal arithmetic, acceleration implementations, bit complexity and zero certificates remain outside these formal results. No completeness percentage is implied. The toolchain and external imports remain trusted. The entries below describe their respective earlier checkpoints.
+
+## Periodic limits and inverse enclosures
+
+The new 43 modules supply 203 reports. The 503 previous sources are unchanged.
+
+* [PhaseThirtySix.main and equation_six](PhaseThirtySix.lean) prove Theorem 36 including the two numerical intervals in (6). This covers the actual critical phase and the inverse escape function. [PhaseOrbits](PhaseOrbits.lean) evaluates the integer orbits in the kernel. [PhaseAmounts](PhaseAmounts.lean) checks both rational centers. The numerical proof may dominate build time. [PhaseFloor.minimax](PhaseFloor.lean) identifies a unique best constant and a strict lower bound for its asymptotic worst error.
+* [QuarticWeight](QuarticWeight.lean), [QuarticLayers](QuarticLayers.lean), [QuarticRetained](QuarticRetained.lean) and [QuarticOmitted](QuarticOmitted.lean) treat the twelve powers and the derivative estimates of Theorem 47. [QuarticProjection](QuarticProjection.lean) handles the sign cut. [QuarticTheorem.residual](QuarticTheorem.lean) combines site inequalities, the split and the outer enclosure into the improved strict interval (0.04520, 0.04971). The analytic coefficient bounds, smoothness and identification with all physical terms, and the outer certificate still require paper or computer proofs outside Lean.
+* [DividedBound](DividedBound.lean) proves the factorial sum, norm implication and traversal bound from their scalar premises. [InverseDyadic.iterate](InverseDyadic.lean) proves the last enclosure and width test using the original escape equation, a supplied error recurrence, scalar budgets and a bracket for pi. The code, analytic contraction and finite precision estimates are outside this formal result.
+
+Imports remain trusted. The entries below refer to their respective earlier checkpoints.
+
+## The elementary window and matched phase estimate
+
+The new 34 Lean modules supply 155 theorem and lemma reports. All 469 prior source modules are retained byte for byte.
+
+* [MatchedThirtyThree.equation_one](MatchedThirtyThree.lean) proves Theorem 33 and its inverse bracket, including the dyadic seam. [MatchedThirtyFour](MatchedThirtyFour.lean) proves both estimates (2) and (3) of Theorem 34. The hypotheses are a nonnegative real parameter v satisfying G(v) = t/2^J, real t in [1,2] and J at least 9 or 20 respectively. G is EscapeLimit.G. The phase is CriticalLog.phase at CriticalRoot.r(t).
+* [MatchedJoined](MatchedJoined.lean) uses both theorems and tightens the earlier 1000/J² to a strict 349/J². [MatchedTight](MatchedTight.lean) retains the initial reciprocal and [MatchedProjection](MatchedProjection.lean) compares the projected halves across every index. This covers a zero start as well.
+* [PhaseFourier](PhaseFourier.lean) sums the explicit infinite tail in Theorems 44 and 48 under the per-frequency majorant. [PhaseEllipse](PhaseEllipse.lean) checks initial rectangle propagation, the scalar root bound and the two pairs of rational error allowances in Theorems 45 and 47. These lemmas do not formalize analytic continuation, sampling, the finite ball operations or the full later theorems. Imports are trusted. Earlier entries below describe the corresponding checkpoints.
+
+## Rounded phase at a rational significand
+
+This checkpoint adds 133 theorem and lemma reports across 24 modules. The 445 preceding Lean sources are unchanged.
+
+* [CriticalRational.enclosure](CriticalRational.lean) gives the numerical guarantee in Theorem 35. For every rational significand in [1,2] and every natural d at least four, the rational center computed using rational and integer arithmetic encloses the true phase at the unique critical root within 2 to the power −d. [CriticalProfile.strong](CriticalProfile.lean) bounds the underlying mathematical center error by 3/16 of that allowance.
+* [CriticalRoot](CriticalRoot.lean) and [CriticalCompare](CriticalCompare.lean) give existence, uniqueness, continuity and the 5v/8 endpoint displacement for Theorem 34. [CriticalNegative](CriticalNegative.lean) and [CriticalPositive](CriticalPositive.lean) prove the directed grid errors. [CriticalVariation](CriticalVariation.lean) controls endpoint perturbation. [CriticalInteger](CriticalInteger.lean), [CriticalLogs](CriticalLogs.lean) and [CriticalProgram](CriticalProgram.lean) connect the scaled recurrence, Horner formula and logarithm floors to the final rational estimate.
+* The numerical theorem is about a mathematical implementation in Lean. Python execution, complete bit costs, the rest of the matched phase argument and Theorems 38–46 remain outside this formalization. The Fourier and Chebyshev certificates rely on their analytic proofs and ball arithmetic. Imports remain trusted. Earlier entries describe earlier stages.
+
+## Critical tail and integer inverse
+
+The preceding edition added 102 declarations in 19 modules. It preserves all 426 earlier Lean files.
+
+* [CriticalFive.sharpened](CriticalFive.lean) proves the real paired-tail bound for the recursively constructed polynomial at every positive starting point at most four, for all positive degrees. The constant is 3m/2 in place of 2m in (5) of Theorem 35. [CriticalLog](CriticalLog.lean) defines the exact sums. [CriticalPolynomial](CriticalPolynomial.lean) fixes the recurrence. The log series and omitted binomial terms both enter the proof. The construction of r from the target and the dyadic rounding budget remain outside it.
+* [EscapeBranch.branch](EscapeBranch.lean) treats positive T with twice T below b+16 given a least horizon, whose existence is formal. It combines [integer Horner rounding](EscapeExp.lean), [decisions](EscapeCut.lean), [bisection](EscapeBisect.lean) and the relative endpoint estimates. [EscapeRegister](EscapeRegister.lean) bounds intermediate accumulators. This is a theorem about the mathematical branch, with no independent assumption of numerical accuracy for the exponential.
+* The Python programs, horizon-finding loop, large-output branch, phase shortcuts, full bit-cost analysis, Theorem 34 and Theorems 38–42 remain outside these proofs. All checks trust imported libraries. The sections below preserve earlier milestones and their scope at the time.
+
+## Integer implementation of the inverse comparison
+
+The 17 new modules add 101 checked statements concerning [Theorem 30](../Notes/Inverse.pdf). Orbit index zero in Lean denotes the starting value. The signed input X represents the shifted coordinate x in grid units. V represents the nonnegative parameter v and M is the grid denominator.
+
+* [EscapeMajor](EscapeMajor.lean), [EscapeTail](EscapeTail.lean), [EscapeRound](EscapeRound.lean) prove the polynomial iteration and convolution, the signed majorant, the omitted tail (9), the grid order and floor padding. [EscapeBudget](EscapeBudget.lean) bounds coefficients even when the table extends beyond the intended jump. [EscapeGrid](EscapeGrid.lean) treats integer square roots and span selection.
+* [EscapeDegree](EscapeDegree.lean), [EscapeNewton](EscapeNewton.lean), [EscapeTable](EscapeTable.lean), [EscapeScale](EscapeScale.lean) prove the degree, finite extrapolation and real meaning of the scaled integer recurrence. [EscapeFold](EscapeFold.lean), [EscapeJump](EscapeJump.lean), [EscapeLoop](EscapeLoop.lean) and [EscapeList](EscapeList.lean) cover folded convolution, Horner evaluation, signed floors, descending sweeps, the table and the finite list difference scan.
+* [EscapeOrdinary](EscapeOrdinary.lean), [EscapeMachine](EscapeMachine.lean), [EscapeTrial](EscapeTrial.lean) and [EscapeDecision.decision](EscapeDecision.lean) handle ordinary steps, mixed strides, stopping and both trial decisions. The threshold and scale inequalities are explicit hypotheses. These arguments extend the earlier bracket proofs described below.
+* The proofs concern the mathematical integer algorithms. Python execution, production of the exponential enclosure, complete bit costs, the [new phase results](../Notes/Phase.pdf) and the full physical risk error analysis are outside this formalization. The kernel checks trust imported libraries. Earlier sections below describe the corresponding earlier stages.
+
+## The escape rate and numerical inversion
+
+The [inverse supplement](../Notes/Inverse.pdf) uses index s+1 for the value after s applications. Lean's yval v s uses the application count. The preceding edition added 56 checked declarations in eight modules.
+
+* [EscapeLimit](EscapeLimit.lean) defines G, proves convergence with the original normalization, the enclosure (7) of Theorem 25 and monotonicity. [EscapeContinuity](EscapeContinuity.lean) proves continuity, the value at zero, positivity elsewhere and surjectivity on the nonnegative half-line.
+* [EscapeBarrier](EscapeBarrier.lean) establishes the tangent growth after crossing four. [EscapeInverse.slope](EscapeInverse.lean) proves (8) of Theorem 25 with 1/4 in place of 1/8. [EscapeCertificate](EscapeCertificate.lean) proves strict increase, unique inversion and one-sided and two-sided error transfer.
+* [EscapeHorizon](EscapeHorizon.lean) proves the lower and large-target comparisons. [EscapeShadow](EscapeShadow.lean) proves a single parameter displacement controls an arbitrary list of variable-length blocks under the local error budget. [EscapeBisection.certified](EscapeBisection.lean) gives the final positive bracket from terminal oracle inequalities, grid adjacency and scale assumptions.
+* The cutoff comparison with the physical risk, polynomial interpolation, local rounding budgets, exact implementation, work and storage proofs and the shifted prior theorem remain on paper. The Python code is independently tested. Imported libraries remain trusted. Historical descriptions below refer to the corresponding earlier checkpoints.
+
+## Uniform finite inequality and a positive series
+
+The preceding edition added 82 reports in 15 files. Read the [rare-error supplement](../Notes/Rare.pdf) and the [fixed-bias analysis](../Notes/Binary.pdf).
+
+* [PhaseAngle](PhaseAngle.lean), [PhaseGame](PhaseGame.lean) and [PhaseFair](PhaseFair.lean) establish the phase identity, positive denominators on the physical orbit, the fair specialization and an explicit lower bound. [PhaseCount](PhaseCount.lean) and [PhaseTail](PhaseTail.lean) bound the number of cells outside a central interval. [PhaseDefect](PhaseDefect.lean) and [PhaseUniform](PhaseUniform.lean) control the accumulated phase defect.
+* [PhaseMinimax.result](PhaseMinimax.lean) proves the finite inequality printed at the end of the supplement, including reflection. The paper's n is the Lean index plus two. The formal effective length is called m in Lean and l in Section 4. It differs by a bounded amount from the critical-chain convention of Theorem 24. The theorem assumes a positive effective length as specified by window. It supplies the leading equivalent by an ordinary limit argument. [EscapeOrbit](EscapeOrbit.lean) proves the scaled step, the affine comparison, a tangent recurrence bound and a tail inequality. It uses a zero-based orbit. The convergence of the escape rate and its quantitative inversion remain written.
+* [FifthOrbit](FifthOrbit.lean), [FifthCell](FifthCell.lean) and [FifthSeries](FifthSeries.lean) define and control the actual critical orbit and prove summability, strict positivity and the tail bound with constant 22. [FifthBounds](FifthBounds.lean) and [FifthTrace](FifthTrace.lean) verify the outward inequalities and their iteration. [FifthNumber.enclosure](FifthNumber.lean) proves 0.37784 < K < 0.37785 using 88 rows of integers in units of two to the power minus 76. It uses kernel reduction. The earlier, much narrower numerical interval from 65,536 steps in fifth.py is a separate computational certificate.
+* The exact analytical link from K to the fifth-order asymptotic term, higher orders, the uniform all-length approximation and the limiting prior measures have written proofs. The earlier coverage descriptions below describe the corresponding earlier checkpoints.
 
 ## Exact row costs and binary minimax risk
 
-This edition adds 16 modules with 89 reports. The relevant results in the [balance supplement](../Notes/Acceleration.pdf) are Theorems 13 and 14. The [binary supplement](../Notes/Binary.pdf) numbers its results 20–23.
+The preceding edition added 16 modules with 89 reports. The relevant results in the [balance supplement](../Notes/Acceleration.pdf) are Theorems 13 and 14. The [binary supplement](../Notes/Binary.pdf) numbers its results 20–23.
 
 * [RowLens](RowLens.lean), [RowChain](RowChain.lean), [RowRoot](RowRoot.lean) and [RowEnds](RowEnds.lean) give the attainable moment intervals, alternating obstruction, threshold existence and uniqueness, and both sharp uniform radii. [RowWave](RowWave.lean) and [RowImage](RowImage.lean) prove support and realization by actual integrable functions. [RowNorm](RowNorm.lean) and [RowEssential](RowEssential.lean) establish finite correction costs and the two sharp uniform costs. Use RowEssential.sharp with RowEnds.free_root or RowEnds.fixed_root. There are n+1 constrained rows in the Lean indexing, corresponding to n+1 cells at a free start and n+2 cells at a fixed origin. The incoming force parameter is 0 or 1/2. RowEssential includes the almost-everywhere cap and the unused left moment of the first fixed-origin cell. The separate limit in length and the repair of an actual mixed dual use additional written arguments.
 * [BiasPrior](BiasPrior.lean), [BiasMinimax](BiasMinimax.lean), [BiasShoot](BiasShoot.lean), [BiasUnique](BiasUnique.lean), [BiasSolve](BiasSolve.lean), [BiasEnergy](BiasEnergy.lean) and [BiasValue](BiasValue.lean) treat the finite game. The main entry is BiasValue.finite_game. In Lean take n equal to the paper length minus two, with states 0 through n and observations 0 through n+1. A correction c at observation y outputs y minus c(y). The certificate proves existence and optimality, uniqueness on these observations, the unique least favorable prior, and the energy identity and its unique minimizer. Competing priors may have zero entries. BiasSolve gives shooting uniqueness, validity and strict growth. Continuous real observations with an interval of possible inputs require a separate measurability argument.
-* [PhaseCell](PhaseCell.lean) checks the centered step identities, crossing bound, critical reciprocal identity, the barrier induction step and strict positivity of a scalar factor in the fifth-order coefficient. These are ingredients. The weighted boundary transition, the continuum limit, infinite series, asymptotic remainders and numerical enclosures retain written or computational proofs.
+* [PhaseCell](PhaseCell.lean) checks the centered step identities, crossing bound, critical reciprocal identity, the barrier induction step and strict positivity of a scalar factor in the fifth-order coefficient. These were the starting ingredients for the later series enclosure above. The weighted boundary transition, the continuum limit and asymptotic remainders retain written proofs.
 
 ## Integrated cell estimates and correction costs
 

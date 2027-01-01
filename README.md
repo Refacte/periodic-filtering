@@ -1,3 +1,15 @@
+# How many states does a sampled filter need?
+
+**Henry Shin · Sharp minimax rates on periodic grids · Preprint v6.1.0 · 1 January 2027**
+
+[Paper](sampled-filter/Article.pdf) · [Reproduction guide](sampled-filter/README.md) · [Proof of the state bounds](sampled-filter/paper/states.tex) · [Release](https://github.com/Refacte/periodic-filtering/releases/tag/v6.1.0)
+
+Start with the two sampling schedules on page 22. For one fixed two-pole filter, three observations per period and a specified shrinking noise band, two recursive states suffice on the uniform schedule. Matching that order of excess error on the irregular schedule requires a state dimension growing as the two-thirds power of the delay length. Theorem 8 supplies the matching construction and lower bound. The result assumes a buffer of past observations, a stable linear transition once per period, exact arithmetic and full history.
+
+The earlier research editions and supplements remain available below. Their Lean results cover parts of the earlier arguments. The new state bounds are analytic.
+
+---
+
 # Periodic filters, accelerated inversion and sharp zero counts
 
 **Henry Shin · Research edition · 30 December 2026**

@@ -1,0 +1,82 @@
+\section{Discussion}
+The distinction between the rates comes from the first correction
+that a fixed recurrence cannot represent. At an auxiliary phase the
+optimal signed tap can switch activity at first order. With one
+phase the two endpoint prices cancel at first order and a nonlinear
+second-order height correction remains. In both cases the switch
+loss is locally quadratic. The capped formula exploits that same
+quadratic growth without finding the nonlinear correction. Its main
+limitation is that the proof uses simple separated switches on a
+unit cell. A useful next question is which nonuniform phase patterns
+admit the same cancellation uniformly in the noise width.
+
+Theorem~\ref{th:count} identifies the state budget needed to reach
+the higher order on the family in Section~\ref{sec:state-count}.
+It leaves open the optimal error once $d$ is much larger than
+$B^{2/3}$. A separate computational question is how to implement
+the polynomial tail reliably when many poles cluster near one.
+The experiments in Section~\ref{sec:experiment} measure the costs
+of the fixed-degree designs. They do not test that conversion.
+
+\newpage\paragraph{Provenance and verification.}
+Classical optimal quadrature is surveyed in~\cite{Boyanov}.
+The periodic construction and the fixed-degree orders were developed in
+the longer research preprint~\cite{prior}. The present article gives a
+different one-solve integer construction and a common localization
+argument for the lower bounds. The numerical and formal supplements
+are independent of the high-order asymptotic study in that preprint.
+Lean checks integer-grid finite duality, clipping upper bounds,
+exhaustion, unrestricted recovery, the realized error and the
+lag-two reversal for the displayed bank. It also checks uniqueness of
+minimizing heights, the common derivative at zero, the bounded
+reference profile and the price of ordering selected lags. This
+covers the exact comparison and sharp offsets in Theorem~\ref{th:cap}.
+The formal checks cover the algebraic obstructions in
+Proposition~\ref{prop:sharp-lower} and trust imported libraries.
+Theorem~\ref{th:count} and Corollary~\ref{cor:physical} are analytic
+results outside that formalization.
+The periodic rate, analytic lower bounds, further clipping
+refinements, quadratic remainder, lag parity, compressed windows and some enclosures
+retain steps outside Lean.
+OpenAI Codex assisted with mathematical development, proof review,
+numerical work, Lean formalization, literature searches and drafting.
+This preprint extends the earlier article~\cite{earlier} by the
+state bounds, the common-noise comparison and the uniform-in-width
+integer lower bound. The earlier archive contains the supplementary
+notes and Lean sources. The
+\href{https://github.com/Refacte/periodic-filtering/releases/tag/v6.1.0}{current release}
+contains the article sources and reproducible benchmark.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Boyanov} B. D. Boyanov. Optimal quadrature formulae.
+\emph{Russian Mathematical Surveys} 60 (2005), 1035--1055.
+\href{https://doi.org/10.1070/RM2005v060n06ABEH004280}{doi:10.1070/RM2005v060n06ABEH004280}.
+\bibitem{EF} M. Ettehad and S. Foucart.
+Instances of computational optimal recovery: dealing with observation errors.
+\emph{SIAM/ASA Journal on Uncertainty Quantification}.
+\href{https://doi.org/10.1137/20M1328476}{doi:10.1137/20M1328476}.
+\bibitem{Glover} K. Glover. All optimal Hankel-norm approximations of linear
+multivariable systems and their $L^\infty$-error bounds.
+\emph{International Journal of Control} 39 (1984), 1115--1193.
+\href{https://doi.org/10.1080/00207178408933239}{doi:10.1080/00207178408933239}.
+\bibitem{Haimovich} H. Haimovich, R. Seeber, R. Aldana-L\'opez and D. G\'omez-Guti\'errez.
+Differentiator for noisy sampled signals with best worst-case accuracy.
+\href{https://arxiv.org/abs/2106.05320}{arXiv:2106.05320}.
+\bibitem{NY} M. Nagahara and Y. Yamamoto.
+Optimal discretization of analog filters via sampled-data $H^\infty$ control theory.
+\href{https://arxiv.org/abs/1308.0385}{arXiv:1308.0385}.
+\bibitem{NOY} M. Nagahara, M. Ogura and Y. Yamamoto.
+$H^\infty$ design of periodically nonuniform interpolation and decimation for non-band-limited signals.
+\href{https://arxiv.org/abs/1308.2743}{arXiv:1308.2743}.
+\bibitem{SAZ} S. Shin, M. Anitescu and V. M. Zavala.
+Exponential decay of sensitivity in graph-structured nonlinear programs.
+\href{https://arxiv.org/abs/2101.03067}{arXiv:2101.03067}.
+\bibitem{Arb} F. Johansson.
+Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\bibitem{prior} H. Shin. Sharp relative bounds for recursive low-pass filtering on periodic grids.
+Research preprint, \href{https://github.com/Refacte/periodic-filtering/releases/tag/v4.0.0}{version 4.0.0}, 2026.
+\bibitem{earlier} H. Shin. Sharp relative minimax rates for recursive filters on
+periodic and uniform grids. Preprint and supplements,
+\href{https://github.com/Refacte/periodic-filtering/releases/tag/v6.0.0}{version 6.0.0}, 2026.
+\end{thebibliography}

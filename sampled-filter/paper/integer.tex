@@ -1,0 +1,434 @@
+\section{One finite solve on the integer grid}\label{sec:integer}
+
+This section gives a different construction. It eliminates the
+$n$ auxiliary optimizations. It also gives an alternative proof of
+the quartic upper rate. We use a transition of order four at each
+end, which keeps a curvature sum finite without a logarithm.
+
+\paragraph{Algorithm.}
+Take $k=\lfloor B/8\rfloor$ and now use
+\[
+ F(v)=35v^4-84v^5+70v^6-20v^7,\qquad
+ \chi(x)=F((x-4k)/k),\qquad b=1-\chi,
+\]
+with the same constant extensions. Solve just the mixed prefix problem
+for $b\rho$ on $[0,5k]$. Its heights $Q^p$ vanish at both endpoints
+and are extended by zero. For the tail define
+\begin{align}
+ p_i(x)&=c_i\lambda_i e^{-\lambda_i x}\chi(x),&
+ M_{i,j}&=\int_0^\infty(1-|x-j|)_+p_i(x)\dd x,\nonumber\\
+ V_{i,j}&=\min\{q p_i(j), M_{i,j-1}/2,M_{i,j+1}/2\},&
+ q&=3/32,\qquad Q^a_j=Q^p_j+\sum_i V_{i,j}.\label{eq:cap}
+\end{align}
+Set $V_{i,-1}=M_{i,-1}=0$ and use \eqref{eq:hat} for the \emph{full} density and $Q^a$. Each tail
+tap is nonnegative since $V_{i,j-1}+V_{i,j+1}\le M_{i,j}$.
+All tail heights vanish through $4k$. From $j\ge5k+2$ the three
+arguments of each minimum scale by the same exponential, so each
+tail tap is geometric from $5k+3$ on. The construction therefore
+uses one state per pole after the prefix. Integration by parts
+is justified by the exponential tail. The affine moments are exact.
+
+\begin{theorem}[Capped tail]\label{th:cap}
+For any prefix heights with the prescribed zero endpoints, let $\varepsilon$ be the excess of the mixed prefix objective above
+its minimum at the actual width. Uniformly in the bank and noise level,
+for every integer $k\ge1$ (hence $B\ge8$),
+\[
+ 0\le H-R\le C(R/k^4+\varepsilon).
+\]
+The estimate assumes exact density moments and state arithmetic.
+Moreover, for $0<\lambda_i\le1/4$ the cap in \eqref{eq:cap}
+leaves $q p_i(j)$ unchanged from $j=4k+3$ onward. This starting
+offset is sharp for that formula. In fact offset two fails for
+every such rate as soon as $k\ge8$, and 8 is best possible.
+The proof gives an absolute choice of $C$.
+\end{theorem}
+
+The mechanism is local. A constant density on one cell has a
+two-switch optimal kernel of height $q$ at both endpoints, after
+normalization. A linear density perturbation moves the two endpoint
+prices in opposite directions. On adjacent cells the first-order
+prices cancel. To turn that cancellation into an estimate for the
+assembled filter one must control arbitrary height excursions, since
+the objective has only linear growth far from the optimum.
+
+\subsection{Cell growth with cancelling linear terms}
+For $a>0$ put $\Phi_a(u)=\min(u^2/a,|u|)$ and put
+$\Phi_0(u)=|u|$. Fix a sufficiently small absolute $\alpha>0$
+and write $s(x)=\sum_{\lambda_i\le\alpha} c_i\lambda_i e^{-\lambda_i x}$.
+In the quantitative estimates below take $\alpha=2^{-17}$ and
+terminal length $L=2^{17}$. We first treat $k\ge27\,300\,000$.
+In the proof only, call the other poles fast. For $x\ge k-4$
+their total density integrated and summed at all integer points
+is $O(e^{-c k} S)$ for some $c>0$. This follows by geometric
+summation after division by $S_i$. The algorithm needs no choice
+of $\alpha$.
+
+Consider either $p=\rho$ on the half-line or $p=b\rho$ on
+$[0,N]$, $N=5k$. Write $w=1$ or $b$, respectively, $A_j=w(j)s(j)$,
+$P_j=q A_j$ and $v_j=Q_j-P_j$. Only indices $j\ge k$ will be used.
+Let $L_j(v)$ denote the integral of the absolute kernel on $[j,j+1]$
+with endpoint heights $P+v$, keeping the density $p$ fixed.
+Put $U_j(v)=\Phi_{A_j}(v_j)+\Phi_{A_{j+1}}(v_{j+1})$.
+In the finite case $v_N=0$.
+
+\begin{lemma}[Local comparison]\label{lem:comparison}
+There are bounded numbers $a_j$ and nonnegative $r_j$,
+independent of the deviations, with $\sum_{j\ge k}r_j\lesssim S/k^4$,
+such that on every cell of the record starting at $j\ge k$,
+\begin{equation}\label{eq:energy}
+ c U_j(v)-r_j
+ \le L_j(v)-L_j(0)-a_j v_j+a_{j+1}v_{j+1}
+ \le C U_j(v)+r_j .
+\end{equation}
+The same error allowance, increased by an absolute factor if needed,
+gives for taps at $j\ge k+1$
+\begin{equation}\label{eq:pen}
+ D_0(-\beta_j(P+v))_+\le
+ C\sum_{|l-j|\le1}\Phi_{A_l}(v_l)+r_{j-1}+r_j .
+\end{equation}
+Use existing sites and cells only, with the missing terminal error zero.
+The scale $A_i$ and height at $i=N+1$ in the terminal tap are zero.
+\end{lemma}
+
+\begin{proof}
+The fast part changes each integral by at most its cell mass times
+$1/8$, by integrating the zero-endpoint Green function. Its hat
+masses only improve the tap bound. Charge this change twice to $r_j$.
+If $s=0$, the remaining cell kernel is linear, so the result follows
+by the chord bounds below and \eqref{eq:hat} with $a_j=0$. Assume $s>0$.
+
+For the full record put $d_j=k$. For the prefix put
+$d_j=\min(k,N-j)$. Away from the last $L$ cells of the prefix,
+let
+\[
+ A(x)=w(x)s(x),\qquad
+ T_j=w(j)\sum_{\lambda_i\le\alpha}
+ c_i\lambda_i e^{-\lambda_i j}(\lambda_i+1/d_j)^2 .
+\]
+Then $A_{j+1}\asymp A_j$, $|A'(j)|^2\lesssim A_j T_j$ and
+$\sup_{[j-1,j+1]}|A''|\lesssim T_j$. Indeed $b(j)\asymp(d_j/k)^4$,
+and $|b^{(r)}|\lesssim b(j)d_j^{-r}$ nearby for $r=1,2$,
+by the fourth-order zero of $1-F$. Use Cauchy--Schwarz for the
+first derivative. These bounds imply $T_j/A_j$ can be made
+uniformly small. More explicitly, on $[j,j+1]$ one has
+$|w'(j)|\le4w(j)/d_j$, $|w'|\le140w(j)/d_j$ and
+$|w''|\le420w(j)/d_j^2$. These follow from $z^4\le F(z)$,
+$zF'(z)\le4F(z)$ and $F'(z)=140z^3(1-z)^3$ on $[0,1]$,
+using $b(x)=F((N-x)/k)$ with the constant extensions.
+Thus $A'(j)^2\le16A_jT_j$ and $|A''|\le420 T_j$ there, by
+differentiating each weighted exponential.
+
+Write $A=A_j$, $B=A_{j+1}$, $a=A'(j)/A$, $\tilde a=A'(j+1)/B$,
+and let $K$ be the slow kernel on this cell with the reference heights.
+Take $T=512T_j$, so that $Aa^2\le T$ and
+$|K^{(4)}|\le T$ in the open cell. We have $T/A\le512(\alpha+1/L)^2\le1/131072$.
+Then $\tau=8T/A$ satisfies
+\[
+ B\in[A/2,2A],\qquad |a-\tilde a|\le\tau,\qquad
+ |K''(t)-A(1+at)|\le T
+\]
+in local coordinates. Indeed $|B-A(1+a)|\le T$ and
+$|B\tilde a-Aa|\le T$ by the mean value theorem, so
+$B|a-\tilde a|\le T+|a|(T+A|a|)\le4T$.
+At unit scale the kernel satisfies
+\[
+ K/A=K_*+aP_1+O(\tau),\qquad
+ K_*=(t-1/4)(t-3/4)/2,\quad P_1=qt+(t^3-t)/6 .
+\]
+The error is at most $\tau$, by linear interpolation of the endpoint
+errors and the bound on its second derivative. Signs at $.2,.3,.7,.8$
+give roots $r\in[.2,.3]$ and $s\in[.7,.8]$. Since $P_1(1/4)=-1/64$,
+$P_1(3/4)=1/64$, the root shifts are both $-a/16+O(\tau)$.
+More precisely, if $x$ is a root near $z$ and $z'$ is the other
+quarter point, then
+$|P_1(x)-(x-z')/32|\le |x-z|$ by factoring. Hence
+$|x-z+a/16|/5\le\tau+|a||x-z|$, giving $|x-z+a/16|\le12\tau$.
+The signed integrals of the two linear hats are therefore
+\[
+ \ell=1/2-2(s-r)+s^2-r^2,\quad h=1/2-(s^2-r^2),\qquad
+ |\ell+a/16|,\ |h-\tilde a/16|\le40\tau .
+\]
+
+Indeed shifting both quarter points by $-a/16$ gives prices
+$-a/16,a/16$ exactly. The sum of the absolute partial derivatives
+of each price on the root rectangle is at most $2.2$, so the remaining
+root errors cost at most $2.2\cdot12\tau$. Use $|a-\tilde a|\le\tau$
+for the right price.
+
+Here is a direct comparison for arbitrary endpoint deviations $u,v$.
+Write $V(t)=(1-t)u+tv$, $M=\max(|u|,|v|)$, $U=\Phi_A(u)+\Phi_B(v)$.
+Split $[0,1]$ at $r,1/2,s$. On each of the four pieces let $z$ be
+the distance to its root and $\sigma$ the sign of $K$ there.
+Then $Az/16\le |K|\le Az$ since
+$K(t)=K''(\xi)(t-r)(t-s)/2$ by Rolle's theorem twice,
+$4A/5\le K''\le2A$, and the other root is at distance at least
+$1/5$. The defect $|K+V|-|K|-\sigma V$ equals
+$2(-|K|-\sigma V)_+$ away from the roots.
+It vanishes for $z>16M/A$ and is bounded by $2M$.
+Thus each piece contributes at most $32\Phi_A(M)$.
+At the root nearer the endpoint of absolute deviation $M$,
+$|V|\ge2M/5$. Choose the side with opposite sign and use
+$0\le z\le\min(1,M/A)/16$. There $-\sigma V\ge M/4$
+since $|V'|\le2M$, and $|K|\le M/16$.
+This piece contributes at least $3\Phi_A(M)/128$.
+Consequently the total defect lies between $U/128$ and $256U$.
+
+Choose $a_j=-a/16$ in the regular region and zero at and after
+$N-L$ in the finite case. To replace a true price by its first-order
+approximation use
+$|eu|\le\Phi_A(u)/256+64Ae^2$ for $|e|\le1/256$,
+by splitting at $|u|=A$. Since $40\tau\le1/256$, the resulting
+two-sided estimate has lower coefficient $1/256$, upper coefficient
+$257$ and additive error at most $19660800\,T^2/A$ on each ordinary
+regular cell.
+
+On the last regular prefix cell use zero for the target right
+slope $\tilde a$ in the price estimate. Here $|a|\le\alpha+4/L\le1/16384$. With $\tau$ raised to $1/16384$
+all the tests used for that estimate still hold, including
+$|a-\tilde a|\le\tau$. The price allowance $64(A+B)(40\tau)^2\le307200 A\tau^2$ is then
+$O(A_j)=O_L(s(N)/k^4)$. In the final $L$ cells both prices are zero.
+The integral norm of an affine chord lies between $1/4$ and $1$
+times the sum of the absolute endpoint values (split at its zero).
+Subtracting the reference heights and slow curvature costs
+$O_L(s(N)/k^4)$ per cell, so use $|v|\le\Phi_a(v)+a$ there.
+
+At regular interior sites the slow tap at the reference heights is
+at least $A_j/2$. Indeed the symmetric hat has mass one and zero
+centered first moment, and the second difference in \eqref{eq:hat}
+is $O(T_j)$. Directly, the same Taylor bounds give
+$4A_i/5\le A_{i+1}\le A_i$ for $i=j-1,j$.
+The slow hat is at least $A_{j+1}$ by monotonicity, so the tap
+is at least $(4/5+2q-4q)A_j>A_j/2$. Use $|v|\le8\Phi_a(v)+a/32$ with neighboring scales
+at most $2A_j$. The scale terms with weights $1,2,1$ cost at most
+$6A_j/32$, absorbed by the reference tap. As $D_0\le1/8$, twice
+the neighboring sum of $\Phi$ suffices in \eqref{eq:pen}.
+At the remaining sites use $|v|\le\Phi_a(v)+a$ and the terminal
+allowance, including at $N$ with its incoming tap.
+
+Finally, Cauchy--Schwarz gives
+\[
+ \sum_{j\ {\rm regular}} T_j^2/A_j
+ \le\sum_{i\ {\rm slow}} c_i\sum_{j\ {\rm regular}}
+ w(j)\lambda_i e^{-\lambda_i j}(\lambda_i+1/d_j)^4
+ \le3352 S/k^4 .
+\]
+Indeed $w(j)d_j^{-4}\le35k^{-4}$, and
+$\lambda_i^4 e^{-(k-1)\lambda_i}\le384 k^{-4}$ for $k\ge2$
+by the exponential series. Use $(x+y)^4\le8(x^4+y^4)$ for
+nonnegative $x,y$ and sum geometrically from $k$. Since $s(N)\le S$,
+a common summable allowance suffices.
+
+For clarity, here is one such allowance. Write $G_j=\rho(j)-s(j)$,
+$H_*=105(L+1)^4 S/k^4$ and $I=[N-L-1,N-1]$ for the prefix,
+$I=\varnothing$ for the full problem. Set $T_j^2/A_j=0$ at zero
+scale and use zero for this term outside regular cells. Take
+\[
+ L_{\rm v}=19660800\cdot512^2,\qquad M_1=3072\alpha^{-4}+1680(L+1)^5,
+ \quad r_j=L_{\rm v}T_j^2/A_j+8G_j+16H_*{\bf1}_I(j).
+\]
+Indeed on $I$, $s(j)\le S$ and $b(j)\le35((L+1)/k)^4$, so
+$A_j\le H_*$. At the last regular cell the price cost is at most
+$307200H_*/16384^2$. On any remaining cell the zero-height
+cost is at most $(A_j+G_j)/8$. Four times this cost plus
+$4(A_j+A_{j+1})$ covers the chord comparison.
+At a terminal tap $j+1$ the hat is at most $A_j+G_j$,
+hence the absolute reference tap is at most $2A_j+G_j$.
+This also covers zero scale, with the incoming tap kept at $N$.
+The fast samples sum from $k$ to at most $384\alpha^{-4}S/k^4$.
+Thus $\sum_{j\ge k}r_j\le(3352L_{\rm v}+M_1)S/k^4$.
+\end{proof}
+
+\subsection{Localization by replacing the tail}
+Write $J$ for the objective at $D_0$ on either record. On the
+half-line $J(Q)\ge R$ for every summable array with $Q_0=0$.
+Indeed cut at integer $T$ and set the final height to zero.
+The last cell and the last two taps change the retained cost by
+at most a constant times $|Q_T|+|Q_{T+1}|+\int_T^\infty\rho$.
+The omitted terms are nonnegative. Let $T$ tend to infinity
+and use finite duality, clipping and exhaustion.
+Conversely extend finite optimal heights by zero. The additional
+hat masses are nonnegative and the new cells cost at most
+$\frac18\int_T^\infty\rho$ by the zero-endpoint Green function.
+Thus we may choose a finite-support $Q^o$ with $J(Q^o)\le R+R/k^4$.
+
+The clipped and true prefix minima agree. The prefix excess at
+$D_0$ is therefore at most $\varepsilon$. The minimum itself is at
+most $R+S/12\le11R/3$. Indeed zero heights give nonnegative
+taps and, by the Green function, cost at most $\sum_{j\ge0}h_j$ for
+\[
+ h_j=\int_0^1\rho(j+t)t(1-t)/2\dd t .
+\]
+But $g(j+t)=(-1)^jt(1-t)/2$ on each cell glues with continuous
+derivative and is feasible for every width. Hence
+$R\ge\sum_{j\ge0}(-1)^j h_j$. By convexity
+$h_j\le(\rho(j)+\rho(j+1))/24$ and the pairs with odd $j$ partition
+the positive integers. Thus $2\sum_{j\ {\rm odd}}h_j\le S/12$.
+
+Let $Z_m(Q)=\sum_{j\ge m}\Phi_{A_j}(Q_j-P_j)$, extending the
+finite heights, density and prices by zero after their record.
+The no-density cell functional there is the norm of a chord, zero
+on the extended array. The incoming tap at $N$ is retained.
+Then $Z_k(Q)\le4J(Q)+2S$ by the chord bound, since the total
+zero-height cell cost from $k$ on is at most $S/8$ and
+$\sum_{j\ge k}P_j\le qS$. Take $c=1/256$, $C=257$ and
+$E_r=\sum_{j\ge k}r_j$. For two summable arrays $U,V$ on the same
+record agreeing through $m+1$, $m\ge k$, we claim
+\begin{equation}\label{eq:swap}
+ J(U)-J(V)+c Z_{m+2}(V)\le6C Z_m(U)+4E_r .
+\end{equation}
+Sum \eqref{eq:energy} from cell $m+1$ and \eqref{eq:pen} from tap
+$m+1$, dropping the nonnegative penalties of $V$. The price
+terms telescope, since the initial heights agree, the prices
+are bounded and the distant heights vanish. Each site on the
+right occurs in at most two cells and three tap bounds. The two
+cell errors and two tap errors give $4E_r$.
+
+For $V=Q^o$ or $Q^p$, replace its heights from $m+2$ on by $P_j$
+to get $U$. Then $Z_m(U)=Z_m(V)-Z_{m+2}(V)$ and the saving is at
+most $e=R/k^4+\varepsilon$. Consequently
+\[
+ (c+6C)Z_{m+2}(V)\le6C Z_m(V)+4E_r+e .
+\]
+Iterate at $m=k,k+2,\ldots,3k-2$. Since
+$\theta=6C/(c+6C)=1-1/394753$ satisfies $k^4\theta^k\le1$
+in the stated range and $S\le32R$, we obtain
+\begin{equation}\label{eq:localized}
+ Z_{3k}(V)\lesssim R/k^4+\varepsilon .
+\end{equation}
+Indeed $\log k\le25\cdot0.697+k/2^{25}-1$ by the tangent bound
+at $2^{25}$, with $2<(1+0.697/64)^{64}$. Four times this affine
+bound is at most $k/394753$ from $27\,300\,000$ onward.
+
+\subsection{Assembly and true-width noise}
+Fix the slow cutoff $0<\alpha\le1/4$, decreasing it further as
+required in Lemma~\ref{lem:comparison}. The two hat integrals in
+\eqref{eq:cap} can both be bounded by splitting each hat into
+its two halves and using a common coordinate $t\in[0,1]$. Thus for $c\ge1$,
+\[
+ M_{i,c}=\int_0^1 [t p_i(c-1+t)+(1-t)p_i(c+t)]\dd t .
+\]
+For any $0<\lambda_i\le1/4$ the cap equals $q p_i(j)$ from $j=4k+3$ on.
+Indeed on the right hat $p_i(x)\ge e^{-1/2}p_i(j)\ge p_i(j)/2$.
+On the left hat $x\in[j-2,j]$ the exponential factor only increases.
+Since $F(v)/v^4$ decreases on $v>0$ (on $[0,1]$ the polynomial
+factor is $1+4u+10u^2+20u^3$ with $u=1-v$), we obtain
+\[
+ p_i(x)\ge \left(1-\frac{j-x}{3}\right)^4p_i(j).
+\]
+For $c=j-1$ the two arguments in the integrand have weighted mean
+$j-1$ at each $t$. Convexity gives
+$M_{i,j-1}\ge(2/3)^4p_i(j)>2q p_i(j)$.
+
+This starting offset is sharp. If $j=4k+2$, $k\ge100$ and
+$0<\lambda_i\le1/100$, put $U=c_i\lambda_i e^{-\lambda_i j}/k^4$.
+Then $p_i(j)\ge 33\cdot 2^4U$ by the factor above. On the left hat
+$p_i(x)\le35(50/49)(x-4k)^4U$ since $e^{.02}\le50/49$. Thus
+$M_{i,j-1}\le35(50/49)(11/4)U<99U\le2q p_i(j)$ by the identity
+\[
+ \frac{11}4-t^5-(1-t)(1+t)^4=
+ 3(t-2/3)^2(t+1)^2+\tfrac53(t-1/2)^2 .
+\]
+Hence the height is strictly reduced there.
+
+At $j=4k+1+n$ the missed slow heights occur only for $n=0,1$,
+where $\chi(j)\le35\cdot2^4/k^4$. For fast poles the heights
+are bounded by $q c_i\lambda_i e^{-\lambda_i(n+1)}e^{-4k\lambda_i}$
+with $e^{-4k\lambda_i}\le24/(\alpha k)^4$.
+Summing both estimates by geometric series gives
+\[
+ \sum_{j\ge0}\left|\sum_iV_{i,j}-q\chi(j)s(j)\right|
+ \le q(35\cdot2^4+24/\alpha^4)S/k^4 .
+\]
+The assembled deviation from $q s(j)$ is therefore the prefix
+deviation from $q b(j)s(j)$ plus an array of this bounded $\ell^1$ norm.
+
+Monotonicity of $\Phi_a$ in the scale (nonincreasing) and
+$\Phi_a(u+v)\le4\Phi_a(u)+2|v|$ (split at $|v|=|u|$) give
+\eqref{eq:localized} for $Q^a$ with the full-density reference.
+
+Set $m=3k$ and replace the heights of $Q^a$ strictly before $m+2$
+by those of $Q^o$ to get $Q'$. Make the same change to $Q^p$,
+obtaining $\widetilde Q^p$. The last affected tap is $m+2$ and
+uses the height at $m+3\le4k$. All affected cells and taps are thus
+identical in the full and prefix comparisons. Hence
+\begin{align*}
+ J(Q^a)-J(Q')&=J(Q^p)-J(\widetilde Q^p),\\
+ H-J(Q^a)&\le J_D(Q^p)-J(Q^p),
+\end{align*}
+the latter by nonnegativity of the added taps. Adding gives
+$H-J(Q')\le\varepsilon$ by equality of the prefix minima.
+Apply \eqref{eq:swap} with $U=Q'$, $V=Q^o$, using
+$Z_m(Q')\le Z_m(Q^o)+Z_m(Q^a)$. This proves
+the desired estimate for large $k$.
+
+\paragraph{One constant for all budgets.}
+Put $\delta=R/k^4+\varepsilon$ and
+\[
+ A_*=32\big(3352 L_{\rm v}+M_1+q(560+24/\alpha^4)\big),\qquad
+ \Lambda=136+(4A_*+1)/c .
+\]
+Both $E_r$ and the missed-height sum are at most $A_*\delta$.
+The initial bound $Z_k\le132R+4\delta$ uses only
+$J\le17R+\delta$. The geometric iteration gives
+$Z_{3k}\le\Lambda\delta$ for each trial.
+Thus $Z_{3k}(Q')\le(5\Lambda+2A_*)\delta$ and one may take
+\[
+ C_* = 2+4A_*+6C(5\Lambda+2A_*) < 1.643\cdot10^{37}.
+\]
+This is a uniformity bound, of little use for choosing a practical budget.
+
+For every $k\ge1$, assembly leaves cell zero unchanged.
+On cell $j\ge1$ the change of curvature costs at most $\rho(j)/8$
+by the Green bound and both added heights are at most $q\rho(j)$.
+The noise penalty cannot increase. Hence
+$H\le J_D(Q^p)+7S/32$, so $H-R\le(29/3)R+\varepsilon$.
+Since $C_*>24(27\,300\,000)^4$ this covers the entire remaining range.
+
+\paragraph{Exact onset of the nominal height.}
+Here is a sharper test, also explaining the number 8 in the statement.
+Suppress the pole index. For $n=j-4k>0$ let $h(t)=1-|1-t|$ on $[0,2]$.
+The left and right hat masses divided by $p(j)$ must both be at least
+$2q=3/16$. The left ratio and a lower bound for the right are
+\[
+ A_{k,n}(\lambda)=\int_0^2 h(t)e^{\lambda t}
+ \frac{F((n-t)/k)}{F(n/k)}\dd t,\qquad
+ W(\lambda)=\int_0^2h(t)e^{-\lambda t}\dd t
+ =\left(\frac{1-e^{-\lambda}}{\lambda}\right)^2 .
+\]
+The right bound is exact at $j\ge5k$. The decreasing quotient
+$F(v)/v^4$ and passage to the limit as $k\to\infty$ show that
+\[
+ \inf_k A_{k,n}(\lambda)=L_n(\lambda)
+ :=\int_0^2 h(t)e^{\lambda t}(1-t/n)_+^4\dd t .
+\]
+Here $L_n$ increases in both arguments and $W$ decreases in the rate.
+Let $\lambda_2$ and $\lambda_*$ solve $L_2=3/16$ and $W=3/16$,
+respectively. Then the least positive offset valid for all $k$
+is three below $\lambda_2$, two on $[\lambda_2,\lambda_*]$,
+and does not exist above $\lambda_*$. Indeed
+$L_2(0)=31/240$, $L'_2(0)=17/240$, $L_3(0)=301/1215$,
+so $L_2(1)\ge1/5$, and $W(1)>3/16>W(2)$.
+Also $L_1(2)\le1/30+(e^2-1)/105<3/16$
+by the chord bound for the exponential on $[0,1]$.
+Thus no smaller offset works, even after discarding any finite set of budgets.
+Numerically $\lambda_2\simeq0.64536126$ and $\lambda_*\simeq1.99542422$.
+
+For a fixed window, $A_{k,2}$ decreases strictly with $k\ge2$.
+Indeed $vF'(v)/F(v)=140u^3/(1+4u+10u^2+20u^3)$
+for $u=1-v$ on $0<v\le1$ decreases in $v$, so the log derivative
+of the ratio with respect to $k$ is negative for $0<t<2$.
+For $k=1$ the left ratio is at least $1/2$. Direct integration gives
+\[
+ A_{4,2}(0)>3/16>A_{5,2}(0),\qquad
+ A_{7,2}(1/4)>0.189,\quad A_{8,2}(1/4)<0.183 .
+\]
+For example, expand the exponential through degree eight,
+adding at most $2(1/2)^9/9!$ to the upper estimate.
+Use $\int_0^2 h(t)t^r\dd t=(2^{r+2}-2)/((r+1)(r+2))$.
+For $0<\lambda\le1/4$, offset two therefore works for $k\le4$,
+fails for $k\ge8$, and works for $k=5,6,7$ exactly when
+$\lambda\ge r_k$, the unique root $A_{k,2}(r_k)=3/16$.
+The three roots are approximately $0.022596$, $0.149924$, $0.234282$.
+Offset one always fails in this rate range since the same monotonicity
+gives $A_{k,1}(\lambda)\le e^{1/4} A_{1,1}(0)<(4/3)(5/36)<3/16$.
+This completes Theorem~\ref{th:cap}. \hfill$\square$

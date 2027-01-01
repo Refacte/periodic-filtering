@@ -1,0 +1,345 @@
+\section{How many states recover the higher order?}
+\label{sec:state-count}
+
+Here the question changes from a fixed recurrence degree to a
+growing number of states. A moving cutoff in one optimal tap
+produces a family of triangular matrices. Their inverse norms give
+a quantitative obstruction to low rank. For the upper bound we
+smooth the same cutoff with a positive Jackson kernel. Positivity
+controls the extra charge for opening a tap on the inactive side.
+Use the two poles and the notation of Section~\ref{sec:sharpness}.
+In this section take
+\[
+ s_*\in[7/2,4],\qquad \nu=\mu(s_*),\qquad h=1/B,\qquad
+ D=1/160+21h\nu/64000,
+\]
+with $t=1/20$, $a=2/5$ and $\mathcal A=\{0,t,a\}$.
+At period $l$ let $X_l$ be the column of the three observations in
+lag order. Allow any stable real transition of dimension at most $d$,
+\begin{equation}\label{eq:stream}
+ z_l=Tz_{l-1}+\sum_{r=0}^B U_r X_{l-r},\qquad
+ \widehat Y_l=c z_l+\sum_{r=0}^B v_r X_{l-r}.
+\end{equation}
+The direct term includes all phases of period $B$. Thus the pure
+state formula need only hold from period $B+1$. Stability means that the spectral radius is strictly below one.
+All matrices are fixed over time and may be redesigned for each
+instance. We count $3B$ past samples and at most $d$ state scalars,
+excluding the current input vector, coefficients and temporary
+arithmetic. The transition advances once per period. This restriction
+matters because the stride-$B$ equation \eqref{eq:class} alone
+allows independent initial data on different residues.
+Use the full history, with exact state arithmetic. Write $H_d$ for
+the infimum of the shifted risk over this class. As usual only
+affine-exact rules can have finite risk.
+
+\begin{theorem}\label{th:count}
+For absolute constants $c_0,C_0>0$, all sufficiently large $B$ and
+all integers $d\ge2$,
+\[
+ c_0 h^2/d^3-C_0 h^4\ \le\ H_d-R\ \le\
+ C_0(h^2/d^3+h^4).
+\]
+The constants are uniform for $s_*\in[7/2,4]$.
+The upper bound uses a prescribed diagonal transition and one finite
+convex optimization. It follows that $H_d-R=O(h^4)$ holds along a
+sequence precisely when $d=\Omega(B^{2/3})$.
+\end{theorem}
+
+\begin{proof}
+Write $s_j=hj$, $x_j=e^{-s_j}$ and $f_j=f(s_j)$.
+All estimates below are uniform in $s_*$.
+For the switching reference of Section~\ref{sec:sharpness}, keep
+the integer and $a$-anchor heights and the auxiliary tap prescribed
+there, with true curvature on the gaps. Denote them by $F^c(j)$,
+$F^c(j+a)$ and $\alpha^c_{j+t}$.
+Use the same functions $g$, $\sigma=g''$ and prices $z_y=g(y)$ as
+in that construction. These prices are unrelated to the state vector.
+Keep these prices and signs fixed even when changing the tail.
+Define $L_j$ as in Lemma~\ref{lem:sharp-local}. On every fixed compact
+interval $I\subset(0,\infty)$ the stronger bound
+\begin{equation}\label{eq:count-local}
+ \sum_{hj\in I}\sum_{j\le y<j+1}
+ (|F(y)-F^c(y)|^2+|\alpha_y-\alpha_y^c|^2)
+ \le C_I\big((H-R)/h+h^3\big)
+\end{equation}
+holds if $H-R\le h^2$. In fact use four iterations instead of three
+in \eqref{eq:sharp-shrink}. The initial $O(1/h)$ becomes $O(h^3)$,
+and $\varepsilon^2/h=h^3$. The sum of losses is still $o(1)$, so the
+last squaring argument is unchanged. Compactness of the range of
+$\nu$ and the uniform Lipschitz bound for $(\mu(s)-\nu)_+$ make
+all constants uniform.
+
+\paragraph{A lower bound with explicit dimension dependence.}
+It suffices to consider $2\le d\le B/32$ and $H-R\le h^2$,
+enlarging $C_0$ and reducing $c_0$ otherwise. At periods $j>B$ the
+tap row is $cT^{j-B}\sum_{r=0}^B T^{B-r}U_r$. Let $L=\lfloor B/d\rfloor$
+and $\ell=hL$. Take all integers $j$ satisfying
+\[
+ s_j=s_*-(2d+\gamma)\ell,\qquad 3/4\le\gamma\le7/8.
+\]
+There are at least $cB/d$ such integers since the interval has length
+$L/8$ in $j$ and $L\ge32$, and their residues modulo $L$ are distinct. Also
+$1<s_j$ and $s_j+4d\ell\le6$.
+For each choice form the square matrix
+\[
+ [\alpha_{j+t+(i+k)L}/h]_{0\le i,k\le2d}.
+\]
+It has rank at most $d$ by factoring through $T^L$. Reverse the
+columns. The corresponding reference matrix is upper triangular
+Toeplitz. Indeed,
+\[
+ f(s)(\mu(s)-\nu)=(1-\nu)e^{-s}/2+(2-\nu)e^{-2s},
+\]
+which vanishes at $s_*$. With $b=(7/240)(2-\nu)e^{-2s_*}$, the
+$k$th superdiagonal, starting at $k=0$, therefore equals
+$-b(e^{2(k+\gamma)\ell}-e^{(k+\gamma)\ell})$. Extending this superdiagonal formula to $k\ge0$ gives the generating function
+\[
+ -b e^{\gamma\ell}(e^{\gamma\ell}-1)
+ \frac{1+wz}{(1-e^\ell z)(1-e^{2\ell}z)},\qquad
+ w=\frac{e^\ell(e^\ell-e^{\gamma\ell})}{e^{\gamma\ell}-1}
+ \le e^{2\ell}\frac{1-\gamma}{\gamma}\le e/3<1.
+\]
+Here $e$ in $e/3$ denotes the base of the natural logarithm.
+Substitute the nilpotent upper shift of size $2d+1$. The two linear
+denominator factors have bounded norms and the inverse of the
+numerator factor $1+wz$ has norm at most $(1-e/3)^{-1}$. Since $b$
+is bounded below and $\ell\ge31/(32d)$, the inverse reference
+matrix has spectral norm at most $Cd$. On each of $d+1$ orthonormal
+vectors in the actual nullspace the matrix discrepancy has norm at
+least $c/d$. Its squared Frobenius norm is thus at least $c/d$.
+Each tap appears at most $2d+1$ times. Restoring the factor $h$, each
+residue contributes at least $ch^2/d^2$ in squared normalized tap
+error. Summing the distinct residues and using \eqref{eq:count-local}
+on $[1,6]$ gives $ch/d^3\le C((H-R)/h+h^3)$, as required.
+
+\paragraph{Approximation at the switch.}
+For the upper bound reduce $d$ to $\min(d,B)$, which changes the
+claimed upper bound by at most an absolute factor.
+Put $x_*=e^{-s_*}$, $m(x)=1+2x/(1+2x)$,
+\[
+ p(x)=(7/240)(m(x)-\nu)_+,\qquad r(x)=|x-x_*|.
+\]
+There is a nonnegative polynomial $P$ on $[0,1]$ of degree at most
+$d-2$, bounded by $\max p$, with
+\begin{align}
+ |P(x)-p(x)|&\le C\big[d^{-2}+d^{-1}(1+d r(x))^{-4}\big],
+ \label{eq:count-poly}\\
+ P(x)&\le C d^{-1}(1+d r(x))^{-4}\qquad (x\le x_*).
+ \nonumber
+\end{align}
+To obtain it set $M=1+\lfloor(d-2)/3\rfloor$, $x(\theta)=(1+\cos\theta)/2$
+and convolve $p(x(\theta))$ on the circle with
+\[
+ K_M(v)=c_M\left(\frac{\sin(Mv/2)}{\sin(v/2)}\right)^6,\qquad
+ \int_{-\pi}^{\pi}K_M(v)\dd v=1.
+\]
+This is a nonnegative even trigonometric polynomial of degree
+$3(M-1)$, by squaring the modulus of a geometric sum and cubing.
+The convolution is even, hence a polynomial in $x$. On $|v|\le\pi$,
+$K_M(v)\le CM(1+M|v|)^{-6}$ by bounding the quotient by
+$\min(M,\pi/|v|)$ and integrating on $|v|\le1/M$ for a lower bound
+on the normalization integral. At a given $x$ continue its active or
+inactive branch smoothly to the whole circle. The active branch has
+uniformly bounded second derivative in $\theta$, so convolution of
+this continuation changes its value by $O(M^{-2})$ by evenness. The
+inactive branch is zero. The discrepancy from using the other branch
+is bounded by $C|v|$ and occurs only when $|v|\ge r(x)$.
+Integration proves \eqref{eq:count-poly} since $M\asymp d$.
+
+Consequently, with $E_j=|P(x_j)-p(x_j)|$,
+\begin{equation}\label{eq:count-sum}
+ h\sum_{j\ge0} f_j\big[E_j^2+E_{j+1}^2+(\nu-\mu(s_j))_+P(x_j)\big]
+ \le C d^{-3}.
+\end{equation}
+Indeed $f_j/f_{j+1}\le e^{2h}$ handles the shifted term. For the rest
+use $(\nu-m(x))_+\le2r(x)$ and the inactive bound, giving a majorant
+$C[d^{-4}+d^{-2}(1+dr(x))^{-3}]$ inside the brackets. Now $hf_j$
+is comparable to $x_j-x_{j+1}$ and $d(x_j-x_{j+1})\le1$. Hence
+$1+dr(x)$ varies by a factor at most two on each interval. Integrating
+the majorant from zero to one proves the estimate.
+
+\paragraph{The prescribed tail.}
+In the formulas for $F^c(j),F^c(j+a),\alpha^c_{j+t}$ replace
+$Z=h p(x_j)$ by $hP(x_j)$ everywhere, including in $U,V,L,M$ of
+the two arcs. Use these modified data for $j$ in the tail. As before,
+the true curvature and the auxiliary slope jump determine the
+interior heights. Call the resulting function $\widetilde F$.
+The defining data are linear combinations of $f_j$, $f_j\mu(s_j)$
+and $f_j P(x_j)$, all polynomials in $x_j$ with zero constant term
+and degree at most $d$. Curvature at fixed local position also has
+this form. Shifting by one period multiplies each monomial by a
+constant. Solving for the two endpoint slopes by integration thus
+gives the same representation for each tap whose neighboring gaps
+are in the tail. In particular the taps for $j>B$ are realized with
+$T=\operatorname{diag}(e^{-h},\ldots,e^{-dh})$. The state can be
+driven at delay $B$, correcting its contribution at $B$ by direct
+feedthrough. Explicitly, if the desired row at $j>B$ is
+$\sum_{q=1}^d b_q e^{-qhj}$ with row vectors $b_q$, take $c$ to be
+the row of ones and the $q$th row of $U_B$ to be $b_q e^{-qhB}$.
+Set all other input matrices to zero.
+
+For $s_j\ge1/2$ the reference estimates hold with a factor $f_j$,
+uniformly even at infinity. To see this, divide the local curvature
+and endpoint data by $f_j$. Taylor remainders of $f$ relative to
+$f_j$ are uniform on one period since $|f^{(k)}|\le2^k f$ and
+$e^{-2h}\le f_{j+1}/f_j\le1$. The velocity corrections vary by
+$O(h^2)$ per period, and the switch separations and the limiting
+simple-root slopes are unchanged. In particular, for distance
+$\delta$ to the nearest switch of that period,
+\[
+ \sigma F^c\ge f_j(c\delta-Ch^2),\qquad
+ \sup_{[j,j+1]}|\widetilde F-F^c|
+ \le C f_j h(E_j+E_{j+1}).
+\]
+The second inequality follows by affine interpolation with the
+prescribed change of slope jump at $j+t$. The piecewise derivative
+of the difference has the same bound. Anchor taps remain positive
+since their unperturbed values divided by $f_j$ tend uniformly to
+$1/2$. The integral loss in period $j$ is bounded by
+$C f_j(h^4+h^2 E_j^2+h^2 E_{j+1}^2)$, by the distance estimate and
+the length of the possible sign-disagreement intervals. The
+auxiliary tap is $-f_jhP(x_j)\le0$, so its price loss is
+\[
+ (D+g(j+t)) f_jhP(x_j)
+ =(tQ/3) f_jh^2(\nu-\mu(s_j))_+P(x_j).
+\]
+Multiplying the summed losses by $h$ and using
+\eqref{eq:count-sum} gives at most $C(h^4+h^2/d^3)$.
+
+\paragraph{Joining the tail and solving the finite problem.}
+Take an unrestricted affine-exact linear rule of shifted cost
+at most $R+h^4$ with finite absolute second tap moment. Such a rule
+exists by finite exhaustion, appending positive linear interpolation
+on the remaining gaps at cost at most one eighth of the omitted mass.
+By \eqref{eq:count-local} on $[1/2,3/4]$, there is an integer
+$p_0$ in this range of slow times with all normalized height and
+tap discrepancies in its period $O(h^2)$, by averaging. At $p_0$
+keep the old height and insert $\widetilde F$ to its right, adding
+an affine ramp from that height discrepancy to zero at $p_0+a$.
+This ramp does not change the auxiliary tap. The ramp and its
+slope are $O(h^2+hd^{-2})$ by \eqref{eq:count-poly}, since the
+chosen cell is separated from the switch in slow time. Both affected
+anchor taps remain positive. At $p_0$ this uses the old tap and the
+right-hand slope error, controlled by the old discrepancies at
+$p_0,p_0+t$ and the fixed gap length. The added integral loss in the
+first cell is bounded by the same sign argument with this extra
+height error, at cost at most $C(h^4+h^2d^{-4})$ in normalized units.
+
+The modified kernel determines valid taps. Its height at zero stays
+zero, its slope at zero stays fixed and its tail decays exponentially,
+so both affine moments follow by integration by parts. If $W$ is the
+new normalized kernel minus the old one, it is piecewise affine and
+vanishes through the cut. The identity
+\[
+ \int \sigma W+\sum_y g(y)\Delta\alpha_y=0
+\]
+holds on this half-line by integration by parts, with the cut tap
+included. Indeed $W,W'$ tend to zero by summability of the old taps
+and exponential decay of the new tail, and $g,g'$ are bounded.
+Consequently the change in $H/h$ is exactly the change in total
+loss there. Discarding the old nonnegative losses proves the upper
+bound for the joined rule.
+
+Finally prescribe the heights of $\widetilde F$ at all knots from $B$
+on. Minimize the kernel cost in the remaining heights, fixing zero
+at the origin, charging the integral up to $B$ and all taps through
+$B$ using the prescribed outgoing slope there. The rest of the cost
+is constant. Coercivity follows as in Lemma~\ref{lem:clip}, and the
+joined rule is a feasible comparison. With an arbitrary prescribed
+prefix, take the tap at zero to be the negative outgoing slope of
+$K$, extending it by zero on the left. The other taps are negative
+slope jumps as before. The height at zero and decay at infinity then
+give affine exactness. This gives one finite convex
+solve with a prescribed tail. An additive tolerance in the original
+cost adds that same tolerance to the bound. Neither the conversion
+from polynomial coefficients to exponential modes nor the state
+updates are assumed to be well conditioned in finite precision.
+\end{proof}
+
+
+\newpage\subsection{Two schedules for the same physical filter}
+
+Return to physical lag $v$ and keep the filter fixed as the sampling
+period $h=1/B$ decreases. Use the signal class $\Lip(u')\le1$.
+The low-pass average and the bound on each observation error are
+\[
+ \int_0^\infty (\tfrac12 e^{-v}+e^{-2v})u(v)\dd v,\qquad
+ |e|\le A_{\rm phys}=\frac{h^2}{2}
+       \left(\frac1{160}+\frac{21\mu(s_*)}{64000}h\right).
+\]
+Each query uses three observations per period at lags $h(j+a_i)$.
+The two schedules below have the same number of observations,
+the same buffer of $B$ past input vectors and the same state budget.
+For each schedule let $\mathcal E$ be its unrestricted minimax error
+and $\Delta_d$ the infimum error in \eqref{eq:stream} minus
+$\mathcal E$, both in physical units.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,56)
+\small\sffamily\color{ink}
+\put(0,36){\makebox(70,10)[l]{Irregular}}
+\put(0,15){\makebox(70,10)[l]{Uniform}}
+\thinlines
+\put(78,41){\line(1,0){312}}
+\put(78,20){\line(1,0){312}}
+\multiput(78,12)(156,0){3}{\color{black!35}\line(0,1){37}}
+\multiput(78,0)(156,0){2}{\color{sea}\put(0,41){\circle*{5}}\put(7.8,41){\circle*{5}}\put(62.4,41){\circle*{5}}}
+\multiput(78,20)(52,0){6}{\circle*{5}}
+\put(78,0){\makebox(0,9){$0$}}
+\put(234,0){\makebox(0,9){$h$}}
+\put(390,0){\makebox(0,9){$2h$}}
+\end{picture}\par
+{\small Lag increases to the right. Each row shows two periods.}
+\end{center}
+\begin{corollary}\label{cor:physical}
+For every fixed $d\ge2$ the following orders hold uniformly for
+$s_*\in[7/2,4]$ as $B\to\infty$.
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+\text{Lag phases in a period}&\mathcal E&\Delta_d&\Delta_d/\mathcal E\\
+\midrule
+\{0,1/20,2/5\}&\Theta(h^2)&\Theta_d(h^4)&\Theta_d(h^2)\\
+\{0,1/3,2/3\}&\Theta(h^2)&\Theta_d(h^6)&\Theta_d(h^4)\\
+\bottomrule
+\end{array}
+\]
+On the first schedule the least order of state budget sufficient
+for $\Delta_d=O(h^6)$ is $B^{2/3}$. On the second, two states suffice.
+\end{corollary}
+
+\begin{proof}
+Passing to $u(hx)/h^2$ bijects the signal classes, divides noise and
+errors by $h^2$ and gives the two rates $h,2h$ of
+Section~\ref{sec:sharpness}. The shifted optimum is bounded above
+and below by positive constants by \eqref{eq:scale}, since $S\to1$
+and the two values of $E$ are fixed and positive. The noise floor
+cancels in the difference of risks. Thus Theorem~\ref{th:count}
+gives the first row and its assertion on growing dimensions.
+
+For the second row take the finer time unit $h/3$ instead. This gives
+integer samples, rates $1/N,2/N$ with $N=3B$, and width $9D$.
+The physical errors are $(h/3)^2$ times the errors in these units.
+Apply Theorem~\ref{th:cap} with budget $N$ and an exact prefix solve.
+Its geometric tail starts before $N$ for large $N$. Grouping every
+three scalar taps into one row leaves two geometric modes with ratios
+$e^{-h},e^{-2h}$ per period, realizable in \eqref{eq:stream}.
+
+Conversely a scalar tap of index $k>N+2$ comes from a period $j>B$.
+Advancing $N$ scalar positions preserves the phase and advances the
+state by $T^B$. Its characteristic polynomial annihilates each such
+tail by Cayley--Hamilton. The integer proof of
+Proposition~\ref{prop:sharp-lower} therefore applies with starting
+indices $N+3\le k\le 2N$. Every future tap used in the height formula
+is in the same recurrence range. These $N-2$ distinct residues give
+the same lower order $N^{-4}$, including at width $9D$.
+Multiplying by $(h/3)^2$ proves the claim.
+\end{proof}
+
+The two unrestricted errors can have different leading constants.
+The comparison concerns the extra error imposed by each implementation.
+The noise is tuned within a band of width proportional to $h^3$
+around a prescribed quadratic law. The conclusion concerns this
+family and this allocation of storage. It gives no lower bound for a
+device that uses the raw delay buffer as freely programmable state.
